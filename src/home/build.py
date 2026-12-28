@@ -718,35 +718,45 @@ class Site:
         return ' aria-current="page"' if (MULTI and pid == cur) else ""
 
     def nav(self, cur):
+        """The site navigation: links for the top bar (wide screens), the main action, and the bottom bar with its Menu sheet (phones)."""
         s = self.s
-        mi = {"home": "home", "directory": "grid", "websites": "federal", "map": "province", "organisations": "org", "initiatives": "init", "policies": "policy",
-              "highlighted": "star", "budget": "budget", "open-source": "code", "get-involved": "users"}
-        big = "".join(
-            f'<li><a class="ml"{(" data-nav=" + chr(34) + p + chr(34)) if not frag else ""} href="{self.link(p, frag, cur)}"{self.cur(p, cur) if not frag else ""}>'
-            f'<span class="ml-i">{icon(mi[frag or p])}</span><span class="ml-t">{e(label[self.L])}</span></a></li>'
-            for p, frag, label in BIG)
-        small = ("".join(f'<li><a data-nav="{p}" href="{self.link(p, cur=cur)}"{self.cur(p, cur)}>{e(MEN[p][3][self.L])}</a></li>' for p in PLAIN)
-                 + f'<li><a href="{self.site}brand/">{s("nav_brand")}</a></li>'
-                 f'<li><a href="https://github.com/nirajbhusal/GovTech" rel="noopener" target="_blank">GitHub</a></li>')
-        menu = (f'<details class="menu" data-menu><summary class="menu-btn">{s("nav_menu")}</summary>'
-                f'<div class="menu-panel"><div class="menu-top"><div class="seg" role="group" aria-label="{s("theme")}">'
-                f'<button type="button" data-theme-set="light" aria-pressed="true" aria-label="{s("theme_light")}" title="{s("theme_light")}">{icon("sun")}</button>'
-                f'<button type="button" data-theme-set="dark" aria-pressed="false" aria-label="{s("theme_dark")}" title="{s("theme_dark")}">{icon("moon")}</button></div>'
-                f'<button type="button" class="menu-x" data-menu-close aria-label="{s("menu_close")}" title="{s("menu_close")}">{icon("close")}</button></div>'
-                f'<ul class="menu-big">{big}</ul>'
-                f'<button type="button" class="menu-install" data-install hidden>{icon("plus")}<span>{s("install")}</span></button>'
-                f'<ul class="menu-small">{small}</ul></div></details>')
-        return menu, ""
-        quick = [("home", s("nav_home")), ("websites", s("nav_dir")), ("budget", s("nav_budget")), ("open-source", s("nav_projects"))]
-        links = "".join(f'<a class="nl" data-nav="{p}" href="{self.link(p, cur=cur)}"{self.cur(p, cur)}>{icon(MEN[p][1])}<span>{e(t)}</span></a>' for p, t in quick)
-        grid = "".join(self.menu_item(p, cur) for p in PAGE_IDS if p != "home")
-        mega = (f'<details class="mega" data-menu><summary class="nl">{icon("grid")}<span>{s("nav_explore")}</span>{icon("chev", "i chev")}</summary>'
-                f'<div class="mega-panel"><p class="mega-h">{s("menu_h")}</p><div class="mega-grid">{grid}</div></div></details>')
-        tabs = "".join(f'<a class="tb" data-nav="{p}" href="{self.link(p, cur=cur)}"{self.cur(p, cur)}>{icon(MEN[p][1])}<span>{e(t)}</span></a>' for p, t in quick)
-        sheet = (f'<details class="sheet" data-menu><summary class="tb">{icon("grid")}<span>{s("nav_menu")}</span></summary>'
-                 f'<div class="sheet-panel"><p class="mega-h">{s("menu_h")}</p><div class="sheet-grid">{"".join(self.menu_item(p, cur) for p in PAGE_IDS)}</div>'
-                 f'<a class="btn primary" href="{self.link("get-involved", cur=cur)}">{icon("plus")}{s("menu_cta")}</a></div></details>')
-        return links + mega, tabs + sheet
+        top = [("home", "", s("nav_home"), "home"), ("websites", "", s("nav_dir"), "federal"), ("websites", "map", s("nav_map"), "province"),
+               ("policies", "", s("nav_pol"), "policy"), ("budget", "", s("nav_budget"), "budget"), ("open-source", "", s("nav_projects"), "code")]
+        g_dir, g_about = ["directory", "organisations", "initiatives", "highlighted"], ["about", "impact", "contact"]
+        s_dir = g_dir + ["budget", "open-source"]
+
+        def a(cls, p, frag, t, ic=""):
+            at = f' data-frag="{frag}" data-nav-of="{p}"' if frag else f' data-nav="{p}"'
+            body = f'<span class="tb-i">{icon(ic)}</span><span>{e(t)}</span>' if ic else e(t)
+            return f'<a class="{cls}"{at} href="{self.link(p, frag, cur)}"{"" if frag else self.cur(p, cur)}>{body}</a>'
+
+        def on(ids):
+            return " on" if (MULTI and cur in ids) else ""
+
+        seg = (f'<div class="seg" role="group" aria-label="{s("theme")}">'
+               f'<button type="button" data-theme-set="light" aria-pressed="true" aria-label="{s("theme_light")}" title="{s("theme_light")}">{icon("sun")}</button>'
+               f'<button type="button" data-theme-set="dark" aria-pressed="false" aria-label="{s("theme_dark")}" title="{s("theme_dark")}">{icon("moon")}</button></div>')
+        small = (f'<ul class="menu-small"><li><a href="{self.site}brand/">{s("nav_brand")}</a></li>'
+                 f'<li><a href="https://github.com/nirajbhusal/GovTech" rel="noopener" target="_blank">GitHub</a></li></ul>')
+        install = f'<button type="button" class="menu-install" data-install hidden>{icon("plus")}<span>{s("install")}</span></button>'
+        items = lambda ids: "".join(self.menu_item(p, cur) for p in ids)
+        mega = (f'<details class="mega{on(g_dir + g_about)}" data-menu data-nav-group="{" ".join(g_dir + g_about)}"><summary class="nl">{s("nav_more")}{icon("chev", "i chev")}</summary>'
+                f'<div class="mega-panel"><div class="mega-col"><p class="mega-h">{s("grp_dir")}</p>{items(g_dir)}</div>'
+                f'<div class="mega-col"><p class="mega-h">{s("grp_about")}</p>{items(g_about)}</div>'
+                f'<div class="mega-side"><p class="mega-h">{s("grp_set")}</p>{seg}{install}{small}</div></div></details>')
+        links = "".join(a("nl", p, frag, t) for p, frag, t, _ in top) + mega
+        cta = f'<a class="hcta" data-nav="get-involved" href="{self.link("get-involved", cur=cur)}"{self.cur("get-involved", cur)}>{icon("plus")}<span>{s("nav_cta")}</span></a>'
+        tabs = "".join(a("tb", p, frag, t, ic) for p, frag, t, ic in top[:4])
+        sheet = (f'<details class="sheet{on(s_dir + g_about + ["get-involved"])}" data-menu data-nav-group="{" ".join(s_dir + g_about + ["get-involved"])}">'
+                 f'<summary class="tb"><span class="tb-i">{icon("grid")}</span><span>{s("nav_menu")}</span></summary>'
+                 f'<div class="sheet-panel"><span class="sheet-grab" aria-hidden="true"></span>'
+                 f'<div class="menu-top"><b class="sheet-t">{s("nav_menu")}</b>{seg}'
+                 f'<button type="button" class="menu-x" data-menu-close aria-label="{s("menu_close")}" title="{s("menu_close")}">{icon("close")}</button></div>'
+                 f'<p class="mega-h">{s("grp_dir")}</p><div class="sheet-grid">{items(s_dir)}</div>'
+                 f'<p class="mega-h">{s("grp_about")}</p><div class="sheet-grid">{items(g_about)}</div>'
+                 f'<a class="sheet-cta" data-nav="get-involved" href="{self.link("get-involved", cur=cur)}"{self.cur("get-involved", cur)}>{icon("plus")}<span>{s("nav_cta")}</span></a>'
+                 f'{install}{small}</div></details>')
+        return links, cta, tabs + sheet
 
     # ---------------------------------------------------------------- the pages
     def view(self, pid, inner):
@@ -1029,7 +1039,7 @@ class Site:
 
     def shell(self, cur, views, with_index):
         s = self.s
-        nav, tabbar = self.nav(cur)
+        nav, cta, tabbar = self.nav(cur)
         read_on = self.meta["read_on"]
         desc = self.pdesc(cur) if MULTI else s("desc")
         tail = "" if cur == "home" else cur + ".html"
@@ -1069,7 +1079,7 @@ class Site:
         rep = {
             "LANG": self.lang, "BASE": self.base, "SITE": self.site, "OTHER_URL": e(self.lang_link(cur)), "OTHER_LANG": self.other,
             "TITLE": e(self.title(cur)), "DESC": e(desc), "META": meta, "MODE": "multi" if MULTI else "single", "PAGE": cur,
-            "ICONS": sprite(), "HOME": self.link("home", cur=cur), "HOME_ICON": icon("home"), "HOME_CUR": ' aria-current="page"' if cur == "home" else "", "NAV": nav, "TABBAR": tabbar, "VIEWS": "\n".join(views),
+            "ICONS": sprite(), "HOME": self.link("home", cur=cur), "HOME_ICON": icon("home"), "HOME_CUR": ' aria-current="page"' if cur == "home" else "", "NAV": nav, "CTA": cta, "TABBAR": tabbar, "VIEWS": "\n".join(views),
             "INVOLVED": self.link("get-involved", cur=cur),
             "PREVIEW_BAR": "" if LIVE else f'<p class="preview">{e(s("preview").format(date=self.date(read_on)))}</p>',
             "FOOT_LINKS": foot_links, "FOOT_READ": e(s("foot_read").format(date=self.date(read_on))), "INDEX": index,

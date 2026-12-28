@@ -21,12 +21,13 @@
     <img class="logo l-light" src="{{BASE}}assets/logo-live-colour.svg" width="156" height="36" alt="GovTech Nepal">
     <img class="logo l-dark" src="{{BASE}}assets/logo-live-reversed.svg" width="156" height="36" alt="" aria-hidden="true">
   </a>
+  <nav class="pn" aria-label="{{s.nav_main}}">{{NAV}}</nav>
   <div class="tools">
-    <a class="home-btn" href="{{HOME}}" data-nav="home"{{HOME_CUR}} aria-label="{{s.nav_home}}" title="{{s.nav_home}}">{{HOME_ICON}}<span>{{s.nav_home}}</span></a>
     <a class="lang" href="{{OTHER_URL}}" lang="{{OTHER_LANG}}">{{s.other_lang}}</a>
-    <nav class="nav" aria-label="GovTech Nepal">{{NAV}}</nav>
+    {{CTA}}
   </div>
 </div></header>
+<nav class="tabbar" aria-label="{{s.nav_tabs}}">{{TABBAR}}</nav>
 
 <main id="main">
 {{VIEWS}}

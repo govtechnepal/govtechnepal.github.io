@@ -561,8 +561,22 @@
   var byId = {};
   views.forEach(function (v) { byId[v.getAttribute('data-view')] = v; });
   var navs = $$('[data-nav]');
+  var groups = $$('[data-nav-group]'), frags = $$('[data-frag]');
   function setCurrent(pid) {
     navs.forEach(function (a) { if (a.getAttribute('data-nav') === pid) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    groups.forEach(function (g) { g.classList.toggle('on', (' ' + g.getAttribute('data-nav-group') + ' ').indexOf(' ' + pid + ' ') >= 0); });
+  }
+  /* the Map link points into the websites page: it is the current one while the map is the target */
+  function paintFrag() {
+    var pid = body.getAttribute('data-page'), h = (location.hash || '').slice(1), onFrag = false;
+    frags.forEach(function (a) {
+      var on = a.getAttribute('data-nav-of') === pid && a.getAttribute('data-frag') === h;
+      if (on) { a.setAttribute('aria-current', 'location'); onFrag = true; } else a.removeAttribute('aria-current');
+    });
+    $$('.nl[data-nav],.tb[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') !== pid) return;
+      if (onFrag) a.removeAttribute('aria-current'); else a.setAttribute('aria-current', 'page');
+    });
   }
   function show(pid, target) {
     if (!byId[pid]) pid = 'home';
@@ -571,6 +585,7 @@
     body.setAttribute('data-page', pid);
     if (T.titles && T.titles[pid]) document.title = T.titles[pid];
     try { if (target && target.scrollIntoView) target.scrollIntoView(); else window.scrollTo(0, 0); } catch (e) {}
+    paintFrag();
   }
   function openCat(c) { if (c && c.tagName === 'DETAILS') c.open = true; }
   function route() {
@@ -586,6 +601,8 @@
     show(v.getAttribute('data-view'), target);
   }
   window.addEventListener('hashchange', function () { if (dlg && dlg.hasAttribute('open')) { pushed = false; closeDlg(true); } closePop(); route(); });
+  window.addEventListener('hashchange', paintFrag);
+  paintFrag();
   $$('[data-open]').forEach(function (a) {
     a.addEventListener('click', function () {
       var c = document.getElementById(a.getAttribute('data-open'));
