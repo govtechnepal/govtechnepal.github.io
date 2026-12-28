@@ -1,0 +1,182 @@
+"""Office cards: the data file the pop-up cards read, and one small page per office for sharing and search engines.
+
+Every office uses one card format, in this order: name, location, phone, email, website, spokesperson,
+information officer, grievance contact. A field the directory has not read yet stays empty and says so.
+The pop-up card is drawn by home.js from offices.js; the page of an office carries the same fields as plain
+HTML, so it reads without the script and a link preview can show the office's name and contacts.
+"""
+import html
+import json
+import re
+from urllib.parse import urlparse
+
+e = lambda s: html.escape(str(s or ""), quote=True)
+NE_ASCII = str.maketrans("०१२३४५६७८९", "0123456789")
+TRANS = re.compile(r"\{%\s*trans\s*'([^']*)'\s*%\s*\}")  # template leftovers some sites print in a label
+
+
+def clean(s):
+    return " ".join(TRANS.sub(r"\1", str(s or "")).split())
+
+
+def tel_href(number, tel=""):
+    """A tel: address only when the number is one plain number; ranges and extensions are left as text."""
+    t = (tel or "").strip()
+    if not t:
+        n = str(number or "").translate(NE_ASCII)
+        if re.search(r"[/,;a-zA-Z\u0900-\u097F(]", n):
+            return ""
+        t = re.sub(r"[^0-9+]", "", n)
+    t = t.translate(NE_ASCII)
+    return "tel:" + t if re.fullmatch(r"\+?[0-9]{4,15}", t) else ""
+
+
+def host(url):
+    return urlparse(url).netloc.replace("www.", "") if url else ""
+
+
+def compact(o, dist_slug, group_ix):
+    """One office as the pop-up card needs it. Empty fields are left out to keep the file small."""
+    x = {"i": o["id"], "c": o["cat"], "g": group_ix, "n": [o.get("name_en", ""), o.get("name_ne", "")], "s": o["status"]}
+    if o.get("province"):
+        x["p"] = o["province"]
+    if dist_slug:
+        x["d"] = dist_slug
+    if o.get("website"):
+        x["w"] = o["website"]
+    if o.get("address"):
+        x["a"] = clean(o["address"])
+    ph = [[clean(p.get("label")), clean(p.get("number")), tel_href(p.get("number"), p.get("tel"))] for p in (o.get("phones") or []) if p.get("number")]
+    if ph:
+        x["ph"] = ph
+    tf = [[clean(p.get("label")), clean(p.get("number")), tel_href(p.get("number"), p.get("tel"))] for p in (o.get("toll_free") or []) if p.get("number")]
+    if tf:
+        x["tf"] = tf
+    if o.get("fax"):
+        x["fx"] = clean(o["fax"])
+    em = [[clean(m.get("label")), m["email"].strip()] for m in (o.get("emails") or []) if m.get("email")]
+    if em:
+        x["em"] = em
+    pe = []
+    for p in o.get("people") or []:
+        q = {"r": p.get("roles") or []}
+        for k, f in (("rw", "role_as_written"), ("n", "name"), ("t", "title"), ("p", "phone"), ("e", "email")):
+            if p.get(f):
+                q[k] = clean(p[f])
+        th = tel_href(p.get("phone"), p.get("tel"))
+        if th:
+            q["th"] = th
+        pe.append(q)
+    if pe:
+        x["pe"] = pe
+    co = []
+    for c in o.get("complaints") or []:
+        q = {}
+        for k, f in (("l", "label"), ("u", "url"), ("p", "phone"), ("e", "email")):
+            if c.get(f):
+                q[k] = clean(c[f])
+        if q:
+            co.append(q)
+    if co:
+        x["co"] = co
+    if o.get("social"):
+        x["so"] = o["social"]
+    if o.get("whatsapp"):
+        x["wa"] = clean(o["whatsapp"])
+    if o.get("viber"):
+        x["vb"] = clean(o["viber"])
+    if o.get("sources"):
+        x["src"] = o["sources"][0]
+    if o.get("read_on"):
+        x["ro"] = o["read_on"]
+    if o.get("note"):
+        x["nt"] = clean(o["note"])
+    if o.get("keywords"):
+        x["kw"] = o["keywords"]
+    return x
+
+
+def write_data(out, offices, places, groups, version):
+    """offices.js: every office, the place names and the group labels, loaded by home.js when a card is first needed."""
+    body = json.dumps({"v": version, "places": places, "groups": groups, "offices": offices}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    text = "/* GovTech Nepal: the offices behind the pop-up cards. Written by scripts/build.py from the directory data, do not edit by hand. */\nwindow.GTN_DATA=" + body + ";if(window.GTN_onData)window.GTN_onData();\n"
+    (out / "offices.js").write_text(text, encoding="utf-8")
+    return len(text.encode())
+
+
+ROLE_FIELDS = (("c_spokes", ("spokesperson", "assistant_spokesperson")), ("c_info", ("information_officer",)), ("c_griev", ("grievance_officer",)))
+
+
+def person_html(p):
+    bits = []
+    if p.get("n"):
+        bits.append(f"<b>{e(p['n'])}</b>")
+    role = p.get("t") or p.get("rw")
+    if role:
+        bits.append(f"<span>{e(role)}</span>")
+    if p.get("p"):
+        bits.append(f'<a href="{e(p["th"])}">{e(p["p"])}</a>' if p.get("th") else f"<span>{e(p['p'])}</span>")
+    if p.get("e"):
+        bits.append(f'<a href="mailto:{e(p["e"])}">{e(p["e"])}</a>')
+    return '<span class="oc-p">' + " ".join(bits) + "</span>"
+
+
+def static_fields(x, s, place, date, how):
+    """The fixed card format as plain HTML rows: (label, html or '' when the field is not in yet)."""
+    rows = []
+    rows.append((s("c_location"), " ".join(v for v in ((e(x["a"]) + "<br>") if x.get("a") else "", e(place)) if v)))
+    ph = []
+    for lab, num, th in x.get("ph", []):
+        t = f'<a href="{e(th)}">{e(num)}</a>' if th else e(num)
+        ph.append((e(lab) + ": " if lab else "") + t)
+    for lab, num, th in x.get("tf", []):
+        t = f'<a href="{e(th)}">{e(num)}</a>' if th else e(num)
+        ph.append(s("c_tollfree") + ": " + t)
+    if x.get("fx"):
+        ph.append(s("c_fax") + ": " + e(x["fx"]))
+    rows.append((s("c_phone"), "<br>".join(ph)))
+    rows.append((s("c_email"), "<br>".join((e(lab) + ": " if lab and lab.lower() not in ("email", "e-mail", "इमेल") else "") + f'<a href="mailto:{e(m)}">{e(m)}</a>' for lab, m in x.get("em", []))))
+    rows.append((s("c_web"), f'<a href="{e(x["w"])}" rel="noopener">{e(host(x["w"]))}</a>' if x.get("w") else ""))
+    people = x.get("pe", [])
+    for key, roles in ROLE_FIELDS:
+        got = [person_html(p) for p in people if any(r in roles for r in p["r"])]
+        if key == "c_griev":
+            for c in x.get("co", []):
+                bits = []
+                if c.get("l"):
+                    bits.append(f'<a href="{e(c["u"])}" rel="noopener">{e(c["l"])}</a>' if c.get("u") else f"<b>{e(c['l'])}</b>")
+                elif c.get("u"):
+                    bits.append(f'<a href="{e(c["u"])}" rel="noopener">{e(host(c["u"]))}</a>')
+                if c.get("p"):
+                    bits.append(e(c["p"]))
+                if c.get("e"):
+                    bits.append(f'<a href="mailto:{e(c["e"])}">{e(c["e"])}</a>')
+                got.append('<span class="oc-p">' + " ".join(bits) + "</span>")
+        rows.append((s(key), "".join(got)))
+    heads = [person_html(p) for p in people if "office_head" in p["r"]]
+    if heads:
+        rows.append((s("c_head"), "".join(heads)))
+    src = (f'<a href="{e(x["src"])}" rel="noopener">{e(host(x["src"]))}</a>, ' if x.get("src") else "") + e(how) + ", " + e(s("read")) + " " + e(date)
+    rows.append((s("c_source"), src))
+    return rows
+
+
+def ld_office(x, name, alt, place_d, place_p, url):
+    ld = {"@context": "https://schema.org", "@type": "GovernmentOffice", "name": name, "mainEntityOfPage": url}
+    if alt and alt != name:
+        ld["alternateName"] = alt
+    if x.get("w"):
+        ld["url"] = x["w"]
+    if x.get("ph"):
+        ld["telephone"] = x["ph"][0][1]
+    if x.get("em"):
+        ld["email"] = x["em"][0][1]
+    addr = {"@type": "PostalAddress", "addressCountry": "NP"}
+    if x.get("a"):
+        addr["streetAddress"] = x["a"]
+    if place_d:
+        addr["addressLocality"] = place_d
+    if place_p:
+        addr["addressRegion"] = place_p
+    ld["address"] = addr
+    return json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

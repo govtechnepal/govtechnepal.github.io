@@ -23,7 +23,8 @@ from urllib.parse import urlparse, quote
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from strings import STR, LEVELS, TAGS, COLS, WAYS, PROVINCES, PROVINCE_NE, GROUPS, GROUP_ORDER, CAT_BLURB, MENU, BIG  # noqa: E402
+from strings import STR, LEVELS, TAGS, COLS, WAYS, PROVINCES, PROVINCE_NE, GROUPS, GROUP_ORDER, CAT_BLURB, MENU, BIG, PLAIN, STAGES, PDESC, FAQ  # noqa: E402
+import offices as OF  # noqa: E402
 from art import ART, HERO  # noqa: E402
 
 ROOT = HERE.parent
@@ -33,7 +34,7 @@ MULTI = "--multi" in sys.argv
 DIRECTORY_URL = "https://nirajbhusal.github.io/GovTech/directory/"
 ISSUES = "https://github.com/nirajbhusal/GovTech/issues/new"
 REPO = "https://github.com/nirajbhusal/GovTech"
-CANON = "https://govtechnepal.org/"
+CANON = "https://govtechnepal.github.io/"  # where the site is served; govtechnepal.org forwards here
 LOCAL_LEVELS = 753
 
 
@@ -61,6 +62,8 @@ MON_EN = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 MON_NE = "जनवरी फेब्रुअरी मार्च अप्रिल मे जुन जुलाई अगस्ट सेप्टेम्बर अक्टोबर नोभेम्बर डिसेम्बर".split()
 PAGE_IDS = [m[0] for m in MENU]
 ART.setdefault("directory", ART["websites"])
+for _p in PLAIN:
+    ART.setdefault(_p, ART["get-involved"])
 COL = {c[0]: c for c in COLS}
 MEN = {m[0]: m for m in MENU}
 CARD_ART = {"Rasuwa Flood Bulletin": "flood", "Gati": "gati", "Bijak": "bijak", "NepType": "neptype"}
@@ -126,6 +129,14 @@ SYM = {
     "user": '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
     "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     "doc": '<path d="M7 3h8l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M15 3v4h4"/><path d="M12 10.5v6M9.5 14l2.5 2.5 2.5-2.5"/>',
+    "copy": '<rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 16V6a2 2 0 0 1 2-2h8"/>',
+    "share": '<circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="6" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="M8.7 10.8l6.6-3.6M8.7 13.2l6.6 3.6"/>',
+    "link": '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    "globe": '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z"/>',
+    "back": '<path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/>',
+    "download": '<path d="M12 4v11"/><path d="M7.5 11l4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/>',
+    "card": '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16a3 3 0 0 1 5.4 0"/><path d="M14 10h4M14 13.5h3"/>',
+    "filter": '<path d="M4 6.5h16M7 12h10M10 17.5h4"/>',
 }
 
 SUGGEST = {
@@ -169,6 +180,8 @@ class Site:
         self.index = []
         self.map = load("map.json")
         self.map_names = {x["name"] for x in self.map["districts"]}
+        self.dmap = {x["name"]: x for x in self.map["districts"]}
+        self.comp = {}
         assert len(self.map_names) == 77
         # numbers the text quotes, all read from the directory data
         c = self.meta["counts"]
@@ -244,8 +257,43 @@ class Site:
     def title(self, pid):
         if pid == "home":
             return self.s("title_live") if LIVE else self.s("title")
-        t = self.s("gi_title") if pid == "get-involved" else MEN[pid][3][self.L] if pid == "directory" else COL[pid][1][self.L]
+        t = self.s(PLAIN[pid][0]) if pid in PLAIN else self.s("gi_title") if pid == "get-involved" else MEN[pid][3][self.L] if pid == "directory" else COL[pid][1][self.L]
         return f'{t} · {self.s("title_site")}'
+
+    def pdesc(self, pid):
+        """What a search engine and a link preview say about a page."""
+        if pid in PDESC:
+            return PDESC[pid][self.L].format(**self.f)
+        if pid in PLAIN:
+            return self.s(PLAIN[pid][2])
+        return COL[pid][4][self.L] if pid in COL else self.s("desc")
+
+    # ---------------------------------------------------------------- offices
+    def names(self, o):
+        """Name to show first, name in the other language, and the language of the first."""
+        en, ne = o.get("name_en", ""), o.get("name_ne", "")
+        generic = en.startswith(GENERIC_EN)
+        if self.lang == "ne" or (generic and ne):
+            first, second, fl = (ne or en), ("" if generic else en), "ne"
+        else:
+            first, second, fl = (en or ne), ne, "en"
+        return first, ("" if second == first else second), fl
+
+    def dist_of(self, o):
+        """The map district of an office, when it has one."""
+        return self.dmap.get(DIST_ALIAS.get(o.get("district", ""), o.get("district", "")))
+
+    def glabel(self, o):
+        g = o.get("group", "")
+        return self.linked(g) if o["cat"] == "office" else GROUPS.get(g, (g, g))[self.L]
+
+    def place(self, o):
+        x, pv = self.dist_of(o), o.get("province", "")
+        return ", ".join(v for v in (self.dname(x) if x else o.get("district", ""), self.pname(pv) if pv in PROVINCE_NE else "") if v)
+
+    def office_href(self, o):
+        """The page of one office: beside the pages on the real site, the public address from a preview."""
+        return f'o/{o["id"]}.html' if MULTI else f'{CANON}{"" if self.lang == "en" else "ne/"}o/{o["id"]}.html'
 
     # ---------------------------------------------------------------- shared pieces
     def card(self, x, cid):
@@ -308,7 +356,9 @@ class Site:
         host = urlparse(url).netloc.replace("www.", "") if url else ""
         unc = x.get("status") == "unconfirmed"
         logo = f'<span class="org-logo has"><img src="{self.base}assets/logos/{x["logo"]}" width="64" height="64" alt="" loading="lazy"></span>' if x.get("logo") else ""
-        pills = (f'<span class="pill">{e(tag_show)}</span>' if tag_show else "") + (f'<span class="st st-unconfirmed">{icon("alert")}{s("st_unconfirmed")}</span>' if unc else "")
+        stage = STAGES[x["stage"]][self.L] if x.get("stage") in STAGES else ""
+        pills = ((f'<span class="pill">{e(tag_show)}</span>' if tag_show else "") + (f'<span class="pill stage sg-{x["stage"]}">{e(stage)}</span>' if stage else "")
+                 + (f'<span class="st st-unconfirmed">{icon("alert")}{s("st_unconfirmed")}</span>' if unc else ""))
         rows = []
         if by:
             key = "i_under" if cid == "organisations" else ("i_status" if x.get("by") in ("Live", "Early build") else "i_by")
@@ -337,7 +387,7 @@ class Site:
             chk = f'<p class="org-chk{" warn" if unc else ""}">{icon("alert" if unc else "check")}<span>{s("source")}: {src}, {s("read")} {when}</span></p>'
         title = f'<a class="org-link" href="{e(url)}" rel="noopener" target="_blank">{e(primary)}</a>' if url else e(primary)
         cta = f'<p class="org-cta"><span class="btn line sm" aria-hidden="true">{s("org_visit")} {e(host)} {icon("ext")}</span></p>' if url else ""
-        return (f'<article class="card org{" feat" if x.get("featured") else ""}" data-tag="{e(tag_show)}" data-q="{e(q)}">'
+        return (f'<article class="card org{" feat" if x.get("featured") else ""}" data-tag="{e(tag_show)}"{(" data-stage=" + chr(34) + e(stage) + chr(34)) if stage else ""} data-q="{e(q)}">'
                 f'<div class="org-head">{logo}<div class="org-t"><div class="org-pills">{pills}</div><h3>{title}</h3>'
                 + (f'<p class="ne" lang="{self.other}">{e(second)}</p>' if second else "") + "</div></div>"
                 + (f'<p class="sum">{e(summary)}</p>' if summary else "") + dl + cta + chk + "</article>")
@@ -348,55 +398,43 @@ class Site:
                 f'<a href="{e(issue(t, lines))}" rel="noopener" target="_blank">{e(label)} {icon("arrow")}</a></div>')
 
     def office_row(self, o, extra=""):
-        lang, s = self.lang, self.s
+        """An office in a list: name, place, first phone, email and website on the face; the whole card opens as a pop-up."""
+        s = self.s
+        first, second, first_lang = self.names(o)
         en, ne = o.get("name_en", ""), o.get("name_ne", "")
-        generic = en.startswith(GENERIC_EN)
-        if lang == "ne" or (generic and ne):
-            first, second, first_lang = (ne or en), ("" if generic else en), "ne"
-        else:
-            first, second, first_lang = (en or ne), ne, "en"
-        if second == first:
-            second = ""
-        second_lang = "en" if first_lang == "ne" else "ne"
         prov = o.get("province", "")
         w = o.get("website", "")
-        host = urlparse(w).netloc.replace("www.", "") if w else ""
+        host = OF.host(w)
         g = GROUPS.get(o.get("group", ""), (o.get("group", ""), ""))
-        q = " ".join([en, ne, prov, PROVINCE_NE.get(prov, ""), o.get("district", ""), g[0], g[1], o.get("group", ""), LEVELS[o["cat"]][0], LEVELS[o["cat"]][1], host,
-                      str(o.get("keywords") or "")]).lower()
+        x = self.dist_of(o)
+        phones = [p for p in (o.get("phones") or []) if p.get("number")]
+        emails = [m["email"].strip() for m in (o.get("emails") or []) if m.get("email")]
+        q = " ".join([en, ne, prov, PROVINCE_NE.get(prov, ""), o.get("district", ""), x["ne"] if x else "", g[0], g[1], o.get("group", ""), LEVELS[o["cat"]][0], LEVELS[o["cat"]][1], host,
+                      " ".join(OF.clean(p["number"]) for p in phones[:2]), " ".join(emails[:1]), str(o.get("keywords") or "")]).lower()
         q = " ".join(q.split())
         st = o["status"]
-        self.index.append(["websites", first, " · ".join(v for v in (LEVELS[o["cat"]][self.L], host) if v), w, q])
-        site = (f'<a class="o-site" href="{e(w)}" rel="noopener" target="_blank">{e(host)}{icon("ext")}</a>' if w
-                else f'<span class="o-site none-yet">{s("w_nosite")}</span>')
+        second_lang = "en" if first_lang == "ne" else "ne"
         sec = f'<span lang="{second_lang}">{e(second)}</span>' if second else ""
-        ex = f'<span class="o-x">{e(extra)}</span>' if extra else ""
-        fl = f' lang="{first_lang}"' if first_lang != lang else ""
-        # details under the card: what the directory read on the office's own site, and where
-        dl = []
-        if o.get("address"):
-            dl.append((s("d_address"), e(o["address"])))
-        ph = [p for p in (o.get("phones") or []) if p.get("number")][:2]
-        if ph:
-            dl.append((s("d_phone"), "<br>".join(e((p.get("label") + ": " if (p.get("label") and p.get("label").strip(" .:").lower() not in ("tel", "phone", "phone no", "telephone", "फोन", "फोन नं", "सम्पर्क")) else "") + p["number"]) for p in ph)))
-        em = [m for m in (o.get("emails") or []) if m.get("email")][:1]
-        if em:
-            dl.append((s("d_email"), e(em[0]["email"])))
-        place = " · ".join(v for v in (o.get("district", ""), (PROVINCE_NE.get(prov, prov) if lang == "ne" else prov)) if v)
-        if place:
-            dl.append((s("d_place"), e(place)))
-        srcs = o.get("sources") or []
-        src_host = urlparse(srcs[0]).netloc.replace("www.", "") if srcs else ""
-        how = s("st_" + st + "_d")
-        src_txt = (f'<a href="{e(srcs[0])}" rel="noopener" target="_blank">{e(src_host)}</a>, ' if src_host else "") + f'{how}, {s("read")} {e(self.date(o.get("read_on") or self.meta["read_on"]))}'
-        dl.append((s("source"), src_txt))
-        rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in dl)
-        det = (f'<details class="o-d"><summary>{icon("info")}<span>{s("d_details")}</span>{icon("chev", "i chev")}</summary><dl>{rows}</dl>'
-               f'<a class="o-c" href="{DIRECTORY_URL}?q={quote(en if not generic else ne)}" rel="noopener" target="_blank">{s("d_all")} {icon("ext")}</a></details>')
-        dist = DIST_ALIAS.get(o.get("district", ""), o.get("district", ""))
-        dd = f' data-dist="{dslug(dist)}"' if (o["cat"] in ("district", "local") and dist in self.map_names) else ""
-        return (f'<li class="o-row" data-q="{e(q)}"{dd}><div class="o-head"><span class="ico sm">{icon(o["cat"])}</span><div class="o-name"><b{fl}>{e(first)}</b>{sec}{ex}</div></div>'
-                f'<div class="o-meta">{site}<span class="st st-{st}">{icon(ST_ICON[st])}{s("st_" + st)}</span></div>{det}</li>')
+        line = " · ".join(v for v in (self.glabel(o) if o["cat"] in ("local", "district", "province", "office") else "", self.place(o)) if v)
+        ex = f'<span class="o-x">{e(line)}</span>' if line else ""
+        fl = f' lang="{first_lang}"' if first_lang != self.lang else ""
+        facts = []
+        if phones:
+            th, num = OF.tel_href(phones[0]["number"], phones[0].get("tel")), e(OF.clean(phones[0]["number"]))
+            facts.append(f'<li>{icon("phone")}' + (f'<a href="{e(th)}">{num}</a>' if th else f"<span>{num}</span>") + "</li>")
+        if emails:
+            facts.append(f'<li>{icon("mail")}<a href="mailto:{e(emails[0])}">{e(emails[0])}</a></li>')
+        facts.append(f'<li>{icon("globe")}<a class="o-site" href="{e(w)}" rel="noopener" target="_blank">{e(host)}</a></li>' if w
+                     else f'<li class="none-yet">{icon("globe")}<span>{s("w_nosite")}</span></li>')
+        at = f' data-pv="{dslug(prov)}"' if prov in PROVINCE_NE else ""
+        if o["cat"] in ("district", "local") and x:
+            at += f' data-dist="{dslug(x["name"])}"'
+        if o["cat"] in ("district", "local"):
+            at += f' data-g="{dslug(o.get("group", ""))}"'
+        return (f'<li class="o-row" data-id="{e(o["id"])}" data-q="{e(q)}"{at}><div class="o-head"><span class="ico sm">{icon(o["cat"])}</span><div class="o-name"><b{fl}>{e(first)}</b>{sec}{ex}</div></div>'
+                f'<ul class="o-facts">{"".join(facts)}</ul>'
+                f'<div class="o-meta"><span class="st st-{st}">{icon(ST_ICON[st])}{s("st_" + st)}</span>'
+                f'<a class="o-card" href="{self.office_href(o)}" data-card>{icon("card")}{s("c_open")}</a></div></li>')
 
     def subgroup(self, title, rows, extra=None):
         return (f'<div class="sub" data-sub><h3>{e(title)} <span class="n">{self.num(len(rows))}</span></h3>'
@@ -431,24 +469,26 @@ class Site:
         return opts
 
     def hero_map(self):
-        """The live map in the home page's first section: hover names a district, a tap opens its offices."""
+        """The live map in the home page's first section: it walks through the districts, a tap opens a district's offices in a pop-up."""
         s = self.s
-        return (f'<div class="hero-map" data-hmap data-go="{self.link("websites", "map", "home")}">'
+        return (f'<div class="hero-map" data-hmap>'
                 f'<p class="hm-h">{s("map_h")}</p>'
-                f'<div class="hm-fig">{self.map_svg(dots=False)}</div>'
-                f'<p class="hm-live" aria-live="polite" data-hmap-live>{icon("province")}<span>{s("hm_hint")}</span></p>'
-                f'<span class="sel"><select aria-label="{s("map_pick")}" data-hmap-select><option value="">{s("map_pick")}</option>{self.dist_opts()}</select>{icon("chev", "i chev")}</span></div>')
+                f'<div class="hm-fig">{self.map_svg(dots=False, pin=True)}</div>'
+                f'<p class="hm-live" aria-live="polite" data-hmap-live>{icon("province")}<span>{s("pl_hint")}</span></p>'
+                f'<div class="picker" data-picker></div></div>')
 
-    def map_svg(self, dots=True):
+    def map_svg(self, dots=True, pin=False):
         m = self.map
         dn = self.dist_counts()
         pi = {p: i + 1 for i, p in enumerate(PROVINCES)}
         paths = "".join(
-            f'<path class="dt pv{pi[x["prov"]]}" fill="{self.PV_FILL[pi[x["prov"]] - 1]}" stroke="#6F8FD6" stroke-width=".7" d="{x["d"]}" data-d="{dslug(x["name"])}" data-n="{dn.get(dslug(x["name"]), 0)}" data-name="{e(self.dname(x))}" data-prov="{e(self.pname(x["prov"]))}">'
+            f'<path class="dt pv{pi[x["prov"]]}" fill="{self.PV_FILL[pi[x["prov"]] - 1]}" stroke="#6F8FD6" stroke-width=".7" d="{x["d"]}" data-d="{dslug(x["name"])}" data-n="{dn.get(dslug(x["name"]), 0)}" '
+            f'data-cx="{x["cx"]}" data-cy="{x["cy"]}" data-name="{e(self.dname(x))}" data-prov="{e(self.pname(x["prov"]))}">'
             f'<title>{e(self.dname(x))}, {e(self.pname(x["prov"]))}</title></path>' for x in m["districts"])
         dots = "".join(f'<circle cx="{x["cx"]}" cy="{x["cy"]}" r="3" fill="#DC143C"/>' for x in m["districts"]) if dots else ""
+        pin = '<g class="np-pin" aria-hidden="true"><circle class="pin-ring" r="13"/><circle class="pin-dot" r="5"/></g>' if pin else ""
         return (f'<svg class="np" viewBox="0 0 {m["w"]} {m["h"]}" role="img" aria-label="{self.s("map_aria")}">{paths}'
-                f'<g class="np-dots" aria-hidden="true">{dots}</g></svg>')
+                f'<g class="np-dots" aria-hidden="true">{dots}</g>{pin}</svg>')
 
     def map_mini(self):
         m = self.map
@@ -462,14 +502,10 @@ class Site:
 
     def map_section(self):
         s = self.s
-        opts = self.dist_opts()
-        return (f'<section class="map" id="map" data-map data-rest><div class="map-top"><div><h2 class="w-h">{s("map_h")}</h2><p class="map-p">{s("map_p")}</p></div>'
-                f'<div class="map-pick"><label for="map-sel">{s("map_pick")}</label><span class="sel"><select id="map-sel" data-map-select><option value="">{s("map_all")}</option>{opts}</select>{icon("chev", "i chev")}</span></div></div>'
+        return (f'<section class="map" id="map" data-map data-rest><div class="map-top"><div><h2 class="w-h">{s("pl_h")}</h2><p class="map-p">{s("pl_step")}</p></div></div>'
+                f'<div class="picker" data-picker></div>'
                 f'<div class="map-fig">{self.map_svg()}</div>{self.map_legend()}'
-                f'<p class="map-hint" data-map-hint>{icon("info")}<span>{s("map_hint")}</span></p>'
-                f'<div class="map-res" data-map-res hidden><div class="map-res-h"><div><h3 data-map-title></h3><p data-map-sub></p></div>'
-                f'<button class="mini" type="button" data-map-clear>{icon("close")}{s("map_clear")}</button></div>'
-                f'<ul class="o-list" data-map-list></ul><p class="none-map" data-map-none hidden>{s("map_none")}</p></div>'
+                f'<p class="map-hint" data-map-hint>{icon("info")}<span>{s("pl_hint")}</span></p>'
                 f'<p class="map-note">{s("map_note")}</p></section>')
 
     def level_tiles(self, cur):
@@ -491,6 +527,17 @@ class Site:
             dist = o.get("district", "")
             return " · ".join(v for v in (g, dist) if v)
 
+        def types(k, rows):
+            """Kinds of office in a category, for its filter chips (district offices and local levels)."""
+            if k not in ("district", "local"):
+                return ""
+            seen = {}
+            for o in rows:
+                g = o.get("group", "")
+                seen.setdefault(dslug(g), GROUPS.get(g, (g, g))[L])
+            return " data-types='" + e(json.dumps(seen, ensure_ascii=False)) + "'"
+
+        pvs = e(json.dumps([[dslug(p), self.pname(p)] for p in PROVINCES], ensure_ascii=False))
         cats = []
         for k in LEVELS:
             rows = [o for o in offices if o["cat"] == k]
@@ -519,7 +566,7 @@ class Site:
                         subs.append(self.subgroup(GROUPS.get(g, (g, g))[L], rr))
             assert sum(x.count('class="o-row"') for x in subs) == len(rows), k
             cats.append(
-                f'<details class="cat" id="cat-{k}"{" open" if k == "federal" else ""}><summary><span class="ico">{icon(k)}</span>'
+                f'<details class="cat" id="cat-{k}"{" open" if k == "federal" else ""}{types(k, rows)}><summary><span class="ico">{icon(k)}</span>'
                 f'<span class="c-t"><b>{LEVELS[k][L]} <i lang="{self.other}">{LEVELS[k][1 - L]}</i></b><small>{e(CAT_BLURB[k][L])}</small></span>'
                 f'<span class="n">{num(len(rows))}</span>{icon("chev", "i chev")}</summary><div class="cat-body">{"".join(subs)}</div></details>')
         legend = "".join(f'<li><span class="st st-{k}">{icon(ST_ICON[k])}{s("st_" + k)}</span><span>{s("st_" + k + "_d")} ({num(sum(v[k] for v in c.values()))})</span></li>'
@@ -530,7 +577,7 @@ class Site:
         return (stats + f'<h2 class="w-h" data-rest>{s("w_cat_h")}</h2><div class="levels" data-rest>{self.level_tiles("websites")}</div>{self.map_section()}'
                 f'<div class="w-bar"><h2 class="w-h">{self.sf("w_all_h")}</h2>'
                 f'<button class="mini" type="button" data-cats-toggle data-open-label="{s("w_openall")}" data-close-label="{s("w_closeall")}" hidden>{s("w_openall")}</button></div>'
-                f'<div class="cats">{"".join(cats)}</div><ul class="legend" data-rest>{legend}</ul><p class="w-names" data-rest>{s("w_names")}</p>' + cta +
+                f'<div class="cats" data-pvs="{pvs}">{"".join(cats)}</div><ul class="legend" data-rest>{legend}</ul><p class="w-names" data-rest>{s("w_names")}</p>' + cta +
                 f'<p class="none" data-miss hidden>{s("miss_office")}</p>')
 
     def budget_figs(self):
@@ -631,7 +678,8 @@ class Site:
             f'<li><a class="ml"{(" data-nav=" + chr(34) + p + chr(34)) if not frag else ""} href="{self.link(p, frag, cur)}"{self.cur(p, cur) if not frag else ""}>'
             f'<span class="ml-i">{icon(mi[frag or p])}</span><span class="ml-t">{e(label[self.L])}</span></a></li>'
             for p, frag, label in BIG)
-        small = (f'<li><a href="{self.site}about/">{s("nav_about")}</a></li><li><a href="{self.site}brand/">{s("nav_brand")}</a></li>'
+        small = ("".join(f'<li><a data-nav="{p}" href="{self.link(p, cur=cur)}"{self.cur(p, cur)}>{e(MEN[p][3][self.L])}</a></li>' for p in PLAIN)
+                 + f'<li><a href="{self.site}brand/">{s("nav_brand")}</a></li>'
                  f'<li><a href="https://github.com/nirajbhusal/GovTech" rel="noopener" target="_blank">GitHub</a></li>')
         menu = (f'<details class="menu" data-menu><summary class="menu-btn">{s("nav_menu")}</summary>'
                 f'<div class="menu-panel"><div class="menu-top"><div class="seg" role="group" aria-label="{s("theme")}">'
@@ -688,16 +736,9 @@ class Site:
                         f'<span class="d">{e(dsc[L])}</span><span class="go">{s("way_go")} {icon("arrow")}</span></span></a></li>')
         ways.append(f'<li><a class="way" href="{REPO}" rel="noopener" target="_blank"><span class="ico">{icon("wrench")}</span><span><b>{s("way_repo_b")}</b>'
                     f'<span class="d">{s("way_repo_d")}</span><span class="go">{s("way_repo_go")} {icon("arrow")}</span></span></a></li>')
-        people = (f'<li class="person"><span class="av" aria-hidden="true">NB</span><span><b><a href="https://github.com/nirajbhusal" rel="noopener" target="_blank">{s("nb_name")}</a></b>'
-                  f'<i>{s("contrib")}</i><small>{s("people_nb")}</small></span></li>'
-                  f'<li class="person you"><span class="av" aria-hidden="true">{icon("plus")}</span><span><b>{s("people_you_b")}</b><small>{s("people_you_p")}</small></span></li>')
+        people = self.people_list()
         it_o, lines_o = SUGGEST["open-source"]
         gen = e(issue("Suggest an entry", ["What is it (website, organisation, initiative, policy, budget line, open source project):", "Name:", "Official page:"]))
-        inotes = ""
-        if self.impact.get("notes"):
-            inotes = '<ul class="i-notes">' + "".join(
-                f'<li>{icon("check")}<span>{e(self.pick(n["text"]))} <a href="{e(n["url"])}" rel="noopener" target="_blank">{e(self.pick(n["link"]))}</a></span></li>'
-                for n in self.impact["notes"]) + "</ul>"
         head = self.page_head("get-involved", s("gi_title"), s("gi_other"), s("co_lead"), with_filter=False)
         body = f'''<div class="wrap pb">
 <h2 class="sec-h">{icon("plus")}{s("co_h2")}</h2>
@@ -711,13 +752,102 @@ class Site:
 <section class="next" id="next"><h2 class="sec-h">{icon("clock")}{s("cn_h2")}</h2><p class="sec-lead">{s("cn_lead")}</p>
 <ul class="cn">{self.next_list()}</ul>
 <p class="cn-cta"><a class="btn line" href="{gen}" rel="noopener" target="_blank">{icon("plus")}{s("cn_cta")}</a></p></section>
-<section class="impact" id="impact"><h2 class="sec-h">{icon("star")}{s("im_h2")}</h2><p class="sec-lead">{s("im_lead")}</p>
-<ul class="i-stats">{self.impact_stats()}</ul>{inotes}</section>
 <h2 class="sec-h">{icon("check")}{s("hw_kicker")}</h2>
 <ul class="hw"><li><b>{s("hw1_b")}</b><span>{s("hw1_p")}</span></li><li><b>{s("hw2_b")}</b><span>{s("hw2_p")}</span></li><li><b>{s("hw3_b")}</b><span>{s("hw3_p")}</span></li></ul>
 <p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
 {self.more("get-involved")}</div>'''
         return self.view("get-involved", head + body)
+
+    def faq_items(self):
+        """Common questions: the site's own, then answers from data/faq.json that carry an official source and are marked confirmed."""
+        out = [{"q": q[self.L], "a": a[self.L].format(**self.f), "links": links} for _, q, a, links in FAQ]
+        f = DATA / "faq.json"
+        if f.exists():
+            for x in json.loads(f.read_text(encoding="utf-8")):
+                if x.get("status") == "confirmed" and x.get("src_url"):
+                    out.append({"q": self.pick(x["q"]), "a": self.pick(x["a"]), "links": [], "src": self.pick(x.get("src", "")), "src_url": x["src_url"], "read_on": x.get("read_on", "")})
+        return out
+
+    def faq_html(self, cur, cls=""):
+        s = self.s
+        rows = []
+        for x in self.faq_items():
+            links = ""
+            for pid, oid, key in x["links"]:
+                if pid == "card":
+                    o = next((o for o in self.d["offices"] if o["id"] == oid), None)
+                    if o:
+                        links += f'<a class="btn line" href="{self.office_href(o)}" data-card data-id="{oid}">{icon("card")}{s(key)}</a>'
+                else:
+                    links += f'<a class="btn line" data-nav="{pid}" href="{self.link(pid, cur=cur)}">{icon(MEN[pid][1])}{e(MEN[pid][3][self.L])}</a>'
+            src = ""
+            if x.get("src_url"):
+                src = (f'<p class="fq-src">{s("faq_src")}: <a href="{e(x["src_url"])}" rel="noopener" target="_blank">{e(x.get("src") or OF.host(x["src_url"]))}</a>'
+                       + (f', {s("read")} {e(self.date(x["read_on"]))}' if x.get("read_on") else "") + "</p>")
+            rows.append(f'<details class="fq"><summary><span>{e(x["q"])}</span>{icon("chev", "i chev")}</summary><div class="fq-a"><p>{e(x["a"])}</p>'
+                        + (f'<p class="fq-links">{links}</p>' if links else "") + src + "</div></details>")
+        return f'<div class="faq {cls}" id="faq"><h2 class="faq-h">{s("faq_h")}</h2><div class="faq-list">{"".join(rows)}</div></div>'
+
+    def people_list(self):
+        s = self.s
+        return (f'<li class="person"><span class="av" aria-hidden="true">NB</span><span><b><a href="https://github.com/nirajbhusal" rel="noopener" target="_blank">{s("nb_name")}</a></b>'
+                f'<i>{s("contrib")}</i><small>{s("people_nb")}</small></span></li>'
+                f'<li class="person you"><span class="av" aria-hidden="true">{icon("plus")}</span><span><b>{s("people_you_b")}</b><small>{s("people_you_p")}</small></span></li>')
+
+    def about_view(self):
+        s = self.s
+        head = self.page_head("about", s("ab_title"), s("ab_other"), s("ab_blurb"), with_filter=False)
+        stats = "".join(f'<li><a href="{self.link(c, cur="about")}" data-nav="{c}"><b>{self.num(self.counts[c])}</b><span>{s("hs_" + c)}</span>{icon("arrow", "i hs-go")}</a></li>'
+                        for c in ("websites", "organisations", "initiatives", "policies", "budget", "open-source") if self.counts[c])
+        body = f'''<div class="wrap pb">
+<h2 class="sec-h">{icon("info")}{s("ab_what_h")}</h2><p class="sec-lead wide">{s("ab_what_p")}</p>
+<ul class="hw"><li><b>{s("hw1_b")}</b><span>{s("hw1_p")}</span></li><li><b>{s("hw2_b")}</b><span>{s("hw2_p")}</span></li><li><b>{s("hw3_b")}</b><span>{s("hw3_p")}</span></li></ul>
+<h2 class="sec-h">{icon("grid")}{s("ab_in_h")}</h2><ul class="h-stats flat">{stats}</ul><p class="sec-lead">{s("ab_date").format(date=self.f["date"])}</p>
+<h2 class="sec-h">{icon("alert")}{s("ab_not_h")}</h2><p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
+<div class="people"><h2 class="sec-h">{icon("users")}{s("ab_who_h")}</h2><ul>{self.people_list()}</ul></div>
+<p class="cta"><a class="btn primary" data-nav="get-involved" href="{self.link("get-involved", cur="about")}">{icon("plus")}{s("ab_join")}</a>
+<a class="btn line" href="{self.site}about/">{s("ab_more")}{icon("arrow")}</a></p>
+{self.more("about")}</div>'''
+        return self.view("about", head + body)
+
+    def impact_view(self):
+        s = self.s
+        head = self.page_head("impact", s("imp_title"), s("imp_other"), s("imp_blurb"), with_filter=False)
+        inotes = ""
+        if self.impact.get("notes"):
+            inotes = '<ul class="i-notes">' + "".join(
+                f'<li>{icon("check")}<span>{e(self.pick(n["text"]))} <a href="{e(n["url"])}" rel="noopener" target="_blank">{e(self.pick(n["link"]))}</a></span></li>'
+                for n in self.impact["notes"]) + "</ul>"
+        body = f'''<div class="wrap pb">
+<section class="impact" id="impact"><h2 class="sec-h">{icon("star")}{s("im_h2")}</h2><p class="sec-lead">{s("im_lead")}</p>
+<ul class="i-stats">{self.impact_stats()}</ul>{inotes}</section>
+<h2 class="sec-h">{icon("federal")}{s("imp_cat_h")}</h2><div class="levels">{self.level_tiles("impact")}</div>
+<p class="cta"><a class="btn line" href="{self.link("get-involved", "next", "impact")}">{icon("clock")}{s("imp_next")}</a></p>
+{self.more("impact")}</div>'''
+        return self.view("impact", head + body)
+
+    def contact_view(self):
+        s = self.s
+        head = self.page_head("contact", s("ct_title"), s("ct_other"), s("ct_blurb"), with_filter=False)
+        it, lines = SUGGEST["websites"]
+        links = [("federal", "ct1", issue(it, lines)),
+                 ("plus", "ct2", issue("Suggest an entry", ["What is it (website, organisation, initiative, policy, budget line, open source project):", "Name:", "Official page:"])),
+                 ("chat", "ct3", issue("Feedback on the site", ["What were you trying to do:", "What happened:", "Phone or computer, and browser:"]))]
+        ways = "".join(f'<li><a class="way" href="{e(u)}" rel="noopener" target="_blank"><span class="ico">{icon(ic)}</span><span><b>{s(k + "_b")}</b>'
+                       f'<span class="d">{s(k + "_p")}</span><span class="go">{s("ct_go")} {icon("arrow")}</span></span></a></li>' for ic, k, u in links)
+        ways += (f'<li><a class="way" href="https://github.com/nirajbhusal" rel="noopener" target="_blank"><span class="ico">{icon("user")}</span><span><b>{s("ct4_b")}</b>'
+                 f'<span class="d">{s("ct4_p")}</span><span class="go">{s("ct4_go")} {icon("arrow")}</span></span></a></li>')
+        hello = next((o for o in self.d["offices"] if o["id"] == "hello-sarkar"), None)
+        hbtn = f'<a class="btn line" href="{self.office_href(hello)}" data-card data-id="hello-sarkar">{icon("card")}{s("ct_gov_hello")}</a>' if hello else ""
+        body = f'''<div class="wrap pb">
+<div class="feature-you"><div><h3>{s("ct_gov_b")}</h3><p>{s("ct_gov_p")}</p></div>
+<p class="fy-btns"><a class="btn primary" data-nav="websites" href="{self.link("websites", cur="contact")}">{icon("search")}{s("ct_gov_find")}</a>{hbtn}</p></div>
+<h2 class="sec-h">{icon("chat")}{s("ct_h")}</h2>
+<ul class="ways">{ways}</ul>
+<p class="how-note">{s("ct_note")}</p>
+<p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
+{self.more("contact")}</div>'''
+        return self.view("contact", head + body)
 
     def section_cards(self, cur):
         s, num = self.s, self.num
@@ -726,8 +856,8 @@ class Site:
             if p in ("home", "directory"):
                 continue
             _, ic, tone, label, short = MEN[p]
-            title = s("gi_title") if p == "get-involved" else COL[p][1][self.L]
-            blurb = s("hc_p") if p == "get-involved" else COL[p][4][self.L]
+            title = s(PLAIN[p][0]) if p in PLAIN else s("gi_title") if p == "get-involved" else COL[p][1][self.L]
+            blurb = s(PLAIN[p][2]) if p in PLAIN else s("hc_p") if p == "get-involved" else COL[p][4][self.L]
             n = self.counts.get(p)
             cnt = f'<span class="x-n">{num(n)}</span>' if n is not None else ""
             cards.append(f'<a class="xc" href="{self.link(p, cur=cur)}"><span class="x-art">{ART[p]}</span><span class="x-top"><span class="ico {tone}">{icon(ic)}</span>{cnt}</span>'
@@ -759,63 +889,96 @@ class Site:
 
     def home_view(self):
         s, num = self.s, self.num
-        tries = "".join(f'<button type="button">{e(t)}</button>' for t in self.entries["try"][self.lang])
+        tries = "".join(f'<button type="button">{e(x)}</button>' for x in self.entries["try"][self.lang])
         hero_stats = "".join(f'<li><a href="{self.link(c, cur="home")}"><b data-count="{self.counts[c]}">{num(self.counts[c])}</b><span>{s("hs_" + c)}</span>{icon("arrow", "i hs-go")}</a></li>'
                              for c in ("websites", "organisations", "initiatives", "policies", "budget", "open-source") if self.counts[c])
-        gen = e(issue("Suggest an entry", ["What is it (website, organisation, initiative, policy, budget line, open source project):", "Name:", "Official page:"]))
+        more = "".join(f'<a data-nav="{p}" href="{self.link(p, cur="home")}">{icon(MEN[p][1])}{e(MEN[p][3][self.L])}</a>' for p in ("about", "impact", "get-involved", "contact"))
         return self.view("home", f'''<section class="hero"><div class="wrap hero-in">
   <div class="hero-text">
     {self.facts()}
-    <h1>{s("h1")}</h1>
+    <h1 data-typed>{s("h1")}</h1>
     <p class="tagline">{s("tagline")}</p>
-    <form class="search" role="search" id="search-form" action="#home">
+    <form class="search" role="search" id="search-form" action="{self.link("websites", cur="home") if MULTI else "#websites"}">
       <label class="ask" for="q">{s("ask")}</label>
       <div class="s-box">{icon("search", "i s-ico")}
-        <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="{s("search_ph")}">
+        <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="{s("search_ph")}" aria-controls="s-pop" aria-expanded="false">
         <button type="submit" class="s-go">{s("search_btn")}</button>
       </div>
+      <div class="s-pop" id="s-pop" hidden></div>
     </form>
     <p class="try"><span>{s("try")}</span>{tries}</p>
     <p class="lead">{s("lead")}</p>
   </div>
   {self.hero_map()}
 </div></section>
-<section class="results" id="results" hidden><div class="wrap">
-  <div class="r-head"><h2 id="result-line">{s("sr_h")}</h2><button class="mini" type="button" id="r-clear">{icon("close")}{s("sr_clear")}</button></div>
-  <div id="r-list"></div>
-  <div class="empty-all" id="no-results" hidden><h3>{s("none_h")}</h3><p>{s("none_p")}</p>
-  <p><a class="btn primary" href="{gen}" rel="noopener" target="_blank">{icon("plus")}{s("suggest")}</a></p></div>
-</div></section>
-<div data-home-rest>
 <section class="sec s-stats"><div class="wrap"><ul class="h-stats">{hero_stats}</ul>
   <p class="home-go"><a class="btn line" data-nav="directory" href="{self.link("directory", cur="home")}">{icon("grid")}{s("explore_h")}{icon("arrow")}</a></p>
+  <nav class="home-links" aria-label="{s("home_links")}">{more}</nav>
 </div></section>
-</div>''')
+<section class="sec s-faq"><div class="wrap">{self.faq_html("home")}</div></section>''')
 
     # ---------------------------------------------------------------- shell
+    def js_strings(self, cur, up=""):
+        """Words and addresses the script needs. `up` leads from the page back to the pages' folder (the page of an office sits one level down)."""
+        s = self.s
+        lk = lambda p: up + self.link(p, cur=cur) if MULTI else self.link(p, cur=cur)
+        keys = [k for k in STR if k.startswith(("c_", "sh_", "dlg_", "pl_", "f_", "s_"))]
+        v = ("?v=" + asset_v("offices.js")) if LIVE else ""
+        js = {"ne": self.lang == "ne", "multi": MULTI, "result1": s("js_result1"), "resultN": s("js_resultN"),
+              "shown1": s("js_shown1"), "shownN": s("js_shownN"), "seeAll": s("js_seeall"), "map1": s("js_map1"), "mapN": s("js_mapN"),
+              "pages": {p: {"t": (s(PLAIN[p][0]) if p in PLAIN else s("gi_title") if p == "get-involved" else (COL[p][1][self.L] if p in COL else MEN[p][3][self.L])), "u": lk(p),
+                            "i": MEN[p][1], "tone": MEN[p][2]} for p in PAGE_IDS},
+              "titles": {p: self.title(p) for p in PAGE_IDS},
+              "c": {k: s(k) for k in keys}, "st": {k: s("st_" + k) for k in ST_ICON}, "std": {k: s("st_" + k + "_d") for k in ST_ICON},
+              "levels": {k: LEVELS[k][self.L] for k in LEVELS}, "noneH": s("none_h"), "noneP": s("none_p"), "suggest": s("suggest"),
+              "data": up + self.base + "offices.js" + v, "share": CANON + ("" if self.lang == "en" else "ne/"),
+              "o": (up + "o/") if MULTI else CANON + ("" if self.lang == "en" else "ne/") + "o/", "dir": DIRECTORY_URL, "issues": ISSUES,
+              "read": s("read"), "mon": MON_EN if self.lang == "en" else MON_NE, "nosite": s("w_nosite"), "all": s("d_all")}
+        return js
+
+    def social(self, title, desc, url, url_en, url_ne, image, kind="website"):
+        """Tags a link preview and a search engine read."""
+        loc, alt = ("en_US", "ne_NP") if self.lang == "en" else ("ne_NP", "en_US")
+        return (f'<link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{url_en}"><link rel="alternate" hreflang="ne" href="{url_ne}"><link rel="alternate" hreflang="x-default" href="{url_en}">'
+                f'<meta name="robots" content="index,follow,max-image-preview:large">'
+                f'<meta property="og:site_name" content="GovTech Nepal"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
+                f'<meta property="og:type" content="{kind}"><meta property="og:url" content="{url}"><meta property="og:locale" content="{loc}"><meta property="og:locale:alternate" content="{alt}">'
+                f'<meta property="og:image" content="{image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(title)}">'
+                f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{image}">')
+
     def shell(self, cur, views, with_index):
         s = self.s
         nav, tabbar = self.nav(cur)
         read_on = self.meta["read_on"]
-        desc = s("desc")
+        desc = self.pdesc(cur) if MULTI else s("desc")
         tail = "" if cur == "home" else cur + ".html"
         meta = ('<meta name="claude:search" content="Design preview of the GovTech Nepal site as a directory of Nepal\'s government technology, in English and Nepali. '
-                'A home page with a greeting, one search box and illustrated section cards leads to separate pages for government websites by category, tech organisations, '
-                'initiatives, policies and laws, projects the government highlighted, the technology lines of the 2083/84 budget, open source projects and ways to get involved. '
-                'A menu with icons switches pages. Light civic design in blue and crimson, with a dark option.">')
+                'A home page with a typed greeting, one search box that answers under it and a district map leads to pages for government offices by category, tech organisations, '
+                'initiatives, policies and laws, projects the government highlighted, the technology lines of the 2083/84 budget, open source projects, about, impact, contact and ways to get involved. '
+                'Every office opens as a pop-up card in one format that can be copied and shared. Light civic design in blue and crimson, with a dark option.">')
+        if not LIVE:
+            meta += '<meta name="robots" content="noindex">'
         if LIVE:
             url = CANON + ("" if self.lang == "en" else "ne/") + tail
-            meta = (f'<link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{CANON}{tail}"><link rel="alternate" hreflang="ne" href="{CANON}ne/{tail}">'
-                    f'<meta property="og:site_name" content="GovTech Nepal"><meta property="og:title" content="{e(self.title(cur))}"><meta property="og:description" content="{e(desc)}">'
-                    f'<meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{CANON}og-image.png">'
-                    f'<meta name="twitter:card" content="summary_large_image">'
-                    f'<link rel="manifest" href="{self.base}site.webmanifest"><meta name="mobile-web-app-capable" content="yes">'
+            ld = {"@context": "https://schema.org", "@graph": [
+                {"@type": "Organization", "@id": CANON + "#org", "name": "GovTech Nepal", "alternateName": "गभटेक नेपाल", "url": CANON, "logo": CANON + "assets/icon-512.png", "sameAs": [REPO]},
+                {"@type": "WebSite", "@id": CANON + "#site", "url": CANON, "name": "GovTech Nepal", "inLanguage": ["en", "ne"], "publisher": {"@id": CANON + "#org"},
+                 "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": CANON + ("" if self.lang == "en" else "ne/") + "?q={search_term_string}"},
+                                     "query-input": "required name=search_term_string"}},
+                {"@type": {"about": "AboutPage", "contact": "ContactPage", "home": "WebPage"}.get(cur, "CollectionPage"), "@id": url, "url": url, "name": self.title(cur), "description": desc,
+                 "inLanguage": self.lang, "isPartOf": {"@id": CANON + "#site"}, "dateModified": read_on}]}
+            if cur == "home":
+                ld["@graph"].append({"@type": "FAQPage", "@id": url + "#faq", "inLanguage": self.lang, "mainEntity": [
+                    {"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in self.faq_items()]})
+            if cur != "home":
+                ld["@graph"].append({"@type": "BreadcrumbList", "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": s("nav_home"), "item": CANON + ("" if self.lang == "en" else "ne/")},
+                    {"@type": "ListItem", "position": 2, "name": self.title(cur).split(" · ")[0], "item": url}]})
+            meta = (self.social(self.title(cur), desc, url, CANON + tail, CANON + "ne/" + tail, f"{CANON}assets/og/{cur}-{self.lang}.png")
+                    + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
+                    + f'<link rel="manifest" href="{self.base}site.webmanifest"><meta name="mobile-web-app-capable" content="yes">'
                     f'<meta name="apple-mobile-web-app-title" content="GovTech Nepal">')
-        js = {"ne": self.lang == "ne", "multi": MULTI, "result1": s("js_result1"), "resultN": s("js_resultN"),
-              "shown1": s("js_shown1"), "shownN": s("js_shownN"), "seeAll": s("js_seeall"), "map1": s("js_map1"), "mapN": s("js_mapN"),
-              "pages": {p: {"t": (s("gi_title") if p == "get-involved" else (COL[p][1][self.L] if p in COL else s("nav_home"))), "u": self.link(p, cur=cur),
-                            "i": MEN[p][1], "tone": MEN[p][2]} for p in PAGE_IDS},
-              "titles": {p: self.title(p) for p in PAGE_IDS}}
+        js = self.js_strings(cur)
         if LIVE and MULTI:
             js["sw"] = self.base + "sw.js"  # offline copy, see write_pwa()
         index = ""
@@ -848,6 +1011,7 @@ class Site:
         for cid in COL:
             views[cid] = self.collection_view(cid)
         views["get-involved"] = self.involved_view()
+        views["about"], views["impact"], views["contact"] = self.about_view(), self.impact_view(), self.contact_view()
         views["directory"] = self.directory_view()
         views["home"] = self.home_view()  # last: it carries the search index of everything above
         outdir = OUT if self.lang == "en" else OUT / "ne"
@@ -863,7 +1027,117 @@ class Site:
             doc = self.shell("home", [views[p] for p in PAGE_IDS], with_index=True)
             (outdir / "index.html").write_text(doc, encoding="utf-8")
             sizes["index.html"] = len(doc.encode())
+        if MULTI:
+            sizes["office pages"] = self.office_pages(outdir)
         return self.counts, sizes
+
+    def office_pages(self, outdir):
+        """One small page per office: the same card as plain HTML, its own title, description and preview tags, so a shared card lands on the office."""
+        s = self.s
+        od = outdir / "o"
+        od.mkdir(exist_ok=True)
+        keep = {"t.js"}
+        up = "../"                # from o/ to the pages of this language
+        ab = "../" + self.base     # from o/ to the site root, where styles, script and pictures are
+        css, hjs = (("?v=" + asset_v("home.css")), ("?v=" + asset_v("home.js"))) if LIVE else ("", "")
+        tjs = "window.GTN=" + json.dumps(self.js_strings("office", up), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";document.body.insertAdjacentHTML('afterbegin'," + json.dumps(sprite()) + ");\n"
+        (od / "t.js").write_text(tjs, encoding="utf-8")
+        import hashlib
+        tv = "?v=" + hashlib.sha1(tjs.encode()).hexdigest()[:8]
+        none = f'<span class="oc-none">{s("c_none")}</span>'
+        ic = lambda n, cls="i": f'<svg class="{cls}" aria-hidden="true" focusable="false"><use href="#i-{n}"/></svg>'
+        total = 0
+        sample = ("president", "hello-sarkar", "kathmandu", "lg-sirijanghamun") if "--sample-offices" in sys.argv else None
+        for o in self.d["offices"]:
+            if sample and o["id"] not in sample:
+                continue
+            x = self.comp[o["id"]]
+            first, second, fl = self.names(o)
+            place = self.place(o)
+            when = self.date(o.get("read_on") or self.meta["read_on"])
+            rows = OF.static_fields(x, s, place, when, s("st_" + o["status"] + "_d"))
+            dl = "".join(f"<div><dt>{e(k)}</dt><dd>{v or none}</dd></div>" for k, v in rows)
+            bits = []
+            if x.get("ph"):
+                bits.append(f'{s("c_phone").lower() if self.lang == "en" else s("c_phone")} {x["ph"][0][1]}')
+            if x.get("em"):
+                bits.append(f'{s("c_email").lower() if self.lang == "en" else s("c_email")} {x["em"][0][1]}')
+            if x.get("w"):
+                bits.append(f'{s("c_web").lower() if self.lang == "en" else s("c_web")} {OF.host(x["w"])}')
+            dx = self.dist_of(o)
+            where = self.pname(o["province"]) if (dx and self.dname(dx) in first and o.get("province") in PROVINCE_NE) else place  # the name of a local level already ends with its district
+            desc = (s("op_desc") if bits else s("op_desc0")).format(name=first, place=(", " + where) if where else "", bits=", ".join(bits), date=when)
+            title = f'{first}: {s("op_title")} · {s("title_site")}'
+            name = f'{o["id"]}.html'
+            url_en, url_ne = f"{CANON}o/{name}", f"{CANON}ne/o/{name}"
+            url = url_en if self.lang == "en" else url_ne
+            ld = OF.ld_office(x, first, second, self.dname(dx) if dx else "", self.pname(o["province"]) if o.get("province") in PROVINCE_NE else "", url)
+            data = json.dumps({"o": x, "gl": self.glabel(o), "pl": place}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+            kind = " · ".join(v for v in (LEVELS[o["cat"]][self.L], self.glabel(o) if o["cat"] in ("local", "district", "province", "office") else "") if v)
+            more = f'<a class="btn line" href="{up}websites.html#cat-{o["cat"]}">{ic(o["cat"])}{s("op_all")}</a>'
+            if dx and o["cat"] in ("district", "local"):
+                more += f'<a class="btn line" href="{up}websites.html?d={dslug(dx["name"])}">{ic("district")}{e(s("op_dist").format(d=self.dname(dx)))}</a>'
+            more += f'<a class="btn line" href="{up}">{ic("search")}{s("op_search")}</a>'
+            doc = f'''<!DOCTYPE html>
+<html lang="{self.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+{self.social(title, desc, url, url_en, url_ne, f"{CANON}assets/og/cat-{o['cat']}-{self.lang}.png", "article") if LIVE else '<meta name="robots" content="noindex">'}
+<meta name="description" content="{e(desc)}">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="{ab}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{ab}assets/apple-touch-icon.png">
+<link rel="stylesheet" href="{ab}home.css{css}">
+<script type="application/ld+json">{ld}</script>
+<script>try{{if(localStorage.getItem('gtn-mode')==='dark')document.documentElement.setAttribute('data-gtn-theme','dark')}}catch(e){{}}</script>
+</head>
+<body data-mode="multi" data-page="office">
+<a class="skip" href="#main">{s("skip")}</a>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="{up}" aria-label="GovTech Nepal"><img class="logo l-light" src="{ab}assets/logo-wide-colour.svg" width="156" height="36" alt="GovTech Nepal"><img class="logo l-dark" src="{ab}assets/logo-wide-reversed.svg" width="156" height="36" alt="" aria-hidden="true"></a>
+  <div class="tools"><a class="home-btn" href="{up}" aria-label="{s("nav_home")}" title="{s("nav_home")}">{ic("home")}<span>{s("nav_home")}</span></a>
+  <a class="lang" href="{"../ne/o/" + name if self.lang == "en" else "../../o/" + name}" lang="{self.other}">{s("other_lang")}</a></div>
+</div></header>
+<main id="main"><div class="wrap op">
+<p class="crumbs"><a href="{up}">{ic("home")}{s("nav_home")}</a><span aria-hidden="true">/</span><a href="{up}websites.html">{e(MEN["websites"][3][self.L])}</a><span aria-hidden="true">/</span><a href="{up}websites.html#cat-{o["cat"]}">{e(LEVELS[o["cat"]][self.L])}</a></p>
+<article class="oc oc-page" data-office-page><script type="application/json" id="oc-data">{data}</script>
+<div class="oc-static"><p class="oc-kind">{e(kind)}</p><h1{(' lang="' + fl + '"') if fl != self.lang else ""}>{e(first)}</h1>{('<p class="oc-alt">' + e(second) + "</p>") if second else ""}
+<dl class="oc-dl">{dl}</dl></div></article>
+<p class="op-more">{more}</p>
+<p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
+</div></main>
+<footer class="foot"><div class="wrap"><p class="f-line">GovTech Nepal · Gati <span class="sep">|</span> Niraj Bhusal</p><p class="muted">{s("foot_tag")} {e(s("foot_read").format(date=self.date(self.meta["read_on"])))}</p></div></footer>
+<script src="t.js{tv}"></script>
+<script src="{ab}home.js{hjs}" defer></script>
+</body>
+</html>
+'''
+            (od / name).write_text(doc, encoding="utf-8")
+            keep.add(name)
+            total += len(doc.encode())
+        for f in od.iterdir():  # pages of offices that are no longer in the data
+            if f.name not in keep and f.suffix == ".html":
+                f.unlink()
+        return total
+
+
+def build_data(en, ne):
+    """offices.js for the pop-up cards, once for both languages. Returns each office as the cards read it."""
+    groups, gix, comp = [], {}, []
+    for o in en.d["offices"]:
+        key = (o["cat"] == "office", o.get("group", ""))
+        if key not in gix:
+            gix[key] = len(groups)
+            groups.append([en.glabel(o), ne.glabel(o), o.get("group", "")])
+        x = en.dist_of(o)
+        comp.append(OF.compact(o, dslug(x["name"]) if x else "", gix[key]))
+    places = {"pv": [[p, en.pname(p), ne.pname(p)] for p in PROVINCES],
+              "d": [[dslug(x["name"]), en.dname(x), ne.dname(x), PROVINCES.index(x["prov"])] for x in en.map["districts"]]}
+    size = OF.write_data(OUT, comp, places, groups, en.meta["read_on"] + "-" + str(len(comp)))
+    en.comp = ne.comp = {x["i"]: x for x in comp}
+    return size
 
 
 def write_pwa(out):
@@ -875,7 +1149,7 @@ def write_pwa(out):
     hub = [p + ".html" for p in PAGE_IDS if p != "home"]
     css = (out / "home.css").read_text(encoding="utf-8")
     fonts = sorted(set(re.findall(r"url\((assets/fonts/[^)]+?\.woff2)\)", css)))
-    core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "site.webmanifest", "assets/favicon.svg", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg", "assets/logo-live-colour.svg", "assets/logo-live-reversed.svg",
+    core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "offices.js?v=" + asset_v("offices.js"), "site.webmanifest", "assets/favicon.svg", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg", "assets/logo-live-colour.svg", "assets/logo-live-reversed.svg",
             "assets/icon-192.png", "assets/icon-512.png"] + fonts + sorted("assets/logos/" + f.name for f in (out / "assets/logos").iterdir())
     for f in core + hub + ["ne/" + p for p in hub] + ["assets/icon-maskable-192.png", "assets/icon-maskable-512.png"]:
         assert (out / (f.split("?")[0] + "index.html" if f.endswith("/") else f.split("?")[0])).exists() or f == "site.webmanifest", "missing for the app: " + f
@@ -936,8 +1210,10 @@ self.addEventListener('fetch', (e) => {
 
 
 def main():
-    print("en", Site("en", arg("--ne-url", "ne/index.html")).build())
-    print("ne", Site("ne", arg("--en-url", "../index.html")).build())
+    en, ne = Site("en", arg("--ne-url", "ne/index.html")), Site("ne", arg("--en-url", "../index.html"))
+    print("offices.js", build_data(en, ne), "bytes")
+    print("en", en.build())
+    print("ne", ne.build())
     if LIVE and MULTI:
         print("app files:", write_pwa(OUT), "in the first download")
 

@@ -199,6 +199,74 @@ STR = {
     "explore_k": ("The directory", "निर्देशिका"),
     "fx_label": ("Key figures", "मुख्य तथ्याङ्क"),
     "fx_local": ("of {all_local} local levels listed", "स्थानीय तह सूचीमा, {all_local} मध्ये"),
+    # one card format for every office, shown as a pop-up card
+    "c_location": ("Location", "स्थान"), "c_phone": ("Phone", "फोन"), "c_tollfree": ("Toll-free", "निःशुल्क फोन"), "c_fax": ("Fax", "फ्याक्स"),
+    "c_email": ("Email", "इमेल"), "c_web": ("Website", "वेबसाइट"), "c_spokes": ("Spokesperson", "प्रवक्ता"),
+    "c_info": ("Information officer", "सूचना अधिकारी"), "c_griev": ("Grievance contact", "गुनासो सम्पर्क"),
+    "c_head": ("Office head", "कार्यालय प्रमुख"), "c_other": ("Other contacts", "अन्य सम्पर्क"), "c_social": ("Social media", "सामाजिक सञ्जाल"),
+    "c_source": ("Source", "स्रोत"), "c_none": ("Not in yet", "आउन बाँकी"), "c_open": ("Open card", "कार्ड खोल्नुहोस्"),
+    "c_call": ("Call", "फोन गर्नुहोस्"), "c_site": ("Website", "वेबसाइट"), "c_mail": ("Email", "इमेल"),
+    "c_fix": ("Suggest a correction", "सुधार सुझाउनुहोस्"), "c_page": ("Open as a page", "छुट्टै पृष्ठमा खोल्नुहोस्"), "c_note": ("Note", "टिप्पणी"),
+    "c_format": ("Every office uses this same card. A line that says not in yet has not been read at an official source.",
+                 "हरेक कार्यालयको कार्ड यही ढाँचामा छ। आउन बाँकी लेखिएको विवरण आधिकारिक स्रोतमा अझै पढिएको छैन।"),
+    "sh_h": ("Share this card", "यो कार्ड सेयर गर्नुहोस्"), "sh_copy": ("Copy details", "विवरण कपी गर्नुहोस्"), "sh_copied": ("Copied", "कपी भयो"),
+    "sh_link": ("Copy link", "लिङ्क कपी गर्नुहोस्"), "sh_native": ("Share", "सेयर गर्नुहोस्"), "sh_sms": ("Message", "म्यासेज"), "sh_mail": ("Email", "इमेल"),
+    "sh_vcard": ("Save contact", "सम्पर्क सेभ गर्नुहोस्"), "sh_from": ("From the GovTech Nepal directory", "गभटेक नेपाल निर्देशिकाबाट"),
+    "dlg_close": ("Close", "बन्द गर्नुहोस्"), "dlg_back": ("Back", "पछाडि"),
+    # place picker: province, then district, then local level
+    "pl_nepal": ("Nepal", "नेपाल"), "pl_pick": ("Pick a province", "प्रदेश छान्नुहोस्"), "pl_pick_d": ("Pick a district", "जिल्ला छान्नुहोस्"),
+    "pl_prov_off": ("Province offices", "प्रदेशका कार्यालय"), "pl_fed": ("Federal offices in this district", "यस जिल्लाका संघीय कार्यालय"),
+    "pl_dcc": ("District coordination committee", "जिल्ला समन्वय समिति"), "pl_local": ("Local levels", "स्थानीय तह"), "pl_all": ("All", "सबै"),
+    "pl_find": ("Filter this list", "यो सूचीमा खोज्नुहोस्"), "pl_n1": ("1 office", "१ कार्यालय"), "pl_nN": ("{n} offices", "{n} कार्यालय"),
+    "pl_d1": ("1 district", "१ जिल्ला"), "pl_dN": ("{n} districts", "{n} जिल्ला"), "pl_l1": ("1 local level", "१ स्थानीय तह"), "pl_lN": ("{n} local levels", "{n} स्थानीय तह"),
+    "pl_share": ("Share this list", "यो सूची सेयर गर्नुहोस्"), "pl_hint": ("Tap a district on the map, or start with a province.", "नक्सामा जिल्ला थिच्नुहोस्, वा प्रदेशबाट सुरु गर्नुहोस्।"),
+    "pl_none": ("Nothing matches in this list.", "यो सूचीमा केही मिलेन।"), "pl_prov_note": ("These offices serve the whole province.", "यी कार्यालयले पूरै प्रदेश हेर्छन्।"),
+    "pl_h": ("Province, district, local level", "प्रदेश, जिल्ला, स्थानीय तह"),
+    "pl_step": ("Pick a province to see its districts, then a district to see its offices and local levels.", "प्रदेश छानेर त्यसका जिल्ला हेर्नुहोस्, अनि जिल्ला छानेर त्यहाँका कार्यालय र स्थानीय तह।"),
+    "f_prov": ("Province", "प्रदेश"), "f_dist": ("District", "जिल्ला"), "f_type": ("Type", "किसिम"), "f_alld": ("All districts", "सबै जिल्ला"),
+    "f_clear": ("Clear filters", "फिल्टर हटाउनुहोस्"), "f_label": ("Filter", "फिल्टर"),
+    # search that answers under the box
+    "s_places": ("Places", "ठाउँ"), "s_recent": ("Recent searches", "हालैका खोज"), "s_recent_clear": ("Clear", "हटाउनुहोस्"),
+    "s_loading": ("Loading the offices", "कार्यालयको सूची ल्याउँदै"),
+    "s_tips": ("Search by name, place, phone or email, in Nepali or English.", "नाम, ठाउँ, फोन वा इमेलले खोज्नुहोस्, नेपाली वा अङ्ग्रेजीमा।"),
+    "s_dist": ("District", "जिल्ला"), "s_prov": ("Province", "प्रदेश"), "s_close": ("Close the results", "नतिजा बन्द गर्नुहोस्"),
+    # the page of one office
+    "op_title": ("phone, email and website", "फोन, इमेल र वेबसाइट"),
+    "op_desc": ("Contact card of {name}{place}: {bits}. From official sources, read on {date}.", "{name}को सम्पर्क कार्ड{place}: {bits}। आधिकारिक स्रोतबाट, {date} मा पढिएको।"),
+    "op_desc0": ("Contact card of {name}{place}. From official sources, read on {date}.", "{name}को सम्पर्क कार्ड{place}। आधिकारिक स्रोतबाट, {date} मा पढिएको।"),
+    "op_all": ("All in this category", "यस वर्गका सबै"), "op_dist": ("Offices in {d}", "{d}का कार्यालय"), "op_search": ("Search the directory", "निर्देशिकामा खोज्नुहोस्"),
+    # status of a policy or law
+    "stage_h": ("Status", "अवस्था"),
+    # About, Impact, Contact and feedback
+    "ab_title": ("About", "बारेमा"), "ab_other": ("बारेमा", "About"),
+    "ab_blurb": ("An open directory of Nepal's government technology, built by a community and traced to official sources.",
+                 "नेपाल सरकारको प्रविधिको खुला निर्देशिका, समुदायले बनाएको र आधिकारिक स्रोतमा आधारित।"),
+    "ab_what_h": ("What this is", "यो के हो"),
+    "ab_what_p": ("GovTech Nepal keeps the government websites, contacts, tech projects, policies and budget lines it has read at an official source in one open place, in Nepali and English, so that anyone can find an office and reach it.",
+                  "गभटेक नेपालले आधिकारिक स्रोतमा पढिएका सरकारी वेबसाइट, सम्पर्क, प्रविधि परियोजना, नीति र बजेटका बुँदा एउटै खुला ठाउँमा, नेपाली र अङ्ग्रेजीमा राख्छ, ताकि जोसुकैले कार्यालय भेट्टाउन र सम्पर्क गर्न सकोस्।"),
+    "ab_in_h": ("What is inside", "भित्र के छ"), "ab_not_h": ("What it is not", "यो के होइन"), "ab_who_h": ("Who builds it", "कसले बनाउँछ"),
+    "ab_more": ("More about GovTech Nepal", "गभटेक नेपालबारे थप"), "ab_date": ("Sources were last read on {date}.", "स्रोत पछिल्लो पटक {date} मा पढिएको।"),
+    "ab_join": ("Get involved", "सहभागी हुनुहोस्"),
+    "imp_title": ("Impact", "प्रभाव"), "imp_other": ("प्रभाव", "Impact"),
+    "imp_blurb": ("What the directory holds today and what the community has shipped, each number with its source.",
+                  "निर्देशिकामा आज के छ र समुदायले के बनायो, हरेक सङ्ख्या स्रोतसहित।"),
+    "imp_cat_h": ("Offices in the directory, by category", "निर्देशिकामा कार्यालय, वर्गअनुसार"), "imp_next": ("See what is not in yet", "अझै के राखिएको छैन हेर्नुहोस्"),
+    "ct_title": ("Contact and feedback", "सम्पर्क र प्रतिक्रिया"), "ct_other": ("सम्पर्क र प्रतिक्रिया", "Contact and feedback"),
+    "ct_blurb": ("Tell us what is wrong, what is missing, or what would make this site easier to use.", "के गलत छ, के छुटेको छ, वा यो साइट कसरी सजिलो हुन्छ, हामीलाई भन्नुहोस्।"),
+    "ct_gov_b": ("Looking for a government office?", "सरकारी कार्यालय खोज्दै हुनुहुन्छ?"),
+    "ct_gov_p": ("GovTech Nepal is a community project and cannot answer for the government. For a service or a complaint, contact the office itself or Hello Sarkar.",
+                 "गभटेक नेपाल सामुदायिक परियोजना हो र सरकारको तर्फबाट जवाफ दिन सक्दैन। सेवा वा गुनासोका लागि सम्बन्धित कार्यालय वा हेलो सरकारमा सम्पर्क गर्नुहोस्।"),
+    "ct_gov_find": ("Find an office", "कार्यालय खोज्नुहोस्"), "ct_gov_hello": ("Hello Sarkar's card", "हेलो सरकारको कार्ड"),
+    "ct_h": ("Write to us", "हामीलाई लेख्नुहोस्"),
+    "ct1_b": ("Report a wrong detail", "गलत विवरण देखाउनुहोस्"), "ct1_p": ("A phone number, a name or a website that has changed.", "फेरिएको फोन नम्बर, नाम वा वेबसाइट।"),
+    "ct2_b": ("Suggest something to add", "थप्नुपर्ने कुरा सुझाउनुहोस्"), "ct2_p": ("An office, a service, a policy or a budget line, with its official page.", "कार्यालय, सेवा, नीति वा बजेटको बुँदा, आधिकारिक पृष्ठसहित।"),
+    "ct3_b": ("Give feedback on the site", "साइटबारे प्रतिक्रिया दिनुहोस्"), "ct3_p": ("What was hard to find, what broke, and on which phone or computer.", "के भेट्न गाह्रो भयो, के बिग्रियो, र कुन फोन वा कम्प्युटरमा।"),
+    "ct4_b": ("Reach the contributor", "योगदानकर्तालाई सम्पर्क गर्नुहोस्"), "ct4_p": ("Niraj Bhusal, a contributor to this directory, is on GitHub.", "यो निर्देशिकाका योगदानकर्ता निरज भुसाल GitHub मा हुनुहुन्छ।"),
+    "ct4_go": ("Open the profile", "प्रोफाइल खोल्नुहोस्"), "ct_go": ("Write on GitHub", "GitHub मा लेख्नुहोस्"),
+    "ct_note": ("Messages open as public issues on GitHub and need a GitHub account. Please do not put private details in them.",
+                "सन्देश GitHub मा सार्वजनिक इस्युका रूपमा खुल्छन् र GitHub खाता चाहिन्छ। कृपया निजी विवरण नराख्नुहोस्।"),
+    "faq_h": ("Common questions", "धेरैले सोध्ने प्रश्न"), "faq_src": ("Source", "स्रोत"),
+    "home_links": ("More about this site", "यो साइटबारे थप"),
     "fx_local_all": ("local levels, all listed", "स्थानीय तह, सबै सूचीमा"),
     "off_missions": ("Missions abroad, Ministry of Foreign Affairs", "विदेशस्थित नियोग, परराष्ट्र मन्त्रालय"),
     "fx_dist": ("districts on the map", "जिल्ला नक्सामा"),
@@ -286,6 +354,9 @@ PROVINCES = list(PROVINCE_NE)
 
 # group in the directory data: (English plural, Nepali)
 GROUPS = {
+    "Provincial ministry": ("Provincial ministry", "प्रदेश मन्त्रालय"), "Chief Minister's Office": ("Chief Minister's Office", "मुख्यमन्त्रीको कार्यालय"),
+    "Provincial Assembly": ("Provincial Assembly", "प्रदेश सभा"), "Provincial Public Service Commission": ("Provincial Public Service Commission", "प्रदेश लोक सेवा आयोग"),
+    "Province Head's Office": ("Province Head's Office", "प्रदेश प्रमुखको कार्यालय"), "Border Administration Office": ("Border Administration Office", "सीमा प्रशासन कार्यालय"),
     "Head of state": ("Head of state", "राष्ट्र प्रमुख"),
     "Prime Minister's Office": ("Prime Minister's Office", "प्रधानमन्त्रीको कार्यालय"),
     "Ministry": ("Ministries", "मन्त्रालय"),
@@ -351,4 +422,58 @@ MENU = [
     ("budget", "budget", "gold", ("Tech budget", "प्रविधिमा बजेट"), ("Budget lines by fiscal year", "आर्थिक वर्षअनुसार बजेटका बुँदा")),
     ("open-source", "code", "green", ("Open source", "खुला स्रोत"), ("Open products for Nepal", "नेपालका लागि खुला उत्पादन")),
     ("get-involved", "users", "red", ("Get involved", "सहभागी हुनुहोस्"), ("Suggest, fix, contribute", "सुझाउनुहोस्, सच्याउनुहोस्, योगदान गर्नुहोस्")),
+    ("about", "info", "", ("About", "बारेमा"), ("What this is and who builds it", "यो के हो र कसले बनाउँछ")),
+    ("impact", "star", "gold", ("Impact", "प्रभाव"), ("What is in and what was built", "के छ र के बनाइयो")),
+    ("contact", "chat", "", ("Contact and feedback", "सम्पर्क र प्रतिक्रिया"), ("Report, suggest, tell us", "देखाउनुहोस्, सुझाउनुहोस्, भन्नुहोस्")),
+]
+
+# pages that are plain text pages, not lists: id -> (title key, other-language title key, blurb key)
+PLAIN = {"about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb")}
+
+# where a policy or law stands; an entry may carry "stage": one of these keys
+STAGES = {"in_force": ("In force", "लागू"), "passed": ("Passed", "पारित"), "draft": ("Draft", "मस्यौदा"),
+          "review": ("Out for review", "रायका लागि सार्वजनिक"), "progress": ("In progress", "प्रक्रियामा")}
+
+# what a search engine and a link preview say about each page; {total}, {cats}, {all_local} come from the data
+PDESC = {
+    "home": ("Find any government office of Nepal: {total} offices with phone, email, website, spokesperson and grievance contacts, by province, district and local level. Plus tech policies, budget and projects.",
+             "नेपालको जुनसुकै सरकारी कार्यालय खोज्नुहोस्: {total} कार्यालयको फोन, इमेल, वेबसाइट, प्रवक्ता र गुनासो सम्पर्क, प्रदेश, जिल्ला र स्थानीय तहअनुसार। साथै प्रविधि नीति, बजेट र परियोजना।"),
+    "directory": ("All sections of the GovTech Nepal directory: government websites, tech organisations, initiatives, policies and laws, tech budget and open source projects.",
+                  "गभटेक नेपाल निर्देशिकाका सबै खण्ड: सरकारी वेबसाइट, प्रविधि निकाय, पहल, नीति र कानून, प्रविधि बजेट र खुला स्रोत परियोजना।"),
+    "websites": ("Websites and contacts of {total} government offices of Nepal in {cats} categories: ministries, commissions, departments, provinces, all 77 districts and all {all_local} local levels.",
+                 "नेपालका {total} सरकारी कार्यालयका वेबसाइट र सम्पर्क, {cats} वर्गमा: मन्त्रालय, आयोग, विभाग, प्रदेश, सबै ७७ जिल्ला र सबै {all_local} स्थानीय तह।"),
+    "get-involved": ("Fix a phone number, add an office, a policy or a budget line, or send your open source project. Every suggestion is checked at an official source.",
+                     "फोन नम्बर सच्याउनुहोस्, कार्यालय, नीति वा बजेटको बुँदा थप्नुहोस्, वा आफ्नो खुला स्रोत परियोजना पठाउनुहोस्। हरेक सुझाव आधिकारिक स्रोतमा जाँचिन्छ।"),
+}
+
+
+# Common questions, shown on the home page and the About page. Each: id, question, answer, links.
+# A link is (page id, "", "") for a page of this site, or ("card", office id, label key) for an office card.
+# Answers about anything outside this site (a payment rule, a policy) do not go here: they go in data/faq.json,
+# each with its official source, and show only when marked "status": "confirmed".
+FAQ = [
+    ("find", ("How do I find a government office?", "सरकारी कार्यालय कसरी खोज्ने?"),
+     ("Type the name of the office, a place, a phone number or an email in the search box, in Nepali or English. Or tap a district on the map, or pick a province, then a district, then a local level.",
+      "खोज बाकसमा कार्यालयको नाम, ठाउँ, फोन नम्बर वा इमेल नेपाली वा अङ्ग्रेजीमा लेख्नुहोस्। वा नक्सामा जिल्ला थिच्नुहोस्, वा प्रदेश, त्यसपछि जिल्ला र स्थानीय तह छान्नुहोस्।"),
+     [("websites", "", "")]),
+    ("card", ("What does an office card show?", "कार्यालयको कार्डमा के हुन्छ?"),
+     ("Every office has the same card: name, location, phone, email, website, spokesperson, information officer and grievance contact. A line that says not in yet has not been read at an official source. You can copy a card, share it on WhatsApp, Viber, email or a message, and save it to your contacts.",
+      "हरेक कार्यालयको कार्ड एउटै ढाँचामा छ: नाम, स्थान, फोन, इमेल, वेबसाइट, प्रवक्ता, सूचना अधिकारी र गुनासो सम्पर्क। आउन बाँकी लेखिएको विवरण आधिकारिक स्रोतमा अझै पढिएको छैन। कार्ड कपी गर्न, WhatsApp, Viber, इमेल वा म्यासेजमा सेयर गर्न र आफ्नो सम्पर्क सूचीमा सेभ गर्न सकिन्छ।"),
+     []),
+    ("gov", ("Is this a government website?", "के यो सरकारी वेबसाइट हो?"),
+     ("No. GovTech Nepal is an independent, open-source community project. It is not a Government of Nepal office and does not speak for the government. Always check the official page before you act on a contact, a rule or an amount.",
+      "होइन। गभटेक नेपाल स्वतन्त्र, खुला स्रोत सामुदायिक परियोजना हो। यो नेपाल सरकारको कार्यालय होइन र सरकारको तर्फबाट बोल्दैन। सम्पर्क, नियम वा रकमका आधारमा काम गर्नुअघि आधिकारिक पृष्ठ नै हेर्नुहोस्।"),
+     [("about", "", "")]),
+    ("source", ("Where does the information come from?", "जानकारी कहाँबाट आउँछ?"),
+     ("From each office's own website or an official list, read on {date}. Every card names its source and the day it was read. What could not be confirmed is marked not confirmed or left out.",
+      "हरेक कार्यालयको आफ्नै वेबसाइट वा आधिकारिक सूचीबाट, {date} मा पढिएको। हरेक कार्डमा स्रोत र पढिएको मिति हुन्छ। पुष्टि हुन नसकेको कुरामा पुष्टि नभएको चिह्न हुन्छ वा त्यो राखिँदैन।"),
+     [("impact", "", "")]),
+    ("complain", ("How do I complain about a government service?", "सरकारी सेवाबारे गुनासो कसरी गर्ने?"),
+     ("Open the card of the office and use its grievance contact. Hello Sarkar, at the Office of the Prime Minister and Council of Ministers, also takes complaints about government services.",
+      "सम्बन्धित कार्यालयको कार्ड खोलेर त्यसको गुनासो सम्पर्क प्रयोग गर्नुहोस्। प्रधानमन्त्री तथा मन्त्रिपरिषद्को कार्यालयको हेलो सरकारले पनि सरकारी सेवाबारे गुनासो लिन्छ।"),
+     [("card", "hello-sarkar", "ct_gov_hello")]),
+    ("fix", ("Something is wrong or missing. What can I do?", "केही गलत वा छुटेको छ। के गर्ने?"),
+     ("Use Suggest a correction on the office's card, or write from the Contact and feedback page. A contributor checks it at the official source before anything changes.",
+      "कार्यालयको कार्डमा सुधार सुझाउनुहोस् थिच्नुहोस्, वा सम्पर्क र प्रतिक्रिया पृष्ठबाट लेख्नुहोस्। योगदानकर्ताले आधिकारिक स्रोतमा जाँचेपछि मात्र विवरण फेरिन्छ।"),
+     [("contact", "", "")]),
 ]

@@ -3,7 +3,7 @@
 Run:  python3 src/build.py   -> writes HTML, sitemap.xml and robots.txt into the site root."""
 import json, os, html, re
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE='https://govtechnepal.org'
+SITE='https://govtechnepal.github.io'  # where the site is served; govtechnepal.org forwards here, so search engines and link previews get this address
 GITHUB='https://github.com/nirajbhusal/GovTech'
 LIPI_WIN='https://drive.google.com/file/d/1DGU8rzzZxqs1QX37jr98SKRLUNS8aqdH/view?usp=drivesdk'
 LIPI_MAC='/downloads/lipi/Lipi-macOS-0.1.6.dmg'
@@ -383,8 +383,10 @@ open(os.path.join(ROOT,'404.html'),'w').write(page('en','404',None,'Page not fou
 import subprocess, sys
 subprocess.run([sys.executable,os.path.join(ROOT,'src','home','build.py'),'--multi','--live','--site','./','--out',ROOT],check=True)
 for lang in ('','ne/'):
-    for p in ('directory','websites','organisations','initiatives','policies','highlighted','budget','open-source','get-involved'):
+    for p in ('directory','websites','organisations','initiatives','policies','highlighted','budget','open-source','get-involved','about','impact','contact'):
         urls.append(SITE+'/'+lang+p+'.html')
+    # one page per office, written by src/home/build.py
+    urls += [SITE+'/'+lang+'o/'+f for f in sorted(os.listdir(os.path.join(ROOT,lang,'o'))) if f.endswith('.html')]
 urls.append(SITE+'/demo/')
 open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 open(os.path.join(ROOT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://govtechnepal.org/sitemap.xml
+Sitemap: https://govtechnepal.github.io/sitemap.xml
