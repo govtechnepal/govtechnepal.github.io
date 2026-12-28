@@ -624,6 +624,15 @@
         if (ok && f) ok = (!f.pv || r.getAttribute('data-pv') === f.pv) && (!f.dist || r.getAttribute('data-dist') === f.dist) && (!f.g || r.getAttribute('data-g') === f.g);
         r.hidden = !ok; if (ok) n++;
       });
+      /* groups of the policy register: open the ones that hold a match, hide the empty ones, show how many are left */
+      var narrowed = active || !!tag || !!stage;
+      $$('[data-grp]', v).forEach(function (g) {
+        var left = $$('.card', g).filter(function (c) { return !c.hidden; }).length, cn = $('summary .n', g);
+        g.hidden = narrowed && left === 0;
+        if (narrowed) { if (!g.hasAttribute('data-was')) g.setAttribute('data-was', g.open ? '1' : '0'); g.open = left > 0; }
+        else if (g.hasAttribute('data-was')) { g.open = g.getAttribute('data-was') === '1'; g.removeAttribute('data-was'); }
+        if (cn) { if (!cn.hasAttribute('data-all')) cn.setAttribute('data-all', cn.textContent); cn.textContent = narrowed ? num(left) : cn.getAttribute('data-all'); }
+      });
       $$('[data-rest]', v).forEach(function (r) { r.hidden = active; });
       if (cats.length) syncCats(active);
       if (line) { line.hidden = !active; if (active) line.textContent = fill(n === 1 ? T.shown1 : T.shownN, n, input.value.trim()); }

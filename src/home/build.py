@@ -23,7 +23,7 @@ from urllib.parse import urlparse, quote
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from strings import STR, LEVELS, TAGS, COLS, WAYS, PROVINCES, PROVINCE_NE, GROUPS, GROUP_ORDER, CAT_BLURB, MENU, BIG, PLAIN, STAGES, PDESC, FAQ  # noqa: E402
+from strings import STR, LEVELS, TAGS, COLS, WAYS, PROVINCES, PROVINCE_NE, GROUPS, GROUP_ORDER, CAT_BLURB, MENU, BIG, PLAIN, STAGES, PDESC, FAQ, PGROUPS  # noqa: E402
 import offices as OF  # noqa: E402
 from art import ART, HERO  # noqa: E402
 
@@ -65,6 +65,8 @@ ART.setdefault("directory", ART["websites"])
 for _p in PLAIN:
     ART.setdefault(_p, ART["get-involved"])
 COL = {c[0]: c for c in COLS}
+# office ids that were merged into another record (the directory's data/changes.json): old id -> the id that is kept
+MOVED = {"o-deoc": "o-ocor", "o-ctrc": "o-ocor", "d-iscsirdibs": "d-iscsirdibas-moha", "d-offices-moha": "d-iscgotikhel", "d-daobaglung-moha": "d-iscburtiwang"}
 MEN = {m[0]: m for m in MENU}
 CARD_ART = {"Rasuwa Flood Bulletin": "flood", "Gati": "gati", "Bijak": "bijak", "NepType": "neptype"}
 # district names that some offices carry in Nepali in the directory data
@@ -177,6 +179,9 @@ class Site:
         self.counts = {"websites": self.meta["total"], "budget": sum(len(y.get("items", [])) for y in self.budget.get("years", []))}
         for cid in COL:
             self.counts.setdefault(cid, len(self.by.get(cid, [])))
+        reg = DATA / "policies.json"
+        self.reg = json.loads(reg.read_text(encoding="utf-8"))["entries"] if reg.exists() else []
+        self.counts["policies"] += len(self.reg)
         self.index = []
         self.map = load("map.json")
         self.map_names = {x["name"] for x in self.map["districts"]}
@@ -391,6 +396,46 @@ class Site:
                 f'<div class="org-head">{logo}<div class="org-t"><div class="org-pills">{pills}</div><h3>{title}</h3>'
                 + (f'<p class="ne" lang="{self.other}">{e(second)}</p>' if second else "") + "</div></div>"
                 + (f'<p class="sum">{e(summary)}</p>' if summary else "") + dl + cta + chk + "</article>")
+
+    def policy_card(self, x):
+        """One line of the policy register: tag, status, name, the other-language name, what the source showed, the source."""
+        lang, s = self.lang, self.s
+        primary = x["name_ne"] if (lang == "ne" and x.get("name_ne")) else x["name"]
+        second = x["name"] if (lang == "ne" and x.get("name_ne")) else x.get("name_ne", "")
+        tag_show = TAGS.get(x["tag"], x["tag"]) if lang == "ne" else x["tag"]
+        stage = STAGES[x["stage"]][self.L]
+        by = (x.get("by_ne") or x.get("by")) if lang == "ne" else x.get("by")
+        group = PGROUPS[x["group"]][self.L]
+        q = " ".join(" ".join(str(v) for v in (x["name"], x["name_ne"], x["tag"], tag_show, stage, by, x.get("year", ""), group, x.get("keywords", ""))).lower().split())
+        self.index.append(["policies", primary, " · ".join(v for v in (tag_show, stage) if v), x["url"], q])
+        pills = ("" if tag_show == stage else f'<span class="pill">{e(tag_show)}</span>') + f'<span class="pill stage sg-{x["stage"]}">{e(stage)}</span>'
+        first = re.split(r"(?<=[a-z0-9\)\"])\. (?=[A-Z])", x.get("detail", ""), maxsplit=1)[0].rstrip(".")
+        if len(first) > 190:
+            first = first[:190].rsplit(" ", 1)[0].rstrip(",;:") + " ..."
+        detail = f'<p class="pol-d">{e(first)}.</p>' if (lang == "en" and first) else ""
+        notes = [s("pol_listed")] if x.get("listed_only") else []
+        if lang == "en" and x.get("translated") and x.get("name_ne"):
+            notes.append(s("pol_tr"))
+        src = f'<a href="{e(x["src_url"])}" rel="noopener" target="_blank">{e(x["src"].replace("www.", ""))}</a>'
+        chk = (f'<p class="org-chk">{icon("check")}<span>{s("source")}: {src}, {s("read")} {e(self.date(x["read_on"]))}'
+               + (". " + e("; ".join(notes)).capitalize() if notes else "") + "</span></p>")
+        return (f'<article class="card org pol" data-tag="{e(tag_show)}" data-stage="{e(stage)}" data-q="{e(q)}">'
+                f'<div class="org-pills">{pills}</div><h3><a class="org-link" href="{e(x["url"])}" rel="noopener" target="_blank">{e(primary)}</a></h3>'
+                + (f'<p class="ne" lang="{self.other}">{e(second)}</p>' if second else "") + detail + chk + "</article>")
+
+    def policy_register(self):
+        """Every document of data/policies.json, in groups that open; the page's search box and status buttons reach inside."""
+        if not self.reg:
+            return ""
+        s, out = self.s, []
+        for g in PGROUPS:
+            rows = [x for x in self.reg if x["group"] == g]
+            if not rows:
+                continue
+            out.append(f'<details class="pg" data-grp id="pg-{g}"><summary><span class="pg-t">{e(PGROUPS[g][self.L])}</span>'
+                       f'<span class="n">{self.num(len(rows))}</span>{icon("chev", "i chev")}</summary>'
+                       f'<div class="grid pg-grid">{"".join(self.policy_card(x) for x in rows)}</div></details>')
+        return (f'<div class="pol-reg"><h2 class="pol-h">{s("pol_reg_h")}</h2><p class="pol-p">{s("pol_reg_p")}</p>{"".join(out)}</div>')
 
     def add_card(self, cid, label):
         t, lines = SUGGEST[cid]
@@ -722,8 +767,9 @@ class Site:
         else:
             items = sorted(self.by.get(cid, []), key=lambda x: (0 if x.get("featured") else 1))
             label = s("submit_project") if cid == "open-source" else s("suggest")
+            extra = (self.policy_register() + self.faq_html(cid, "faq-in", only="money")) if cid == "policies" else ""
             body = (f'<div class="tags" data-tags></div><div class="grid">{"".join(self.entry_card(x, cid) for x in items)}{self.add_card(cid, label)}</div>'
-                    f'<p class="none" data-miss hidden>{s("miss")}</p>')
+                    f'<p class="none" data-miss hidden>{s("miss")}</p>{extra}')
         head = self.page_head(cid, titles[self.L], titles[1 - self.L], blurbs[self.L], self.counts[cid])
         return self.view(cid, head + f'<div class="wrap pb">{state}{body}{self.more(cid)}</div>')
 
@@ -760,18 +806,29 @@ class Site:
 
     def faq_items(self):
         """Common questions: the site's own, then answers from data/faq.json that carry an official source and are marked confirmed."""
-        out = [{"q": q[self.L], "a": a[self.L].format(**self.f), "links": links} for _, q, a, links in FAQ]
+        out = [{"q": q[self.L], "a": a[self.L].format(**self.f), "links": links, "group": "site", "home": True} for _, q, a, links in FAQ]
         f = DATA / "faq.json"
         if f.exists():
             for x in json.loads(f.read_text(encoding="utf-8")):
-                if x.get("status") == "confirmed" and x.get("src_url"):
-                    out.append({"q": self.pick(x["q"]), "a": self.pick(x["a"]), "links": [], "src": self.pick(x.get("src", "")), "src_url": x["src_url"], "read_on": x.get("read_on", "")})
+                srcs = x.get("sources") or ([{"label": self.pick(x.get("src", "")), "url": x["src_url"]}] if x.get("src_url") else [])
+                if x.get("status") == "confirmed" and srcs:
+                    out.append({"q": self.pick(x["q"]), "a": self.pick(x["a"]), "links": [], "sources": srcs, "read_on": x.get("read_on", ""),
+                                "group": x.get("group", "money"), "home": x.get("home", True)})
         return out
 
-    def faq_html(self, cur, cls=""):
+    def faq_html(self, cur, cls="", only=None):
+        """The common questions. On the home page: the site's own, then the checked answers marked for it, under two small headings.
+        With only="money": every checked answer of that group, for the page it belongs to."""
         s = self.s
-        rows = []
-        for x in self.faq_items():
+        items = [x for x in self.faq_items() if (x["group"] == only if only else x["home"])]
+        if not items:
+            return ""
+        rows, last = [], None
+        many = len({x["group"] for x in items}) > 1
+        for x in items:
+            if many and x["group"] != last:
+                rows.append(f'<h3 class="faq-g">{s("faq_g_" + x["group"])}</h3>')
+                last = x["group"]
             links = ""
             for pid, oid, key in x["links"]:
                 if pid == "card":
@@ -781,12 +838,14 @@ class Site:
                 else:
                     links += f'<a class="btn line" data-nav="{pid}" href="{self.link(pid, cur=cur)}">{icon(MEN[pid][1])}{e(MEN[pid][3][self.L])}</a>'
             src = ""
-            if x.get("src_url"):
-                src = (f'<p class="fq-src">{s("faq_src")}: <a href="{e(x["src_url"])}" rel="noopener" target="_blank">{e(x.get("src") or OF.host(x["src_url"]))}</a>'
-                       + (f', {s("read")} {e(self.date(x["read_on"]))}' if x.get("read_on") else "") + "</p>")
+            if x.get("sources"):
+                links_s = ", ".join(f'<a href="{e(y["url"])}" rel="noopener" target="_blank">{e(y.get("label") or OF.host(y["url"]))}</a>' for y in x["sources"])
+                src = (f'<p class="fq-src">{s("faq_srcs" if len(x["sources"]) > 1 else "faq_src")}: {links_s}'
+                       + (f'. {s("read").capitalize()} {e(self.date(x["read_on"]))}.' if x.get("read_on") else "") + "</p>")
             rows.append(f'<details class="fq"><summary><span>{e(x["q"])}</span>{icon("chev", "i chev")}</summary><div class="fq-a"><p>{e(x["a"])}</p>'
                         + (f'<p class="fq-links">{links}</p>' if links else "") + src + "</div></details>")
-        return f'<div class="faq {cls}" id="faq"><h2 class="faq-h">{s("faq_h")}</h2><div class="faq-list">{"".join(rows)}</div></div>'
+        head = s("faq_money_h") if only == "money" else s("faq_h")
+        return f'<div class="faq {cls}" id="{"faq-" + only if only else "faq"}"><h2 class="faq-h">{head}</h2><div class="faq-list">{"".join(rows)}</div></div>'
 
     def people_list(self):
         s = self.s
@@ -969,7 +1028,7 @@ class Site:
                  "inLanguage": self.lang, "isPartOf": {"@id": CANON + "#site"}, "dateModified": read_on}]}
             if cur == "home":
                 ld["@graph"].append({"@type": "FAQPage", "@id": url + "#faq", "inLanguage": self.lang, "mainEntity": [
-                    {"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in self.faq_items()]})
+                    {"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in self.faq_items() if x["home"]]})
             if cur != "home":
                 ld["@graph"].append({"@type": "BreadcrumbList", "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": s("nav_home"), "item": CANON + ("" if self.lang == "en" else "ne/")},
@@ -1117,6 +1176,14 @@ class Site:
             (od / name).write_text(doc, encoding="utf-8")
             keep.add(name)
             total += len(doc.encode())
+        if not sample:  # an office whose record was merged into another: its old address forwards to the one that is kept
+            for old, new in MOVED.items():
+                if new + ".html" in keep and old + ".html" not in keep:
+                    to = f"{CANON}{'' if self.lang == 'en' else 'ne/'}o/{new}.html" if LIVE else new + ".html"
+                    (od / (old + ".html")).write_text(f'<!DOCTYPE html><html lang="{self.lang}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+                                                      f'<link rel="canonical" href="{to}"><meta http-equiv="refresh" content="0; url={new}.html"><title>GovTech Nepal</title></head>'
+                                                      f'<body><p><a href="{new}.html">{e(s("c_page"))}</a></p></body></html>\n', encoding="utf-8")
+                    keep.add(old + ".html")
         for f in od.iterdir():  # pages of offices that are no longer in the data
             if f.name not in keep and f.suffix == ".html":
                 f.unlink()

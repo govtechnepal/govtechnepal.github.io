@@ -9,12 +9,12 @@
    "ne": "सन् २०२६ डिसेम्बर २८ मा ११ वटा आफ्नै आधिकारिक साइटमा पढिएका। आधिकारिक पृष्ठमा पुष्टि हुन बाँकी: GIOMS, राष्ट्रिय परिचयपत्र प्रणाली, करदाता पोर्टल, सवारी चालक अनुमतिपत्र र कम्पनी दर्ता सेवा।"
   },
   "policies": {
-   "en": "17 documents found on government sites on 28 Dec 2026. Not in yet because the Law Commission site did not open for our reader: the Electronic Transactions Act 2063, the Individual Privacy Act 2075 and the National ID and Civil Registration Act 2076.",
-   "ne": "सन् २०२६ डिसेम्बर २८ मा सरकारी साइटमा भेटिएका १७ दस्तावेज। कानून आयोगको साइट नखुलेकाले अझै नराखिएका: विद्युतीय कारोबार ऐन २०६३, वैयक्तिक गोपनीयतासम्बन्धी ऐन २०७५ र राष्ट्रिय परिचयपत्र तथा पञ्जीकरण ऐन २०७६।"
+   "en": "286 documents and commitments, each named on an official page or document read on 28 Dec 2026. The status is what that page showed on that day. English names of documents published only in Nepali are our translations. Whether an announced commitment was carried out was not checked. Not in yet: the Good Governance Roadmap 2082 and the rule books of NEPSE, whose pages did not open for our reader.",
+   "ne": "२८६ दस्तावेज र प्रतिबद्धता, हरेक सन् २०२६ डिसेम्बर २८ मा पढिएको आधिकारिक पृष्ठ वा दस्तावेजमा उल्लेख भएको। अवस्था त्यस दिन सो पृष्ठले देखाएअनुसार हो। नेपालीमा मात्र प्रकाशित दस्तावेजका अङ्ग्रेजी नाम हाम्रा अनुवाद हुन्। घोषित प्रतिबद्धता कार्यान्वयन भए नभएको जाँचिएको छैन। अझै नराखिएका: सुशासन मार्गचित्र २०८२ र नेप्सेका नियम, जसका पृष्ठ हाम्रो पाठकमा खुलेनन्।"
   },
   "highlighted": {
-   "en": "2 confirmed entries. A project appears here only when an official page or document names it. News reports about a data centre project at the Nepal Infrastructure Summit give differing figures, so that one waits for an official page.",
-   "ne": "२ वटा पुष्टि भएका प्रविष्टि। आधिकारिक पृष्ठ वा दस्तावेजमा नाम आएपछि मात्र परियोजना यहाँ राखिन्छ। नेपाल पूर्वाधार सम्मेलनको डाटा सेन्टर परियोजनाबारे समाचारमा फरक फरक अङ्क छन्, त्यसैले त्यसका लागि आधिकारिक पृष्ठ कुरिएको छ।"
+   "en": "3 confirmed entries. A project appears here only when an official page or document names it. News reports about a data centre project at the Nepal Infrastructure Summit give differing figures, so that one waits for an official page.",
+   "ne": "३ वटा पुष्टि भएका प्रविष्टि। आधिकारिक पृष्ठ वा दस्तावेजमा नाम आएपछि मात्र परियोजना यहाँ राखिन्छ। नेपाल पूर्वाधार सम्मेलनको डाटा सेन्टर परियोजनाबारे समाचारमा फरक फरक अङ्क छन्, त्यसैले त्यसका लागि आधिकारिक पृष्ठ कुरिएको छ।"
   },
   "open-source": {
    "en": "3 projects by GovTech Nepal and 7 from the wider community, read from govtechnepal.org and GitHub on 28 Dec 2026. Community projects are listed from GitHub's own data; we have not reviewed their code.",
@@ -434,7 +434,8 @@
    "src_url": "https://giwmscdnone.gov.np/media/pdf_upload/National%20AI%20Policy-Final_uxc94vg.pdf",
    "read_on": "2026-12-28",
    "featured": true,
-   "keywords": "AI policy 2082 एआई"
+   "keywords": "AI policy 2082 एआई",
+   "stage": "in_force"
   },
   {
    "c": "policies",
@@ -449,7 +450,8 @@
    "src": "giwmscdnone.gov.np, the government file server",
    "src_url": "https://giwmscdnone.gov.np/media/pdf_upload/digital_nepal_framework_english_matgc8r.pdf",
    "read_on": "2026-12-28",
-   "keywords": "DNF 2076"
+   "keywords": "DNF 2076",
+   "stage": "in_force"
   },
   {
    "c": "policies",
@@ -464,7 +466,8 @@
    "src": "nta.gov.np",
    "src_url": "https://www.nta.gov.np/page/policy",
    "read_on": "2026-12-28",
-   "keywords": "2080 साइबर सुरक्षा"
+   "keywords": "2080 साइबर सुरक्षा",
+   "stage": "approved"
   },
   {
    "c": "policies",
@@ -479,7 +482,8 @@
    "src": "nta.gov.np",
    "src_url": "https://www.nta.gov.np/page/policy",
    "read_on": "2026-12-28",
-   "keywords": "ICT 2072"
+   "keywords": "ICT 2072",
+   "stage": "in_force"
   },
   {
    "c": "policies",
@@ -494,7 +498,8 @@
    "src": "nta.gov.np",
    "src_url": "https://www.nta.gov.np/page/policy",
    "read_on": "2026-12-28",
-   "keywords": "2071"
+   "keywords": "2071",
+   "stage": "in_force"
   },
   {
    "c": "policies",
@@ -509,7 +514,8 @@
    "src": "nta.gov.np",
    "src_url": "https://www.nta.gov.np/page/policy",
    "read_on": "2026-12-28",
-   "keywords": ""
+   "keywords": "",
+   "stage": "in_force"
   },
   {
    "c": "policies",
@@ -539,7 +545,8 @@
    "src": "nta.gov.np",
    "src_url": "https://www.nta.gov.np/page/policy",
    "read_on": "2026-12-28",
-   "keywords": "दूरसञ्चार नीति"
+   "keywords": "दूरसञ्चार नीति",
+   "stage": "in_force"
   },
   {
    "c": "policies",
@@ -554,7 +561,8 @@
    "src": "nta.gov.np",
    "src_url": "https://www.nta.gov.np/page/policy",
    "read_on": "2026-12-28",
-   "keywords": ""
+   "keywords": "",
+   "stage": "in_force"
   },
   {
    "c": "policies",
@@ -569,7 +577,8 @@
    "src": "nta.gov.np",
    "src_url": "https://www.nta.gov.np/page/acts",
    "read_on": "2026-12-28",
-   "keywords": "telecom दूरसञ्चार ऐन"
+   "keywords": "telecom दूरसञ्चार ऐन",
+   "stage": "in_force"
   },
   {
    "c": "policies",
@@ -584,7 +593,8 @@
    "src": "nrb.org.np (saved copy)",
    "src_url": "https://www.nrb.org.np/category/acts/?department=psd",
    "read_on": "2026-12-28",
-   "keywords": "NRB payment digital payment"
+   "keywords": "NRB payment digital payment",
+   "stage": "in_force"
   },
   {
    "c": "policies",
@@ -869,6 +879,41 @@
    "src_url": "https://github.com/nightmaregaurav/addressdb-nepal",
    "read_on": "2026-12-28",
    "meta": "MIT · 6 stars · 3 forks"
+  },
+  {
+   "c": "highlighted",
+   "id": "investment-001",
+   "name": "Nepal Digital Transformation Project",
+   "name_ne": "",
+   "tag": "Investment",
+   "by": "World Bank and Asian Development Bank",
+   "by_ne": "विश्व बैंक र एसियाली विकास बैंक",
+   "summary": "A joint World Bank and ADB project. The World Bank approved USD 50 million on 9 February 2026 and ADB approved a USD 40 million concessional loan on 10 March 2026; ADB's project page puts the total cost at about USD 90 million. The lenders say it funds an integrated citizen service portal, a secure government wide data exchange, a digital store for verifiable credentials, an integrated social registry, cyber security and data governance, and the digitalisation of about 11 high impact services, among them land administration.",
+   "summary_ne": "विश्व बैंक र एसियाली विकास बैंक (एडीबी) को संयुक्त परियोजना। विश्व बैंकले सन् २०२६ फेब्रुअरी ९ मा ५ करोड अमेरिकी डलर र एडीबीले सन् २०२६ मार्च १० मा ४ करोड अमेरिकी डलरको सहुलियतपूर्ण ऋण स्वीकृत गरेका हुन्; एडीबीको परियोजना पृष्ठले कुल लागत करिब ९ करोड अमेरिकी डलर देखाएको छ। ऋणदाताका अनुसार यसले एकीकृत नागरिक सेवा पोर्टल, सरकारभरिको सुरक्षित डाटा एक्सचेन्ज, प्रमाणित कागजात राख्ने डिजिटल भण्डार, एकीकृत सामाजिक रजिस्ट्री, साइबर सुरक्षा र डाटा सुशासन, र भूमि प्रशासनसहित करिब ११ वटा बढी प्रभाव पार्ने सेवाको डिजिटलीकरणमा लगानी गर्छ।",
+   "facts": [
+    {
+     "k": "amount",
+     "v": "About USD 90 million in total",
+     "v_ne": "कुल करिब ९ करोड अमेरिकी डलर"
+    },
+    {
+     "k": "wb",
+     "v": "USD 50 million, approved 9 February 2026",
+     "v_ne": "५ करोड अमेरिकी डलर, सन् २०२६ फेब्रुअरी ९ मा स्वीकृत"
+    },
+    {
+     "k": "adb",
+     "v": "USD 40 million concessional loan, approved 10 March 2026, signed 27 April 2026",
+     "v_ne": "४ करोड अमेरिकी डलर सहुलियतपूर्ण ऋण, सन् २०२६ मार्च १० मा स्वीकृत, अप्रिल २७ मा सम्झौता"
+    }
+   ],
+   "url": "https://www.adb.org/projects/59512-001/main",
+   "src": "adb.org and worldbank.org",
+   "src_ne": "adb.org र worldbank.org",
+   "src_url": "https://www.adb.org/projects/59512-001/main",
+   "read_on": "2026-12-28",
+   "featured": true,
+   "keywords": "DPI digital public infrastructure World Bank ADB loan 90 million investment डिजिटल सार्वजनिक पूर्वाधार लगानी ऋण"
   }
  ]
 }

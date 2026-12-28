@@ -1,0 +1,188 @@
+[
+ {
+  "id": "dollar-card-how",
+  "group": "money",
+  "home": true,
+  "status": "confirmed",
+  "q": {
+   "en": "How do I get a prepaid US dollar card in Nepal?",
+   "ne": "नेपालमा प्रिपेड अमेरिकी डलर कार्ड कसरी बनाउने?"
+  },
+  "a": {
+   "en": "Ask a bank that issues one. On the bank pages we read on 28 December 2026, the card is for online payments abroad, the yearly limit is USD 500, and the bank asks for your PAN, an account with it and, at most banks, a signed self declaration. Fees differ from bank to bank. If you earn foreign currency by selling services online, Nepal Rastra Bank lets your yearly limit be what you earned plus USD 500, up to USD 10,000.",
+   "ne": "डलर कार्ड जारी गर्ने बैंकमा निवेदन दिनुहोस्। सन् २०२६ डिसेम्बर २८ मा हामीले पढेका बैंकका पृष्ठअनुसार यो कार्ड विदेशमा अनलाइन भुक्तानीका लागि हो, वार्षिक सीमा ५०० अमेरिकी डलर छ, र बैंकले स्थायी लेखा नम्बर (प्यान), सोही बैंकमा खाता र धेरैजसो बैंकमा स्वघोषणा फाराम माग्छ। शुल्क बैंकअनुसार फरक छ। अनलाइनमार्फत सेवा बेचेर विदेशी मुद्रा कमाउनेका लागि नेपाल राष्ट्र बैंकले वार्षिक सीमा आर्जन गरेको रकम र ५०० अमेरिकी डलरको योग बराबर, बढीमा १०,००० अमेरिकी डलरसम्म तोकेको छ।"
+  },
+  "sources": [
+   {
+    "label": "Nepal Rastra Bank, foreign exchange circular 2/2083-84 of 2083/06/19",
+    "url": "https://www.nrb.org.np/contents/uploads/2026/10/cover-circular-merged.pdf"
+   },
+   {
+    "label": "Global IME Bank: Global E-Com Card - US Dollar Card",
+    "url": "https://www.globalimebank.com/products/cards/e-com-card-usd-dollar-card-nepal/"
+   },
+   {
+    "label": "NMB Bank: Prepaid USD card",
+    "url": "https://nmb.com.np/products/cards/nmb-bank-visa-international-card"
+   },
+   {
+    "label": "Nepal Bank Limited: Prepaid/Dollar Card",
+    "url": "https://nepalbank.com.np/personal/prepaid-dollar-card"
+   }
+  ],
+  "read_on": "2026-12-28"
+ },
+ {
+  "id": "dollar-card-banks",
+  "group": "money",
+  "home": true,
+  "status": "confirmed",
+  "q": {
+   "en": "Which banks issue a prepaid dollar card?",
+   "ne": "कुन कुन बैंकले प्रिपेड डलर कार्ड जारी गर्छन्?"
+  },
+  "a": {
+   "en": "We read a dollar card page on the own sites of these banks on 28 December 2026: Global IME Bank, NMB Bank, Nepal Bank Limited, Laxmi Sunrise Bank, Everest Bank, Machhapuchchhre Bank, Prabhu Bank, Kumari Bank, NIC Asia Bank, Muktinath Bikas Bank. Other banks may issue one too; their pages did not open for our reader, so they are not listed yet.",
+   "ne": "सन् २०२६ डिसेम्बर २८ मा यी बैंकका आफ्नै साइटमा डलर कार्डको पृष्ठ पढियो: ग्लोबल आइएमई बैंक, एनएमबि बैंक, नेपाल बैंक, लक्ष्मी सनराइज बैंक, एभरेष्ट बैंक, माछापुच्छ्रे बैंक, प्रभु बैंक, कुमारी बैंक, एनआईसी एशिया बैंक र मुक्तिनाथ विकास बैंक। अरू बैंकले पनि जारी गरेका हुन सक्छन्; तिनका पृष्ठ हाम्रो पाठकमा नखुलेकाले अहिले सूचीमा छैनन्।"
+  },
+  "sources": [
+   {
+    "label": "Global IME Bank: Global E-Com Card - US Dollar Card",
+    "url": "https://www.globalimebank.com/products/cards/e-com-card-usd-dollar-card-nepal/"
+   },
+   {
+    "label": "NMB Bank: Prepaid USD card",
+    "url": "https://nmb.com.np/products/cards/nmb-bank-visa-international-card"
+   },
+   {
+    "label": "Nepal Bank Limited: Prepaid/Dollar Card",
+    "url": "https://nepalbank.com.np/personal/prepaid-dollar-card"
+   },
+   {
+    "label": "Laxmi Sunrise Bank: Dollar Prepaid Card",
+    "url": "https://www.laxmisunrise.com/card-services/dollar-prepaid-card/"
+   },
+   {
+    "label": "Everest Bank: EBL E-Com Dollar",
+    "url": "https://everestbankltd.com/product-and-services/card-services/prepaid-dollar-e-commerce-card/"
+   },
+   {
+    "label": "Machhapuchchhre Bank: MBL Smart Dollar Card",
+    "url": "https://www.machbank.com/products/smart-services/mbl-smart-dollar-card/"
+   },
+   {
+    "label": "Prabhu Bank: Prabhu Bank 500 Dollar Card",
+    "url": "https://www.prabhubank.com/products/cards/prabhu-bank-500-dollar-card"
+   },
+   {
+    "label": "Kumari Bank: $eCom Card by Kumari Bank",
+    "url": "https://www.kumaribank.com/ecom-card-by-kumari-bank"
+   },
+   {
+    "label": "NIC Asia Bank: NIC ASIA FCY Freedom Card",
+    "url": "https://blog.nicasiabank.com/best-dollar-card-in-nepal/"
+   },
+   {
+    "label": "NIC Asia Bank: Prepaid Dollar Card",
+    "url": "https://helpdesk.nicasiabank.com/support/solutions/articles/35000177224-%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%A1-%E0%A4%A1%E0%A4%B2%E0%A4%B0-%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A1-prepaid-dollar-card"
+   },
+   {
+    "label": "Muktinath Bikas Bank: Muktinath Ecommerce card",
+    "url": "https://muktinathbank.com.np/digital-banking/digital-banking-submenu/ecommerce-card"
+   }
+  ],
+  "read_on": "2026-12-28"
+ },
+ {
+  "id": "it-companies-foreign-payments",
+  "group": "money",
+  "home": true,
+  "status": "confirmed",
+  "q": {
+   "en": "What changed in December 2026 for IT companies paying for software and services abroad?",
+   "ne": "सूचना प्रविधि कम्पनीले विदेशमा सफ्टवेयर र सेवाको भुक्तानी गर्ने व्यवस्थामा २०८३ मंसिरमा के परिवर्तन भयो?"
+  },
+  "a": {
+   "en": "Nepal Rastra Bank changed two limits on 10 December 2026 (24 Mangsir 2083). First, the prepaid card: a bank may issue an IT based industry a card of up to USD 3,000 a year for software and IT services bought online, and for an industry that exports services and earns foreign currency the yearly ceiling, counting what it earned, is now USD 10,000, up from USD 5,000. Second, larger payments: an IT business that earns foreign currency may pay up to USD 100,000 a year for such services, and if it needs more it may now pay up to 30 percent of its service export income of this or the last fiscal year by foreign currency card and online. The circular lists eight kinds of service, from software licences and cloud to digital advertising, APIs and platform fees.",
+   "ne": "नेपाल राष्ट्र बैंकले २०८३ मंसिर २४ (सन् २०२६ डिसेम्बर १०) मा दुई सीमा परिवर्तन गर्‍यो। पहिलो, प्रिपेड कार्ड: सूचना प्रविधिमा आधारित उद्योगलाई अनलाइनमार्फत सफ्टवेयर र सूचना प्रविधिसम्बन्धी सेवा खरिद गर्न बैंकले वार्षिक ३,००० अमेरिकी डलरसम्मको कार्ड जारी गर्न सक्छ, र सेवा निर्यात गरी विदेशी मुद्रा आर्जन गर्ने उद्योगका लागि आर्जन गरेको रकमसमेत जोडी वार्षिक सीमा अब बढीमा १०,००० अमेरिकी डलर छ (पहिले ५,०००)। दोस्रो, ठूला भुक्तानी: विदेशी मुद्रा आर्जन गर्ने सूचना प्रविधि उद्योग वा व्यवसायले यस्ता सेवाका लागि वार्षिक १,००,००० अमेरिकी डलरसम्म भुक्तानी गर्न सक्छ, र सोभन्दा बढी चाहिएमा चालु वा गत आर्थिक वर्षको सेवा निर्यात आम्दानीको ३० प्रतिशतसम्म विदेशी मुद्राको कार्ड र अनलाइन माध्यमबाट भुक्तानी गर्न सक्छ। परिपत्रले सफ्टवेयर इजाजत र क्लाउडदेखि डिजिटल विज्ञापन, एपीआई र प्लेटफर्म शुल्कसम्म आठ किसिमका सेवा तोकेको छ।"
+  },
+  "sources": [
+   {
+    "label": "Nepal Rastra Bank, foreign exchange circular 3/2083-84 of 2083/08/24",
+    "url": "https://www.nrb.org.np/contents/uploads/2026/12/%E0%A5%A6%E0%A5%A9-%E0%A4%8F%E0%A4%95%E0%A5%80%E0%A4%95%E0%A5%83%E0%A4%A4-%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0%E2%80%93%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A8-%E0%A4%B8%E0%A4%82%E0%A4%B6%E0%A5%8B%E0%A4%A7%E0%A4%A8.pdf"
+   }
+  ],
+  "read_on": "2026-12-28"
+ },
+ {
+  "id": "freelancers-service-exporters",
+  "group": "money",
+  "home": true,
+  "status": "confirmed",
+  "q": {
+   "en": "I earn dollars by selling services online. How much can I keep and spend on my card?",
+   "ne": "म अनलाइनमार्फत सेवा बेचेर डलर कमाउँछु। कार्डमा कति राख्न र खर्च गर्न पाइन्छ?"
+  },
+  "a": {
+   "en": "Since 5 October 2026 (19 Asoj 2083) the card may hold up to USD 10,000, up from USD 5,000; anything above that has to move to your own rupee or foreign currency account. For buying goods and services from abroad, your yearly limit is what you earned plus USD 500, capped at USD 10,000 a year, up from USD 5,000.",
+   "ne": "२०८३ असोज १९ (सन् २०२६ अक्टोबर ५) देखि कार्डमा १०,००० अमेरिकी डलरसम्म मौज्दात राख्न पाइन्छ (पहिले ५,०००); सोभन्दा बढी रकम आफ्नै स्वदेशी वा विदेशी मुद्रा खातामा जम्मा गर्नुपर्छ। विदेशबाट वस्तु तथा सेवा खरिद गर्दा वार्षिक सीमा आर्जन गरेको रकम र ५०० अमेरिकी डलरको योग बराबर, बढीमा वार्षिक १०,००० अमेरिकी डलर हुन्छ (पहिले ५,०००)।"
+  },
+  "sources": [
+   {
+    "label": "Nepal Rastra Bank, foreign exchange circular 2/2083-84 of 2083/06/19",
+    "url": "https://www.nrb.org.np/contents/uploads/2026/10/cover-circular-merged.pdf"
+   }
+  ],
+  "read_on": "2026-12-28"
+ },
+ {
+  "id": "telecom-and-it-other-changes",
+  "group": "money",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "What else changed for tech and telecom companies in the October 2026 foreign exchange rules?",
+   "ne": "प्रविधि र दूरसञ्चार कम्पनीका लागि २०८३ असोजको विदेशी विनिमय व्यवस्थामा अरू के परिवर्तन भयो?"
+  },
+  "a": {
+   "en": "Three things. Telecom service providers that rent satellite service from a foreign provider may pay up to USD 500,000 a year through their bank, up from USD 100,000. The IT industry was added to the sectors whose foreign loans a class A bank may back with a foreign currency guarantee or standby letter of credit. And the single payment limit for imported services on a regulator backed agreement went from USD 15,000 to USD 30,000.",
+   "ne": "तीन कुरा। विदेशी सेवा प्रदायकबाट स्याटेलाइट सेवा भाडामा लिने दूरसञ्चार सेवा प्रदायकले भाडाबापत वार्षिक ५ लाख अमेरिकी डलरसम्म बैंकमार्फत भुक्तानी गर्न पाउँछन् (पहिले १ लाख)। विदेशी ऋणका लागि \"क\" वर्गका बैंकले विदेशी मुद्राको बैंक ग्यारेन्टी वा स्ट्यान्डबाई लेटर अफ क्रेडिट जारी गर्न सक्ने क्षेत्रमा सूचना प्रविधि उद्योग थपिएको छ। नियामक निकायबाट स्वीकृत सम्झौताका आधारमा सेवा आयात गर्दा प्रति पटकको सीमा १५,००० बाट ३०,००० अमेरिकी डलर पुगेको छ।"
+  },
+  "sources": [
+   {
+    "label": "Nepal Rastra Bank, foreign exchange circular 2/2083-84 of 2083/06/19",
+    "url": "https://www.nrb.org.np/contents/uploads/2026/10/cover-circular-merged.pdf"
+   }
+  ],
+  "read_on": "2026-12-28"
+ },
+ {
+  "id": "dpi-90-million",
+  "group": "money",
+  "home": true,
+  "status": "confirmed",
+  "q": {
+   "en": "What is the USD 90 million World Bank and ADB digital project?",
+   "ne": "विश्व बैंक र एडीबीको ९ करोड अमेरिकी डलरको डिजिटल परियोजना के हो?"
+  },
+  "a": {
+   "en": "A joint World Bank and ADB project. The World Bank approved USD 50 million on 9 February 2026 and ADB approved a USD 40 million concessional loan on 10 March 2026; ADB's project page puts the total cost at about USD 90 million. The lenders say it funds an integrated citizen service portal, a secure government wide data exchange, a digital store for verifiable credentials, an integrated social registry, cyber security and data governance, and the digitalisation of about 11 high impact services, among them land administration.",
+   "ne": "विश्व बैंक र एसियाली विकास बैंक (एडीबी) को संयुक्त परियोजना। विश्व बैंकले सन् २०२६ फेब्रुअरी ९ मा ५ करोड अमेरिकी डलर र एडीबीले सन् २०२६ मार्च १० मा ४ करोड अमेरिकी डलरको सहुलियतपूर्ण ऋण स्वीकृत गरेका हुन्; एडीबीको परियोजना पृष्ठले कुल लागत करिब ९ करोड अमेरिकी डलर देखाएको छ। ऋणदाताका अनुसार यसले एकीकृत नागरिक सेवा पोर्टल, सरकारभरिको सुरक्षित डाटा एक्सचेन्ज, प्रमाणित कागजात राख्ने डिजिटल भण्डार, एकीकृत सामाजिक रजिस्ट्री, साइबर सुरक्षा र डाटा सुशासन, र भूमि प्रशासनसहित करिब ११ वटा बढी प्रभाव पार्ने सेवाको डिजिटलीकरणमा लगानी गर्छ।"
+  },
+  "sources": [
+   {
+    "label": "World Bank press release, 9 February 2026",
+    "url": "https://www.worldbank.org/en/news/press-release/2026/02/09/nepal-world-bank-approves-50-million-digital-transformation-project"
+   },
+   {
+    "label": "ADB project page 59512-001",
+    "url": "https://www.adb.org/projects/59512-001/main"
+   },
+   {
+    "label": "ADB news release, 10 March 2026",
+    "url": "https://www.adb.org/news/adb-supports-nepal-digital-transformation-toward-high-impact-services-citizens-businesses"
+   }
+  ],
+  "read_on": "2026-12-28"
+ }
+]

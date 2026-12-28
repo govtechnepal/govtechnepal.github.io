@@ -237,6 +237,16 @@ STR = {
     "op_all": ("All in this category", "यस वर्गका सबै"), "op_dist": ("Offices in {d}", "{d}का कार्यालय"), "op_search": ("Search the directory", "निर्देशिकामा खोज्नुहोस्"),
     # status of a policy or law
     "stage_h": ("Status", "अवस्था"),
+    "i_amount": ("Amount", "रकम"), "i_wb": ("World Bank", "विश्व बैंक"), "i_adb": ("Asian Development Bank", "एसियाली विकास बैंक"),
+    "pol_reg_h": ("All documents, by where they come from", "सबै दस्तावेज, स्रोतअनुसार"),
+    "pol_reg_p": ("Open a group, or use the search box and the status buttons above. Each line links to the official page it was read on.",
+                  "समूह खोल्नुहोस्, वा माथिको खोज बाकस र अवस्थाका बटन प्रयोग गर्नुहोस्। हरेक प्रविष्टि आफू पढिएको आधिकारिक पृष्ठमा जोडिएको छ।"),
+    "pol_listed": ("named on an official list, its own text not opened", "आधिकारिक सूचीमा नाम भएको, आफ्नै पाठ नखोलिएको"),
+    "pol_tr": ("our translation of the name", "नामको हाम्रो अनुवाद"),
+    "faq_g_site": ("About this directory", "यो निर्देशिकाबारे"),
+    "faq_g_money": ("Cards, payments abroad and tech investment", "कार्ड, विदेशमा भुक्तानी र प्रविधिमा लगानी"),
+    "faq_money_h": ("Common questions on cards and payments abroad", "कार्ड र विदेशमा भुक्तानीबारे धेरैले सोध्ने प्रश्न"),
+    "faq_srcs": ("Sources", "स्रोत"),
     # About, Impact, Contact and feedback
     "ab_title": ("About", "बारेमा"), "ab_other": ("बारेमा", "About"),
     "ab_blurb": ("An open directory of Nepal's government technology, built by a community and traced to official sources.",
@@ -315,6 +325,9 @@ TAGS = {
     "Ministry": "मन्त्रालय", "Department": "विभाग", "Centre": "केन्द्र", "Operator": "सेवा प्रदायक", "Office": "कार्यालय",
     "Policy": "नीति", "Act": "ऐन", "Bylaw": "विनियमावली", "Framework": "कार्यढाँचा", "Event": "कार्यक्रम",
     "GovTech Nepal": "गभटेक नेपाल", "Community": "समुदाय", "Budget Speech": "बजेट वक्तव्य",
+    "Directive": "निर्देशन", "Plan": "योजना", "Consultation": "परामर्श पत्र", "Draft": "मस्यौदा", "Guideline": "मार्गदर्शन",
+    "Procedure": "कार्यविधि", "Rules": "नियमावली", "Bill": "विधेयक", "Regulation": "विनियम", "Standard": "मापदण्ड",
+    "Strategy": "रणनीति", "Report": "प्रतिवेदन", "Investment": "लगानी",
 }
 
 # id, title, title in the other language shown small, icon, tone, blurb
@@ -431,8 +444,25 @@ MENU = [
 PLAIN = {"about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb")}
 
 # where a policy or law stands; an entry may carry "stage": one of these keys
-STAGES = {"in_force": ("In force", "लागू"), "passed": ("Passed", "पारित"), "draft": ("Draft", "मस्यौदा"),
-          "review": ("Out for review", "रायका लागि सार्वजनिक"), "progress": ("In progress", "प्रक्रियामा")}
+STAGES = {"in_force": ("In force", "लागू"), "approved": ("Approved", "स्वीकृत"), "passed": ("Passed by Parliament", "संसद्बाट पारित"),
+          "bill": ("Bill in Parliament", "संसद्मा विचाराधीन"), "draft": ("Draft", "मस्यौदा"),
+          "review": ("Out for review", "रायका लागि सार्वजनिक"), "progress": ("In progress", "प्रक्रियामा"),
+          "announced": ("Announced", "घोषित"), "superseded": ("Replaced", "प्रतिस्थापित"), "lapsed": ("Lapsed or withdrawn", "निष्क्रिय वा फिर्ता")}
+
+# the groups of the policy register (data/policies.json), in page order
+PGROUPS = {
+    "laws": ("Acts, rules and regulations", "ऐन, नियम र नियमावली"),
+    "bills": ("Bills in Parliament", "संसद्का विधेयक"),
+    "policies": ("Federal policies, frameworks, directives and standards", "संघीय नीति, कार्यढाँचा, निर्देशिका र मापदण्ड"),
+    "drafts": ("Drafts and work in progress", "मस्यौदा र प्रक्रियामा रहेका"),
+    "governance-agenda": ("Hundred governance reform items and the National Commitment", "शासकीय सुधारका एक सय कार्यसूची र राष्ट्रिय प्रतिबद्धता"),
+    "nta": ("Nepal Telecommunications Authority", "नेपाल दूरसञ्चार प्राधिकरण"),
+    "nrb": ("Nepal Rastra Bank: payment systems", "नेपाल राष्ट्र बैंक: भुक्तानी प्रणाली"),
+    "nrb-foreign-exchange": ("Nepal Rastra Bank: foreign exchange", "नेपाल राष्ट्र बैंक: विदेशी विनिमय"),
+    "sebon": ("Securities Board of Nepal", "नेपाल धितोपत्र बोर्ड"),
+    "cdsc": ("CDS and Clearing", "सिडिएस एण्ड क्लियरिङ"),
+    "nia": ("Nepal Insurance Authority", "नेपाल बीमा प्राधिकरण"),
+}
 
 # what a search engine and a link preview say about each page; {total}, {cats}, {all_local} come from the data
 PDESC = {

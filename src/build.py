@@ -386,7 +386,7 @@ for lang in ('','ne/'):
     for p in ('directory','websites','organisations','initiatives','policies','highlighted','budget','open-source','get-involved','about','impact','contact'):
         urls.append(SITE+'/'+lang+p+'.html')
     # one page per office, written by src/home/build.py
-    urls += [SITE+'/'+lang+'o/'+f for f in sorted(os.listdir(os.path.join(ROOT,lang,'o'))) if f.endswith('.html')]
+    urls += [SITE+'/'+lang+'o/'+f for f in sorted(os.listdir(os.path.join(ROOT,lang,'o'))) if f.endswith('.html') and os.path.getsize(os.path.join(ROOT,lang,'o',f))>1500]  # pages that only forward are left out
 urls.append(SITE+'/demo/')
 open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 open(os.path.join(ROOT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
