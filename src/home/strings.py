@@ -162,6 +162,26 @@ STR = {
     "nav_explore": ("Explore", "सबै खण्ड"),
     "nav_menu": ("Menu", "मेनु"),
     "nav_main": ("Main navigation", "मुख्य नेभिगेसन"),
+    "nav_services": ("Services", "सेवा"),
+    "sv_title": ("Most-asked services", "धेरै सोधिने सेवा"), "sv_other": ("धेरै सोधिने सेवा", "Most-asked services"),
+    "sv_blurb": ("Ten services people ask about most, with the official link and the steps as the official page gives them.",
+                 "मानिसले सबैभन्दा धेरै सोध्ने दश सेवा, आधिकारिक लिङ्क र आधिकारिक पृष्ठले दिएका चरणसहित।"),
+    "sv_home_h": ("Most-asked services", "धेरै सोधिने सेवा"),
+    "sv_home_p": ("Official links and steps, read at the source.", "आधिकारिक लिङ्क र चरण, स्रोतमै पढिएका।"),
+    "sv_all": ("All services and steps", "सबै सेवा र चरण"),
+    "sv_open": ("Open the official page", "आधिकारिक पृष्ठ खोल्नुहोस्"),
+    "sv_steps": ("Steps", "चरण"), "sv_needs": ("What you need", "के चाहिन्छ"), "sv_fee": ("Fee", "शुल्क"),
+    "sv_notes": ("Good to know", "जान्नुपर्ने कुरा"), "sv_gap": ("Not in yet", "अझै राखिएको छैन"),
+    "sv_links": ("Official links", "आधिकारिक लिङ्क"),
+    "sv_src": ("Read on {date} at", "{date} मा पढिएको स्रोत:"), "sv_fee_src": ("Fee table read at", "शुल्क तालिकाको स्रोत:"),
+    "sv_ok": ("Read at the official page", "आधिकारिक पृष्ठमा पढिएको"),
+    "sv_part": ("Partly read: see what is not in yet", "आंशिक पढिएको: के राखिएको छैन हेर्नुहोस्"),
+    "sv_nosteps": ("The official page gives no written steps.", "आधिकारिक पृष्ठले लिखित चरण दिएको छैन।"),
+    "sv_sample": ("SAMPLE", "नमुना"),
+    "sv_sample_note": ("The card pictures here are our own drawings with made-up details, marked Sample. They are not real documents.",
+                       "यहाँका कार्डका चित्र हाम्रै रेखाचित्र हुन्, बनावटी विवरणसहित र नमुना भनी चिन्ह लगाइएका। ती वास्तविक कागजात होइनन्।"),
+    "sv_safe": ("GovTech Nepal is not a government site. Government services run on addresses that end in .gov.np, and Nepal Telecom's on ntc.net.np. Check the address bar before you sign in or pay.",
+                "गभटेक नेपाल सरकारी साइट होइन। सरकारी सेवा .gov.np मा टुङ्गिने ठेगानामा चल्छन्, नेपाल टेलिकमको सेवा ntc.net.np मा। लगइन गर्नु वा पैसा तिर्नुअघि ठेगाना पट्टी हेर्नुहोस्।"),
     "br_title": ("Brand", "ब्रान्ड"), "br_other": ("ब्रान्ड", "Brand"),
     "br_blurb": ("Logos, colours and type of GovTech Nepal. Free to use when you refer to the project.",
                  "गभटेक नेपालका लोगो, रङ र अक्षर। परियोजनाको सन्दर्भमा निःशुल्क प्रयोग गर्न सकिन्छ।"),
@@ -474,6 +494,7 @@ BIG = [
 
 MENU = [
     ("home", "home", "", ("Home", "गृहपृष्ठ"), ("Search everything in one place", "सबै कुरा एकै ठाउँमा खोज्नुहोस्")),
+    ("services", "card", "red", ("Services", "सेवा"), ("Most-asked services, step by step", "धेरै सोधिने सेवा, चरण चरणमा")),
     ("directory", "grid", "", ("Directory", "निर्देशिका"), ("All sections in one place", "सबै खण्ड एकै ठाउँमा")),
     ("websites", "federal", "", ("Websites", "वेबसाइट"), ("Government offices by category", "वर्गअनुसार सरकारी कार्यालय")),
     ("organisations", "org", "", ("Tech organisations", "प्रविधि निकाय"), ("Who builds, runs and regulates", "बनाउने, चलाउने र नियमन गर्ने")),
@@ -490,7 +511,7 @@ MENU = [
 ]
 
 # pages that are plain text pages, not lists: id -> (title key, other-language title key, blurb key)
-PLAIN = {"about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb"), "brand": ("br_title", "br_other", "br_blurb")}
+PLAIN = {"about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb"), "brand": ("br_title", "br_other", "br_blurb"), "services": ("sv_title", "sv_other", "sv_blurb")}
 
 # where a policy or law stands; an entry may carry "stage": one of these keys
 STAGES = {"in_force": ("In force", "लागू"), "approved": ("Approved", "स्वीकृत"), "passed": ("Passed by Parliament", "संसद्बाट पारित"),

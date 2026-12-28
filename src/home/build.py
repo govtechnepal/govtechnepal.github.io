@@ -183,6 +183,9 @@ class Site:
         reg = DATA / "policies.json"
         self.reg = json.loads(reg.read_text(encoding="utf-8"))["entries"] if reg.exists() else []
         self.counts["policies"] += len(self.reg)
+        _sv = json.loads((DATA / "services.json").read_text(encoding="utf-8"))
+        self.services, self.svc_read, self.svc_note = _sv["services"], _sv["read_on"], _sv["note"]
+        self.counts["services"] = len(self.services)
         self.index = []
         self.map = load("map.json")
         self.map_names = {x["name"] for x in self.map["districts"]}
@@ -721,10 +724,10 @@ class Site:
     def nav(self, cur):
         """The site navigation: links for the top bar (wide screens), the main action, and the bottom bar with its Menu sheet (phones)."""
         s = self.s
-        top = [("home", "", s("nav_home"), "home"), ("websites", "", s("nav_dir"), "federal"), ("websites", "map", s("nav_map"), "province"),
-               ("policies", "", s("nav_pol"), "policy"), ("budget", "", s("nav_budget"), "budget"), ("open-source", "", s("nav_projects"), "code")]
-        g_dir, g_about = ["directory", "organisations", "initiatives", "highlighted"], ["about", "impact", "contact", "brand"]
-        s_dir = g_dir + ["budget", "open-source"]
+        top = [("home", "", s("nav_home"), "home"), ("services", "", s("nav_services"), "card"), ("websites", "", s("nav_dir"), "federal"),
+               ("websites", "map", s("nav_map"), "province"), ("policies", "", s("nav_pol"), "policy"), ("open-source", "", s("nav_projects"), "code")]
+        g_dir, g_about = ["directory", "organisations", "initiatives", "highlighted", "budget"], ["about", "impact", "contact", "brand"]
+        s_dir = ["policies"] + g_dir + ["open-source"]
 
         def a(cls, p, frag, t, ic=""):
             at = f' data-frag="{frag}" data-nav-of="{p}"' if frag else f' data-nav="{p}"'
@@ -901,6 +904,89 @@ class Site:
 {self.more("about")}</div>'''
         return self.view("about", head + body)
 
+    # ---------------------------------------------------------------- most-asked services
+    def svc_art(self, x, big=False):
+        """The picture of a service card: a real logo from assets/logos, a line icon, or one of our own sample drawings."""
+        art = x.get("art", "icon:card")
+        if art.startswith("logo:"):
+            return f'<img src="{self.base}assets/logos/{art[5:]}" alt="" loading="lazy" width="64" height="64">'
+        if art.startswith("icon:"):
+            return f'<span class="ico lg">{icon(art[5:])}</span>'
+        sm = e(self.s("sv_sample"))
+        mark = (f'<text x="80" y="60" text-anchor="middle" transform="rotate(-16 80 54)" font-size="{22 if self.lang == "en" else 26}" font-weight="800" '
+                f'fill="#DC143C" fill-opacity=".85" letter-spacing="{2 if self.lang == "en" else 0}">{sm}</text>')
+        if art == "passport":
+            return (f'<svg class="sv-card" viewBox="0 0 160 100" role="img" aria-label="{sm}"><rect x="42" y="3" width="76" height="94" rx="7" fill="#0B1F4D"/>'
+                    '<rect x="47" y="8" width="66" height="84" rx="4" fill="none" stroke="#fff" stroke-opacity=".35"/>'
+                    '<circle cx="80" cy="42" r="13" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.6"/><path d="M67 42h26M80 29c-6 4-6 22 0 26M80 29c6 4 6 22 0 26" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.3"/>'
+                    '<text x="80" y="72" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" letter-spacing="1">PASSPORT</text>'
+                    f'<rect x="96" y="80" width="{34 if self.lang == "en" else 30}" height="13" rx="6.5" fill="#DC143C"/><text x="{113 if self.lang == "en" else 111}" y="89.300" text-anchor="middle" font-size="7" font-weight="800" fill="#fff">{sm}</text></svg>')
+        head = "DRIVING LICENCE" if art == "licence" else "NATIONAL ID"
+        num = "D.L. No. 00-00-00000000" if art == "licence" else "NIN 000-000-000-0"
+        chip = '' if art == "licence" else '<rect x="118" y="30" width="24" height="18" rx="3.5" fill="#E8D9A8" stroke="#B89B43" stroke-width=".8"/><path d="M118 39h24M130 30v18" stroke="#B89B43" stroke-width=".8"/>'
+        return (f'<svg class="sv-card" viewBox="0 0 160 100" role="img" aria-label="{sm}"><rect x="1" y="1" width="158" height="98" rx="9" fill="#F4F7FD" stroke="#003893" stroke-opacity=".4"/>'
+                '<path d="M1 10a9 9 0 0 1 9-9h140a9 9 0 0 1 9 9v12H1z" fill="#003893"/>'
+                f'<text x="10" y="15" font-size="7.5" font-weight="700" fill="#fff" letter-spacing=".6">{head}</text>'
+                '<rect x="10" y="30" width="34" height="42" rx="4" fill="#DCE5F7"/><circle cx="27" cy="45" r="7" fill="#9FB3DC"/><path d="M14 72c1-10 6-15 13-15s12 5 13 15z" fill="#9FB3DC"/>'
+                '<rect x="52" y="32" width="56" height="5" rx="2.5" fill="#9FB3DC"/><rect x="52" y="43" width="80" height="5" rx="2.5" fill="#C9D5EE"/><rect x="52" y="54" width="46" height="5" rx="2.5" fill="#C9D5EE"/>'
+                f'{chip}<text x="10" y="88" font-size="6.5" fill="#4A5468" font-family="Inter,sans-serif">{num}</text>{mark}</svg>')
+
+    def svc_row(self):
+        """The ten services as small cards on the home page; each opens its card on the Services page."""
+        s = self.s
+        cards = "".join(f'<a class="sv" href="{self.link("services", "svc-" + x["id"], "home")}"><span class="sv-art">{self.svc_art(x)}</span>'
+                        f'<b>{e(self.pick(x["title"]))}</b><small>{e(self.pick(x["short"]))}</small></a>' for x in self.services)
+        return (f'<section class="sec s-svc" id="services-home"><div class="wrap"><div class="sv-head"><h2 class="sv-h">{s("sv_home_h")}</h2><p>{s("sv_home_p")}</p></div>'
+                f'<div class="sv-row">{cards}</div>'
+                f'<p class="sv-more"><a class="btn line" data-nav="services" href="{self.link("services", cur="home")}">{icon("card")}{s("sv_all")}{icon("arrow")}</a></p></div></section>')
+
+    def services_view(self):
+        s = self.s
+        host = lambda u: u.split("//", 1)[-1].split("/", 1)[0].replace("www.", "")
+        money = lambda n: ("NPR " + f"{n:,}") if self.lang == "en" else ("रु. " + f"{n:,}".translate(NE_DIG))
+        ext = lambda u, t, cls="": f'<a{cls} href="{e(u)}" rel="noopener" target="_blank">{e(t)}</a>'
+        cards = []
+        for x in self.services:
+            pk = self.pick
+            parts = [f'<p class="svc-sum">{e(pk(x["sum"]))}</p>']
+            if x.get("start"):
+                parts.append(f'<p class="svc-go"><a class="btn primary" href="{e(x["start"])}" rel="noopener" target="_blank">{icon("ext")}{e(pk(x["start_t"]) if x.get("start_t") else s("sv_open"))}'
+                             f'</a><span class="svc-host">{e(host(x["start"]))}</span></p>')
+            if x.get("links"):
+                parts.append(f'<h3>{s("sv_links")}</h3><p class="svc-links">' + "".join(ext(l["u"], pk(l["t"]) + " · " + host(l["u"]), ' class="btn line sm"') for l in x["links"]) + "</p>")
+            if x["steps"]:
+                parts.append(f'<h3>{s("sv_steps")}</h3><ol class="svc-steps">' + "".join(f"<li>{e(pk(t))}</li>" for t in x["steps"]) + "</ol>")
+            else:
+                parts.append(f'<h3>{s("sv_steps")}</h3><p class="muted">{s("sv_nosteps")}</p>')
+            if x.get("needs"):
+                parts.append(f'<h3>{s("sv_needs")}</h3><ul class="svc-list">' + "".join(f"<li>{e(pk(t))}</li>" for t in x["needs"]) + "</ul>")
+            if x.get("fees"):
+                f = x["fees"]
+                rows = "".join(f'<tr><th scope="row">{e(pk(r[0]))}</th>' + "".join(f"<td>{money(v)}</td>" for v in r[1:]) + "</tr>" for r in f["rows"])
+                parts.append(f'<h3>{s("sv_fee")}</h3><div class="svc-tw"><table class="svc-fee"><thead><tr><td></td>' + "".join(f'<th scope="col">{e(pk(c))}</th>' for c in f["cols"])
+                             + f'</tr></thead><tbody>{rows}</tbody></table></div><p class="svc-src">{s("sv_fee_src")} {ext(f["src"], host(f["src"]))}</p>')
+            elif x.get("fee"):
+                parts.append(f'<h3>{s("sv_fee")}</h3><p>{e(pk(x["fee"]))}</p>')
+            if x.get("notes"):
+                parts.append(f'<h3>{s("sv_notes")}</h3><ul class="svc-list">' + "".join(f"<li>{e(pk(t))}</li>" for t in x["notes"]) + "</ul>")
+            if x.get("gap"):
+                parts.append(f'<p class="svc-gap">{icon("clock")}<span><b>{s("sv_gap")}:</b> {e(pk(x["gap"]))}</span></p>')
+            parts.append(f'<p class="svc-src">{e(s("sv_src").format(date=self.date(self.svc_read)))} {ext(x["src"], host(x["src"]))}</p>')
+            ok = x.get("confirmed") == "yes"
+            cards.append(f'<details class="svc" id="svc-{x["id"]}"><summary><span class="sv-art">{self.svc_art(x)}</span><span class="svc-t"><b>{e(pk(x["title"]))}</b>'
+                         f'<small>{e(pk(x["office"]))}</small><span class="svc-st {"ok" if ok else "part"}">{icon("check" if ok else "list")}{s("sv_ok" if ok else "sv_part")}</span></span>'
+                         f'{icon("chev", "i chev")}</summary><div class="svc-b">{"".join(parts)}</div></details>')
+            self.index.append(["services", pk(x["title"]), pk(x["office"]), x.get("start") or x["src"], x.get("kw", "") + " " + x["title"]["en"] + " " + x["title"]["ne"]])
+        head = self.page_head("services", s("sv_title"), s("sv_other"), s("sv_blurb"), with_filter=False)
+        body = f'''<div class="wrap pb">
+<p class="svc-safe">{icon("alert")}<span>{s("sv_safe")}</span></p>
+<p class="sec-lead wide">{e(self.pick(self.svc_note))}</p>
+<div class="svc-list-all">{"".join(cards)}</div>
+<p class="svc-note">{icon("info")}<span>{s("sv_sample_note")}</span></p>
+<p class="cta"><a class="btn line" data-nav="contact" href="{self.link("contact", cur="services")}">{icon("chat")}{s("suggest")}</a></p>
+{self.more("services")}</div>'''
+        return self.view("services", head + body)
+
     def brand_view(self):
         """Logos, colours, type and the rules of use. The files are in assets/brand/, copied from the logo pack."""
         s = self.s
@@ -1039,6 +1125,7 @@ class Site:
   </div>
   {self.hero_map()}
 </div></section>
+{self.svc_row()}
 <section class="sec s-stats"><div class="wrap"><ul class="h-stats">{hero_stats}</ul>
   <p class="home-go"><a class="btn line" data-nav="directory" href="{self.link("directory", cur="home")}">{icon("grid")}{s("explore_h")}{icon("arrow")}</a></p>
   <nav class="home-links" aria-label="{s("home_links")}">{more}</nav>
@@ -1141,6 +1228,7 @@ class Site:
         views["get-involved"] = self.involved_view()
         views["about"], views["impact"], views["contact"] = self.about_view(), self.impact_view(), self.contact_view()
         views["brand"] = self.brand_view()
+        views["services"] = self.services_view()
         views["directory"] = self.directory_view()
         views["home"] = self.home_view()  # last: it carries the search index of everything above
         outdir = OUT if self.lang == "en" else OUT / "ne"
