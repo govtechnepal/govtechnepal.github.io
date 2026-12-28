@@ -855,6 +855,25 @@ class Site:
                 f'<i>{s("contrib")}</i><small>{s("people_nb")}</small></span></li>'
                 f'<li class="person you"><span class="av" aria-hidden="true">{icon("plus")}</span><span><b>{s("people_you_b")}</b><small>{s("people_you_p")}</small></span></li>')
 
+    PHOTOS = [("Everest kalapatthar.jpg", "Pavel Novak", "CC BY-SA 2.5", "by-sa/2.5"),
+              ("2009-03 Janakpur 05.jpg", "Ralf Lotys (Sicherlich)", "CC BY 3.0", "by/3.0"),
+              ("Buddha eyes on Swayambhunath Stupa, Kathmandu, Nepal (September 2026).jpg", "Getlostforever", "CC BY 4.0", "by/4.0"),
+              ("A Morning View from Pokhara, Nepal.jpg", "Gaurav Bhandari", "CC BY-SA 4.0", "by-sa/4.0"),
+              ("1 Lumbini, Maya Devi Temple.jpg", "Ricky Partel", "CC BY-SA 4.0", "by-sa/4.0"),
+              ("Amazing Rara.jpg", "Mohan K. Duwal", "CC BY-SA 4.0", "by-sa/4.0"),
+              ("Dodhara Chadani Bridge, Kanchanpur.jpg", "Hopingyousuf", "CC BY-SA 4.0", "by-sa/4.0")]
+
+    def photo_credits(self):
+        """Who took the photo that stands for each province, with its licence and its page on Wikimedia Commons."""
+        from urllib.parse import quote
+        out = []
+        for p, (f, who, lic, path) in zip(PROVINCES, self.PHOTOS):
+            page = "https://commons.wikimedia.org/wiki/File:" + quote(f.replace(" ", "_"), safe="(),-_.")
+            by = (f'{e(who)}') if self.lang == "en" else e(who)
+            out.append(f'<li><b>{e(self.pname(p))}</b>: <a href="{page}" target="_blank" rel="noopener">{e(f)}</a>, {self.s("ab_photo_by")} {by}, '
+                       f'<a href="https://creativecommons.org/licenses/{path}/" target="_blank" rel="noopener">{lic}</a></li>')
+        return "".join(out)
+
     def about_view(self):
         s = self.s
         head = self.page_head("about", s("ab_title"), s("ab_other"), s("ab_blurb"), with_filter=False)
@@ -866,6 +885,7 @@ class Site:
 <h2 class="sec-h">{icon("grid")}{s("ab_in_h")}</h2><ul class="h-stats flat">{stats}</ul><p class="sec-lead">{s("ab_date").format(date=self.f["date"])}</p>
 <h2 class="sec-h">{icon("alert")}{s("ab_not_h")}</h2><p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
 <div class="people"><h2 class="sec-h">{icon("users")}{s("ab_who_h")}</h2><ul>{self.people_list()}</ul></div>
+<h2 class="sec-h" id="photos">{icon("info")}{s("ab_photo_h")}</h2><p class="sec-lead wide">{s("ab_photo_p")}</p><ul class="credits">{self.photo_credits()}</ul>
 <p class="cta"><a class="btn primary" data-nav="get-involved" href="{self.link("get-involved", cur="about")}">{icon("plus")}{s("ab_join")}</a>
 <a class="btn line" href="{self.site}about/">{s("ab_more")}{icon("arrow")}</a></p>
 {self.more("about")}</div>'''

@@ -341,36 +341,18 @@
 
   /* ------------------------------------------------------------------ views inside the pop-up: Nepal, a province, a district, an office */
   function nOffices(n) { return fill(n === 1 ? C.pl_n1 : C.pl_nN, n); }
-  /* one drawing per province: a place people know it by. Line drawings made for this site, not photographs. */
-  var LAND = [
-    [['Sagarmatha (Mount Everest), Solukhumbu', '\u0938\u0917\u0930\u092E\u093E\u0925\u093E, \u0938\u094B\u0932\u0941\u0916\u0941\u092E\u094D\u092C\u0941'],
-      '<path class="sf" d="M8 90 58 40 74 54 104 14 136 58 150 46 192 90Z"/><path class="tf" d="M88 36 104 14 121 37 112 32 105 41 97 31Z"/><path d="M26 90 48 72 62 82 80 68 102 90"/><circle class="rf" cx="166" cy="24" r="7"/><path d="M4 90H196"/>'],
-    [['Janaki Mandir, Janakpurdham', '\u091C\u093E\u0928\u0915\u0940 \u092E\u0928\u094D\u0926\u093F\u0930, \u091C\u0928\u0915\u092A\u0941\u0930\u0927\u093E\u092E'],
-      '<path d="M10 90H190"/><rect class="sf" x="50" y="52" width="100" height="38"/><rect class="sf" x="84" y="34" width="32" height="18"/><path class="tf" d="M86 34Q100 8 114 34Z"/><rect class="sf" x="34" y="44" width="16" height="46"/><rect class="sf" x="150" y="44" width="16" height="46"/><path class="tf" d="M33 44Q42 26 51 44ZM149 44Q158 26 167 44Z"/><path d="M60 52Q66 41 72 52M128 52Q134 41 140 52M92 90V72Q100 61 108 72V90M58 76Q62 70 66 76V84H58ZM72 76Q76 70 80 76V84H72ZM120 76Q124 70 128 76V84H120ZM134 76Q138 70 142 76V84H134ZM39 62Q42 57 45 62V70H39ZM155 62Q158 57 161 62V70H155Z"/><path class="rd" d="M100 21V11M42 35V29M158 35V29"/><circle class="rf" cx="100" cy="9" r="2.4"/>'],
-    [['Swayambhunath, Kathmandu', '\u0938\u094D\u0935\u092F\u092E\u094D\u092D\u0942\u0928\u093E\u0925, \u0915\u093E\u0920\u092E\u093E\u0921\u094C\u0901'],
-      '<path d="M14 90H186M100 8Q60 30 22 60M100 8Q140 30 178 60"/><rect class="sf" x="46" y="82" width="108" height="8"/><path class="sf" d="M52 82A48 40 0 0 1 148 82Z"/><rect class="sf" x="84" y="28" width="32" height="18"/><path class="tf" d="M88 28 100 7 112 28Z"/><path d="M92 21H108M95 15H105"/><path class="rd" d="M90 38Q94 34 98 38M102 38Q106 34 110 38"/><path class="rf" d="M76 22l5 1-4 6zM57 35l5 1-4 6zM37 48l5 1-4 6zM124 22l-5 1 4 6zM143 35l-5 1 4 6zM163 48l-5 1 4 6z"/><circle class="rf" cx="100" cy="5" r="2.2"/>'],
-    [['Machhapuchhre and Phewa Lake, Pokhara', '\u092E\u093E\u091B\u093E\u092A\u0941\u091A\u094D\u091B\u094D\u0930\u0947 \u0930 \u092B\u0947\u0935\u093E \u0924\u093E\u0932, \u092A\u094B\u0916\u0930\u093E'],
-      '<path class="sf" d="M30 68 82 24 90 32 99 14 114 40 124 34 168 68Z"/><path class="tf" d="M88 30 99 14 109 31 102 28 96 35Z"/><path d="M4 68H196M14 79q8-5 16 0t16 0M112 78q8-5 16 0t16 0 16 0 16 0M36 90q8-5 16 0t16 0M130 90q8-5 16 0t16 0"/><path class="rf" d="M70 82h38l-7 8H77z"/><path class="rd" d="M82 82v-8h14v8"/>'],
-    [['Maya Devi Temple, Lumbini', '\u092E\u093E\u092F\u093E\u0926\u0947\u0935\u0940 \u092E\u0928\u094D\u0926\u093F\u0930, \u0932\u0941\u092E\u094D\u092C\u093F\u0928\u0940'],
-      '<path d="M10 90H190M28 90V70"/><circle class="tf" cx="28" cy="57" r="14"/><rect class="sf" x="54" y="50" width="84" height="40"/><rect class="sf" x="68" y="38" width="56" height="12"/><rect class="sf" x="86" y="28" width="20" height="10"/><path class="tf" d="M89 28Q96 15 103 28Z"/><path d="M90 90V72h12v18M64 62h8v8h-8zM120 62h8v8h-8zM150 90V80h24v10M150 85h24"/><rect class="sf" x="159" y="34" width="6" height="56"/><path d="M156 34h12"/><path class="rd" d="M96 19V12M98 14Q130 28 160 33"/><circle class="rf" cx="96" cy="10" r="2.2"/>'],
-    [['Rara Lake, Mugu', '\u0930\u093E\u0930\u093E \u0924\u093E\u0932, \u092E\u0941\u0917\u0941'],
-      '<path class="sf" d="M4 62 40 34 70 54 104 26 140 52 166 36 196 60V62Z"/><path class="tf" d="M14 75Q100 58 186 75Q100 96 14 75Z"/><path d="M70 74q6-4 12 0t12 0M104 81q6-4 12 0t12 0"/><path class="sf" d="M22 74l8-19 8 19zM160 72l7-17 7 17z"/><path d="M30 74v6M167 72v6"/><circle class="rf" cx="152" cy="17" r="6"/>'],
-    [['Dodhara Chandani bridge, Kanchanpur', '\u0926\u094B\u0927\u093E\u0930\u093E \u091A\u093E\u0901\u0926\u0928\u0940 \u092A\u0941\u0932, \u0915\u091E\u094D\u091A\u0928\u092A\u0941\u0930'],
-      '<path d="M10 62Q30 40 51 28Q100 78 149 28Q170 40 190 62M10 66H190M65 40V66M80 49V66M100 53V66M120 49V66M135 40V66M28 45V66M172 45V66M20 86q8-5 16 0t16 0 16 0M108 90q8-5 16 0t16 0 16 0"/><rect class="sf" x="46" y="28" width="10" height="56"/><rect class="sf" x="144" y="28" width="10" height="56"/><circle class="rf" cx="51" cy="24" r="2.6"/><circle class="rf" cx="149" cy="24" r="2.6"/>']
-  ];
+  /* one photo per province, only to represent it: no label on the picture. Credits are on the About page. */
+  var LAND = ['koshi', 'madhesh', 'bagmati', 'gandaki', 'lumbini', 'karnali', 'sudurpashchim'];
+  var LBASE = String(T.data || 'offices.js').replace(/offices\.js.*$/, '') + 'assets/land/';
   function land(i) {
-    var s = el('span', 'land'), d = LAND[i];
-    if (!d) return s;
-    s.innerHTML = '<svg viewBox="0 0 200 100" role="img" aria-label="' + d[0][L] + '" focusable="false">' + d[1] + '</svg>';
-    s.title = d[0][L];
+    var s = el('span', 'land ph');
+    if (LAND[i]) { var im = el('img'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.width = 720; im.height = 480; im.src = LBASE + LAND[i] + '.webp'; s.appendChild(im); }
     return s;
   }
   function landHead(b, i, title, sub) {
     var box = el('div', 'land-b'), t = el('div', 'land-t');
     t.appendChild(el('h2', 'dlg-h', title)); t.appendChild(el('p', 'dlg-sub', sub));
-    box.appendChild(t);
-    if (LAND[i]) { var f = el('figure', 'land-f'); f.appendChild(land(i)); f.appendChild(el('figcaption', 'land-c', LAND[i][0][L])); box.appendChild(f); }
-    b.appendChild(box);
+    box.appendChild(t); if (LAND[i]) box.appendChild(land(i)); b.appendChild(box);
   }
   /* one office in a list: its name, kind and place, the contacts people need most, and the whole card opening right under it */
   function rowBtn(x) {
@@ -526,13 +508,12 @@
   function buildPicker(box, scope) {
     var pvs = provincesFromMap(scope);
     if (!pvs.length) return;
-    var art = scope.hasAttribute('data-map');
     box.appendChild(el('span', 'pk-l', C.pl_pick));
-    var row = el('div', 'pk-row' + (art ? ' art' : '')); box.appendChild(row);
+    var row = el('div', 'pk-row'); box.appendChild(row);
     pvs.forEach(function (name, i) {
       var b = el('button', 'pk'); b.type = 'button';
-      if (art) b.appendChild(land(i));
-      b.appendChild(el('span', '', name));
+      b.appendChild(land(i));
+      b.appendChild(el('span', 'pk-n', name));
       b.addEventListener('click', function () { openProvince(i); });
       b.addEventListener('mouseenter', function () { scope.setAttribute('data-hl', 'pv' + (i + 1)); });
       b.addEventListener('mouseleave', function () { scope.removeAttribute('data-hl'); });

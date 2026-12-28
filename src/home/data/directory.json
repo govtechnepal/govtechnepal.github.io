@@ -29,8 +29,8 @@
    },
    "district": {
     "total": 236,
-    "live": 228,
-    "listed": 8,
+    "live": 229,
+    "listed": 7,
     "unconfirmed": 0
    },
    "local": {
@@ -47,7 +47,7 @@
    }
   },
   "total": 1310,
-  "people": 783,
+  "people": 786,
   "second_read": {
    "district_offices": {
     "pages": 77,
@@ -73,9 +73,8 @@
    },
    "area_and_border_offices": {
     "pages": 86,
-    "opened": 79,
+    "opened": 80,
     "not_opened": [
-     "d-aaoyenselukharka-moha",
      "d-aaosarkeghat-moha",
      "d-aaodho",
      "d-aaokhatyad",
@@ -108,7 +107,7 @@
    "read_on",
    "share_text"
   ],
-  "numbers": 2473,
+  "numbers": 2477,
   "method": "Every contact was copied from the office's own website, opened live on the read date. Offices whose site did not open carry no contact and are marked not confirmed. Local levels, and the offices each ministry links, are listed from official pages named with each entry."
  },
  "offices": [
@@ -14724,24 +14723,69 @@
    "province": "Koshi",
    "district": "Khotang",
    "website": "https://aaoyenselukharka.moha.gov.np/",
-   "status": "listed",
+   "status": "live",
    "found_via": "linked from https://daokhotang.moha.gov.np/members",
-   "address": "",
-   "phones": [],
+   "address": "ऐसेलुखर्क गाउँपालिका वडा नं. - ३",
+   "phones": [
+    {
+     "label": "",
+     "number": "०३६-४१११००",
+     "tel": "036411100"
+    }
+   ],
    "fax": "",
    "toll_free": [],
-   "emails": [],
-   "people": [],
+   "emails": [
+    {
+     "label": "",
+     "email": "aaoainselukhark@gmail.com"
+    }
+   ],
+   "people": [
+    {
+     "roles": [
+      "office_head"
+     ],
+     "role_as_written": "कार्यालय प्रमुख",
+     "name": "सुन्दर वान्तवा",
+     "title": "",
+     "phone": "९८५२८२५१००",
+     "tel": "9852825100",
+     "email": "boxer.bantawa@gmail.com"
+    },
+    {
+     "roles": [
+      "information_officer"
+     ],
+     "role_as_written": "कम्प्युटर अपरेटर (सूचना अधिकारी)",
+     "name": "युवराज अधिकारी",
+     "title": "",
+     "phone": "९८६६२५७५९४",
+     "tel": "9866257594",
+     "email": ""
+    },
+    {
+     "roles": [
+      "grievance_officer"
+     ],
+     "role_as_written": "नायब सुब्बा (गुनासो सुन्ने अधिकारी)",
+     "name": "बामदेव ओली",
+     "title": "",
+     "phone": "९८५११९७९४६",
+     "tel": "9851197946",
+     "email": ""
+    }
+   ],
    "complaints": [],
    "whatsapp": "",
    "viber": "",
    "social": {},
-   "latest_date_seen": "",
+   "latest_date_seen": "पछिल्लो अपडेट गरिएको : 2082-07-20 13:01:33",
    "sources": [
-    "https://daokhotang.moha.gov.np/members"
+    "https://aaoyenselukharka.moha.gov.np/members"
    ],
    "read_on": "2026-12-28",
-   "note": "The office's own site did not open on the read date.",
+   "note": "",
    "keywords": "",
    "formerly": [],
    "second_read": false
