@@ -294,6 +294,21 @@ STR = {
     "s_loading": ("Loading the offices", "कार्यालयको सूची ल्याउँदै"),
     "s_tips": ("Search by name, place, phone or email, in Nepali, English or Roman spelling. Press / or Ctrl K to jump here.",
                "नाम, ठाउँ, फोन वा इमेलले खोज्नुहोस्: नेपाली, अङ्ग्रेजी वा रोमन हिज्जेमा। खोजमा जान / वा Ctrl K थिच्नुहोस्।"),
+    "s_ask_btn": ("Ask", "सोध्नुहोस्"),
+    "s_ask_title": ("GovTech Nepal helper", "गभटेक नेपाल सहयोगी"),
+    "s_ask_sub": ("Answers only from this site", "यस साइटमा भएको कुराबाट मात्र जवाफ"),
+    "s_ask_hello": ("Namaste. Ask about an office, a service or a payment rule. I answer only from what is on this site, and I am not a government service.",
+                    "नमस्ते। कार्यालय, सेवा वा भुक्तानी नियमबारे सोध्नुहोस्। म यस साइटमा भएको कुराबाट मात्र जवाफ दिन्छु, र म सरकारी सेवा होइन।"),
+    "s_ask_ph": ("Type your question", "आफ्नो प्रश्न लेख्नुहोस्"),
+    "s_ask_send": ("Ask", "सोध्नुहोस्"), "s_ask_close": ("Close", "बन्द गर्नुहोस्"),
+    "s_ask_none": ("I do not have that on this site yet. Try an office name, a place or a service, or tell us what is missing.",
+                   "त्यो कुरा यस साइटमा अझै छैन। कार्यालयको नाम, ठाउँ वा सेवा लेखेर हेर्नुहोस्, वा के छुटेको छ हामीलाई भन्नुहोस्।"),
+    "s_ask_off": ("The answers did not load. Check your connection and ask again.", "जवाफहरू लोड भएनन्। इन्टरनेट जाँचेर फेरि सोध्नुहोस्।"),
+    "s_ask_src": ("Source", "स्रोत"), "s_ask_also": ("Related questions", "सम्बन्धित प्रश्न"),
+    "s_ask_offices": ("Offices that match", "मिल्ने कार्यालय"), "s_ask_place": ("Open the district", "जिल्ला खोल्नुहोस्"),
+    "s_ask_steps": ("Steps and official link", "चरण र आधिकारिक लिङ्क"), "s_ask_tell": ("Tell us what is missing", "के छुटेको छ भन्नुहोस्"),
+    "s_ask_note": ("Not an AI model and not a government service. Nothing you type leaves your device.",
+                   "यो एआई मोडेल होइन र सरकारी सेवा पनि होइन। तपाईंले लेखेको कुरा तपाईंको उपकरणबाट बाहिर जाँदैन।"),
     "s_fuzzy": ("No exact match. These names sound like what you typed.", "ठ्याक्कै मिलेन। तपाईंले लेखेजस्तै सुनिने नाम देखाइएको छ।"),
     "lead_how": ("How entries are checked", "प्रविष्टि कसरी जाँचिन्छ"),
     "mt_h": ("How entries are checked", "प्रविष्टि कसरी जाँचिन्छ"),
@@ -596,3 +611,6 @@ FAQ = [
       "कार्यालयको कार्डमा सुधार सुझाउनुहोस् थिच्नुहोस्, वा सम्पर्क र प्रतिक्रिया पृष्ठबाट लेख्नुहोस्। योगदानकर्ताले आधिकारिक स्रोतमा जाँचेपछि मात्र विवरण फेरिन्छ।"),
      [("contact", "", "")]),
 ]
+
+# example questions on the helper's panel
+ASK_TRY = (["Passport fee", "Download eNID", "Dollar card", "Offices in Palpa"], ["राहदानी शुल्क", "eNID डाउनलोड", "डलर कार्ड", "पाल्पाका कार्यालय"])

@@ -1020,6 +1020,145 @@
     } else run();
   })();
 
+  /* ------------------------------------------------------------------ the helper: answers only from what this site holds */
+  (function () {
+    if (!T.ask || !document.body || !C.s_ask_btn) return;
+    var ASK = null, askWait = [], askLoading = false;
+    function withAsk(cb) {
+      if (ASK) { cb(false); return; }
+      askWait.push(cb); if (askLoading) return; askLoading = true;
+      function done(fail) { askLoading = false; var w = askWait; askWait = []; w.forEach(function (c) { try { c(fail); } catch (e) {} }); }
+      function take() { ASK = window.GTN_ASK; ASK.faq.forEach(function (f) { f.h1 = clean(f.q[0] + ' ' + f.q[1] + ' ' + f.kw); f.h2 = ' ' + clean(f.a[0] + ' ' + f.a[1]); }); ASK.svc.forEach(function (v) { v.h1 = clean(v.t[0] + ' ' + v.t[1] + ' ' + v.kw); }); done(false); }
+      if (window.GTN_ASK) { take(); return; }
+      var sc = document.createElement('script'); sc.src = T.ask; sc.async = true;
+      sc.onload = function () { if (window.GTN_ASK) take(); else done(true); };
+      sc.onerror = function () { done(true); };
+      document.head.appendChild(sc);
+    }
+    var STOP = {}, GEN = {};
+    ('how do i the a an to for of in on at is are was what where which who when can could my me we you your get does did much many it this that and or with from about please need want '
+      + 'kasari ke ko ka ki ma ra kati kaha kun mero garne line ho cha '
+      + '\u0915\u0938\u0930\u0940 \u0915\u0947 \u0915\u094B \u0915\u093E \u0915\u0940 \u092E\u093E \u0930 \u0932\u093E\u0908 \u091B \u0939\u094B \u0915\u0924\u093F \u0915\u0939\u093E\u0901 \u0915\u0941\u0928 \u092E\u0947\u0930\u094B \u092E \u0917\u0930\u094D\u0928\u0947 \u0932\u093F\u0928\u0947 \u0939\u0941\u0928\u094D\u091B \u092C\u093E\u0930\u0947')
+      .split(' ').forEach(function (w) { STOP[w] = 1; });
+    'office offices karyalaya \u0915\u093E\u0930\u094D\u092F\u093E\u0932\u092F \u0915\u093E\u0930\u094D\u092F\u093E\u0932\u092F\u0939\u0930\u0942'.split(' ').forEach(function (w) { GEN[w] = 1; });
+    var SUF = ['\u0939\u0930\u0942\u0915\u094B', '\u0939\u0930\u0942', '\u0932\u093E\u0908', '\u092C\u093E\u091F', '\u0938\u0901\u0917', '\u0915\u094B', '\u0915\u093E', '\u0915\u0940', '\u092E\u093E', '\u0932\u0947'];
+    function stem(w) {
+      if (!/[\u0900-\u097F]/.test(w)) return w;
+      for (var i = 0; i < SUF.length; i++) { var x = SUF[i]; if (w.length > x.length + 1 && w.slice(-x.length) === x) return w.slice(0, -x.length); }
+      return w;
+    }
+    function clean(text) { return norm(String(text || '').replace(/[?!.,;:"'()\/\u0964\u2019\u2018]/g, ' ')); }
+    function words(text) { return clean(text).split(' ').filter(function (w) { return w && !STOP[w]; }).map(stem).filter(function (w) { return w && !STOP[w]; }); }
+    /* a word counts when a word of the text starts with it; a short word has to be the whole word */
+    function has(hay, w) { var h = ' ' + hay + ' '; if (w.length <= 3) return h.indexOf(' ' + w + ' ') >= 0; return h.indexOf(' ' + w) >= 0 || hitz(hay, [w]); }
+    /* [share of the words found, how many of them in the question or its keywords]: an answer that only mentions a word is a weak match */
+    function score(f, ws) { var sc = 0, top = 0; ws.forEach(function (w) { if (has(f.h1, w)) { sc += 2; top++; } else if (f.h2 && f.h2.indexOf(' ' + w) >= 0) sc += 1; }); return [sc / (2 * ws.length), top]; }
+
+    var L2 = T.ne ? 1 : 0, open = false, greeted = false;
+    var fab = el('button', 'ask-fab'); fab.type = 'button'; fab.setAttribute('aria-haspopup', 'dialog'); fab.setAttribute('aria-expanded', 'false');
+    var fi = el('img'); fi.src = T.askIcon; fi.alt = ''; fi.width = 30; fi.height = 30; fab.appendChild(fi); fab.appendChild(el('span', '', C.s_ask_btn));
+    var pan = el('section', 'ask-pan'); pan.hidden = true; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', C.s_ask_title);
+    var hd = el('header', 'ask-hd'), hi = el('img'); hi.src = T.askIcon; hi.alt = ''; hi.width = 34; hi.height = 34; hd.appendChild(hi);
+    var ht = el('div', 'ask-t'); ht.appendChild(el('b', '', C.s_ask_title)); ht.appendChild(el('small', '', C.s_ask_sub)); hd.appendChild(ht);
+    var cls = btn('ask-x', 'close'); cls.setAttribute('aria-label', C.s_ask_close); hd.appendChild(cls); pan.appendChild(hd);
+    var log = el('div', 'ask-log'); log.setAttribute('aria-live', 'polite'); pan.appendChild(log);
+    var tries = el('div', 'ask-try'); (T.askTry || []).forEach(function (t) { var c = el('button', 'tag', t); c.type = 'button'; c.addEventListener('click', function () { ask(t); }); tries.appendChild(c); }); pan.appendChild(tries);
+    var fm = el('form', 'ask-f'), inp = el('input'); inp.type = 'text'; inp.autocomplete = 'off'; inp.placeholder = C.s_ask_ph; inp.setAttribute('aria-label', C.s_ask_ph); inp.maxLength = 160;
+    var send = btn('ask-go', 'arrow'); send.type = 'submit'; send.setAttribute('aria-label', C.s_ask_send); fm.appendChild(inp); fm.appendChild(send); pan.appendChild(fm);
+    pan.appendChild(el('p', 'ask-note', C.s_ask_note));
+    document.body.appendChild(fab); document.body.appendChild(pan);
+
+    function bubble(cls2) { var b = el('div', 'ask-b ' + cls2); log.appendChild(b); return b; }
+    function down(node) { try { log.scrollTop = node ? Math.max(0, node.offsetTop - 8) : log.scrollHeight; } catch (e) {} }
+    function setOpen(on) {
+      open = on; pan.hidden = !on; fab.hidden = on; fab.setAttribute('aria-expanded', String(on));
+      if (on) { if (!greeted) { greeted = true; bubble('bot').appendChild(el('p', '', C.s_ask_hello)); } withAsk(function () {}); try { inp.focus({ preventScroll: true }); } catch (e) {} }
+      else { try { fab.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    fab.addEventListener('click', function () { setOpen(true); });
+    cls.addEventListener('click', function () { setOpen(false); });
+    pan.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); } });
+    fm.addEventListener('submit', function (e) { e.preventDefault(); ask(inp.value); });
+
+    function svcHref(id) { var p = PAGES.services; return p ? p.u + (MULTI ? '#svc-' + id : '') : '#'; }
+    function answer(text, b) {
+      var ws = words(text), any = false;
+      if (!ws.length) { b.appendChild(el('p', '', C.s_ask_none)); return; }
+      var ws2 = ws.filter(function (w) { return !GEN[w]; }); if (!ws2.length) ws2 = ws;
+      /* 1. a common question whose own words match */
+      var all = ASK.faq.map(function (f) { var r = score(f, ws2); return [r[0], f, r[1]]; }).filter(function (r) { return r[0] >= 0.5; }).sort(function (x, y) { return y[0] - x[0]; });
+      var ranked = all.filter(function (r) { return r[2] > 0; }), weak = all.filter(function (r) { return r[2] === 0; });
+      var best = ranked.length ? ranked[0][1] : null, shownSvc = {};
+      function showFaq(best, ranked) {
+        any = true;
+        b.appendChild(el('b', 'ask-q', best.q[L2])); b.appendChild(el('p', '', best.a[L2]));
+        if (best.src && best.src.length) {
+          var sp = el('p', 'ask-src', C.s_ask_src + ': ');
+          best.src.forEach(function (r, i) { if (i) sp.appendChild(document.createTextNode(', ')); sp.appendChild(link('', null, r[L2] || host(r[2]), r[2], true)); });
+          if (best.on) sp.appendChild(document.createTextNode('. ' + date(best.on)));
+          b.appendChild(sp);
+        }
+        if (best.go) { shownSvc[best.go] = 1; var ln = el('p', 'ask-l'); ln.appendChild(link('btn line sm', 'card', C.s_ask_steps, svcHref(best.go))); b.appendChild(ln); }
+        var also = ranked.slice(1, 3);
+        if (also.length) {
+          b.appendChild(el('p', 'ask-h', C.s_ask_also)); var box = el('div', 'ask-also');
+          also.forEach(function (r) { var c = el('button', 'tag', r[1].q[L2]); c.type = 'button'; c.addEventListener('click', function () { ask(r[1].q[L2]); }); box.appendChild(c); });
+          b.appendChild(box);
+        }
+      }
+      if (best) showFaq(best, ranked);
+      /* 2. a service card, when no question covered it */
+      if (!best) {
+        var sv = ASK.svc.map(function (v) { var n = 0; ws2.forEach(function (w) { if (has(v.h1, w)) n++; }); return [n / ws2.length, v]; }).filter(function (r) { return r[0] >= 0.5; }).sort(function (x, y) { return y[0] - x[0]; })[0];
+        if (sv) { any = true; b.appendChild(el('b', 'ask-q', sv[1].t[L2])); b.appendChild(el('p', '', sv[1].s[L2])); var l2 = el('p', 'ask-l'); l2.appendChild(link('btn line sm', 'card', C.s_ask_steps, svcHref(sv[1].id))); b.appendChild(l2); }
+      }
+      /* 3. places and offices */
+      if (DATA) {
+        var place = null;
+        DATA.dist.forEach(function (d) { if (place) return; var en = norm(d[1]), ne = norm(d[2]); ws2.forEach(function (w) { if (w === en || w === d[0] || w === ne || (ne.length > 2 && w.indexOf(ne) === 0)) place = d; }); });
+        if (place) {
+          any = true;
+          var n = DATA.offices.filter(function (x) { return x.d === place[0]; }).length;
+          b.appendChild(el('b', 'ask-q', place[1 + L2] + ', ' + DATA.pv[place[3]][1 + L2])); b.appendChild(el('p', '', nOffices(n)));
+          var pb = btn('btn line sm', 'district', C.s_ask_place); pb.addEventListener('click', function () { openDistrict(place[0]); }); var pl = el('p', 'ask-l'); pl.appendChild(pb); b.appendChild(pl);
+        }
+        var offs = DATA.offices.filter(function (x) { return hit(x.q, ws2); });
+        if (!offs.length && !best) offs = DATA.offices.filter(function (x) { return hitz(x.q, ws2); });
+        if (offs.length && !(place && offs.length > 12 && ws2.length === 1)) {
+          any = true;
+          var low = ws2.join(' ');
+          offs.forEach(function (x) { var a1 = norm(x.n[0]), b1 = norm(x.n[1]); x._r = (a1.indexOf(low) === 0 || b1.indexOf(low) === 0) ? 0 : (a1.indexOf(low) >= 0 || b1.indexOf(low) >= 0) ? 1 : 2; });
+          offs.sort(function (x, y) { return x._r - y._r || CAT_ORDER[x.c] - CAT_ORDER[y.c]; });
+          b.appendChild(el('p', 'ask-h', C.s_ask_offices + ' \u00B7 ' + num(offs.length))); var ob = el('div', 'ask-o');
+          offs.slice(0, 3).forEach(function (x) {
+            var c = el('button', 'ask-oc'); c.type = 'button'; c.appendChild(el('b', '', names(x)[0])); var sub = [kindOf(x, gLabel(x)), placeOf(x)].filter(Boolean).join(' \u00B7 '); if (sub) c.appendChild(el('small', '', sub));
+            c.addEventListener('click', function () { openDlg(viewCard(x.i)); }); ob.appendChild(c);
+          });
+          b.appendChild(ob);
+        }
+      }
+      /* 4. nothing else: an answer that mentions the words */
+      if (!any && weak.length) { showFaq(weak[0][1], weak); return; }
+      if (!any) {
+        b.appendChild(el('p', '', C.s_ask_none));
+        var cp = PAGES.contact; if (cp) { var tl = el('p', 'ask-l'); tl.appendChild(link('btn line sm', 'plus', C.s_ask_tell, cp.u)); b.appendChild(tl); }
+      }
+    }
+    function ask(text) {
+      text = String(text || '').trim(); if (!text) return;
+      if (!open) setOpen(true);
+      inp.value = ''; tries.hidden = true;
+      var u = bubble('me'); u.textContent = text;
+      var b = bubble('bot'); b.appendChild(el('p', 'ask-wait', '\u2026'));
+      down(u);
+      withAsk(function (fail) {
+        if (fail || !ASK) { b.textContent = ''; b.appendChild(el('p', '', C.s_ask_off)); return; }
+        withData(function () { b.textContent = ''; try { answer(text, b); } catch (e) { b.appendChild(el('p', '', C.s_ask_none)); } down(u); });
+      });
+    }
+    window.GTN_ask = ask;
+  })();
+
   /* Ctrl K or Cmd K jumps to the search of the page; a page without one goes to the home page's search */
   document.addEventListener('keydown', function (e) {
     if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || String(e.key).toLowerCase() !== 'k') return;

@@ -23,7 +23,7 @@ from urllib.parse import urlparse, quote
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from strings import STR, LEVELS, TAGS, COLS, WAYS, PROVINCES, PROVINCE_NE, GROUPS, GROUP_ORDER, CAT_BLURB, MENU, BIG, PLAIN, STAGES, PDESC, FAQ, PGROUPS  # noqa: E402
+from strings import STR, LEVELS, TAGS, COLS, WAYS, PROVINCES, PROVINCE_NE, GROUPS, GROUP_ORDER, CAT_BLURB, MENU, BIG, PLAIN, STAGES, PDESC, FAQ, PGROUPS, ASK_TRY  # noqa: E402
 import offices as OF  # noqa: E402
 from art import ART, HERO  # noqa: E402
 
@@ -831,7 +831,7 @@ class Site:
                 srcs = [{"label": self.pick(y.get("label", "")), "url": y["url"]} for y in srcs]
                 if x.get("status") == "confirmed" and srcs:
                     out.append({"q": self.pick(x["q"]), "a": self.pick(x["a"]), "links": [("svc", x["svc"], "faq_svc_go")] if x.get("svc") else [],
-                                "sources": srcs, "read_on": x.get("read_on", ""), "group": x.get("group", "money"), "home": x.get("home", True)})
+                                "sources": srcs, "read_on": x.get("read_on", ""), "group": x.get("group", "money"), "home": x.get("home", True), "kw": x.get("kw", "")})
         # the questions about the website itself live on the About page
         out += [{"q": q[self.L], "a": a[self.L].format(**self.f), "links": links, "group": "site", "home": False} for _, q, a, links in FAQ]
         return out
@@ -1151,6 +1151,7 @@ class Site:
         lk = lambda p: up + self.link(p, cur=cur) if MULTI else self.link(p, cur=cur)
         keys = [k for k in STR if k.startswith(("c_", "sh_", "dlg_", "pl_", "f_", "s_"))]
         v = ("?v=" + asset_v("offices.js")) if LIVE else ""
+        va = ("?v=" + asset_v("ask.js")) if LIVE else ""
         js = {"ne": self.lang == "ne", "multi": MULTI, "result1": s("js_result1"), "resultN": s("js_resultN"),
               "shown1": s("js_shown1"), "shownN": s("js_shownN"), "seeAll": s("js_seeall"), "map1": s("js_map1"), "mapN": s("js_mapN"),
               "pages": {p: {"t": (s(PLAIN[p][0]) if p in PLAIN else s("gi_title") if p == "get-involved" else (COL[p][1][self.L] if p in COL else MEN[p][3][self.L])), "u": lk(p),
@@ -1158,7 +1159,8 @@ class Site:
               "titles": {p: self.title(p) for p in PAGE_IDS},
               "c": {k: s(k) for k in keys}, "st": {k: s("st_" + k) for k in ST_ICON}, "std": {k: s("st_" + k + "_d") for k in ST_ICON},
               "levels": {k: LEVELS[k][self.L] for k in LEVELS}, "noneH": s("none_h"), "noneP": s("none_p"), "suggest": s("suggest"),
-              "data": up + self.base + "offices.js" + v, "share": CANON + ("" if self.lang == "en" else "ne/"),
+              "data": up + self.base + "offices.js" + v, "ask": up + self.base + "ask.js" + va, "askIcon": up + self.base + "assets/favicon.svg", "askTry": ASK_TRY[self.L],
+              "share": CANON + ("" if self.lang == "en" else "ne/"),
               "o": (up + "o/") if MULTI else CANON + ("" if self.lang == "en" else "ne/") + "o/", "dir": DIRECTORY_URL, "issues": ISSUES,
               "read": s("read"), "mon": MON_EN if self.lang == "en" else MON_NE, "nosite": s("w_nosite"), "all": s("d_all")}
         return js
@@ -1377,6 +1379,24 @@ def build_data(en, ne):
     return size
 
 
+def build_ask(en, ne):
+    """ask.js for the helper, once for both languages: the common questions and the service cards, as the pages show them."""
+    fe, fn = en.faq_items(), ne.faq_items()
+    assert len(fe) == len(fn)
+    svc = {x["id"]: x for x in en.services}
+    faq = []
+    for a, b in zip(fe, fn):
+        go = next((l[1] for l in a["links"] if l[0] == "svc"), "")
+        kw = ((svc[go]["kw"] if go in svc else "") + " " + a.get("kw", "")).strip()
+        faq.append({"q": [a["q"], b["q"]], "a": [a["a"], b["a"]], "kw": kw, "go": go, "on": a.get("read_on", ""),
+                    "src": [[x["label"], y["label"], x["url"]] for x, y in zip(a.get("sources") or [], b.get("sources") or [])]})
+    sv = [{"id": x["id"], "t": [x["title"]["en"], x["title"]["ne"]], "s": [x["sum"]["en"], x["sum"]["ne"]], "kw": x["kw"]} for x in en.services]
+    js = ("/* GovTech Nepal: what the helper answers from. Written by scripts/build.py, do not edit by hand. */\n"
+          "window.GTN_ASK=" + json.dumps({"faq": faq, "svc": sv}, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    (OUT / "ask.js").write_text(js, encoding="utf-8")
+    return len(js.encode("utf-8"))
+
+
 def write_pwa(out):
     """The live site as an installable app: site.webmanifest and sw.js in the site root.
 
@@ -1449,6 +1469,7 @@ self.addEventListener('fetch', (e) => {
 def main():
     en, ne = Site("en", arg("--ne-url", "ne/index.html")), Site("ne", arg("--en-url", "../index.html"))
     print("offices.js", build_data(en, ne), "bytes")
+    print("ask.js", build_ask(en, ne), "bytes")
     print("en", en.build())
     print("ne", ne.build())
     if LIVE and MULTI:
