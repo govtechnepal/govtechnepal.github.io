@@ -1257,3 +1257,10 @@ html{scroll-padding-bottom:5rem}
 .svc-fee tbody th{font-weight:500}
 .svc-src{color:var(--muted);font-size:.96rem;margin-top:.8rem;word-break:break-word}
 @media (max-width:520px){.svc>summary .sv-art{width:4.6rem}.svc>summary .sv-art .sv-card{height:2.9rem}.svc>summary .sv-art img{height:2.9rem}}
+
+/* search by Roman spelling: the note when names were matched by sound; how entries are checked */
+.s-fz{font-weight:600;color:var(--warn);background:var(--warn-bg);border-radius:.6rem;margin:.1rem .3rem .3rem}
+.lead-how{white-space:nowrap;font-weight:600;color:var(--primary);text-underline-offset:.2em}
+.hw.mt li{scroll-margin-top:5rem}
+#method{scroll-margin-top:5rem}
+.mt-safe{margin-top:.9rem;font-weight:500}

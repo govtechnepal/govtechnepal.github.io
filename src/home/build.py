@@ -896,6 +896,9 @@ class Site:
 <h2 class="sec-h">{icon("info")}{s("ab_what_h")}</h2><p class="sec-lead wide">{s("ab_what_p")}</p>
 <ul class="hw"><li><b>{s("hw1_b")}</b><span>{s("hw1_p")}</span></li><li><b>{s("hw2_b")}</b><span>{s("hw2_p")}</span></li><li><b>{s("hw3_b")}</b><span>{s("hw3_p")}</span></li></ul>
 <h2 class="sec-h">{icon("grid")}{s("ab_in_h")}</h2><ul class="h-stats flat">{stats}</ul><p class="sec-lead">{s("ab_date").format(date=self.f["date"])}</p>
+<h2 class="sec-h" id="method">{icon("check")}{s("mt_h")}</h2><p class="sec-lead wide">{s("mt_lead")}</p>
+<ul class="hw mt"><li><b>{s("mt1_b").format(n=self.f["live"])}</b><span>{s("mt1_p")}</span></li><li><b>{s("mt2_b").format(n=self.f["listed"])}</b><span>{s("mt2_p")}</span></li><li><b>{s("mt3_b").format(n=self.f["unc"])}</b><span>{s("mt3_p")}</span></li></ul>
+<p class="svc-safe mt-safe">{icon("alert")}<span>{s("mt_safe")}</span></p>
 <h2 class="sec-h">{icon("alert")}{s("ab_not_h")}</h2><p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
 <div class="people"><h2 class="sec-h">{icon("users")}{s("ab_who_h")}</h2><ul>{self.people_list()}</ul></div>
 <h2 class="sec-h" id="photos">{icon("info")}{s("ab_photo_h")}</h2><p class="sec-lead wide">{s("ab_photo_p")}</p><ul class="credits">{self.photo_credits()}</ul>
@@ -1121,7 +1124,7 @@ class Site:
       <div class="s-pop" id="s-pop" hidden></div>
     </form>
     <p class="try"><span>{s("try")}</span>{tries}</p>
-    <p class="lead">{s("lead")}</p>
+    <p class="lead">{s("lead")} <a class="lead-how" data-nav="about" href="{self.link("about", cur="home")}{"#method" if MULTI else ""}">{s("lead_how")}</a></p>
   </div>
   {self.hero_map()}
 </div></section>
