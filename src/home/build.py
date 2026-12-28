@@ -182,13 +182,24 @@ class Site:
                   "local": self.num(c["local"]["total"]), "all_local": self.num(LOCAL_LEVELS),
                   "dept": self.num(sum(1 for o in offices if o.get("group") == "Department and service")),
                   "date": self.date(self.meta["read_on"]), "names": joined,
-                  "cats": self.num(sum(1 for k in LEVELS if c.get(k, {}).get("total"))), "offices": self.num(c.get("office", {}).get("total", 0))}
+                  "cats": self.num(sum(1 for k in LEVELS if c.get(k, {}).get("total"))), "offices": self.num(c.get("office", {}).get("total", 0)),
+                  "off_live": self.num(c.get("office", {}).get("live", 0)), "off_listed": self.num(c.get("office", {}).get("listed", 0)),
+                  "local_contact": self.num(sum(1 for o in offices if o["cat"] == "local" and (o.get("phones") or o.get("emails")))),
+                  "local_noweb": self.num(sum(1 for o in offices if o["cat"] == "local" and not o.get("website")))}
+        self.local_all = c["local"]["total"] >= LOCAL_LEVELS
+        self.f["local_note"] = STR["ln_all" if self.local_all else "ln_some"][self.L].format(**self.f)
         # "Linked by the Ministry of Finance" -> the ministry's own name, in the page's language where the data has it
         ne_name = {o["name_en"]: o["name_ne"] for o in offices if o["cat"] == "federal" and o.get("name_ne")}
         ne_name.update({"Supreme Court": "सर्वोच्च अदालत", "Office of Prime Minister and Council of Ministers": "प्रधानमन्त्री तथा मन्त्रिपरिषद्को कार्यालय"})
 
         def linked(g):
-            body = g[len("Linked by the "):] if g.startswith("Linked by the ") else g
+            """The heading an office group goes under: its ministry, whether the data says "under" or "linked by"."""
+            if g.startswith("Nepal's missions abroad"):
+                return STR["off_missions"][self.L]
+            body = g
+            for pre in ("Under the ", "Linked by the "):
+                if g.startswith(pre):
+                    body = g[len(pre):]
             return ne_name.get(body, body) if lang == "ne" else body
         self.linked = linked
         self.stat_n = [self.meta["total"], sum(v["live"] for v in c.values()), self.meta["people"], self.meta["numbers"]]
@@ -495,10 +506,17 @@ class Site:
                 if rest:
                     subs.append(self.subgroup(LEVELS[k][L], rest))
             else:
-                for g in GROUP_ORDER[k] + sorted({o.get("group", "") for o in rows} - set(GROUP_ORDER[k])):
+                if k == "office":  # one heading for each ministry, missions abroad last
+                    heads = {}
+                    for o in rows:
+                        heads.setdefault(self.linked(o.get("group", "")), []).append(o)
+                    last = STR["off_missions"][L]
+                    for h in sorted(heads, key=lambda h: (h == last, h)):
+                        subs.append(self.subgroup(h, heads[h]))
+                for g in ([] if k == "office" else GROUP_ORDER[k] + sorted({o.get("group", "") for o in rows} - set(GROUP_ORDER[k]))):
                     rr = [o for o in rows if o.get("group", "") == g]
                     if rr:
-                        subs.append(self.subgroup(self.linked(g) if k == "office" else GROUPS.get(g, (g, g))[L], rr))
+                        subs.append(self.subgroup(GROUPS.get(g, (g, g))[L], rr))
             assert sum(x.count('class="o-row"') for x in subs) == len(rows), k
             cats.append(
                 f'<details class="cat" id="cat-{k}"{" open" if k == "federal" else ""}><summary><span class="ico">{icon(k)}</span>'
@@ -564,7 +582,8 @@ class Site:
 
     def next_list(self, n=5):
         ids = [i for i in range(1, 6) if not (i == 3 and not self.no_min)][:n]
-        return "".join(f'<li>{icon("clock")}<div><b>{self.sf(f"cn{i}_b")}</b><span>{self.sf(f"cn{i}_p")}</span></div><em>{self.s("cn_tag")}</em></li>' for i in ids)
+        key = lambda i: "cn1d" if (i == 1 and self.local_all) else f"cn{i}"
+        return "".join(f'<li>{icon("clock")}<div><b>{self.sf(key(i) + "_b")}</b><span>{self.sf(key(i) + "_p")}</span></div><em>{self.s("cn_tag")}</em></li>' for i in ids)
 
     def impact_stats(self):
         return "".join(
@@ -728,7 +747,7 @@ class Site:
         rows = [(num(self.counts["websites"]), s("hs_websites"), self.link("websites", cur="home"))]
         if money:
             rows.append((self.pick(money[0]["amount_text"]), self.pick(money[0]["label"]) + ", " + s("fx_budget"), self.link("budget", cur="home")))
-        rows.append((num(c["local"]["total"]), self.sf("fx_local"), self.link("websites", "cat-local", "home")))
+        rows.append((num(c["local"]["total"]), s("fx_local_all") if self.local_all else self.sf("fx_local"), self.link("websites", "cat-local", "home")))
         if len(money) > 1:
             rows.append((self.pick(money[1]["amount_text"]), self.pick(money[1]["label"]) + ", " + s("fx_budget"), self.link("budget", cur="home")))
         rows.append((num(self.counts["policies"]), s("hs_policies"), self.link("policies", cur="home")))
