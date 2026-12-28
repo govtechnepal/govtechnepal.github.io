@@ -37,7 +37,7 @@ STR = {
     "qp2_b": ("Tech in the 2083/84 budget", "२०८३/८४ को बजेटमा प्रविधि"),
     "qp2_p": ("3 amounts and 6 announcements, read from the Budget Speech.", "बजेट वक्तव्यबाट पढिएका ३ रकम र ६ घोषणा।"),
     "qp3_b": ("Open GovTech projects", "ओपन गभटेक परियोजना"),
-    "qp3_p": ("Rasuwa Flood Bulletin, Gati and community projects.", "रसुवा बाढी बुलेटिन, गति र समुदायका परियोजना।"),
+    "qp3_p": ("Rasuwa Flood Bulletin, Gati and other community projects.", "रसुवा बाढी बुलेटिन, गति र अरू सामुदायिक परियोजना।"),
     "tab_all": ("All", "सबै"),
     "collections": ("Collections", "सङ्ग्रह"),
     "hs_websites": ("government offices", "सरकारी कार्यालय"),
@@ -295,7 +295,7 @@ STR = {
     "hb_link": ("See all 9 budget lines", "बजेटका सबै ९ बुँदा हेर्नुहोस्"),
     "hp_k": ("Open GovTech projects", "ओपन गभटेक परियोजना"),
     "hp_h": ("Featured projects", "विशेष परियोजना"),
-    "hp_p": ("By GovTech Nepal and the community. Built in the open, for Nepal's public.", "गभटेक नेपाल र समुदायका। नेपालका सर्वसाधारणका लागि, सार्वजनिक रूपमा बनेका।"),
+    "hp_p": ("Community projects, built in the open for people in Nepal. None of them is a government project.", "सामुदायिक परियोजना, नेपालका सर्वसाधारणका लागि सार्वजनिक रूपमा बनेका। यीमध्ये कुनै पनि सरकारी परियोजना होइन।"),
     "hp_link": ("See all open GovTech projects", "सबै ओपन गभटेक परियोजना हेर्नुहोस्"),
     "hn_link": ("See everything that is not in yet", "आउन बाँकी सबै हेर्नुहोस्"),
     "hc_h": ("Know an official page we have missed?", "हामीले छुटाएको आधिकारिक पृष्ठ थाहा छ?"),
@@ -328,7 +328,7 @@ TAGS = {
     "Citizen service": "नागरिक सेवा", "Business service": "व्यवसाय सेवा", "Platform": "प्लेटफर्म", "Regulator": "नियामक",
     "Ministry": "मन्त्रालय", "Department": "विभाग", "Centre": "केन्द्र", "Operator": "सेवा प्रदायक", "Office": "कार्यालय",
     "Policy": "नीति", "Act": "ऐन", "Bylaw": "विनियमावली", "Framework": "कार्यढाँचा", "Event": "कार्यक्रम",
-    "GovTech Nepal": "गभटेक नेपाल", "Community": "समुदाय", "Budget Speech": "बजेट वक्तव्य",
+    "GovTech Nepal": "गभटेक नेपाल", "Community": "समुदाय", "Community project": "सामुदायिक परियोजना", "Budget Speech": "बजेट वक्तव्य",
     "Directive": "निर्देशन", "Plan": "योजना", "Consultation": "परामर्श पत्र", "Draft": "मस्यौदा", "Guideline": "मार्गदर्शन",
     "Procedure": "कार्यविधि", "Rules": "नियमावली", "Bill": "विधेयक", "Regulation": "विनियम", "Standard": "मापदण्ड",
     "Strategy": "रणनीति", "Report": "प्रतिवेदन", "Investment": "लगानी",
@@ -350,7 +350,7 @@ COLS = [
     ("budget", ("Tech budget", "प्रविधिमा बजेट"), "budget", "gold",
      ("What each fiscal year's budget announces for technology, line by line, starting with fiscal year 2083/84.", "हरेक आर्थिक वर्षको बजेटले प्रविधिका लागि के घोषणा गर्छ, बुँदा बुँदामा, आर्थिक वर्ष २०८३/८४ बाट सुरु।")),
     ("open-source", ("Open GovTech projects", "ओपन गभटेक परियोजना"), "code", "green",
-     ("Open products built for Nepal's public. Anyone can inspect, reuse and improve them.", "नेपालका सर्वसाधारणका लागि बनेका ओपन सोर्स उत्पादन। जोसुकैले जाँच्न, फेरि प्रयोग गर्न र सुधार्न सक्छ।")),
+     ("Community projects built for people in Nepal. None of them is a government project. Anyone can inspect, reuse and improve them.", "नेपालका सर्वसाधारणका लागि बनेका सामुदायिक परियोजना। यीमध्ये कुनै पनि सरकारी परियोजना होइन। जोसुकैले जाँच्न, फेरि प्रयोग गर्न र सुधार्न सक्छ।")),
 ]
 
 WAYS = [

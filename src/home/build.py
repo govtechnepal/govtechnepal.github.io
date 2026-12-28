@@ -379,7 +379,7 @@ class Site:
         if x.get("contrib"):
             who = s("nb_name") if x["contrib"] == "Niraj Bhusal" else x["contrib"]
             who = f'<a href="{e(x["contrib_url"])}" rel="noopener" target="_blank">{e(who)}</a>' if x.get("contrib_url") else e(who)
-            rows.append(f'<div><dt>{s("i_contrib")}</dt><dd>{who}</dd></div>')
+            rows.append(f'<div><dt>{s("i_by" if cid == "open-source" else "i_contrib")}</dt><dd>{who}</dd></div>')
         dl = f'<dl class="org-facts">{"".join(rows)}</dl>' if rows else ""
         when = e(self.date(x["read_on"]))
         if cid == "organisations":
