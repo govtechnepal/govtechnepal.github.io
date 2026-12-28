@@ -320,8 +320,8 @@ TAGS = {
 # id, title, title in the other language shown small, icon, tone, blurb
 COLS = [
     ("websites", ("Government websites", "सरकारी वेबसाइट र सम्पर्क"), "federal", "",
-     ("The website of each government office we have read so far, grouped by category. Phone numbers, spokespersons and complaint channels open from each office's Contacts link.",
-      "अहिलेसम्म पढिएका हरेक सरकारी कार्यालयको वेबसाइट, वर्गअनुसार। टेलिफोन, प्रवक्ता र गुनासो गर्ने माध्यम हरेक कार्यालयको सम्पर्क लिङ्कबाट खुल्छन्।")),
+     ("The website of each government office we have read so far, grouped by category. Open a card to see the phone, email, spokesperson, information officer and grievance contact of an office, and to share it.",
+      "अहिलेसम्म पढिएका हरेक सरकारी कार्यालयको वेबसाइट, वर्गअनुसार। कार्ड खोलेर कार्यालयको फोन, इमेल, प्रवक्ता, सूचना अधिकारी र गुनासो सम्पर्क हेर्नुहोस् र सेयर गर्नुहोस्।")),
     ("organisations", ("Tech organisations", "प्रविधि हेर्ने सरकारी निकाय"), "org", "",
      ("Government bodies that build, run or regulate public technology.", "सार्वजनिक प्रविधि बनाउने, चलाउने वा नियमन गर्ने सरकारी निकाय।")),
     ("initiatives", ("Initiatives and projects", "डिजिटल पहल र परियोजना"), "init", "",

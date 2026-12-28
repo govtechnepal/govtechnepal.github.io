@@ -290,8 +290,11 @@
     if (others.length) row(C.c_other, others.map(personNode), 'users');
     var so = x.so || {}, sk = Object.keys(so), soc = [];
     sk.forEach(function (k) { if (so[k]) soc.push(link('oc-so', null, k === 'x' ? 'X' : k.charAt(0).toUpperCase() + k.slice(1), so[k], true)); });
-    if (x.wa) soc.push(el('span', 'oc-l', 'WhatsApp: ' + x.wa));
-    if (x.vb) soc.push(el('span', 'oc-l', 'Viber: ' + x.vb));
+    [['WhatsApp', x.wa], ['Viber', x.vb]].forEach(function (s) {
+      if (!s[1]) return;
+      if (/^(https:\/\/|viber:\/\/)/.test(s[1])) { var a = el('a', 'oc-l', s[0]); a.href = s[1]; a.rel = 'noopener'; soc.push(a); }
+      else soc.push(el('span', 'oc-l', s[0] + ': ' + s[1]));
+    });
     if (soc.length) row(C.c_social, soc, 'share');
     var src = el('span', 'oc-l');
     if (x.src) { src.appendChild(link('', null, host(x.src), x.src, true)); src.appendChild(document.createTextNode(', ')); }
