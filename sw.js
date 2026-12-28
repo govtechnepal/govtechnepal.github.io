@@ -1,5 +1,5 @@
 /* GovTech Nepal: an offline copy of the directory pages. Written by src/home/build.py, do not edit by hand. */
-const CACHE = 'gtn-0bc2838c3e';
+const CACHE = 'gtn-d5d55d5980';
 const CORE = ["./", "ne/", "home.css", "home.js", "site.webmanifest", "assets/favicon.svg", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg", "assets/icon-192.png", "assets/icon-512.png", "assets/fonts/Khand-Medium.woff2", "assets/fonts/Mukta-Bold.woff2", "assets/fonts/Mukta-Medium.woff2", "assets/fonts/Mukta-Regular.woff2", "assets/fonts/Mukta-SemiBold.woff2", "assets/fonts/inter-latin-wght-normal.woff2", "assets/fonts/khand-devanagari-600-normal.woff2", "assets/fonts/khand-devanagari-700-normal.woff2", "assets/fonts/khand-latin-600-normal.woff2", "assets/fonts/khand-latin-700-normal.woff2", "assets/logos/nta.png", "assets/logos/ntc.png", "assets/logos/sdoc.png"];
 const PAGES = { '': ["websites.html", "organisations.html", "initiatives.html", "policies.html", "highlighted.html", "budget.html", "open-source.html", "get-involved.html"], 'ne/': ["ne/websites.html", "ne/organisations.html", "ne/initiatives.html", "ne/policies.html", "ne/highlighted.html", "ne/budget.html", "ne/open-source.html", "ne/get-involved.html"] };
 const put = (req, res) => { if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; };

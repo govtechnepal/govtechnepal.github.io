@@ -56,7 +56,8 @@ MEN = {m[0]: m for m in MENU}
 CARD_ART = {"Rasuwa Flood Bulletin": "flood", "Gati": "gati", "Bijak": "bijak", "NepType": "neptype"}
 # district names that some offices carry in Nepali in the directory data
 DIST_ALIAS = {"कास्की": "Kaski", "कैलाली": "Kailali", "दाङ": "Dang", "पर्सा": "Parsa", "बाँके": "Banke", "बारा": "Bara",
-              "मोरंग": "Morang", "रुपन्देही": "Rupandehi", "सुनसरी": "Sunsari"}
+              "मोरंग": "Morang", "रुपन्देही": "Rupandehi", "सुनसरी": "Sunsari",
+              "Nawalpur": "Nawalparasi (Bardaghat Susta East)", "Parasi": "Nawalparasi (Bardaghat Susta West)"}
 DIST_SHORT = {"Nawalparasi (Bardaghat Susta East)": "Nawalparasi East", "Nawalparasi (Bardaghat Susta West)": "Nawalparasi West"}
 
 
@@ -96,6 +97,7 @@ SYM = {
     "close": '<path d="M6 6l12 12M18 6 6 18"/>',
     "federal": '<path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20.5h18"/>',
     "commission": '<path d="M12 3v18M7 21h10"/><path d="M5 7h14"/><path d="M5 7l-3 7a3.2 3.2 0 0 0 6 0z"/><path d="M19 7l-3 7a3.2 3.2 0 0 0 6 0z"/>',
+    "office": '<path d="M3 20.5h18"/><path d="M6 20.5V5.5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15"/><path d="M15 10.5h2.5a1 1 0 0 1 1 1v9"/><path d="M9 8.5h3M9 12h3M9 15.5h3"/>',
     "authority": '<path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15 10"/>',
     "province": '<path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
     "district": '<path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
@@ -169,7 +171,16 @@ class Site:
                   "listed": self.num(sum(v["listed"] for v in c.values())), "unc": self.num(sum(v["unconfirmed"] for v in c.values())),
                   "local": self.num(c["local"]["total"]), "all_local": self.num(LOCAL_LEVELS),
                   "dept": self.num(sum(1 for o in offices if o.get("group") == "Department and service")),
-                  "date": self.date(self.meta["read_on"]), "names": joined}
+                  "date": self.date(self.meta["read_on"]), "names": joined,
+                  "cats": self.num(sum(1 for k in LEVELS if c.get(k, {}).get("total"))), "offices": self.num(c.get("office", {}).get("total", 0))}
+        # "Linked by the Ministry of Finance" -> the ministry's own name, in the page's language where the data has it
+        ne_name = {o["name_en"]: o["name_ne"] for o in offices if o["cat"] == "federal" and o.get("name_ne")}
+        ne_name.update({"Supreme Court": "सर्वोच्च अदालत", "Office of Prime Minister and Council of Ministers": "प्रधानमन्त्री तथा मन्त्रिपरिषद्को कार्यालय"})
+
+        def linked(g):
+            body = g[len("Linked by the "):] if g.startswith("Linked by the ") else g
+            return ne_name.get(body, body) if lang == "ne" else body
+        self.linked = linked
         self.stat_n = [self.meta["total"], sum(v["live"] for v in c.values()), self.meta["people"], self.meta["numbers"]]
 
     # ---------------------------------------------------------------- small helpers
@@ -462,6 +473,8 @@ class Site:
         cats = []
         for k in LEVELS:
             rows = [o for o in offices if o["cat"] == k]
+            if not rows:
+                continue
             subs = []
             if k in ("province", "district", "local"):
                 for pv in PROVINCES:
@@ -475,7 +488,7 @@ class Site:
                 for g in GROUP_ORDER[k] + sorted({o.get("group", "") for o in rows} - set(GROUP_ORDER[k])):
                     rr = [o for o in rows if o.get("group", "") == g]
                     if rr:
-                        subs.append(self.subgroup(GROUPS.get(g, (g, g))[L], rr))
+                        subs.append(self.subgroup(self.linked(g) if k == "office" else GROUPS.get(g, (g, g))[L], rr))
             assert sum(x.count('class="o-row"') for x in subs) == len(rows), k
             cats.append(
                 f'<details class="cat" id="cat-{k}"{" open" if k == "federal" else ""}><summary><span class="ico">{icon(k)}</span>'

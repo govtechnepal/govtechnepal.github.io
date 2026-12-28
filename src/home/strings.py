@@ -29,9 +29,9 @@ STR = {
     "try": ("People look for", "धेरैले खोज्ने"),
     "qp_new": ("New", "नयाँ"),
     "qp1_b": ("Government websites by category", "वर्गअनुसार सरकारी वेबसाइट"),
-    "qp1_p": ("{total} offices in 6 categories, each with its website.", "६ वर्गमा {total} कार्यालय, हरेकको वेबसाइटसहित।"),
-    "w_note": ("{total} offices in 6 categories, read on {date}. {live} were read live on their own site and {listed} come from an official list. {unc} are marked not confirmed because the site did not open for our reader. This is not yet every government website in Nepal: {local} of {all_local} local levels are in, and most offices under the ministries are still missing.",
-               "६ वर्गमा {total} कार्यालय, {date} मा पढिएको। {live} वटा आफ्नै साइटमा पढिएका, {listed} वटा आधिकारिक सूचीबाट। {unc} वटाको साइट हाम्रो पाठकमा नखुलेकाले पुष्टि नभएको भनी चिह्न लगाइएको छ। यो अझै नेपालका सबै सरकारी वेबसाइटको सूची होइन: {all_local} स्थानीय तहमध्ये {local} वटा छन् र मन्त्रालयअन्तर्गतका धेरैजसो कार्यालय अझै छुटेका छन्।"),
+    "qp1_p": ("{total} offices in {cats} categories, each with its website.", "{cats} वर्गमा {total} कार्यालय, हरेकको वेबसाइटसहित।"),
+    "w_note": ("{total} offices in {cats} categories, read on {date}. {live} were read live on their own site and {listed} come from an official list. {unc} are marked not confirmed because the site did not open for our reader. This is not yet every government website in Nepal: {local} of {all_local} local levels are in, and the {offices} departments and offices that ministries link are listed with their websites only.",
+               "{cats} वर्गमा {total} कार्यालय, {date} मा पढिएको। {live} वटा आफ्नै साइटमा पढिएका, {listed} वटा आधिकारिक सूचीबाट। {unc} वटाको साइट हाम्रो पाठकमा नखुलेकाले पुष्टि नभएको भनी चिह्न लगाइएको छ। यो अझै नेपालका सबै सरकारी वेबसाइटको सूची होइन: {all_local} स्थानीय तहमध्ये {local} वटा छन् र मन्त्रालयले लिङ्क गरेका {offices} विभाग र कार्यालय वेबसाइटसहित मात्र सूचीमा छन्।"),
     "qp2_b": ("Tech in the 2083/84 budget", "२०८३/८४ को बजेटमा प्रविधि"),
     "qp2_p": ("3 amounts and 6 announcements, read from the Budget Speech.", "बजेट वक्तव्यबाट पढिएका ३ रकम र ६ घोषणा।"),
     "qp3_b": ("Open source for Nepal", "नेपालका लागि खुला स्रोत"),
@@ -102,9 +102,9 @@ STR = {
     "cn_lead": ("This directory is honest about its gaps. These are the next things to read and add.", "यो निर्देशिकाले आफ्ना कमी लुकाउँदैन। अब पढेर थप्नुपर्ने कुरा यी हुन्।"),
     "cn_tag": ("Not in yet", "आउन बाँकी"),
     "cn1_b": ("All {all_local} local levels", "सबै {all_local} स्थानीय तह"),
-    "cn1_p": ("{local} are in so far, as district offices link them on their own sites. The rest still have to be read.", "अहिलेसम्म {local} वटा छन्, जिल्लाका कार्यालयले आफ्ना साइटमा दिएका लिङ्कअनुसार। बाँकी पढ्न बाँकी छ।"),
+    "cn1_p": ("{local} are in so far, from the official lists on provincial and district sites. The rest still have to be read.", "अहिलेसम्म {local} वटा छन्, प्रदेश र जिल्लाका साइटमा रहेका आधिकारिक सूचीअनुसार। बाँकी पढ्न बाँकी छ।"),
     "cn2_b": ("Departments and offices under each ministry", "हरेक मन्त्रालयअन्तर्गतका विभाग र कार्यालय"),
-    "cn2_p": ("{dept} departments are in so far. Most offices under the ministries are still missing.", "अहिलेसम्म {dept} विभाग छन्। मन्त्रालयअन्तर्गतका धेरैजसो कार्यालय अझै छुटेका छन्।"),
+    "cn2_p": ("{offices} that ministries link are in so far, with their websites only. Their contacts, and the offices no ministry links, still have to be read.", "मन्त्रालयले लिङ्क गरेका {offices} वटा अहिलेसम्म छन्, वेबसाइटसहित मात्र। तिनका सम्पर्क र कुनै मन्त्रालयले लिङ्क नगरेका कार्यालय पढ्न बाँकी छ।"),
     "cn3_b": ("Provincial ministries of {names}", "{names}का प्रदेश मन्त्रालय"),
     "cn3_p": ("Their own sites still have to be read.", "तिनका आफ्नै साइट पढ्न बाँकी छ।"),
     "cn4_b": ("More of the budget", "बजेटका थप बुँदा"),
@@ -227,6 +227,7 @@ STR = {
 
 LEVELS = {
     "federal": ("Federal", "संघ"), "commission": ("Commissions", "आयोग"), "authority": ("Authorities", "प्राधिकरण तथा नियामक"),
+    "office": ("Departments and offices", "विभाग र कार्यालय"),
     "province": ("Provinces", "प्रदेश"), "district": ("Districts", "जिल्ला"), "local": ("Local levels", "स्थानीय तह"),
 }
 
@@ -300,11 +301,13 @@ GROUP_ORDER = {
     "commission": ["Constitutional body", "Other commission"],
     "authority": ["Regulator", "Public utility and company", "Authority and board", "Fund", "Department and service"],
     "local": ["Metropolitan city", "Sub-metropolitan city", "City (type not confirmed)"],
+    "office": [],
 }
 CAT_BLURB = {
     "federal": ("President, Prime Minister's Office, ministries, Parliament and the judiciary", "राष्ट्रपति, प्रधानमन्त्री कार्यालय, मन्त्रालय, संसद र न्यायपालिका"),
     "commission": ("Constitutional bodies and other commissions", "संवैधानिक निकाय र अन्य आयोग"),
     "authority": ("Regulators, public companies, boards, funds and departments", "नियामक, सार्वजनिक कम्पनी, बोर्ड, कोष र विभाग"),
+    "office": ("Departments and offices that each ministry links on its own site", "हरेक मन्त्रालयले आफ्नो साइटमा लिङ्क गरेका विभाग र कार्यालय"),
     "province": ("Offices of the 7 provinces, province by province", "७ प्रदेशका कार्यालय, प्रदेशअनुसार"),
     "district": ("District and area administration offices and coordination committees", "जिल्ला र इलाका प्रशासन कार्यालय तथा जिल्ला समन्वय समिति"),
     "local": ("Metropolitan cities, municipalities and rural municipalities", "महानगरपालिका, नगरपालिका र गाउँपालिका"),
