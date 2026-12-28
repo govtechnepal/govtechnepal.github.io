@@ -1083,8 +1083,8 @@ html:lang(ne) body{font-size:1.125rem;line-height:1.62}
 .org-logo.has img{object-fit:contain}
 
 /* ---- photos that stand for a province, under a blue layer; no labels on them ---- */
-.land.ph{aspect-ratio:3/2;background:var(--tint)}
-.land.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.land.pho{aspect-ratio:3/2;background:var(--tint)}
+.land.pho img{display:block;width:100%;height:100%;object-fit:cover}
 .land-b{grid-template-columns:minmax(0,1fr) 8.5rem}
 .land-b .land{border-radius:14px}
 .pk-row{display:flex;flex-wrap:nowrap;gap:.55rem;overflow-x:auto;padding:.15rem .1rem .6rem;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;flex-basis:100%;scrollbar-width:thin;min-width:0;max-width:100%}

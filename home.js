@@ -345,7 +345,7 @@
   var LAND = ['koshi', 'madhesh', 'bagmati', 'gandaki', 'lumbini', 'karnali', 'sudurpashchim'];
   var LBASE = String(T.data || 'offices.js').replace(/offices\.js.*$/, '') + 'assets/land/';
   function land(i) {
-    var s = el('span', 'land ph');
+    var s = el('span', 'land pho');
     if (LAND[i]) { var im = el('img'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.width = 720; im.height = 480; im.src = LBASE + LAND[i] + '.webp'; s.appendChild(im); }
     return s;
   }
