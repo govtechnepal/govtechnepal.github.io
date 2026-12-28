@@ -78,6 +78,30 @@
     dts.forEach(function (d) { d.addEventListener('click', function () { pick(d.getAttribute('data-d'), true); }); });
     if (sel) sel.addEventListener('change', function () { pick(sel.value, false); });
     $$('[data-map-clear]', map).forEach(function (b) { b.addEventListener('click', function () { pick('', false); }); });
+    window.GTNpick = pick;
+    /* a district handed over in the address (websites.html?d=kaski#map), as the map on the home page does */
+    if (MULTI) { try { var want = new URLSearchParams(location.search).get('d'); if (want) pick(want, false); } catch (e) {} }
+  });
+
+  /* the map on the home page: hovering names a district, a tap or the list opens its offices on the websites page */
+  $$('[data-hmap]').forEach(function (hm) {
+    var live = $('[data-hmap-live] span', hm), base = live ? live.textContent : '', sel = $('[data-hmap-select]', hm);
+    function label(d) {
+      var n = +d.getAttribute('data-n') || 0;
+      return d.getAttribute('data-name') + ', ' + d.getAttribute('data-prov') + (n ? ' · ' + fill(n === 1 ? T.map1 : T.mapN, n) : '');
+    }
+    function go(slug) {
+      if (!slug) return;
+      if (!MULTI && window.GTNpick) { location.hash = '#map'; window.GTNpick(slug, false); return; }
+      var href = hm.getAttribute('data-go') || '', i = href.indexOf('#');
+      location.href = (i < 0 ? href : href.slice(0, i)) + '?d=' + encodeURIComponent(slug) + (i < 0 ? '' : href.slice(i));
+    }
+    $$('.dt', hm).forEach(function (d) {
+      d.addEventListener('mouseenter', function () { if (live) live.textContent = label(d); });
+      d.addEventListener('mouseleave', function () { if (live) live.textContent = base; });
+      d.addEventListener('click', function () { go(d.getAttribute('data-d')); });
+    });
+    if (sel) sel.addEventListener('change', function () { var v = sel.value; sel.value = ''; go(v); });
   });
 
   /* pages */
@@ -251,4 +275,15 @@
     } catch (e) {}
   }
   route();
+
+  /* installable app, on the live site only: an offline copy, and an Install button in the menu when the browser offers one */
+  if (T.sw && 'serviceWorker' in navigator) {
+    window.addEventListener('load', function () { try { navigator.serviceWorker.register(T.sw).catch(function () {}); } catch (e) {} });
+  }
+  var offer = null, ibs = $$('[data-install]');
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); offer = e; ibs.forEach(function (b) { b.hidden = false; }); });
+  window.addEventListener('appinstalled', function () { offer = null; ibs.forEach(function (b) { b.hidden = true; }); });
+  ibs.forEach(function (b) {
+    b.addEventListener('click', function () { if (!offer) return; try { offer.prompt(); } catch (e) {} offer = null; ibs.forEach(function (x) { x.hidden = true; }); });
+  });
 })();

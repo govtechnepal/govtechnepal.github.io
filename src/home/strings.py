@@ -172,6 +172,8 @@ STR = {
     "map_h": ("Find offices by district", "जिल्लाअनुसार कार्यालय खोज्नुहोस्"),
     "map_p": ("Tap a district to see the offices listed for it. All 77 districts of the 7 provinces are on the map.",
               "कुनै जिल्लामा थिच्नुहोस् र त्यहाँका सूचीकृत कार्यालय हेर्नुहोस्। नक्सामा ७ प्रदेशका सबै ७७ जिल्ला छन्।"),
+    "install": ("Install the app", "एप इन्स्टल गर्नुहोस्"),
+    "hm_hint": ("Tap a district to see its offices.", "जिल्ला थिचेर त्यहाँका कार्यालय हेर्नुहोस्।"),
     "map_pick": ("Choose a district", "जिल्ला छान्नुहोस्"),
     "map_all": ("All districts", "सबै जिल्ला"),
     "map_hint": ("Tap a district on the map, or pick one from the list.", "नक्सामा जिल्ला थिच्नुहोस्, वा सूचीबाट छान्नुहोस्।"),

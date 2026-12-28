@@ -378,15 +378,43 @@ class Site:
         return x["ne"] if self.lang == "ne" else DIST_SHORT.get(x["name"], x["name"])
 
     # three blue tints, so that no two neighbouring provinces share one
-    PV_FILL = ["#C9DAF8", "#E6EEFC", "#A9C2F2", "#C9DAF8", "#E6EEFC", "#A9C2F2", "#C9DAF8"]
+    PV_FILL = ["#C6D8F8", "#E1EBFC", "#A9C2F2", "#C6D8F8", "#E1EBFC", "#A9C2F2", "#C6D8F8"]
 
-    def map_svg(self):
+    def dist_counts(self):
+        """Offices tied to each map district, by the same rule the office cards use."""
+        if not hasattr(self, "_dn"):
+            dn = {}
+            for o in self.d["offices"]:
+                dist = DIST_ALIAS.get(o.get("district", ""), o.get("district", ""))
+                if o["cat"] in ("district", "local") and dist in self.map_names:
+                    dn[dslug(dist)] = dn.get(dslug(dist), 0) + 1
+            self._dn = dn
+        return self._dn
+
+    def dist_opts(self):
+        opts = ""
+        for pv in PROVINCES:
+            ds = sorted((x for x in self.map["districts"] if x["prov"] == pv), key=lambda x: self.dname(x))
+            opts += f'<optgroup label="{e(self.pname(pv))}">' + "".join(f'<option value="{dslug(x["name"])}">{e(self.dname(x))}</option>' for x in ds) + "</optgroup>"
+        return opts
+
+    def hero_map(self):
+        """The live map in the home page's first section: hover names a district, a tap opens its offices."""
+        s = self.s
+        return (f'<div class="hero-map" data-hmap data-go="{self.link("websites", "map", "home")}">'
+                f'<p class="hm-h">{s("map_h")}</p>'
+                f'<div class="hm-fig">{self.map_svg(dots=False)}</div>'
+                f'<p class="hm-live" aria-live="polite" data-hmap-live>{icon("province")}<span>{s("hm_hint")}</span></p>'
+                f'<span class="sel"><select aria-label="{s("map_pick")}" data-hmap-select><option value="">{s("map_pick")}</option>{self.dist_opts()}</select>{icon("chev", "i chev")}</span></div>')
+
+    def map_svg(self, dots=True):
         m = self.map
+        dn = self.dist_counts()
         pi = {p: i + 1 for i, p in enumerate(PROVINCES)}
         paths = "".join(
-            f'<path class="dt pv{pi[x["prov"]]}" fill="{self.PV_FILL[pi[x["prov"]] - 1]}" stroke="#fff" d="{x["d"]}" data-d="{dslug(x["name"])}" data-name="{e(self.dname(x))}" data-prov="{e(self.pname(x["prov"]))}">'
+            f'<path class="dt pv{pi[x["prov"]]}" fill="{self.PV_FILL[pi[x["prov"]] - 1]}" stroke="#6F8FD6" stroke-width=".7" d="{x["d"]}" data-d="{dslug(x["name"])}" data-n="{dn.get(dslug(x["name"]), 0)}" data-name="{e(self.dname(x))}" data-prov="{e(self.pname(x["prov"]))}">'
             f'<title>{e(self.dname(x))}, {e(self.pname(x["prov"]))}</title></path>' for x in m["districts"])
-        dots = "".join(f'<circle cx="{x["cx"]}" cy="{x["cy"]}" r="3" fill="#DC143C"/>' for x in m["districts"])
+        dots = "".join(f'<circle cx="{x["cx"]}" cy="{x["cy"]}" r="3" fill="#DC143C"/>' for x in m["districts"]) if dots else ""
         return (f'<svg class="np" viewBox="0 0 {m["w"]} {m["h"]}" role="img" aria-label="{self.s("map_aria")}">{paths}'
                 f'<g class="np-dots" aria-hidden="true">{dots}</g></svg>')
 
@@ -402,10 +430,7 @@ class Site:
 
     def map_section(self):
         s = self.s
-        opts = ""
-        for pv in PROVINCES:
-            ds = sorted((x for x in self.map["districts"] if x["prov"] == pv), key=lambda x: self.dname(x))
-            opts += f'<optgroup label="{e(self.pname(pv))}">' + "".join(f'<option value="{dslug(x["name"])}">{e(self.dname(x))}</option>' for x in ds) + "</optgroup>"
+        opts = self.dist_opts()
         return (f'<section class="map" id="map" data-map data-rest><div class="map-top"><div><h2 class="w-h">{s("map_h")}</h2><p class="map-p">{s("map_p")}</p></div>'
                 f'<div class="map-pick"><label for="map-sel">{s("map_pick")}</label><span class="sel"><select id="map-sel" data-map-select><option value="">{s("map_all")}</option>{opts}</select>{icon("chev", "i chev")}</span></div></div>'
                 f'<div class="map-fig">{self.map_svg()}</div>{self.map_legend()}'
@@ -558,8 +583,11 @@ class Site:
 
     def nav(self, cur):
         s = self.s
+        mi = {"home": "home", "websites": "federal", "map": "province", "organisations": "org", "initiatives": "init", "policies": "policy",
+              "highlighted": "star", "budget": "budget", "open-source": "code", "get-involved": "users"}
         big = "".join(
-            f'<li><a class="ml"{(" data-nav=" + chr(34) + p + chr(34)) if not frag else ""} href="{self.link(p, frag, cur)}"{self.cur(p, cur) if not frag else ""}>{e(label[self.L])}</a></li>'
+            f'<li><a class="ml"{(" data-nav=" + chr(34) + p + chr(34)) if not frag else ""} href="{self.link(p, frag, cur)}"{self.cur(p, cur) if not frag else ""}>'
+            f'<span class="ml-i">{icon(mi[frag or p])}</span><span class="ml-t">{e(label[self.L])}</span></a></li>'
             for p, frag, label in BIG)
         small = (f'<li><a href="{self.site}about/">{s("nav_about")}</a></li><li><a href="{self.site}brand/">{s("nav_brand")}</a></li>'
                  f'<li><a href="https://github.com/nirajbhusal/GovTech" rel="noopener" target="_blank">GitHub</a></li>')
@@ -568,7 +596,9 @@ class Site:
                 f'<button type="button" data-theme-set="light" aria-pressed="true" aria-label="{s("theme_light")}" title="{s("theme_light")}">{icon("sun")}</button>'
                 f'<button type="button" data-theme-set="dark" aria-pressed="false" aria-label="{s("theme_dark")}" title="{s("theme_dark")}">{icon("moon")}</button></div>'
                 f'<button type="button" class="menu-x" data-menu-close aria-label="{s("menu_close")}" title="{s("menu_close")}">{icon("close")}</button></div>'
-                f'<ul class="menu-big">{big}</ul><ul class="menu-small">{small}</ul></div></details>')
+                f'<ul class="menu-big">{big}</ul>'
+                f'<button type="button" class="menu-install" data-install hidden>{icon("plus")}<span>{s("install")}</span></button>'
+                f'<ul class="menu-small">{small}</ul></div></details>')
         return menu, ""
         quick = [("home", s("nav_home")), ("websites", s("nav_dir")), ("budget", s("nav_budget")), ("open-source", s("nav_projects"))]
         links = "".join(f'<a class="nl" data-nav="{p}" href="{self.link(p, cur=cur)}"{self.cur(p, cur)}>{icon(MEN[p][1])}<span>{e(t)}</span></a>' for p, t in quick)
@@ -682,7 +712,7 @@ class Site:
     <p class="try"><span>{s("try")}</span>{tries}</p>
     <p class="lead">{s("lead")}</p>
   </div>
-  <div class="hero-art" aria-hidden="true">{HERO}</div>
+  {self.hero_map()}
 </div></section>
 <section class="results" id="results" hidden><div class="wrap">
   <div class="r-head"><h2 id="result-line">{s("sr_h")}</h2><button class="mini" type="button" id="r-clear">{icon("close")}{s("sr_clear")}</button></div>
@@ -699,11 +729,6 @@ class Site:
 <section class="sec tinted"><div class="wrap">
   <p class="kicker">{s("w_cat_h")}</p><h2 class="h2">{s("qp1_b")}</h2><p class="sec-lead">{self.sf("qp1_p")}</p>
   <div class="levels">{self.level_tiles("home")}</div>
-</div></section>
-<section class="sec"><div class="wrap two map-two">
-  <div><p class="kicker">{s("map_k")}</p><h2 class="h2">{s("map_h")}</h2><p class="sec-lead">{s("map_p")}</p>
-  <p class="sec-cta"><a class="btn primary" href="{self.link("websites", "map", "home")}">{icon("province")}{s("map_open")}</a></p></div>
-  <a class="map-mini" href="{self.link("websites", "map", "home")}" aria-label="{s("map_open")}">{self.map_mini()}{self.map_legend()}</a>
 </div></section>
 <section class="sec"><div class="wrap two">
   <div><p class="kicker">{s("hb_k")} <em class="new">{s("qp_new")}</em></p><h2 class="h2">{s("hb_h")}</h2><p class="sec-lead">{s("hb_p")}</p>
@@ -740,12 +765,16 @@ class Site:
             meta = (f'<link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{CANON}{tail}"><link rel="alternate" hreflang="ne" href="{CANON}ne/{tail}">'
                     f'<meta property="og:site_name" content="GovTech Nepal"><meta property="og:title" content="{e(self.title(cur))}"><meta property="og:description" content="{e(desc)}">'
                     f'<meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{CANON}og-image.png">'
-                    f'<meta name="twitter:card" content="summary_large_image">')
+                    f'<meta name="twitter:card" content="summary_large_image">'
+                    f'<link rel="manifest" href="{self.base}site.webmanifest"><meta name="mobile-web-app-capable" content="yes">'
+                    f'<meta name="apple-mobile-web-app-title" content="GovTech Nepal">')
         js = {"ne": self.lang == "ne", "multi": MULTI, "result1": s("js_result1"), "resultN": s("js_resultN"),
               "shown1": s("js_shown1"), "shownN": s("js_shownN"), "seeAll": s("js_seeall"), "map1": s("js_map1"), "mapN": s("js_mapN"),
               "pages": {p: {"t": (s("gi_title") if p == "get-involved" else (COL[p][1][self.L] if p in COL else s("nav_home"))), "u": self.link(p, cur=cur),
                             "i": MEN[p][1], "tone": MEN[p][2]} for p in PAGE_IDS},
               "titles": {p: self.title(p) for p in PAGE_IDS}}
+        if LIVE and MULTI:
+            js["sw"] = self.base + "sw.js"  # offline copy, see write_pwa()
         index = ""
         if with_index:
             index = '<script type="application/json" id="gtn-index">' + json.dumps(self.index, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
@@ -753,7 +782,7 @@ class Site:
         rep = {
             "LANG": self.lang, "BASE": self.base, "SITE": self.site, "OTHER_URL": e(self.lang_link(cur)), "OTHER_LANG": self.other,
             "TITLE": e(self.title(cur)), "DESC": e(desc), "META": meta, "MODE": "multi" if MULTI else "single", "PAGE": cur,
-            "ICONS": sprite(), "HOME": self.link("home", cur=cur), "NAV": nav, "TABBAR": tabbar, "VIEWS": "\n".join(views),
+            "ICONS": sprite(), "HOME": self.link("home", cur=cur), "HOME_ICON": icon("home"), "HOME_CUR": ' aria-current="page"' if cur == "home" else "", "NAV": nav, "TABBAR": tabbar, "VIEWS": "\n".join(views),
             "INVOLVED": self.link("get-involved", cur=cur),
             "PREVIEW_BAR": "" if LIVE else f'<p class="preview">{e(s("preview").format(date=self.date(read_on)))}</p>',
             "FOOT_LINKS": foot_links, "FOOT_READ": e(s("foot_read").format(date=self.date(read_on))), "INDEX": index,
@@ -789,9 +818,76 @@ class Site:
         return self.counts, sizes
 
 
+def write_pwa(out):
+    """The live site as an installable app: site.webmanifest and sw.js in the site root.
+
+    The service worker keeps the shell (styles, script, fonts, logos) and both home pages from the first visit,
+    then quietly adds the other directory pages of the language being read. Pages are fetched fresh when online."""
+    import hashlib
+    hub = [p + ".html" for p in PAGE_IDS if p != "home"]
+    css = (out / "home.css").read_text(encoding="utf-8")
+    fonts = sorted(set(re.findall(r"url\((assets/fonts/[^)]+?\.woff2)\)", css)))
+    core = ["./", "ne/", "home.css", "home.js", "site.webmanifest", "assets/favicon.svg", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg",
+            "assets/icon-192.png", "assets/icon-512.png"] + fonts + sorted("assets/logos/" + f.name for f in (out / "assets/logos").iterdir())
+    for f in core + hub + ["ne/" + p for p in hub] + ["assets/icon-maskable-192.png", "assets/icon-maskable-512.png"]:
+        assert (out / (f + "index.html" if f.endswith("/") else f)).exists() or f == "site.webmanifest", "missing for the app: " + f
+    manifest = {
+        "id": "./", "name": "GovTech Nepal", "short_name": "GovTech Nepal",
+        "description": "Directory of Nepal's government websites, tech bodies, initiatives, policies and budget lines. A community project, not a government site.",
+        "lang": "en", "dir": "ltr", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#FFFFFF", "theme_color": "#003893",
+        "categories": ["government", "reference", "utilities"],
+        "icons": [
+            {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": "assets/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+            {"src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+            {"src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml"}],
+        "shortcuts": [
+            {"name": "Government websites", "short_name": "Websites", "url": "websites.html", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192"}]},
+            {"name": "District map", "short_name": "Map", "url": "websites.html#map", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192"}]},
+            {"name": "Tech budget", "short_name": "Budget", "url": "budget.html", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192"}]},
+            {"name": "Open source", "short_name": "Open source", "url": "open-source.html", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192"}]}],
+    }
+    (out / "site.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    h = hashlib.sha1()
+    for f in core + hub + ["ne/" + p for p in hub]:
+        h.update((out / (f + "index.html" if f.endswith("/") else f)).read_bytes())
+    sw = """/* GovTech Nepal: an offline copy of the directory pages. Written by src/home/build.py, do not edit by hand. */
+const CACHE = 'gtn-%s';
+const CORE = %s;
+const PAGES = { '': %s, 'ne/': %s };
+const put = (req, res) => { if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; };
+const warm = (lang) => caches.open(CACHE).then((c) => Promise.all(PAGES[lang].map((u) => c.match(u).then((m) => m || c.add(u).catch(() => {})))));
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.indexOf('gtn-') === 0 && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (req.mode === 'navigate') {
+    const home = new URL('./', self.registration.scope).pathname;
+    const rest = url.pathname.indexOf(home) === 0 ? url.pathname.slice(home.length) : '';
+    const hub = rest === '' || rest === 'ne/' || PAGES[''].indexOf(rest) >= 0 || PAGES['ne/'].indexOf(rest) >= 0;
+    if (hub) e.waitUntil(warm(rest.indexOf('ne/') === 0 ? 'ne/' : ''));
+    e.respondWith(fetch(req).then((res) => (hub ? put(req, res) : res))
+      .catch(() => caches.match(req, { ignoreSearch: true }).then((m) => m || caches.match(rest.indexOf('ne/') === 0 ? 'ne/' : './'))));
+    return;
+  }
+  e.respondWith(caches.match(req).then((m) => { const net = fetch(req).then((res) => put(req, res)).catch(() => m); return m || net; }));
+});
+""" % (h.hexdigest()[:10], json.dumps(core), json.dumps(hub), json.dumps(["ne/" + p for p in hub]))
+    (out / "sw.js").write_text(sw, encoding="utf-8")
+    return len(core)
+
+
 def main():
     print("en", Site("en", arg("--ne-url", "ne/index.html")).build())
     print("ne", Site("ne", arg("--en-url", "../index.html")).build())
+    if LIVE and MULTI:
+        print("app files:", write_pwa(OUT), "in the first download")
 
 
 if __name__ == "__main__":

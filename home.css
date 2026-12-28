@@ -579,7 +579,6 @@ html[lang=ne] .sec-h,html[lang=ne] .w-h,html[lang=ne] .xc b,html[lang=ne] .hw b,
 .org-facts{align-content:start}
 
 /* brand colours in the main sections: GovTech blue, red and a peak pattern in place of near-black */
-.hero,.ph{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.94) 38%,rgba(255,255,255,0) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='44' viewBox='0 0 84 44'%3E%3Cpath d='M0 42 20 16 31 29 50 5 84 42' fill='none' stroke='%23003893' stroke-opacity='.09' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M42 15 50 5 58 14' fill='none' stroke='%23DC143C' stroke-opacity='.3' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/84px 44px,linear-gradient(180deg,#FFFFFF 0%,#E9F0FC 100%)}
 .hero::after,.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#003893 0 62%,#DC143C 62% 100%)}
 .ph{position:relative}
 .hero-in,.ph-in{position:relative;z-index:1}
@@ -589,9 +588,6 @@ html[lang=ne] .sec-h,html[lang=ne] .w-h,html[lang=ne] .xc b,html[lang=ne] .hw b,
 .menu-big a:hover{color:var(--crimson)}
 .menu-btn{background:var(--blue)}
 .menu-btn:hover{background:var(--crimson)}
-.feature-you{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='44' viewBox='0 0 84 44'%3E%3Cpath d='M0 42 20 16 31 29 50 5 84 42' fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M42 15 50 5 58 14' fill='none' stroke='%23FF8098' stroke-opacity='.7' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/84px 44px,#003893;color:#fff}
-.feature-you p{color:#E1E9FB}
-:root[data-gtn-theme=dark] .hero,:root[data-gtn-theme=dark] .ph{background:linear-gradient(90deg,#0B1F4D 0%,rgba(11,31,77,.94) 38%,rgba(11,31,77,0) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='44' viewBox='0 0 84 44'%3E%3Cpath d='M0 42 20 16 31 29 50 5 84 42' fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M42 15 50 5 58 14' fill='none' stroke='%23FF8098' stroke-opacity='.7' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/84px 44px,linear-gradient(180deg,#0B1F4D 0%,#0B1530 100%)}
 :root[data-gtn-theme=dark] .hero h1,:root[data-gtn-theme=dark] .ph h1,:root[data-gtn-theme=dark] .h2,:root[data-gtn-theme=dark] .sec-h,:root[data-gtn-theme=dark] .menu-big a{color:#BFD2FF}
 :root[data-gtn-theme=dark] .hero h1 em{color:#FF6B88}
 :root[data-gtn-theme=dark] .tagline{color:#E1E9FB}
@@ -613,3 +609,99 @@ html[lang=ne] .sec-h,html[lang=ne] .w-h,html[lang=ne] .xc b,html[lang=ne] .hw b,
 .np .dt:hover{fill:#7C9FE6}
 .xc{padding-top:1rem}
 .card.feat{border-top:1px solid var(--line)}
+
+/* the live district map in the first section of the home page */
+.hero-map{margin-top:1.5rem;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:.9rem .9rem 1rem}
+.hm-h{margin:0 0 .35rem;font-family:var(--display);font-weight:800;font-size:1.05rem;line-height:1.3;color:var(--blue)}
+html:lang(ne) .hm-h{font-weight:700;font-size:1.2rem}
+.hm-live{display:flex;gap:.4rem;align-items:flex-start;margin:.5rem 0 .6rem;font-size:.92rem;font-weight:600;line-height:1.4;color:var(--primary);min-height:2.8em}
+.hm-live .i{width:1.05rem;height:1.05rem;flex:none;margin-top:.15rem}
+:root[data-gtn-theme=dark] .hm-h{color:#BFD2FF}
+@media (min-width:760px){
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.4rem}
+  .hero-map{margin-top:0;padding:1.1rem 1.1rem 1.2rem}
+}
+
+/* menu: an icon beside every link; one column on a phone, two on a wide screen */
+.menu-big{text-align:left;display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem}
+.menu-big a,html:lang(ne) .menu-big a{display:flex;align-items:center;gap:.8rem;font-size:1.28rem;line-height:1.25;padding:.4rem .5rem;border-radius:16px}
+html:lang(ne) .menu-big a{font-size:1.45rem;line-height:1.3}
+.menu-big a:hover{background:var(--bg-alt)}
+.menu-big a[aria-current=page]{text-decoration:none;background:var(--tint)}
+.ml-i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border-radius:13px;background:var(--tint);color:var(--primary)}
+.menu-big a[aria-current=page] .ml-i{background:var(--blue);color:#fff}
+.ml-i .i{width:1.3rem;height:1.3rem}
+.ml-t{min-width:0}
+.menu-small{justify-content:flex-start;padding-left:.5rem}
+@media (min-width:760px){
+  .menu-panel{width:min(46rem,calc(100vw - 2rem))}
+  .menu-big{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.3rem 1.2rem}
+}
+
+/* the hero map stays plain: no dots, a short line under it */
+.hero-map .np-dots{display:none}
+@media (min-width:760px){.hm-live{min-height:1.4em}}
+
+/* Install button in the menu, shown only when the browser offers to install the site as an app */
+.menu-install{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin:1rem 0 0;padding:.7rem 1rem;border:1.5px solid var(--blue);border-radius:999px;background:transparent;color:var(--blue);font:inherit;font-weight:700;cursor:pointer}
+.menu-install[hidden]{display:none}
+.menu-install:hover{background:var(--blue);color:#fff}
+.menu-install .i{width:1.1rem;height:1.1rem}
+:root[data-gtn-theme=dark] .menu-install{border-color:#BFD2FF;color:#BFD2FF}
+
+/* from the phone and desktop check */
+.ml-t{flex:1 1 auto}
+.menu-btn,.lang{min-height:44px}
+.lang{display:inline-flex;align-items:center}
+.seg button{width:2.75rem;height:2.75rem}
+.st{font-size:.82rem}
+.sel select{border-color:#7A869C}
+.np .dt{stroke:#6F8FD6;stroke-width:.7}
+.np .dt.on{stroke:#0B1530;stroke-width:2}
+:root[data-gtn-theme=dark] .np .dt{stroke:#0B1530}
+:root[data-gtn-theme=dark] .sel select{border-color:#9AA6BF}
+@media (max-width:759px){.try button,.chips button{min-height:36px}}
+
+/* pattern: the twin peak and the red dot of the GovTech Nepal logo, as a faint row along the bottom edge */
+:root{--peaks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='66' viewBox='0 0 110 55'%3E%3Cpath d='M0 55 32 10 50 33 68 18 110 55Z' fill='%23003893' fill-opacity='.07'/%3E%3Ccircle cx='93' cy='12' r='4.2' fill='%23DC143C' fill-opacity='.3'/%3E%3C/svg%3E")}
+:root[data-gtn-theme=dark]{--peaks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='66' viewBox='0 0 110 55'%3E%3Cpath d='M0 55 32 10 50 33 68 18 110 55Z' fill='%23FFFFFF' fill-opacity='.07'/%3E%3Ccircle cx='93' cy='12' r='4.2' fill='%23FF6B88' fill-opacity='.45'/%3E%3C/svg%3E")}
+.hero,.ph{background:linear-gradient(180deg,#FFFFFF 0%,#EEF3FD 100%);overflow:hidden}
+.hero::before,.ph::before{content:"";position:absolute;right:0;bottom:5px;width:min(52%,660px);height:66px;background:var(--peaks) right bottom/132px 66px repeat-x;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%);pointer-events:none}
+:root[data-gtn-theme=dark] .hero,:root[data-gtn-theme=dark] .ph{background:linear-gradient(180deg,#0B1F4D 0%,#0B1530 100%)}
+
+/* the call to action: light, with one peak in its corner */
+.feature-you{background:var(--peaks) right 1.4rem bottom/132px 66px no-repeat,#EEF3FD;color:var(--text);border:1px solid #D5E0F5}
+.feature-you h3{color:var(--blue)}
+.feature-you p{color:#33415C}
+:root[data-gtn-theme=dark] .feature-you{background:var(--peaks) right 1.4rem bottom/132px 66px no-repeat,#111F42;color:#F7F5F0;border-color:var(--line)}
+:root[data-gtn-theme=dark] .feature-you h3{color:#BFD2FF}
+:root[data-gtn-theme=dark] .feature-you p{color:#D5DCEE}
+
+/* footer: light, with the logo in its own colours, as in the header */
+.foot{background:#F4F7FD;color:var(--text);border-top:5px solid var(--blue);border-image:linear-gradient(90deg,#003893 0 62%,#DC143C 62% 100%) 1}
+.fnav a{color:var(--blue);font-weight:600}
+.f-disc{color:#33415C}
+.f-disc b{color:var(--text)}
+.foot .muted{color:#4A5468}
+:root[data-gtn-theme=dark] .foot{background:#0B1530;color:#F7F5F0}
+:root[data-gtn-theme=dark] .fnav a{color:#F7F5F0}
+:root[data-gtn-theme=dark] .f-disc{color:#C9D6F5}
+:root[data-gtn-theme=dark] .f-disc b{color:#fff}
+:root[data-gtn-theme=dark] .foot .muted{color:#AEB7CC}
+
+/* one cool family of greys in the light design, in place of the warm beige */
+:root{--bg-alt:#F4F7FD;--off:#F4F7FD;--line:#DDE3EF}
+
+/* Home button in the top bar: icon and word on a wide screen, icon alone on a phone */
+.home-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;min-width:44px;padding:0 .95rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font-weight:600;font-size:.95rem;text-decoration:none}
+.home-btn .i{width:1.15rem;height:1.15rem;flex:none}
+.home-btn:hover{border-color:var(--primary);color:var(--primary)}
+.home-btn[aria-current=page]{background:var(--tint);border-color:var(--tint);color:var(--primary)}
+@media (max-width:759px){.home-btn{padding:0}.home-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.tools{gap:.4rem}}
+@media (max-width:420px){.menu-btn{padding:.62rem .9rem}.lang{padding:.52rem .7rem}}
+@media (max-width:374px){.logo{height:24px}.tools{gap:.3rem}}
+
+/* page head: its one column may never grow past the screen */
+.ph-in{grid-template-columns:minmax(0,1fr)}
+.ph-t{min-width:0}
+@media (min-width:760px){.ph-in{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr)}}

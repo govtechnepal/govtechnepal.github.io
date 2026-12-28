@@ -6,6 +6,7 @@ The home page and the eight directory pages (websites, organisations, initiative
 - `build.py` reads those, `data/map.json` (district outlines, from `gen_map.py`) and `data/directory.json` (a copy of the Nepal Government Directory data) and writes the pages into the site root.
 - `strings.py` holds the interface text in both languages, `art.py` the hero picture, `template.html` the page shell.
 - Styles and script: `home.css` and `home.js` in the site root. Logos of organisations: `assets/logos/`.
+- The installable app: `build.py --live --multi` also writes `site.webmanifest` and `sw.js` into the site root. The service worker keeps the styles, script, fonts, logos and both home pages from the first visit and adds the other directory pages of the language being read. Its cache name changes whenever a page changes, so a new build replaces the old copy.
 
 ## The format of an entry
 
