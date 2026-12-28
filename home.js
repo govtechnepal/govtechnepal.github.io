@@ -101,6 +101,25 @@
       d.addEventListener('mouseleave', function () { if (live) live.textContent = base; });
       d.addEventListener('click', function () { go(d.getAttribute('data-d')); });
     });
+    /* while nobody touches the map it walks through the districts, one every few seconds */
+    (function () {
+      var ds = $$('.dt', hm), timer = null, cur = null, k = 0;
+      if (!live || ds.length < 2 || !window.setInterval) return;
+      try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) { return; }
+      var order = ds.map(function (d, i) { return i; });
+      for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = order[i]; order[i] = order[j]; order[j] = x; }
+      function clear() { if (cur) cur.classList.remove('tour'); cur = null; }
+      function step() {
+        if (document.hidden) return;
+        clear(); cur = ds[order[k = (k + 1) % order.length]]; cur.classList.add('tour'); live.textContent = label(cur);
+      }
+      function start() { if (!timer) timer = window.setInterval(step, 2400); }
+      function stop() { if (timer) { window.clearInterval(timer); timer = null; } clear(); live.textContent = base; }
+      hm.addEventListener('mouseenter', stop); hm.addEventListener('focusin', stop);
+      hm.addEventListener('touchstart', stop, { passive: true });
+      hm.addEventListener('mouseleave', start);
+      start();
+    })();
     if (sel) sel.addEventListener('change', function () { var v = sel.value; sel.value = ''; go(v); });
   });
 
@@ -286,21 +305,61 @@
   ibs.forEach(function (b) {
     b.addEventListener('click', function () { if (!offer) return; try { offer.prompt(); } catch (e) {} offer = null; ibs.forEach(function (x) { x.hidden = true; }); });
   });
-  /* home numbers count up once, unless the reader asked for less motion */
+  /* home numbers: the tiles rise in one after another and count up when they come into view, unless the reader asked for less motion */
   (function () {
-    var els = $$('[data-count]');
+    var els = $$('[data-count]'), list = $('.h-stats');
     if (!els.length || !window.requestAnimationFrame) return;
     try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) { return; }
     var ne = document.documentElement.lang === 'ne', D = '\u0966\u0967\u0968\u0969\u096A\u096B\u096C\u096D\u096E\u096F';
     function fmt(n) { var s = String(n); return ne ? s.replace(/[0-9]/g, function (d) { return D.charAt(+d); }) : s; }
-    var t0 = null, dur = 900;
+    var t0 = null, dur = 1100, done = false;
     function step(ts) {
       if (t0 === null) t0 = ts;
       var p = Math.min(1, (ts - t0) / dur), k = 1 - Math.pow(1 - p, 3);
       els.forEach(function (b) { b.textContent = fmt(Math.round(+b.getAttribute('data-count') * k)); });
       if (p < 1) window.requestAnimationFrame(step);
     }
-    window.requestAnimationFrame(step);
+    function run() { if (done) return; done = true; if (list) list.classList.add('in'); window.requestAnimationFrame(step); }
+    if (list && 'IntersectionObserver' in window) {
+      list.classList.add('pre');
+      els.forEach(function (b) { b.textContent = fmt(0); });
+      var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { run(); io.disconnect(); } }); }, { threshold: 0.2 });
+      io.observe(list);
+    } else run();
+  })();
+
+  /* the search box types example searches until the reader uses it; "/" jumps to it */
+  (function () {
+    var q = $('#q');
+    if (!q) return;
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      var a = document.activeElement, tag = a && a.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (a && a.isContentEditable)) return;
+      var home = q.closest ? q.closest('.view') : null;
+      if (home && home.hidden) return;
+      e.preventDefault(); try { q.focus(); } catch (x) {}
+    });
+    var words = $$('.try button').map(function (b) { return b.textContent; });
+    if (words.length < 2 || !window.setTimeout) return;
+    try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) { return; }
+    var base = q.getAttribute('placeholder') || '', w = 0, n = 0, dir = 1, timer = null, on = false;
+    function chars(s) { return Array.from ? Array.from(s) : s.split(''); }
+    function tick() {
+      if (!on) return;
+      var c = chars(words[w]);
+      n += dir;
+      q.setAttribute('placeholder', c.slice(0, n).join('') + (dir > 0 && n < c.length ? '\u258F' : ''));
+      var wait = dir > 0 ? 95 : 40;
+      if (dir > 0 && n >= c.length) { dir = -1; wait = 1500; }
+      else if (dir < 0 && n <= 0) { dir = 1; w = (w + 1) % words.length; wait = 350; }
+      timer = window.setTimeout(tick, wait);
+    }
+    function start() { if (on || q.value) return; on = true; n = 0; dir = 1; timer = window.setTimeout(tick, 1200); }
+    function stop() { on = false; if (timer) window.clearTimeout(timer); timer = null; q.setAttribute('placeholder', base); }
+    q.addEventListener('focus', stop);
+    q.addEventListener('blur', function () { start(); });
+    start();
   })();
   /* key figures above the greeting: the next one slides in every few seconds; it waits while the pointer or the keyboard is on it */
   (function () {

@@ -752,3 +752,19 @@ html:lang(ne){--display:"GTN Ank",Khand,Mukta,system-ui,sans-serif;--num:"GTN An
 .fx.on,.fx.out{visibility:visible}
 /* a little more air on a wide screen */
 @media (min-width:1040px){.hero{padding:2.6rem 0 2.8rem}.facts{margin-bottom:1rem}.sec.s-stats{padding:1.8rem 0 3rem}.h-stats{gap:.9rem}.home-go{margin-top:1.8rem}}
+
+/* the home map walks through districts by itself: the one it is on is filled in */
+.hero-map .np .dt{transition:fill .35s}
+.hero-map .np .dt.tour{fill:var(--blue,#003893)}
+:root[data-gtn-theme=dark] .hero-map .np .dt.tour{fill:#9DB8FF}
+/* number tiles rise in one after another when they come into view (only when the script has set them up) */
+.h-stats.pre li{opacity:0;transform:translateY(16px)}
+.h-stats.pre.in li{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.h-stats.pre.in li:nth-child(2){transition-delay:.07s}.h-stats.pre.in li:nth-child(3){transition-delay:.14s}
+.h-stats.pre.in li:nth-child(4){transition-delay:.21s}.h-stats.pre.in li:nth-child(5){transition-delay:.28s}.h-stats.pre.in li:nth-child(6){transition-delay:.35s}
+/* the search box: a small key hint on wide screens, and a lift when it is in use */
+.s-box{transition:box-shadow .2s,transform .2s}
+.s-box:focus-within{transform:translateY(-1px);box-shadow:0 18px 36px -18px rgba(0,56,147,.6)}
+.try button{transition:transform .12s,border-color .12s,color .12s}
+.try button:hover{transform:translateY(-1px);border-color:var(--primary);color:var(--primary)}
+@media (prefers-reduced-motion:reduce){.hero-map .np .dt,.s-box,.try button{transition:none}}
