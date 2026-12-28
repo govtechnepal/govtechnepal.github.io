@@ -734,7 +734,8 @@
    "featured": true,
    "meta": "25 stars · 12 forks on GitHub",
    "contrib": "Niraj Bhusal",
-   "contrib_url": "https://github.com/nirajbhusal"
+   "contrib_url": "https://github.com/nirajbhusal",
+   "logo": "oss-rasuwa-flood-bulletin.png"
   },
   {
    "c": "open-source",
@@ -752,7 +753,8 @@
    "featured": true,
    "meta": "MIT · 8 stars · 1 fork",
    "contrib": "Niraj Bhusal",
-   "contrib_url": "https://github.com/nirajbhusal"
+   "contrib_url": "https://github.com/nirajbhusal",
+   "logo": "oss-gati.png"
   },
   {
    "c": "open-source",
@@ -762,7 +764,7 @@
    "by": "Early build",
    "by_ne": "सुरुआती चरण",
    "summary": "Free, open source e-billing software for Nepali businesses, built to meet the Inland Revenue Department's e-billing procedure. Early build under a working name: its README says it has not been run against the IRD test server and is not listed by IRD.",
-   "summary_ne": "नेपाली व्यवसायका लागि निःशुल्क, खुला स्रोत विद्युतीय बिलिङ सफ्टवेयर, आन्तरिक राजस्व विभागको विद्युतीय बीजक कार्यविधिअनुसार बनाइएको। अस्थायी नामको सुरुआती संस्करण: यसको README अनुसार आन्तरिक राजस्व विभागको परीक्षण सर्भरमा चलाइएको छैन र विभागको सूचीमा छैन।",
+   "summary_ne": "नेपाली व्यवसायका लागि निःशुल्क, ओपन सोर्स विद्युतीय बिलिङ सफ्टवेयर, आन्तरिक राजस्व विभागको विद्युतीय बीजक कार्यविधिअनुसार बनाइएको। अस्थायी नामको सुरुआती संस्करण: यसको README अनुसार आन्तरिक राजस्व विभागको परीक्षण सर्भरमा चलाइएको छैन र विभागको सूचीमा छैन।",
    "url": "https://github.com/nirajbhusal/bijak",
    "src": "GitHub",
    "src_url": "https://github.com/nirajbhusal/bijak",
@@ -771,7 +773,8 @@
    "meta": "AGPL-3.0 · 3 stars on GitHub",
    "contrib": "Niraj Bhusal",
    "contrib_url": "https://github.com/nirajbhusal",
-   "keywords": "bijak e-billing invoice VAT IRD billing"
+   "keywords": "bijak e-billing invoice VAT IRD billing",
+   "logo": "oss-bijak.svg"
   },
   {
    "c": "open-source",
@@ -781,14 +784,15 @@
    "by": "anuphunt on GitHub",
    "by_ne": "GitHub मा anuphunt",
    "summary": "Free, open source Nepali typing tools: write Nepali with Roman letters, online in the browser or with keyboard apps for Mac, Windows (preview) and iPhone.",
-   "summary_ne": "निःशुल्क, खुला स्रोत नेपाली टाइपिङ उपकरण: रोमन अक्षरले नेपाली लेख्नुहोस्, ब्राउजरमा अनलाइन वा Mac, Windows (पूर्वावलोकन) र iPhone का किबोर्ड एपबाट।",
+   "summary_ne": "निःशुल्क, ओपन सोर्स नेपाली टाइपिङ उपकरण: रोमन अक्षरले नेपाली लेख्नुहोस्, ब्राउजरमा अनलाइन वा Mac, Windows (पूर्वावलोकन) र iPhone का किबोर्ड एपबाट।",
    "url": "https://neptype.com/",
    "src": "GitHub",
    "src_url": "https://github.com/anuphunt/nep-type",
    "read_on": "2026-12-28",
    "featured": true,
    "meta": "MIT · 33 stars · 10 forks",
-   "keywords": "neptype nepali typing unicode romanized keyboard"
+   "keywords": "neptype nepali typing unicode romanized keyboard",
+   "logo": "oss-neptype.png"
   },
   {
    "c": "open-source",
@@ -798,12 +802,13 @@
    "by": "yarsa on GitHub",
    "by_ne": "GitHub मा yarsa",
    "summary": "Open source ERP for Nepal with HR, payroll and accounting compliance, built on ERPNext.",
-   "summary_ne": "नेपालका लागि खुला स्रोत ERP: मानव संसाधन, तलब र लेखाको अनुपालनसहित, ERPNext मा आधारित।",
+   "summary_ne": "नेपालका लागि ओपन सोर्स ERP: मानव संसाधन, तलब र लेखाको अनुपालनसहित, ERPNext मा आधारित।",
    "url": "https://github.com/yarsa/nepal-compliance",
    "src": "GitHub",
    "src_url": "https://github.com/yarsa/nepal-compliance",
    "read_on": "2026-12-28",
-   "meta": "GPL-3.0 · 187 stars · 96 forks"
+   "meta": "GPL-3.0 · 187 stars · 96 forks",
+   "logo": "oss-nepal-compliance.svg"
   },
   {
    "c": "open-source",
@@ -843,12 +848,13 @@
    "by": "openknowledgenp on GitHub",
    "by_ne": "GitHub मा openknowledgenp",
    "summary": "Open, reusable boundary data for Nepal's provinces, districts and local levels.",
-   "summary_ne": "नेपालका प्रदेश, जिल्ला र स्थानीय तहको खुला, फेरि प्रयोग गर्न मिल्ने सिमाना डाटा।",
+   "summary_ne": "नेपालका प्रदेश, जिल्ला र स्थानीय तहको सबैले फेरि प्रयोग गर्न मिल्ने सिमाना डाटा।",
    "url": "https://github.com/openknowledgenp/localboundaries",
    "src": "GitHub",
    "src_url": "https://github.com/openknowledgenp/localboundaries",
    "read_on": "2026-12-28",
-   "meta": "MIT · 16 stars · 6 forks"
+   "meta": "MIT · 16 stars · 6 forks",
+   "logo": "oss-open-knowledge-nepal.png"
   },
   {
    "c": "open-source",
@@ -863,7 +869,8 @@
    "src": "GitHub",
    "src_url": "https://github.com/Know-Nepal/government-websites",
    "read_on": "2026-12-28",
-   "meta": "MIT · 11 stars · 26 forks"
+   "meta": "MIT · 11 stars · 26 forks",
+   "logo": "oss-know-nepal.png"
   },
   {
    "c": "open-source",

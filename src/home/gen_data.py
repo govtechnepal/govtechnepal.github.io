@@ -192,21 +192,21 @@ add("open-source", "Gati", "गति", G, "Live", "सञ्चालनमा"
     "https://nirajbhusal.github.io/gati-alerts/", GH, "https://github.com/nirajbhusal/gati-alerts", featured=True, meta="MIT · 8 stars · 1 fork", contrib="Niraj Bhusal", contrib_url="https://github.com/nirajbhusal")
 add("open-source", "Bijak", "बीजक", G, "Early build", "सुरुआती चरण",
     "Free, open source e-billing software for Nepali businesses, built to meet the Inland Revenue Department's e-billing procedure. Early build under a working name: its README says it has not been run against the IRD test server and is not listed by IRD.",
-    "नेपाली व्यवसायका लागि निःशुल्क, खुला स्रोत विद्युतीय बिलिङ सफ्टवेयर, आन्तरिक राजस्व विभागको विद्युतीय बीजक कार्यविधिअनुसार बनाइएको। अस्थायी नामको सुरुआती संस्करण: यसको README अनुसार आन्तरिक राजस्व विभागको परीक्षण सर्भरमा चलाइएको छैन र विभागको सूचीमा छैन।",
+    "नेपाली व्यवसायका लागि निःशुल्क, ओपन सोर्स विद्युतीय बिलिङ सफ्टवेयर, आन्तरिक राजस्व विभागको विद्युतीय बीजक कार्यविधिअनुसार बनाइएको। अस्थायी नामको सुरुआती संस्करण: यसको README अनुसार आन्तरिक राजस्व विभागको परीक्षण सर्भरमा चलाइएको छैन र विभागको सूचीमा छैन।",
     "https://github.com/nirajbhusal/bijak", GH, "https://github.com/nirajbhusal/bijak", featured=True, meta="AGPL-3.0 · 3 stars on GitHub", contrib="Niraj Bhusal", contrib_url="https://github.com/nirajbhusal",
     keywords="bijak e-billing invoice VAT IRD billing")
 C = "Community"
 add("open-source", "NepType", "", C, "anuphunt on GitHub", "GitHub मा anuphunt",
     "Free, open source Nepali typing tools: write Nepali with Roman letters, online in the browser or with keyboard apps for Mac, Windows (preview) and iPhone.",
-    "निःशुल्क, खुला स्रोत नेपाली टाइपिङ उपकरण: रोमन अक्षरले नेपाली लेख्नुहोस्, ब्राउजरमा अनलाइन वा Mac, Windows (पूर्वावलोकन) र iPhone का किबोर्ड एपबाट।",
+    "निःशुल्क, ओपन सोर्स नेपाली टाइपिङ उपकरण: रोमन अक्षरले नेपाली लेख्नुहोस्, ब्राउजरमा अनलाइन वा Mac, Windows (पूर्वावलोकन) र iPhone का किबोर्ड एपबाट।",
     "https://neptype.com/", GH, "https://github.com/anuphunt/nep-type", featured=True, meta="MIT · 33 stars · 10 forks",
     keywords="neptype nepali typing unicode romanized keyboard")
 for full, sm, sm_ne, meta, home in [
     ("yarsa/nepal-compliance", "Open source ERP for Nepal with HR, payroll and accounting compliance, built on ERPNext.",
-     "नेपालका लागि खुला स्रोत ERP: मानव संसाधन, तलब र लेखाको अनुपालनसहित, ERPNext मा आधारित।", "GPL-3.0 · 187 stars · 96 forks", "https://erpnepal.org"),
+     "नेपालका लागि ओपन सोर्स ERP: मानव संसाधन, तलब र लेखाको अनुपालनसहित, ERPNext मा आधारित।", "GPL-3.0 · 187 stars · 96 forks", "https://erpnepal.org"),
     ("amitgaru/nepali-datetime", "Python package for Bikram Sambat dates and Nepal Time.", "विक्रम संवत् मिति र नेपाली समयका लागि Python प्याकेज।", "Apache-2.0 · 70 stars · 38 forks", ""),
     ("askbuddie/bikram-sambat", "Library for working with dates in the Bikram Sambat calendar.", "विक्रम संवत् पात्रोका मितिसँग काम गर्ने लाइब्रेरी।", "MIT · 39 stars · 13 forks", ""),
-    ("openknowledgenp/localboundaries", "Open, reusable boundary data for Nepal's provinces, districts and local levels.", "नेपालका प्रदेश, जिल्ला र स्थानीय तहको खुला, फेरि प्रयोग गर्न मिल्ने सिमाना डाटा।", "MIT · 16 stars · 6 forks", ""),
+    ("openknowledgenp/localboundaries", "Open, reusable boundary data for Nepal's provinces, districts and local levels.", "नेपालका प्रदेश, जिल्ला र स्थानीय तहको सबैले फेरि प्रयोग गर्न मिल्ने सिमाना डाटा।", "MIT · 16 stars · 6 forks", ""),
     ("Know-Nepal/government-websites", "A list of Nepal's government websites, kept by volunteers.", "स्वयंसेवकले राखेको नेपालका सरकारी वेबसाइटको सूची।", "MIT · 11 stars · 26 forks", ""),
     ("nightmaregaurav/addressdb-nepal", "Address data for provinces, districts, local governments and ward numbers.", "प्रदेश, जिल्ला, स्थानीय तह र वडा नम्बरको ठेगाना डाटा।", "MIT · 6 stars · 3 forks", ""),
 ]:
@@ -308,7 +308,7 @@ impact = {
         {"n": 219, "label": {"en": "government offices in the directory", "ne": "निर्देशिकामा सरकारी कार्यालय"}, "src": SRC_DIR, "src_url": DIRU},
         {"n": 57, "label": {"en": "offices read live on their own site", "ne": "आफ्नै साइटमा पढिएका कार्यालय"}, "src": SRC_DIR, "src_url": DIRU},
         {"n": 138, "label": {"en": "named focal persons", "ne": "नाम खुलेका सम्पर्क व्यक्ति"}, "src": SRC_DIR, "src_url": DIRU},
-        {"n": 325, "label": {"en": "phone lines in the open phone list", "ne": "खुला टेलिफोन सूचीमा नम्बर"}, "src": SRC_DIR, "src_url": DIRU + "?view=phones"},
+        {"n": 325, "label": {"en": "phone lines in the open phone list", "ne": "सार्वजनिक टेलिफोन सूचीमा नम्बर"}, "src": SRC_DIR, "src_url": DIRU + "?view=phones"},
     ],
     "notes": [
         {"text": {"en": "GitHub's Octoverse 2026 report describes the Rasuwa flood bulletin and Gati in its opening section.",

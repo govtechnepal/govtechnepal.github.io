@@ -432,7 +432,7 @@ class Site:
             rows = [x for x in self.reg if x["group"] == g]
             if not rows:
                 continue
-            out.append(f'<details class="pg" data-grp id="pg-{g}"><summary><span class="pg-t">{e(PGROUPS[g][self.L])}</span>'
+            out.append(f'<details class="pgr" data-grp id="pg-{g}"><summary><span class="pg-t">{e(PGROUPS[g][self.L])}</span>'
                        f'<span class="n">{self.num(len(rows))}</span>{icon("chev", "i chev")}</summary>'
                        f'<div class="grid pg-grid">{"".join(self.policy_card(x) for x in rows)}</div></details>')
         return (f'<div class="pol-reg"><h2 class="pol-h">{s("pol_reg_h")}</h2><p class="pol-p">{s("pol_reg_p")}</p>{"".join(out)}</div>')
@@ -546,11 +546,13 @@ class Site:
         return '<ul class="map-legend">' + "".join(f'<li><i class="sw pv{i + 1}" style="background:{self.PV_FILL[i]}"></i>{e(self.pname(p))}</li>' for i, p in enumerate(PROVINCES)) + "</ul>"
 
     def map_section(self):
+        """The map comes first in its section; the steps and the province picker follow it."""
         s = self.s
-        return (f'<section class="map" id="map" data-map data-rest><div class="map-top"><div><h2 class="w-h">{s("pl_h")}</h2><p class="map-p">{s("pl_step")}</p></div></div>'
-                f'<div class="picker" data-picker></div>'
-                f'<div class="map-fig">{self.map_svg()}</div>{self.map_legend()}'
+        return (f'<section class="map" id="map" data-map data-rest><h2 class="w-h">{s("pl_h")}</h2>'
+                f'<div class="map-fig">{self.map_svg()}</div>'
                 f'<p class="map-hint" data-map-hint>{icon("info")}<span>{s("pl_hint")}</span></p>'
+                f'<p class="map-p">{s("pl_step")}</p>'
+                f'<div class="picker" data-picker></div>{self.map_legend()}'
                 f'<p class="map-note">{s("map_note")}</p></section>')
 
     def level_tiles(self, cur):

@@ -98,7 +98,7 @@ TEXT = {
     "home_t": ("Find any government office in Nepal", "नेपालको जुनसुकै सरकारी कार्यालय खोज्नुहोस्"),
     "home_p": ("Phone, email, website, spokesperson and grievance contacts, by province, district and local level.",
                "फोन, इमेल, वेबसाइट, प्रवक्ता र गुनासो सम्पर्क, प्रदेश, जिल्ला र स्थानीय तहअनुसार।"),
-    "kick": ("Open directory", "खुला निर्देशिका"),
+    "kick": ("Open directory", "सार्वजनिक निर्देशिका"),
     "offices": ("offices", "कार्यालय"), "locals": ("local levels", "स्थानीय तह"), "dists": ("districts", "जिल्ला"),
     "card_t": ("Government office contact cards", "सरकारी कार्यालयका सम्पर्क कार्ड"),
     "card_p": ("Name, location, phone, email, website, spokesperson, information officer and grievance contact, ready to share.",
