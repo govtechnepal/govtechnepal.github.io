@@ -563,7 +563,9 @@ PGROUPS = {
     "nta": ("Nepal Telecommunications Authority", "नेपाल दूरसञ्चार प्राधिकरण"),
     "nrb": ("Nepal Rastra Bank: payment systems", "नेपाल राष्ट्र बैंक: भुक्तानी प्रणाली"),
     "nrb-foreign-exchange": ("Nepal Rastra Bank: foreign exchange", "नेपाल राष्ट्र बैंक: विदेशी विनिमय"),
+    "nchl": ("Nepal Clearing House: payment system rules", "नेपाल क्लियरिङ हाउस: भुक्तानी प्रणालीका नियम"),
     "sebon": ("Securities Board of Nepal", "नेपाल धितोपत्र बोर्ड"),
+    "nepse": ("Nepal Stock Exchange", "नेपाल स्टक एक्सचेन्ज"),
     "cdsc": ("CDS and Clearing", "सिडिएस एण्ड क्लियरिङ"),
     "nia": ("Nepal Insurance Authority", "नेपाल बीमा प्राधिकरण"),
 }

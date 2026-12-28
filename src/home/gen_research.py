@@ -27,8 +27,15 @@ READ_ON = "2026-12-28"
 STAGE = {"in_force": "in_force", "approved": "approved", "passed_parliament": "passed", "bill_in_parliament": "bill",
          "lapsed_or_withdrawn": "lapsed", "draft": "draft", "out_for_review": "review", "in_progress": "progress",
          "announced": "announced", "superseded": "superseded"}
-GROUP_ORDER = ["laws", "bills", "policies", "drafts", "governance-agenda", "nta", "nrb", "nrb-foreign-exchange", "sebon", "cdsc", "nia"]
-SKIP = {"policies-007"}  # Radio Frequency Policy 2069: the ministry's list and the regulator's page disagree
+GROUP_ORDER = ["laws", "bills", "policies", "drafts", "governance-agenda", "nta", "nrb", "nrb-foreign-exchange", "nchl", "sebon", "nepse", "cdsc", "nia"]
+# Radio Frequency Policy 2069: the ministry's list and the regulator's page disagree.
+# From the stock exchange's Downloads list only its bylaws and procedures are listed, not the user manuals and the study report;
+# from the clearing house's rules page not the two brand guidelines: none of those is a rule with a status.
+SKIP = {"policies-007", "nepse-005", "nepse-006", "nepse-007", "nepse-009", "nepse-010", "nepse-011", "nchl-012", "nchl-014"}
+# names the research file cut short; the full name is in its own status note
+NAME_FIX = {"nepse-001": "Securities Trading Operation (Fourth Amendment) Bylaws, 2082", "nepse-003": "Securities Trading Operation (Third Amendment) Bylaws, 2079"}
+# a bank page the research read that did not open on the second read of 28 Dec 2026 (connection timed out): not listed until it is read again
+BANK_HOLD = {"en": "Nabil Bank, ", "ne": "नबिल बैंक, ", "label": "Nabil Bank"}
 
 # Answers read again at their sources on 28 Dec 2026: the two Nepal Rastra Bank circulars page by page, the ten bank pages,
 # the ADB project page, the ADB news release and the World Bank press release.
@@ -66,6 +73,7 @@ def main():
             continue
         assert x["src_url"].startswith("https://") and x["status"] in STAGE, x["id"]
         x = {k: (v if k in ("url", "src_url") else clean(v)) for k, v in x.items()}
+        x["name"] = NAME_FIX.get(x["id"], x["name"])
         reg.append({"id": x["id"], "group": x["group"], "name": x["name"], "name_ne": x["name_ne"],
                     "translated": bool(x.get("name_is_translation")), "tag": x["tag"], "stage": STAGE[x["status"]],
                     "detail": x["status_detail"], "by": x.get("by", ""), "by_ne": x.get("by_ne", ""), "year": x.get("year", ""),
@@ -98,8 +106,8 @@ def main():
     # 4. notes that name the counts
     n_pol = sum(1 for e in ent["entries"] if e["c"] == "policies") + len(reg)
     ent["notes"]["policies"] = {
-        "en": f"{n_pol} documents and commitments, each named on an official page or document read on 28 Dec 2026. The status is what that page showed on that day. English names of documents published only in Nepali are our translations. Whether an announced commitment was carried out was not checked. Not in yet: the Good Governance Roadmap 2082 and the rule books of NEPSE, whose pages did not open for our reader.",
-        "ne": f"{ne_num(n_pol)} दस्तावेज र प्रतिबद्धता, हरेक सन् २०२६ डिसेम्बर २८ मा पढिएको आधिकारिक पृष्ठ वा दस्तावेजमा उल्लेख भएको। अवस्था त्यस दिन सो पृष्ठले देखाएअनुसार हो। नेपालीमा मात्र प्रकाशित दस्तावेजका अङ्ग्रेजी नाम हाम्रा अनुवाद हुन्। घोषित प्रतिबद्धता कार्यान्वयन भए नभएको जाँचिएको छैन। अझै नराखिएका: सुशासन मार्गचित्र २०८२ र नेप्सेका नियम, जसका पृष्ठ हाम्रो पाठकमा खुलेनन्।"}
+        "en": f"{n_pol} documents and commitments, each named on an official page or document read on 28 Dec 2026. The status is what that page showed on that day. English names of documents published only in Nepali are our translations. Whether an announced commitment was carried out was not checked. Not in yet: the Good Governance Roadmap 2082, whose page did not open for our reader.",
+        "ne": f"{ne_num(n_pol)} दस्तावेज र प्रतिबद्धता, हरेक सन् २०२६ डिसेम्बर २८ मा पढिएको आधिकारिक पृष्ठ वा दस्तावेजमा उल्लेख भएको। अवस्था त्यस दिन सो पृष्ठले देखाएअनुसार हो। नेपालीमा मात्र प्रकाशित दस्तावेजका अङ्ग्रेजी नाम हाम्रा अनुवाद हुन्। घोषित प्रतिबद्धता कार्यान्वयन भए नभएको जाँचिएको छैन। अझै नराखिएको: सुशासन मार्गचित्र २०८२, जसको पृष्ठ हाम्रो पाठकमा खुलेन।"}
     ent["notes"]["highlighted"] = {
         "en": "3 confirmed entries. A project appears here only when an official page or document names it. News reports about a data centre project at the Nepal Infrastructure Summit give differing figures, so that one waits for an official page.",
         "ne": "३ वटा पुष्टि भएका प्रविष्टि। आधिकारिक पृष्ठ वा दस्तावेजमा नाम आएपछि मात्र परियोजना यहाँ राखिन्छ। नेपाल पूर्वाधार सम्मेलनको डाटा सेन्टर परियोजनाबारे समाचारमा फरक फरक अङ्क छन्, त्यसैले त्यसका लागि आधिकारिक पृष्ठ कुरिएको छ।"}
@@ -111,9 +119,13 @@ def main():
     for fid in FAQ_KEEP:
         f = by_id[fid]
         assert f["status"].startswith("confirmed"), fid
-        a = DPI_A if fid == "dpi-90-million" else f["a"]
-        faq.append({"id": fid, "group": "money", "home": fid in HOME, "status": "confirmed", "q": f["q"], "a": a,
-                    "sources": [{"label": s["label"], "url": s["url"]} for s in f["sources"]], "read_on": READ_ON})
+        a = DPI_A if fid == "dpi-90-million" else dict(f["a"])
+        srcs = [{"label": s["label"].replace("clause 7 (pages 178 to 180)", "clause 7 (printed pages 178 to 180)"), "url": s["url"]} for s in f["sources"]]
+        if fid == "dollar-card-banks":
+            assert BANK_HOLD["en"] in a["en"] and BANK_HOLD["ne"] in a["ne"]
+            a = {"en": a["en"].replace(BANK_HOLD["en"], ""), "ne": a["ne"].replace(BANK_HOLD["ne"], "")}
+            srcs = [s for s in srcs if not s["label"].startswith(BANK_HOLD["label"])]
+        faq.append({"id": fid, "group": "money", "home": fid in HOME, "status": "confirmed", "q": f["q"], "a": a, "sources": srcs, "read_on": READ_ON})
     (DATA / "faq.json").write_text(json.dumps(faq, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     txt = json.dumps([[{k: v for k, v in r.items() if k not in ("url", "src_url")} for r in reg], [(f["q"], f["a"]) for f in faq], inv], ensure_ascii=False)

@@ -9,10 +9,14 @@
    "ne": "नेपालमा प्रिपेड अमेरिकी डलर कार्ड कसरी बनाउने?"
   },
   "a": {
-   "en": "Ask a bank that issues one. On the bank pages we read on 28 December 2026, the card is for online payments abroad, the yearly limit is USD 500, and the bank asks for your PAN, an account with it and, at most banks, a signed self declaration. Fees differ from bank to bank. If you earn foreign currency by selling services online, Nepal Rastra Bank lets your yearly limit be what you earned plus USD 500, up to USD 10,000.",
-   "ne": "डलर कार्ड जारी गर्ने बैंकमा निवेदन दिनुहोस्। सन् २०२६ डिसेम्बर २८ मा हामीले पढेका बैंकका पृष्ठअनुसार यो कार्ड विदेशमा अनलाइन भुक्तानीका लागि हो, वार्षिक सीमा ५०० अमेरिकी डलर छ, र बैंकले स्थायी लेखा नम्बर (प्यान), सोही बैंकमा खाता र धेरैजसो बैंकमा स्वघोषणा फाराम माग्छ। शुल्क बैंकअनुसार फरक छ। अनलाइनमार्फत सेवा बेचेर विदेशी मुद्रा कमाउनेका लागि नेपाल राष्ट्र बैंकले वार्षिक सीमा आर्जन गरेको रकम र ५०० अमेरिकी डलरको योग बराबर, बढीमा १०,००० अमेरिकी डलरसम्म तोकेको छ।"
+   "en": "Ask a bank that issues one. Nepal Rastra Bank lets class A banks and national level development banks issue a prepaid card in foreign currency for buying goods and services online from abroad. You need an account with the bank, updated KYC and a PAN, and you sign a declaration that you hold no such card at another bank. You can load up to USD 500 in one year, at once or in parts, counted from the day the card is activated. It works online only, not at ATMs or card machines. Fees differ from bank to bank. If you earn foreign currency by selling services online, your yearly limit is what you earned plus USD 500, up to USD 10,000.",
+   "ne": "डलर कार्ड जारी गर्ने बैंकमा निवेदन दिनुहोस्। नेपाल राष्ट्र बैंकले \"क\" वर्गका बैंक र राष्ट्रियस्तरका विकास बैंकलाई अनलाइनमार्फत विदेशबाट वस्तु तथा सेवा खरिद गर्न विदेशी मुद्राको प्रिपेड कार्ड जारी गर्न दिएको छ। यसका लागि सोही बैंकमा खाता, अद्यावधिक ग्राहक पहिचान (केवाईसी) विवरण र स्थायी लेखा नम्बर (प्यान) चाहिन्छ, र अर्को बैंकबाट यस्तो सुविधा नलिएको स्वघोषणा गर्नुपर्छ। कार्ड एक्टिभेट भएको दिनदेखि एक वर्षमा एकै पटक वा पटक पटक गरी बढीमा ५०० अमेरिकी डलर जम्मा गर्न पाइन्छ। यो कार्ड अनलाइन भुक्तानीमा मात्र चल्छ, एटीएम वा पीओएसमा चल्दैन। शुल्क बैंकअनुसार फरक छ। अनलाइनमार्फत सेवा बेचेर विदेशी मुद्रा कमाउनेका लागि वार्षिक सीमा आर्जन गरेको रकम र ५०० अमेरिकी डलरको योग बराबर, बढीमा १०,००० अमेरिकी डलर हुन्छ।"
   },
   "sources": [
+   {
+    "label": "Nepal Rastra Bank, Unified Circular 2082, circular 14/2082 clause 7 (printed pages 178 to 180)",
+    "url": "https://www.nrb.org.np/contents/uploads/2026/04/for-upload-UC.pdf"
+   },
    {
     "label": "Nepal Rastra Bank, foreign exchange circular 2/2083-84 of 2083/06/19",
     "url": "https://www.nrb.org.np/contents/uploads/2026/10/cover-circular-merged.pdf"
@@ -42,8 +46,8 @@
    "ne": "कुन कुन बैंकले प्रिपेड डलर कार्ड जारी गर्छन्?"
   },
   "a": {
-   "en": "We read a dollar card page on the own sites of these banks on 28 December 2026: Global IME Bank, NMB Bank, Nepal Bank Limited, Laxmi Sunrise Bank, Everest Bank, Machhapuchchhre Bank, Prabhu Bank, Kumari Bank, NIC Asia Bank, Muktinath Bikas Bank. Other banks may issue one too; their pages did not open for our reader, so they are not listed yet.",
-   "ne": "सन् २०२६ डिसेम्बर २८ मा यी बैंकका आफ्नै साइटमा डलर कार्डको पृष्ठ पढियो: ग्लोबल आइएमई बैंक, एनएमबि बैंक, नेपाल बैंक, लक्ष्मी सनराइज बैंक, एभरेष्ट बैंक, माछापुच्छ्रे बैंक, प्रभु बैंक, कुमारी बैंक, एनआईसी एशिया बैंक र मुक्तिनाथ विकास बैंक। अरू बैंकले पनि जारी गरेका हुन सक्छन्; तिनका पृष्ठ हाम्रो पाठकमा नखुलेकाले अहिले सूचीमा छैनन्।"
+   "en": "We read a dollar card page on the own sites of these banks on 28 December 2026: Global IME Bank, NMB Bank, Nepal Bank Limited, Laxmi Sunrise Bank, Everest Bank, Machhapuchchhre Bank, Prabhu Bank, Kumari Bank, NIC Asia Bank, Muktinath Bikas Bank, Nepal Investment Mega Bank, Prime Commercial Bank, Jyoti Bikash Bank. Other banks may issue one too; their pages did not open for our reader, so they are not listed yet.",
+   "ne": "सन् २०२६ डिसेम्बर २८ मा यी बैंकका आफ्नै साइटमा डलर कार्डको पृष्ठ पढियो: ग्लोबल आइएमई बैंक, एनएमबि बैंक, नेपाल बैंक, लक्ष्मी सनराइज बैंक, एभरेष्ट बैंक, माछापुच्छ्रे बैंक, प्रभु बैंक, कुमारी बैंक, एनआईसी एशिया बैंक, मुक्तिनाथ विकास बैंक, नेपाल इन्भेष्टमेन्ट मेगा बैंक, प्राइम कमर्सियल बैंक र ज्योति विकास बैंक। अरू बैंकले पनि जारी गरेका हुन सक्छन्; तिनका पृष्ठ हाम्रो पाठकमा नखुलेकाले अहिले सूचीमा छैनन्।"
   },
   "sources": [
    {
@@ -89,6 +93,18 @@
    {
     "label": "Muktinath Bikas Bank: Muktinath Ecommerce card",
     "url": "https://muktinathbank.com.np/digital-banking/digital-banking-submenu/ecommerce-card"
+   },
+   {
+    "label": "Nepal Investment Mega Bank: NIMB Virtual Prepaid International Card",
+    "url": "https://www.nimb.com.np/digital-banking/services/card-services/nimb-virtual-prepaid-international-card"
+   },
+   {
+    "label": "Prime Commercial Bank: Prime Prepaid Dollar Card",
+    "url": "https://www.primebank.com.np/service-details/prime-prepaid-dollar-card1767686804"
+   },
+   {
+    "label": "Jyoti Bikash Bank: Prepaid Card",
+    "url": "https://jbbl.com.np/digital/prepaid-card"
    }
   ],
   "read_on": "2026-12-28"
