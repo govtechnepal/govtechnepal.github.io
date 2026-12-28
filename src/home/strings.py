@@ -193,6 +193,11 @@ STR = {
     "filter_ph": ("Filter this page", "यस पृष्ठमा खोज्नुहोस्"),
     "filter_label": ("Filter the list on this page", "यस पृष्ठको सूचीमा खोज्नुहोस्"),
     "explore_k": ("The directory", "निर्देशिका"),
+    "fx_label": ("Key figures", "मुख्य तथ्याङ्क"),
+    "fx_local": ("of {all_local} local levels listed", "स्थानीय तह सूचीमा, {all_local} मध्ये"),
+    "fx_dist": ("districts on the map", "जिल्ला नक्सामा"),
+    "fx_budget": ("budget 2083/84", "बजेट २०८३/८४"),
+    "dir_blurb": ("Explore by section. Each section has its own page, its own list and its sources.", "खण्डअनुसार हेर्नुहोस्। हरेक खण्डको आफ्नै पृष्ठ, आफ्नै सूची र स्रोत छ।"),
     "explore_h": ("Explore by section", "खण्डअनुसार हेर्नुहोस्"),
     "explore_p": ("Each section has its own page, its own list and its sources.", "हरेक खण्डको आफ्नै पृष्ठ, आफ्नै सूची र स्रोत छ।"),
     "open": ("Open", "खोल्नुहोस्"),
@@ -317,6 +322,7 @@ CAT_BLURB = {
 # the big links of the menu, in order: (page, anchor, label)
 BIG = [
     ("home", "", ("Home", "गृहपृष्ठ")),
+    ("directory", "", ("Directory", "निर्देशिका")),
     ("websites", "", ("Government websites", "सरकारी वेबसाइट")),
     ("websites", "map", ("District map", "जिल्ला नक्सा")),
     ("organisations", "", ("Tech organisations", "प्रविधि निकाय")),
@@ -330,6 +336,7 @@ BIG = [
 
 MENU = [
     ("home", "home", "", ("Home", "गृहपृष्ठ"), ("Search everything in one place", "सबै कुरा एकै ठाउँमा खोज्नुहोस्")),
+    ("directory", "grid", "", ("Directory", "निर्देशिका"), ("All sections in one place", "सबै खण्ड एकै ठाउँमा")),
     ("websites", "federal", "", ("Websites", "वेबसाइट"), ("Government offices by category", "वर्गअनुसार सरकारी कार्यालय")),
     ("organisations", "org", "", ("Tech organisations", "प्रविधि निकाय"), ("Who builds, runs and regulates", "बनाउने, चलाउने र नियमन गर्ने")),
     ("initiatives", "init", "", ("Initiatives", "पहल र परियोजना"), ("Digital services and systems", "डिजिटल सेवा र प्रणाली")),

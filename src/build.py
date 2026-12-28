@@ -383,7 +383,7 @@ open(os.path.join(ROOT,'404.html'),'w').write(page('en','404',None,'Page not fou
 import subprocess, sys
 subprocess.run([sys.executable,os.path.join(ROOT,'src','home','build.py'),'--multi','--live','--site','./','--out',ROOT],check=True)
 for lang in ('','ne/'):
-    for p in ('websites','organisations','initiatives','policies','highlighted','budget','open-source','get-involved'):
+    for p in ('directory','websites','organisations','initiatives','policies','highlighted','budget','open-source','get-involved'):
         urls.append(SITE+'/'+lang+p+'.html')
 urls.append(SITE+'/demo/')
 open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')

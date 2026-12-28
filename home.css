@@ -709,3 +709,40 @@ html:lang(ne) .menu-big a{font-size:1.45rem;line-height:1.3}
 /* seven categories now: four tiles a row on a wide screen, and a last odd tile fills its row on a phone */
 @media (min-width:1040px){.levels{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:759px){.levels .lv:last-child:nth-child(odd){grid-column:span 2}}
+
+/* Nepali numerals: Khand draws them in the Latin shape, so the digits alone come from Mukta */
+@font-face{font-family:"GTN Ank";src:url(assets/fonts/Mukta-Bold.woff2) format("woff2");font-weight:600 800;font-display:swap;unicode-range:U+0966-096F}
+@font-face{font-family:"GTN Ank";src:url(assets/fonts/Mukta-Medium.woff2) format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0966-096F}
+html:lang(ne){--display:"GTN Ank",Khand,Mukta,system-ui,sans-serif;--num:"GTN Ank",Khand,Mukta,sans-serif}
+
+/* home page ends at the numbers: six tiles that open their page, then one way on to the directory */
+.sec.s-stats{padding:1.3rem 0 2.4rem;border-bottom:0}
+.h-stats{grid-template-columns:1fr 1fr;gap:.6rem}
+.h-stats li{padding:0}
+.h-stats a{position:relative;display:block;height:100%;padding:.95rem 1rem 1rem;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.h-stats a:hover,.h-stats a:focus-visible{border-color:var(--primary);transform:translateY(-2px)}
+.h-stats a:hover span{text-decoration:none}
+.h-stats b{font-size:2.1rem}
+.h-stats .hs-go{position:absolute;right:.85rem;top:1rem;width:1.05rem;height:1.05rem;color:var(--primary);opacity:.3;transition:opacity .15s,transform .15s}
+.h-stats a:hover .hs-go,.h-stats a:focus-visible .hs-go{opacity:1;transform:translateX(3px)}
+.home-go{display:flex;justify-content:center;margin-top:1.4rem}
+.home-go .btn{padding:.75rem 1.3rem;white-space:nowrap}
+.home-go .btn .i{width:1.1rem;height:1.1rem}
+@media (min-width:560px){.h-stats{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1040px){.h-stats{grid-template-columns:repeat(6,1fr)}.h-stats b{font-size:2.4rem}}
+@media (prefers-reduced-motion:reduce){.h-stats a,.h-stats .hs-go{transition:none}}
+.hero h1{margin-top:0}
+
+/* key figures above the greeting: one at a time, the next one slides up */
+.facts{position:relative;height:3.5rem;margin-bottom:.7rem;overflow:hidden;padding-left:1.1rem}
+.fx-dot{position:absolute;left:0;top:.72rem;width:.5rem;height:.5rem;border-radius:50%;background:var(--crimson)}
+.fx-dot::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--crimson);animation:fxring 2.4s ease-out infinite}
+@keyframes fxring{0%{transform:scale(1);opacity:.8}100%{transform:scale(3);opacity:0}}
+.fx{position:absolute;left:1.1rem;right:0;top:0;display:block;text-decoration:none;color:var(--muted);line-height:1.3;opacity:0;transform:translateY(70%);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s;pointer-events:none}
+.fx.on{opacity:1;transform:none;pointer-events:auto}
+.fx.out{opacity:0;transform:translateY(-70%)}
+.fx b{font-family:var(--num);font-weight:700;font-size:1.45rem;line-height:1.2;color:var(--primary);margin-right:.5rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx span{font-size:.95rem;font-weight:500}
+.fx:hover span{color:var(--primary);text-decoration:underline}
+@media (min-width:560px){.facts{height:2.2rem}.fx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (prefers-reduced-motion:reduce){.fx{transition:none}.fx-dot::after{animation:none}}

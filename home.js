@@ -286,4 +286,37 @@
   ibs.forEach(function (b) {
     b.addEventListener('click', function () { if (!offer) return; try { offer.prompt(); } catch (e) {} offer = null; ibs.forEach(function (x) { x.hidden = true; }); });
   });
+  /* home numbers count up once, unless the reader asked for less motion */
+  (function () {
+    var els = $$('[data-count]');
+    if (!els.length || !window.requestAnimationFrame) return;
+    try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) { return; }
+    var ne = document.documentElement.lang === 'ne', D = '\u0966\u0967\u0968\u0969\u096A\u096B\u096C\u096D\u096E\u096F';
+    function fmt(n) { var s = String(n); return ne ? s.replace(/[0-9]/g, function (d) { return D.charAt(+d); }) : s; }
+    var t0 = null, dur = 900;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur), k = 1 - Math.pow(1 - p, 3);
+      els.forEach(function (b) { b.textContent = fmt(Math.round(+b.getAttribute('data-count') * k)); });
+      if (p < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+  })();
+  /* key figures above the greeting: the next one slides in every few seconds; it waits while the pointer or the keyboard is on it */
+  (function () {
+    var box = $('[data-facts]');
+    if (!box) return;
+    var fx = $$('.fx', box), i = 0, hold = false;
+    if (fx.length < 2) return;
+    try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) { return; }
+    ['mouseenter', 'focusin'].forEach(function (n) { box.addEventListener(n, function () { hold = true; }); });
+    ['mouseleave', 'focusout'].forEach(function (n) { box.addEventListener(n, function () { hold = false; }); });
+    window.setInterval(function () {
+      if (hold || document.hidden) return;
+      var a = fx[i], b = fx[i = (i + 1) % fx.length];
+      a.classList.remove('on'); a.classList.add('out');
+      b.classList.remove('out'); b.classList.add('on');
+      window.setTimeout(function () { a.classList.remove('out'); }, 600);
+    }, 3200);
+  })();
 })();

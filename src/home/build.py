@@ -51,6 +51,7 @@ NE_DIG = str.maketrans("0123456789", "०१२३४५६७८९")
 MON_EN = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 MON_NE = "जनवरी फेब्रुअरी मार्च अप्रिल मे जुन जुलाई अगस्ट सेप्टेम्बर अक्टोबर नोभेम्बर डिसेम्बर".split()
 PAGE_IDS = [m[0] for m in MENU]
+ART.setdefault("directory", ART["websites"])
 COL = {c[0]: c for c in COLS}
 MEN = {m[0]: m for m in MENU}
 CARD_ART = {"Rasuwa Flood Bulletin": "flood", "Gati": "gati", "Bijak": "bijak", "NepType": "neptype"}
@@ -223,7 +224,7 @@ class Site:
     def title(self, pid):
         if pid == "home":
             return self.s("title_live") if LIVE else self.s("title")
-        t = self.s("gi_title") if pid == "get-involved" else COL[pid][1][self.L]
+        t = self.s("gi_title") if pid == "get-involved" else MEN[pid][3][self.L] if pid == "directory" else COL[pid][1][self.L]
         return f'{t} · {self.s("title_site")}'
 
     # ---------------------------------------------------------------- shared pieces
@@ -578,7 +579,7 @@ class Site:
                 f'<p class="ph-blurb">{e(blurb)}</p>{flt}</div><div class="art">{ART[pid]}</div></div></header>')
 
     def more(self, pid):
-        ids = [p for p in PAGE_IDS if p != "home"]
+        ids = [p for p in PAGE_IDS if p not in ("home", "directory")]
         i = ids.index(pid)
         picks = [ids[(i + k) % len(ids)] for k in (1, 2, 3)]
         return (f'<nav class="more" aria-label="{self.s("more_h")}"><h2>{self.s("more_h")}</h2><div class="more-g">'
@@ -596,7 +597,7 @@ class Site:
 
     def nav(self, cur):
         s = self.s
-        mi = {"home": "home", "websites": "federal", "map": "province", "organisations": "org", "initiatives": "init", "policies": "policy",
+        mi = {"home": "home", "directory": "grid", "websites": "federal", "map": "province", "organisations": "org", "initiatives": "init", "policies": "policy",
               "highlighted": "star", "budget": "budget", "open-source": "code", "get-involved": "users"}
         big = "".join(
             f'<li><a class="ml"{(" data-nav=" + chr(34) + p + chr(34)) if not frag else ""} href="{self.link(p, frag, cur)}"{self.cur(p, cur) if not frag else ""}>'
@@ -690,29 +691,53 @@ class Site:
 {self.more("get-involved")}</div>'''
         return self.view("get-involved", head + body)
 
-    def home_view(self):
+    def section_cards(self, cur):
         s, num = self.s, self.num
-        tries = "".join(f'<button type="button">{e(t)}</button>' for t in self.entries["try"][self.lang])
-        hero_stats = "".join(f'<li><a href="{self.link(c, cur="home")}"><b>{num(self.counts[c])}</b><span>{s("hs_" + c)}</span></a></li>'
-                             for c in ("websites", "organisations", "initiatives", "policies", "budget", "open-source") if self.counts[c])
         cards = []
         for p in PAGE_IDS:
-            if p == "home":
+            if p in ("home", "directory"):
                 continue
             _, ic, tone, label, short = MEN[p]
             title = s("gi_title") if p == "get-involved" else COL[p][1][self.L]
             blurb = s("hc_p") if p == "get-involved" else COL[p][4][self.L]
             n = self.counts.get(p)
             cnt = f'<span class="x-n">{num(n)}</span>' if n is not None else ""
-            cards.append(f'<a class="xc" href="{self.link(p, cur="home")}"><span class="x-art">{ART[p]}</span><span class="x-top"><span class="ico {tone}">{icon(ic)}</span>{cnt}</span>'
+            cards.append(f'<a class="xc" href="{self.link(p, cur=cur)}"><span class="x-art">{ART[p]}</span><span class="x-top"><span class="ico {tone}">{icon(ic)}</span>{cnt}</span>'
                          f'<b>{e(title)}</b><span class="x-p">{e(blurb)}</span><span class="x-go">{s("open")} {icon("arrow")}</span></a>')
-        n_before = len(self.index)
-        projects = "".join(self.entry_card(x, "open-source") for x in self.by.get("open-source", []) if x["name"] in CARD_ART)
-        del self.index[n_before:]  # these two cards are already indexed from their own page
+        return "".join(cards)
+
+    def directory_view(self):
+        """The section boxes alone: the page the home page hands over to."""
+        label = MEN["directory"][3]
+        head = self.page_head("directory", label[self.L], label[1 - self.L], self.s("dir_blurb"), with_filter=False)
+        return self.view("directory", f'{head}<div class="wrap pb"><div class="xg">{self.section_cards("directory")}</div></div>')
+
+    def facts(self):
+        """Key figures for the top of the home page, each one read from the data and linked to its page."""
+        s, num, c = self.s, self.num, self.meta["counts"]
+        money = [i for i in self.budget["years"][0]["items"] if i.get("amount_npr")]
+        rows = [(num(self.counts["websites"]), s("hs_websites"), self.link("websites", cur="home"))]
+        if money:
+            rows.append((self.pick(money[0]["amount_text"]), self.pick(money[0]["label"]) + ", " + s("fx_budget"), self.link("budget", cur="home")))
+        rows.append((num(c["local"]["total"]), self.sf("fx_local"), self.link("websites", "cat-local", "home")))
+        if len(money) > 1:
+            rows.append((self.pick(money[1]["amount_text"]), self.pick(money[1]["label"]) + ", " + s("fx_budget"), self.link("budget", cur="home")))
+        rows.append((num(self.counts["policies"]), s("hs_policies"), self.link("policies", cur="home")))
+        if len(money) > 2:
+            rows.append((self.pick(money[2]["amount_text"]), self.pick(money[2]["label"]) + ", " + s("fx_budget"), self.link("budget", cur="home")))
+        rows.append((num(77), s("fx_dist"), self.link("websites", "map", "home")))
+        items = "".join(f'<a class="fx{" on" if i == 0 else ""}" href="{h}"><b>{e(a)}</b><span>{e(b)}</span></a>' for i, (a, b, h) in enumerate(rows))
+        return f'<div class="facts" data-facts role="group" aria-label="{s("fx_label")}"><i class="fx-dot" aria-hidden="true"></i>{items}</div>'
+
+    def home_view(self):
+        s, num = self.s, self.num
+        tries = "".join(f'<button type="button">{e(t)}</button>' for t in self.entries["try"][self.lang])
+        hero_stats = "".join(f'<li><a href="{self.link(c, cur="home")}"><b data-count="{self.counts[c]}">{num(self.counts[c])}</b><span>{s("hs_" + c)}</span>{icon("arrow", "i hs-go")}</a></li>'
+                             for c in ("websites", "organisations", "initiatives", "policies", "budget", "open-source") if self.counts[c])
         gen = e(issue("Suggest an entry", ["What is it (website, organisation, initiative, policy, budget line, open source project):", "Name:", "Official page:"]))
         return self.view("home", f'''<section class="hero"><div class="wrap hero-in">
   <div class="hero-text">
-    <p class="eyebrow">{s("eyebrow")} <span lang="{self.other}">{s("eyebrow2")}</span></p>
+    {self.facts()}
     <h1>{s("h1")}</h1>
     <p class="tagline">{s("tagline")}</p>
     <form class="search" role="search" id="search-form" action="#home">
@@ -734,32 +759,9 @@ class Site:
   <p><a class="btn primary" href="{gen}" rel="noopener" target="_blank">{icon("plus")}{s("suggest")}</a></p></div>
 </div></section>
 <div data-home-rest>
-<section class="sec s-stats"><div class="wrap"><ul class="h-stats">{hero_stats}</ul></div></section>
-<section class="sec"><div class="wrap">
-  <p class="kicker">{s("explore_k")}</p><h2 class="h2">{s("explore_h")}</h2><p class="sec-lead">{s("explore_p")}</p>
-  <div class="xg">{"".join(cards)}</div>
+<section class="sec s-stats"><div class="wrap"><ul class="h-stats">{hero_stats}</ul>
+  <p class="home-go"><a class="btn line" data-nav="directory" href="{self.link("directory", cur="home")}">{icon("grid")}{s("explore_h")}{icon("arrow")}</a></p>
 </div></section>
-<section class="sec tinted"><div class="wrap">
-  <p class="kicker">{s("w_cat_h")}</p><h2 class="h2">{s("qp1_b")}</h2><p class="sec-lead">{self.sf("qp1_p")}</p>
-  <div class="levels">{self.level_tiles("home")}</div>
-</div></section>
-<section class="sec"><div class="wrap two">
-  <div><p class="kicker">{s("hb_k")} <em class="new">{s("qp_new")}</em></p><h2 class="h2">{s("hb_h")}</h2><p class="sec-lead">{s("hb_p")}</p>
-  <p class="sec-cta"><a class="btn line" href="{self.link("budget", cur="home")}">{icon("budget")}{s("hb_link")}</a></p></div>
-  {self.budget_figs()}
-</div></section>
-<section class="sec tinted"><div class="wrap">
-  <p class="kicker">{s("hp_k")}</p><h2 class="h2">{s("hp_h")}</h2><p class="sec-lead">{s("hp_p")}</p>
-  <div class="grid g4">{projects}</div>
-  <p class="sec-cta"><a class="btn line" href="{self.link("open-source", cur="home")}">{icon("code")}{s("hp_link")}</a></p>
-</div></section>
-<section class="sec"><div class="wrap">
-  <p class="kicker">{s("cn_kicker")}</p><h2 class="h2">{s("cn_h2")}</h2><p class="sec-lead">{s("cn_lead")}</p>
-  <ul class="cn">{self.next_list(3)}</ul>
-  <p class="sec-cta"><a class="btn line" href="{self.link("get-involved", "next", "home")}">{icon("clock")}{s("hn_link")}</a></p>
-</div></section>
-<section class="sec"><div class="wrap"><div class="feature-you"><div><h3>{s("hc_h")}</h3><p>{s("hc_p")}</p></div>
-  <a class="btn primary" href="{self.link("get-involved", cur="home")}">{icon("users")}{s("hc_btn")}</a></div></div></section>
 </div>''')
 
     # ---------------------------------------------------------------- shell
@@ -814,6 +816,7 @@ class Site:
         for cid in COL:
             views[cid] = self.collection_view(cid)
         views["get-involved"] = self.involved_view()
+        views["directory"] = self.directory_view()
         views["home"] = self.home_view()  # last: it carries the search index of everything above
         outdir = OUT if self.lang == "en" else OUT / "ne"
         outdir.mkdir(parents=True, exist_ok=True)
@@ -840,7 +843,7 @@ def write_pwa(out):
     hub = [p + ".html" for p in PAGE_IDS if p != "home"]
     css = (out / "home.css").read_text(encoding="utf-8")
     fonts = sorted(set(re.findall(r"url\((assets/fonts/[^)]+?\.woff2)\)", css)))
-    core = ["./", "ne/", "home.css", "home.js", "site.webmanifest", "assets/favicon.svg", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg",
+    core = ["./", "ne/", "home.css", "home.js", "site.webmanifest", "assets/favicon.svg", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg", "assets/logo-live-colour.svg", "assets/logo-live-reversed.svg",
             "assets/icon-192.png", "assets/icon-512.png"] + fonts + sorted("assets/logos/" + f.name for f in (out / "assets/logos").iterdir())
     for f in core + hub + ["ne/" + p for p in hub] + ["assets/icon-maskable-192.png", "assets/icon-maskable-512.png"]:
         assert (out / (f + "index.html" if f.endswith("/") else f)).exists() or f == "site.webmanifest", "missing for the app: " + f
