@@ -1243,6 +1243,9 @@ html{scroll-padding-bottom:5rem}
 .svc-go{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin-top:.8rem}
 .svc-host{color:var(--muted);font-size:.98rem;word-break:break-all}
 .svc-links{display:flex;flex-wrap:wrap;gap:.45rem}
+.svc-links .btn{border-radius:.9rem;white-space:normal;text-align:left;max-width:100%;overflow-wrap:anywhere;height:auto;line-height:1.35}
+.svc-b{overflow-wrap:break-word}
+.svc-b,.svc-list-all,.svc{min-width:0;max-width:100%}
 .svc-steps{list-style:decimal;margin:0;padding-left:1.6rem;display:grid;gap:.4rem;max-width:72ch}
 .svc-steps li::marker{font-weight:700;color:var(--primary)}
 .svc-list{list-style:disc;margin:0;padding-left:1.3rem;display:grid;gap:.3rem;max-width:72ch}
