@@ -42,6 +42,15 @@ def arg(name, default):
 
 
 OUT = Path(arg("--out", str(ROOT)))
+
+
+def asset_v(name):
+    """Short tag of a style or script file, so a changed file gets a new address on the live site."""
+    import hashlib
+    f = OUT / name if (OUT / name).exists() else ROOT / name
+    return hashlib.sha1(f.read_bytes()).hexdigest()[:8]
+
+
 SITE_ARG = arg("--site", "https://govtechnepal.github.io/")
 ST_ICON = {"live": "check", "listed": "list", "unconfirmed": "alert"}
 _dj = DATA / "directory.json"
@@ -726,7 +735,7 @@ class Site:
         if len(money) > 2:
             rows.append((self.pick(money[2]["amount_text"]), self.pick(money[2]["label"]) + ", " + s("fx_budget"), self.link("budget", cur="home")))
         rows.append((num(77), s("fx_dist"), self.link("websites", "map", "home")))
-        items = "".join(f'<a class="fx{" on" if i == 0 else ""}" href="{h}"><b>{e(a)}</b><span>{e(b)}</span></a>' for i, (a, b, h) in enumerate(rows))
+        items = "".join(f'<a class="fx{" on" if i == 0 else ""}" href="{h}"><b>{e(a)}</b> <span>{e(b)}</span></a>' for i, (a, b, h) in enumerate(rows))
         return f'<div class="facts" data-facts role="group" aria-label="{s("fx_label")}"><i class="fx-dot" aria-hidden="true"></i>{items}</div>'
 
     def home_view(self):
@@ -809,6 +818,10 @@ class Site:
         for k, v in rep.items():
             tpl = tpl.replace("{{" + k + "}}", v)
         assert "{{s." not in tpl, "unfilled token: " + tpl[tpl.index("{{s."):tpl.index("{{s.") + 40]
+        if LIVE:
+            for name in ("home.css", "home.js"):
+                assert tpl.count(self.base + name + '"') == 1, name
+                tpl = tpl.replace(self.base + name + '"', f'{self.base}{name}?v={asset_v(name)}"')
         return tpl
 
     def build(self):
@@ -843,10 +856,10 @@ def write_pwa(out):
     hub = [p + ".html" for p in PAGE_IDS if p != "home"]
     css = (out / "home.css").read_text(encoding="utf-8")
     fonts = sorted(set(re.findall(r"url\((assets/fonts/[^)]+?\.woff2)\)", css)))
-    core = ["./", "ne/", "home.css", "home.js", "site.webmanifest", "assets/favicon.svg", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg", "assets/logo-live-colour.svg", "assets/logo-live-reversed.svg",
+    core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "site.webmanifest", "assets/favicon.svg", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg", "assets/logo-live-colour.svg", "assets/logo-live-reversed.svg",
             "assets/icon-192.png", "assets/icon-512.png"] + fonts + sorted("assets/logos/" + f.name for f in (out / "assets/logos").iterdir())
     for f in core + hub + ["ne/" + p for p in hub] + ["assets/icon-maskable-192.png", "assets/icon-maskable-512.png"]:
-        assert (out / (f + "index.html" if f.endswith("/") else f)).exists() or f == "site.webmanifest", "missing for the app: " + f
+        assert (out / (f.split("?")[0] + "index.html" if f.endswith("/") else f.split("?")[0])).exists() or f == "site.webmanifest", "missing for the app: " + f
     manifest = {
         "id": "./", "name": "GovTech Nepal", "short_name": "GovTech Nepal",
         "description": "Directory of Nepal's government websites, tech bodies, initiatives, policies and budget lines. A community project, not a government site.",
@@ -867,7 +880,7 @@ def write_pwa(out):
     (out / "site.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     h = hashlib.sha1()
     for f in core + hub + ["ne/" + p for p in hub]:
-        h.update((out / (f + "index.html" if f.endswith("/") else f)).read_bytes())
+        h.update((out / (f.split("?")[0] + "index.html" if f.endswith("/") else f.split("?")[0])).read_bytes())
     sw = """/* GovTech Nepal: an offline copy of the directory pages. Written by src/home/build.py, do not edit by hand. */
 const CACHE = 'gtn-%s';
 const CORE = %s;
@@ -890,6 +903,10 @@ self.addEventListener('fetch', (e) => {
     if (hub) e.waitUntil(warm(rest.indexOf('ne/') === 0 ? 'ne/' : ''));
     e.respondWith(fetch(req).then((res) => (hub ? put(req, res) : res))
       .catch(() => caches.match(req, { ignoreSearch: true }).then((m) => m || caches.match(rest.indexOf('ne/') === 0 ? 'ne/' : './'))));
+    return;
+  }
+  if (req.destination === 'style' || req.destination === 'script') {
+    e.respondWith(fetch(req).then((res) => put(req, res)).catch(() => caches.match(req).then((m) => m || caches.match(req, { ignoreSearch: true }))));
     return;
   }
   e.respondWith(caches.match(req).then((m) => { const net = fetch(req).then((res) => put(req, res)).catch(() => m); return m || net; }));

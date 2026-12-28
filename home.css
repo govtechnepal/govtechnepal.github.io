@@ -746,3 +746,9 @@ html:lang(ne){--display:"GTN Ank",Khand,Mukta,system-ui,sans-serif;--num:"GTN An
 .fx:hover span{color:var(--primary);text-decoration:underline}
 @media (min-width:560px){.facts{height:2.2rem}.fx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 @media (prefers-reduced-motion:reduce){.fx{transition:none}.fx-dot::after{animation:none}}
+
+/* key figures: the ones waiting their turn are really hidden, so they are not read out, selected or copied */
+.fx{visibility:hidden}
+.fx.on,.fx.out{visibility:visible}
+/* a little more air on a wide screen */
+@media (min-width:1040px){.hero{padding:2.6rem 0 2.8rem}.facts{margin-bottom:1rem}.sec.s-stats{padding:1.8rem 0 3rem}.h-stats{gap:.9rem}.home-go{margin-top:1.8rem}}

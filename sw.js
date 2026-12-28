@@ -1,6 +1,6 @@
 /* GovTech Nepal: an offline copy of the directory pages. Written by src/home/build.py, do not edit by hand. */
-const CACHE = 'gtn-617e622d67';
-const CORE = ["./", "ne/", "home.css", "home.js", "site.webmanifest", "assets/favicon.svg", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg", "assets/logo-live-colour.svg", "assets/logo-live-reversed.svg", "assets/icon-192.png", "assets/icon-512.png", "assets/fonts/Khand-Medium.woff2", "assets/fonts/Mukta-Bold.woff2", "assets/fonts/Mukta-Medium.woff2", "assets/fonts/Mukta-Regular.woff2", "assets/fonts/Mukta-SemiBold.woff2", "assets/fonts/inter-latin-wght-normal.woff2", "assets/fonts/khand-devanagari-600-normal.woff2", "assets/fonts/khand-devanagari-700-normal.woff2", "assets/fonts/khand-latin-600-normal.woff2", "assets/fonts/khand-latin-700-normal.woff2", "assets/logos/nta.png", "assets/logos/ntc.png", "assets/logos/sdoc.png"];
+const CACHE = 'gtn-416c644fa9';
+const CORE = ["./", "ne/", "home.css?v=24e21ecd", "home.js?v=5aa09dd8", "site.webmanifest", "assets/favicon.svg", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg", "assets/logo-live-colour.svg", "assets/logo-live-reversed.svg", "assets/icon-192.png", "assets/icon-512.png", "assets/fonts/Khand-Medium.woff2", "assets/fonts/Mukta-Bold.woff2", "assets/fonts/Mukta-Medium.woff2", "assets/fonts/Mukta-Regular.woff2", "assets/fonts/Mukta-SemiBold.woff2", "assets/fonts/inter-latin-wght-normal.woff2", "assets/fonts/khand-devanagari-600-normal.woff2", "assets/fonts/khand-devanagari-700-normal.woff2", "assets/fonts/khand-latin-600-normal.woff2", "assets/fonts/khand-latin-700-normal.woff2", "assets/logos/nta.png", "assets/logos/ntc.png", "assets/logos/sdoc.png"];
 const PAGES = { '': ["directory.html", "websites.html", "organisations.html", "initiatives.html", "policies.html", "highlighted.html", "budget.html", "open-source.html", "get-involved.html"], 'ne/': ["ne/directory.html", "ne/websites.html", "ne/organisations.html", "ne/initiatives.html", "ne/policies.html", "ne/highlighted.html", "ne/budget.html", "ne/open-source.html", "ne/get-involved.html"] };
 const put = (req, res) => { if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; };
 const warm = (lang) => caches.open(CACHE).then((c) => Promise.all(PAGES[lang].map((u) => c.match(u).then((m) => m || c.add(u).catch(() => {})))));
@@ -20,6 +20,10 @@ self.addEventListener('fetch', (e) => {
     if (hub) e.waitUntil(warm(rest.indexOf('ne/') === 0 ? 'ne/' : ''));
     e.respondWith(fetch(req).then((res) => (hub ? put(req, res) : res))
       .catch(() => caches.match(req, { ignoreSearch: true }).then((m) => m || caches.match(rest.indexOf('ne/') === 0 ? 'ne/' : './'))));
+    return;
+  }
+  if (req.destination === 'style' || req.destination === 'script') {
+    e.respondWith(fetch(req).then((res) => put(req, res)).catch(() => caches.match(req).then((m) => m || caches.match(req, { ignoreSearch: true }))));
     return;
   }
   e.respondWith(caches.match(req).then((m) => { const net = fetch(req).then((res) => put(req, res)).catch(() => m); return m || net; }));
