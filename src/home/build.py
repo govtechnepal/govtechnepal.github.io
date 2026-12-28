@@ -139,6 +139,7 @@ SYM = {
     "download": '<path d="M12 4v11"/><path d="M7.5 11l4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/>',
     "card": '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16a3 3 0 0 1 5.4 0"/><path d="M14 10h4M14 13.5h3"/>',
     "filter": '<path d="M4 6.5h16M7 12h10M10 17.5h4"/>',
+    "swatch": '<path d="M12 3.5c3.2 3.6 5.6 6.4 5.6 9.4a5.6 5.6 0 0 1-11.2 0c0-3 2.4-5.800 5.600-9.400z"/><path d="M9.300 13.500a2.700 2.700 0 0 0 2.700 2.700"/>',
 }
 
 SUGGEST = {
@@ -722,7 +723,7 @@ class Site:
         s = self.s
         top = [("home", "", s("nav_home"), "home"), ("websites", "", s("nav_dir"), "federal"), ("websites", "map", s("nav_map"), "province"),
                ("policies", "", s("nav_pol"), "policy"), ("budget", "", s("nav_budget"), "budget"), ("open-source", "", s("nav_projects"), "code")]
-        g_dir, g_about = ["directory", "organisations", "initiatives", "highlighted"], ["about", "impact", "contact"]
+        g_dir, g_about = ["directory", "organisations", "initiatives", "highlighted"], ["about", "impact", "contact", "brand"]
         s_dir = g_dir + ["budget", "open-source"]
 
         def a(cls, p, frag, t, ic=""):
@@ -736,8 +737,7 @@ class Site:
         seg = (f'<div class="seg" role="group" aria-label="{s("theme")}">'
                f'<button type="button" data-theme-set="light" aria-pressed="true" aria-label="{s("theme_light")}" title="{s("theme_light")}">{icon("sun")}</button>'
                f'<button type="button" data-theme-set="dark" aria-pressed="false" aria-label="{s("theme_dark")}" title="{s("theme_dark")}">{icon("moon")}</button></div>')
-        small = (f'<ul class="menu-small"><li><a href="{self.site}brand/">{s("nav_brand")}</a></li>'
-                 f'<li><a href="https://github.com/nirajbhusal/GovTech" rel="noopener" target="_blank">GitHub</a></li></ul>')
+        small = '<ul class="menu-small"><li><a href="https://github.com/nirajbhusal/GovTech" rel="noopener" target="_blank">GitHub</a></li></ul>'
         install = f'<button type="button" class="menu-install" data-install hidden>{icon("plus")}<span>{s("install")}</span></button>'
         items = lambda ids: "".join(self.menu_item(p, cur) for p in ids)
         mega = (f'<details class="mega{on(g_dir + g_about)}" data-menu data-nav-group="{" ".join(g_dir + g_about)}"><summary class="nl">{s("nav_more")}{icon("chev", "i chev")}</summary>'
@@ -900,6 +900,43 @@ class Site:
 <a class="btn line" href="{self.site}about/">{s("ab_more")}{icon("arrow")}</a></p>
 {self.more("about")}</div>'''
         return self.view("about", head + body)
+
+    def brand_view(self):
+        """Logos, colours, type and the rules of use. The files are in assets/brand/, copied from the logo pack."""
+        s = self.s
+        head = self.page_head("brand", s("br_title"), s("br_other"), s("br_blurb"), with_filter=False)
+        b = self.base + "assets/brand/govtech-nepal-"
+
+        def tile(f, label, dark=False):
+            return (f'<figure class="bp-tile{" dark" if dark else ""}"><div class="bp-art"><img src="{b}{f}.svg" alt="" loading="lazy"></div>'
+                    f'<figcaption><b>{s(label)}</b><span><a href="{b}{f}.svg" download>SVG</a> · <a href="{b}{f}.png" download>PNG</a></span></figcaption></figure>')
+
+        peak = (tile("peak-logo-wide-colour", "br_wide") + tile("peak-logo-wide-reversed", "br_wide_d", True) + tile("peak-logo-stacked-colour", "br_stack")
+                + tile("peak-logo-stacked-reversed", "br_stack_d", True) + tile("peak-mark-colour", "br_mark") + tile("peak-mark-reversed", "br_mark_d", True)
+                + tile("peak-mark-blue", "br_mark_b") + tile("peak-mark-white", "br_mark_w", True))
+        a = self.base + "assets/"
+        dlg = (tile("dialogue-mark-colour", "br_dlg_mark") + tile("dialogue-mark-reversed", "br_dlg_mark_d", True) + tile("dialogue-logo-wide-colour", "br_dlg_wide")
+               + tile("dialogue-logo-wide-reversed", "br_dlg_wide_d", True)
+               + f'<figure class="bp-tile"><div class="bp-art"><img src="{a}favicon.svg" alt="" loading="lazy"></div><figcaption><b>{s("br_icon")}</b>'
+                 f'<span><a href="{a}favicon.svg" download>SVG</a> · <a href="{a}favicon.ico" download>ICO</a></span></figcaption></figure>'
+               + f'<figure class="bp-tile"><div class="bp-art"><img src="{a}icon-192.png" alt="" loading="lazy"></div><figcaption><b>{s("br_app")}</b>'
+                 f'<span><a href="{a}apple-touch-icon.png" download>180</a> · <a href="{a}icon-192.png" download>192</a> · <a href="{a}icon-512.png" download>512</a></span></figcaption></figure>')
+        sws = "".join(f'<li><i style="background:{h}"></i><span><b>{s(k)}</b><code>{h}</code><small>{s(k + "_u")}</small></span></li>'
+                      for k, h in (("br_c1", "#003893"), ("br_c2", "#DC143C"), ("br_c3", "#0B1530"), ("br_c4", "#FFFFFF"), ("br_c5", "#EEF2FA")))
+        types = (f'<div><small>Inter · {s("br_t1")}</small><p class="bp-inter" lang="en">GovTech Nepal</p></div>'
+                 f'<div><small>Khand · {s("br_t2")}</small><p class="bp-khand" lang="ne">गभटेक नेपाल</p></div>'
+                 f'<div><small>Mukta · {s("br_t3")}</small><p class="bp-mukta" lang="ne">सरकारी कार्यालय १३१०</p></div>')
+        rules = "".join(f'<li>{s("br_u%d" % i)}</li>' for i in range(1, 7))
+        body = f'''<div class="wrap pb">
+<h2 class="sec-h">{icon("star")}{s("br_logo_h")}</h2><p class="sec-lead wide">{s("br_logo_p")}</p><div class="bp-grid">{peak}</div>
+<h2 class="sec-h">{icon("chat")}{s("br_dlg_h")}</h2><p class="sec-lead wide">{s("br_dlg_p")}</p><div class="bp-grid">{dlg}</div>
+<h2 class="sec-h">{icon("swatch")}{s("br_col_h")}</h2><ul class="bp-sws">{sws}</ul>
+<h2 class="sec-h">{icon("doc")}{s("br_type_h")}</h2><p class="sec-lead wide">{s("br_type_p")}</p><div class="bp-type">{types}</div>
+<h2 class="sec-h">{icon("info")}{s("br_name_h")}</h2><p class="sec-lead wide">{s("br_name_p")}</p>
+<h2 class="sec-h">{icon("check")}{s("br_use_h")}</h2><ul class="bp-rules">{rules}</ul>
+<p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
+{self.more("brand")}</div>'''
+        return self.view("brand", head + body)
 
     def impact_view(self):
         s = self.s
@@ -1103,6 +1140,7 @@ class Site:
             views[cid] = self.collection_view(cid)
         views["get-involved"] = self.involved_view()
         views["about"], views["impact"], views["contact"] = self.about_view(), self.impact_view(), self.contact_view()
+        views["brand"] = self.brand_view()
         views["directory"] = self.directory_view()
         views["home"] = self.home_view()  # last: it carries the search index of everything above
         outdir = OUT if self.lang == "en" else OUT / "ne"

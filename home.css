@@ -1174,3 +1174,26 @@ html{scroll-padding-bottom:5rem}
 :root[data-gtn-theme=dark] .tabbar{box-shadow:0 -10px 26px -18px rgba(0,0,0,.7)}
 @media (prefers-reduced-motion:reduce){.sheet[open]>.sheet-panel,.mega-panel{animation:none}}
 @media print{.tabbar,.pn,.hcta{display:none}}
+
+/* ---------------------------------------------------------------- brand page */
+.bp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.8rem;margin-top:.9rem}
+.bp-tile{margin:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.bp-art{display:flex;align-items:center;justify-content:center;height:9.5rem;padding:1.5rem;background:#fff}
+.bp-tile.dark .bp-art{background:#0B1530}
+.bp-art img{display:block;max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain}
+.bp-tile figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.2rem .8rem;padding:.6rem .8rem;border-top:1px solid var(--line);font-size:.98rem}
+.bp-tile figcaption a{font-weight:600;display:inline-block;padding:.35rem .1rem}
+.bp-sws{list-style:none;margin:.9rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:.8rem}
+.bp-sws li{display:flex;align-items:center;gap:.8rem;border:1px solid var(--line);border-radius:var(--r);padding:.7rem .8rem;background:var(--surface)}
+.bp-sws i{flex:none;width:3rem;height:3rem;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(11,21,48,.14)}
+.bp-sws b,.bp-sws small{display:block}
+.bp-sws code{font-family:Inter,sans-serif;font-weight:700;color:var(--primary)}
+.bp-sws small{color:var(--muted);font-size:.96rem;line-height:1.35}
+.bp-type{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.8rem;margin-top:.9rem}
+.bp-type div{border:1px solid var(--line);border-radius:var(--r);padding:.8rem .9rem;background:var(--surface)}
+.bp-type small{display:block;color:var(--muted);font-size:.96rem}
+.bp-type p{font-size:1.7rem;font-weight:700;line-height:1.3;margin-top:.25rem;color:var(--primary)}
+.bp-inter{font-family:Inter,sans-serif;font-weight:800}
+.bp-khand{font-family:Khand,Mukta,sans-serif}
+.bp-mukta{font-family:Mukta,sans-serif}
+.bp-rules{margin:.8rem 0 1.4rem;padding-left:1.25rem;display:grid;gap:.4rem;max-width:72ch}

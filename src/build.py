@@ -372,6 +372,10 @@ for lang in ('en','ne'):
     for key,path in PAGES:
         if key=='home':  # the home page is written by src/home/build.py, below
             urls.append(SITE+('/ne/' if lang=='ne' else '/')+path); continue
+        if key=='brand':  # the Brand page is one of the directory pages now (brand.html); the old address forwards to it
+            dd=os.path.join(ROOT,'ne' if lang=='ne' else '',path); os.makedirs(dd,exist_ok=True)
+            open(os.path.join(dd,'index.html'),'w').write('<!DOCTYPE html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../brand.html"><title>GovTech Nepal</title></head><body><p><a href="../brand.html">GovTech Nepal</a></p></body></html>\n')
+            continue
         v=content[key]; title,desc,body=v[:3]; js=v[3] if len(v)>3 else ''
         dd=os.path.join(ROOT,'ne' if lang=='ne' else '',path); os.makedirs(dd,exist_ok=True)
         open(os.path.join(dd,'index.html'),'w').write(relative(page(lang,key,path,title,desc,body,js),('ne/' if lang=='ne' else '')+path))
@@ -383,7 +387,7 @@ open(os.path.join(ROOT,'404.html'),'w').write(page('en','404',None,'Page not fou
 import subprocess, sys
 subprocess.run([sys.executable,os.path.join(ROOT,'src','home','build.py'),'--multi','--live','--site','./','--out',ROOT],check=True)
 for lang in ('','ne/'):
-    for p in ('directory','websites','organisations','initiatives','policies','highlighted','budget','open-source','get-involved','about','impact','contact'):
+    for p in ('directory','websites','organisations','initiatives','policies','highlighted','budget','open-source','get-involved','about','impact','contact','brand'):
         urls.append(SITE+'/'+lang+p+'.html')
     # one page per office, written by src/home/build.py
     urls += [SITE+'/'+lang+'o/'+f for f in sorted(os.listdir(os.path.join(ROOT,lang,'o'))) if f.endswith('.html') and os.path.getsize(os.path.join(ROOT,lang,'o',f))>1500]  # pages that only forward are left out
