@@ -370,6 +370,8 @@ urls=[]
 for lang in ('en','ne'):
     content=build(lang)
     for key,path in PAGES:
+        if key=='home':  # the home page is written by src/home/build.py, below
+            urls.append(SITE+('/ne/' if lang=='ne' else '/')+path); continue
         v=content[key]; title,desc,body=v[:3]; js=v[3] if len(v)>3 else ''
         dd=os.path.join(ROOT,'ne' if lang=='ne' else '',path); os.makedirs(dd,exist_ok=True)
         open(os.path.join(dd,'index.html'),'w').write(relative(page(lang,key,path,title,desc,body,js),('ne/' if lang=='ne' else '')+path))
@@ -377,6 +379,12 @@ for lang in ('en','ne'):
 b='<section class="page-head"><div class="wrap"><h1>Page not found · पृष्ठ भेटिएन</h1><p class="lead">The page you were looking for doesn’t exist. <a href="/">Go to the home page</a>.</p><p class="lead" lang="ne">हजुरले खोज्नुभएको पृष्ठ भेटिएन। <a href="/ne/">गृहपृष्ठमा जानुहोस्</a>।</p></div></section>'
 # 404.html is served for any missing URL at any depth, so relative paths would break; it keeps root paths
 open(os.path.join(ROOT,'404.html'),'w').write(page('en','404',None,'Page not found','Page not found',b))
+# home and directory pages (see src/home/README.md)
+import subprocess, sys
+subprocess.run([sys.executable,os.path.join(ROOT,'src','home','build.py'),'--multi','--live','--site','./','--out',ROOT],check=True)
+for lang in ('','ne/'):
+    for p in ('websites','organisations','initiatives','policies','highlighted','budget','open-source','get-involved'):
+        urls.append(SITE+'/'+lang+p+'.html')
 urls.append(SITE+'/demo/')
 open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 open(os.path.join(ROOT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')

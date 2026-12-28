@@ -1,0 +1,76 @@
+{
+ "stats": [
+  {
+   "n": 219,
+   "label": {
+    "en": "government offices in the directory",
+    "ne": "निर्देशिकामा सरकारी कार्यालय"
+   },
+   "src": {
+    "en": "Nepal Government Directory, 28 Dec 2026",
+    "ne": "नेपाल सरकारका कार्यालयको निर्देशिका, २०२६ डिसेम्बर २८"
+   },
+   "src_url": "https://nirajbhusal.github.io/GovTech/directory/"
+  },
+  {
+   "n": 57,
+   "label": {
+    "en": "offices read live on their own site",
+    "ne": "आफ्नै साइटमा पढिएका कार्यालय"
+   },
+   "src": {
+    "en": "Nepal Government Directory, 28 Dec 2026",
+    "ne": "नेपाल सरकारका कार्यालयको निर्देशिका, २०२६ डिसेम्बर २८"
+   },
+   "src_url": "https://nirajbhusal.github.io/GovTech/directory/"
+  },
+  {
+   "n": 138,
+   "label": {
+    "en": "named focal persons",
+    "ne": "नाम खुलेका सम्पर्क व्यक्ति"
+   },
+   "src": {
+    "en": "Nepal Government Directory, 28 Dec 2026",
+    "ne": "नेपाल सरकारका कार्यालयको निर्देशिका, २०२६ डिसेम्बर २८"
+   },
+   "src_url": "https://nirajbhusal.github.io/GovTech/directory/"
+  },
+  {
+   "n": 325,
+   "label": {
+    "en": "phone lines in the open phone list",
+    "ne": "खुला टेलिफोन सूचीमा नम्बर"
+   },
+   "src": {
+    "en": "Nepal Government Directory, 28 Dec 2026",
+    "ne": "नेपाल सरकारका कार्यालयको निर्देशिका, २०२६ डिसेम्बर २८"
+   },
+   "src_url": "https://nirajbhusal.github.io/GovTech/directory/?view=phones"
+  }
+ ],
+ "notes": [
+  {
+   "text": {
+    "en": "GitHub's Octoverse 2026 report describes the Rasuwa flood bulletin and Gati in its opening section.",
+    "ne": "GitHub को Octoverse 2026 प्रतिवेदनको सुरुको खण्डमा रसुवा बाढी बुलेटिन र गतिको उल्लेख छ।"
+   },
+   "link": {
+    "en": "Read it on github.blog",
+    "ne": "github.blog मा पढ्नुहोस्"
+   },
+   "url": "https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/"
+  },
+  {
+   "text": {
+    "en": "The Rasuwa Flood Bulletin repository has 25 stars and 12 forks on GitHub, counted on 28 Dec 2026.",
+    "ne": "रसुवा बाढी बुलेटिनको रिपोजिटरीमा GitHub मा २५ स्टार र १२ फोर्क छन् (२०२६ डिसेम्बर २८ को गणना)।"
+   },
+   "link": {
+    "en": "Open the repository",
+    "ne": "रिपोजिटरी खोल्नुहोस्"
+   },
+   "url": "https://github.com/nirajbhusal/rasuwa-flood-bulletin"
+  }
+ ]
+}

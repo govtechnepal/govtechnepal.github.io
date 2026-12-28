@@ -1,0 +1,239 @@
+{
+ "note": {
+  "en": "9 lines read on the official Budget Speech of fiscal year 2083/84 on 28 Dec 2026: 3 with an amount and 6 announced without one. The amounts are separate lines of the speech and are not added up into a technology total. Not in yet: the speech's paragraphs on tax, customs, health and education systems, and the detailed Red Book.",
+  "ne": "आर्थिक वर्ष २०८३/८४ को आधिकारिक बजेट वक्तव्यमा सन् २०२६ डिसेम्बर २८ मा पढिएका ९ बुँदा: ३ वटामा रकम छ, ६ वटा रकमबिना घोषणा भएका। रकमहरू वक्तव्यका छुट्टाछुट्टै बुँदा हुन्, प्रविधिको कुल रकम भनी जोडिएका छैनन्। अझै नराखिएका: कर, भन्सार, स्वास्थ्य र शिक्षा प्रणालीसम्बन्धी बुँदा र विस्तृत रातो किताब।"
+ },
+ "years": [
+  {
+   "fy": "2083/84",
+   "note": {
+    "en": "Budget Speech presented on 15 Jestha 2083",
+    "ne": "२०८३ जेठ १५ मा प्रस्तुत बजेट वक्तव्य"
+   },
+   "doc": {
+    "title": {
+     "en": "Budget Speech of Fiscal Year 2083/84, Ministry of Finance (PDF, 93 pages, Nepali)",
+     "ne": "आर्थिक वर्ष २०८३/८४ को बजेट वक्तव्य, अर्थ मन्त्रालय (PDF, ९३ पृष्ठ)"
+    },
+    "url": "https://giwmscdnone.gov.np/media/pdf_upload/budget%20speech%202083_nz9wmgt.pdf",
+    "src": "giwmscdnone.gov.np, the government file server",
+    "read_on": "2026-12-28"
+   },
+   "items": [
+    {
+     "kind": "amount",
+     "label": {
+      "en": "Information and communication sector",
+      "ne": "सूचना तथा सञ्चार क्षेत्र"
+     },
+     "detail": {
+      "en": "Sector total as the speech states it. The same paragraph says a Telecommunications Authority Bill will go to Parliament and that telephone service and networks will be expanded in Karnali and Sudurpashchim. It also covers an integrated secure printing body and sets aside NPR 330 million for public welfare advertising in print and electronic media.",
+      "ne": "वक्तव्यमा उल्लेख भएको क्षेत्रगत कुल रकम। सोही बुँदामा दूरसञ्चार प्राधिकरण विधेयक संसदमा पेश गर्ने र कर्णाली र सुदूरपश्चिम प्रदेशमा गुणस्तरीय टेलिफोन सेवा र नेटवर्क विस्तार गर्ने उल्लेख छ। एकीकृत सुरक्षित मुद्रण संस्थाको स्थापना र छापा तथा विद्युतीय सञ्चार माध्यमबाट हुने लोककल्याणकारी विज्ञापनका लागि रु. ३३ करोड पनि सोही बुँदामा छन्।"
+     },
+     "ref": {
+      "en": "Paragraph 45, page 23",
+      "ne": "बुँदा ४५, पृष्ठ २३"
+     },
+     "src": {
+      "en": "Budget Speech 2083/84 (official PDF)",
+      "ne": "बजेट वक्तव्य २०८३/८४ (आधिकारिक PDF)"
+     },
+     "src_url": "https://giwmscdnone.gov.np/media/pdf_upload/budget%20speech%202083_nz9wmgt.pdf",
+     "read_on": "2026-12-28",
+     "amount_text": {
+      "en": "NPR 5.93 billion",
+      "ne": "रु. ५ अर्ब ९३ करोड"
+     },
+     "amount_npr": 5930000000,
+     "keywords": "telecom telecommunications दूरसञ्चार"
+    },
+    {
+     "kind": "amount",
+     "label": {
+      "en": "Science, technology and innovation",
+      "ne": "विज्ञान, प्रविधि र नवप्रवर्तन"
+     },
+     "detail": {
+      "en": "Stated under the heading on start-ups and innovation.",
+      "ne": "'स्टार्ट अप तथा नवप्रवर्तन' शीर्षकअन्तर्गत उल्लेख।"
+     },
+     "ref": {
+      "en": "Paragraph 57, pages 35 to 36",
+      "ne": "बुँदा ५७, पृष्ठ ३५ र ३६"
+     },
+     "src": {
+      "en": "Budget Speech 2083/84 (official PDF)",
+      "ne": "बजेट वक्तव्य २०८३/८४ (आधिकारिक PDF)"
+     },
+     "src_url": "https://giwmscdnone.gov.np/media/pdf_upload/budget%20speech%202083_nz9wmgt.pdf",
+     "read_on": "2026-12-28",
+     "amount_text": {
+      "en": "NPR 4 billion",
+      "ne": "रु. ४ अर्ब"
+     },
+     "amount_npr": 4000000000,
+     "keywords": "startup start-up स्टार्टअप"
+    },
+    {
+     "kind": "amount",
+     "label": {
+      "en": "Nepal Enterprise Facility",
+      "ne": "नेपाल इन्टरप्राइज फसिलिटी"
+     },
+     "detail": {
+      "en": "Stated in the same sentence as the line above. The speech presents it as a platform that links start-ups and small and medium enterprises to the national enterprise ecosystem.",
+      "ne": "माथिकै वाक्यमा उल्लेख। वक्तव्यअनुसार स्टार्टअप र साना तथा मझौला उद्यमलाई राष्ट्रिय उद्यम प्रणालीसँग जोड्ने प्लेटफर्म।"
+     },
+     "ref": {
+      "en": "Paragraph 57, pages 35 to 36",
+      "ne": "बुँदा ५७, पृष्ठ ३५ र ३६"
+     },
+     "src": {
+      "en": "Budget Speech 2083/84 (official PDF)",
+      "ne": "बजेट वक्तव्य २०८३/८४ (आधिकारिक PDF)"
+     },
+     "src_url": "https://giwmscdnone.gov.np/media/pdf_upload/budget%20speech%202083_nz9wmgt.pdf",
+     "read_on": "2026-12-28",
+     "amount_text": {
+      "en": "NPR 500 million",
+      "ne": "रु. ५० करोड"
+     },
+     "amount_npr": 500000000,
+     "keywords": "startup start-up स्टार्टअप"
+    },
+    {
+     "kind": "announced",
+     "label": {
+      "en": "Nepal Telecom shares and a 'tech hub'",
+      "ne": "नेपाल टेलिकमको शेयर र 'टेकहब'"
+     },
+     "detail": {
+      "en": "The federal government keeps 66 percent of Nepal Telecom's shares. The rest is to be sold to the public by the end of Poush, and the proceeds used to make Nepal a 'tech hub'.",
+      "ne": "नेपाल टेलिकममा सङ्घीय सरकारको ६६ प्रतिशत शेयर कायम राखी बाँकी शेयर पुस मसान्तभित्र जनस्तरमा बिक्री गर्ने र प्राप्त रकम नेपाललाई 'टेकहब' बनाउन उपयोग गर्ने।"
+     },
+     "ref": {
+      "en": "Paragraph 17, page 7",
+      "ne": "बुँदा १७, पृष्ठ ७"
+     },
+     "src": {
+      "en": "Budget Speech 2083/84 (official PDF)",
+      "ne": "बजेट वक्तव्य २०८३/८४ (आधिकारिक PDF)"
+     },
+     "src_url": "https://giwmscdnone.gov.np/media/pdf_upload/budget%20speech%202083_nz9wmgt.pdf",
+     "read_on": "2026-12-28",
+     "keywords": "NTC telecom"
+    },
+    {
+     "kind": "announced",
+     "label": {
+      "en": "Government software, digital public infrastructure and Nagarik App",
+      "ne": "सरकारी सफ्टवेयर, डिजिटल सार्वजनिक पूर्वाधार र नागरिक एप"
+     },
+     "detail": {
+      "en": "Software used in government bodies is to be bought through a single body, investment in digital public infrastructure is to increase, and dozens of government services are to be linked to the Nagarik App.",
+      "ne": "सरकारी निकायमा प्रयोग हुने सूचना प्रविधि सफ्टवेयरको खरिद एकै निकायबाट गर्ने, डिजिटल सार्वजनिक पूर्वाधार विकासमा लगानी वृद्धि गर्ने र नागरिक एपमा दर्जनौँ सरकारी सेवा आबद्ध गर्ने।"
+     },
+     "ref": {
+      "en": "Paragraph 17, page 7",
+      "ne": "बुँदा १७, पृष्ठ ७"
+     },
+     "src": {
+      "en": "Budget Speech 2083/84 (official PDF)",
+      "ne": "बजेट वक्तव्य २०८३/८४ (आधिकारिक PDF)"
+     },
+     "src_url": "https://giwmscdnone.gov.np/media/pdf_upload/budget%20speech%202083_nz9wmgt.pdf",
+     "read_on": "2026-12-28",
+     "keywords": "DPI procurement"
+    },
+    {
+     "kind": "announced",
+     "label": {
+      "en": "Sovereign AI compute centre at Syuchatar, Kathmandu",
+      "ne": "स्यूचाटार, काठमाडौँमा सार्वभौम एआई कम्प्युट केन्द्र"
+     },
+     "detail": {
+      "en": "The country's first 'sovereign AI compute centre' is to be set up at Syuchatar, Kathmandu. Thousands of AI processing units are to be bought to give AI entrepreneurs and start-ups compute capacity on concessional terms. The paragraph also announces fellowships for at least fifteen Nepali AI researchers.",
+      "ne": "काठमाडौँको स्यूचाटारमा देशकै पहिलो 'सार्वभौम एआई कम्प्युट केन्द्र' स्थापना गर्ने। हजारौँ एआई प्रोसेसिङ युनिट खरिद गरी एआई उद्यमी र स्टार्टअपलाई सहुलियतपूर्ण कम्प्युट क्षमता उपलब्ध गराउने। कम्तीमा पन्ध्र जना नेपाली एआई अनुसन्धानकर्तालाई फेलोसिप दिने पनि सोही बुँदामा छ।"
+     },
+     "ref": {
+      "en": "Paragraph 18, pages 7 to 8",
+      "ne": "बुँदा १८, पृष्ठ ७ र ८"
+     },
+     "src": {
+      "en": "Budget Speech 2083/84 (official PDF)",
+      "ne": "बजेट वक्तव्य २०८३/८४ (आधिकारिक PDF)"
+     },
+     "src_url": "https://giwmscdnone.gov.np/media/pdf_upload/budget%20speech%202083_nz9wmgt.pdf",
+     "read_on": "2026-12-28",
+     "keywords": "data centre data center डाटा सेन्टर artificial intelligence"
+    },
+    {
+     "kind": "announced",
+     "label": {
+      "en": "Hello Sarkar and digital timecards",
+      "ne": "हेलो सरकार र डिजिटल टाइमकार्ड"
+     },
+     "detail": {
+      "en": "Hello Sarkar is to be developed as a platform for dialogue between the government and citizens, and government offices are to use digital timecards.",
+      "ne": "हेलो सरकारलाई सरकार र नागरिकबीचको संवादको प्लेटफर्मका रूपमा विकास गर्ने र सरकारी कार्यालयमा डिजिटल टाइमकार्ड लागू गर्ने।"
+     },
+     "ref": {
+      "en": "Paragraph 61, item घ, page 38",
+      "ne": "बुँदा ६१ (घ), पृष्ठ ३८"
+     },
+     "src": {
+      "en": "Budget Speech 2083/84 (official PDF)",
+      "ne": "बजेट वक्तव्य २०८३/८४ (आधिकारिक PDF)"
+     },
+     "src_url": "https://giwmscdnone.gov.np/media/pdf_upload/budget%20speech%202083_nz9wmgt.pdf",
+     "read_on": "2026-12-28",
+     "keywords": "complaint गुनासो"
+    },
+    {
+     "kind": "announced",
+     "label": {
+      "en": "National ID as the base identity for public services",
+      "ne": "सार्वजनिक सेवाको आधार परिचयका रूपमा राष्ट्रिय परिचयपत्र"
+     },
+     "detail": {
+      "en": "The National ID is to be the base identity for public service delivery, and the systems linked to it are to be strengthened: land revenue, transport, passport, vital registration and social security.",
+      "ne": "राष्ट्रिय परिचयपत्रलाई सार्वजनिक सेवा प्रवाहको आधार परिचयका रूपमा लिने र त्यससँग जोडिएका प्रणाली सुदृढ गर्ने: मालपोत, यातायात, राहदानी, व्यक्तिगत घटना दर्ता र सामाजिक सुरक्षा।"
+     },
+     "ref": {
+      "en": "Paragraph 61, item ङ, page 39",
+      "ne": "बुँदा ६१ (ङ), पृष्ठ ३९"
+     },
+     "src": {
+      "en": "Budget Speech 2083/84 (official PDF)",
+      "ne": "बजेट वक्तव्य २०८३/८४ (आधिकारिक PDF)"
+     },
+     "src_url": "https://giwmscdnone.gov.np/media/pdf_upload/budget%20speech%202083_nz9wmgt.pdf",
+     "read_on": "2026-12-28",
+     "keywords": "NID"
+    },
+    {
+     "kind": "announced",
+     "label": {
+      "en": "Electronic court management system",
+      "ne": "विद्युतीय अदालत व्यवस्थापन प्रणाली"
+     },
+     "detail": {
+      "en": "The electronic court management system is to be expanded.",
+      "ne": "विद्युतीय अदालत व्यवस्थापन प्रणाली विस्तार गर्ने।"
+     },
+     "ref": {
+      "en": "Paragraph 62, item क, page 39",
+      "ne": "बुँदा ६२ (क), पृष्ठ ३९"
+     },
+     "src": {
+      "en": "Budget Speech 2083/84 (official PDF)",
+      "ne": "बजेट वक्तव्य २०८३/८४ (आधिकारिक PDF)"
+     },
+     "src_url": "https://giwmscdnone.gov.np/media/pdf_upload/budget%20speech%202083_nz9wmgt.pdf",
+     "read_on": "2026-12-28",
+     "keywords": "court judiciary"
+    }
+   ]
+  }
+ ]
+}

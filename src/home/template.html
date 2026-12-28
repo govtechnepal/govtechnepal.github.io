@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+{{META}}
+<meta name="description" content="{{DESC}}">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="{{BASE}}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{BASE}}assets/apple-touch-icon.png">
+<link rel="stylesheet" href="{{BASE}}home.css">
+<script>try{if(localStorage.getItem('gtn-mode')==='dark')document.documentElement.setAttribute('data-gtn-theme','dark')}catch(e){}</script>
+</head>
+<body data-mode="{{MODE}}" data-page="{{PAGE}}">
+{{ICONS}}
+<a class="skip" href="#main">{{s.skip}}</a>
+{{PREVIEW_BAR}}
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="{{HOME}}" data-nav-home aria-label="GovTech Nepal">
+    <img class="logo l-light" src="{{BASE}}assets/logo-wide-colour.svg" width="156" height="36" alt="GovTech Nepal">
+    <img class="logo l-dark" src="{{BASE}}assets/logo-wide-reversed.svg" width="156" height="36" alt="" aria-hidden="true">
+  </a>
+  <div class="tools">
+    <a class="lang" href="{{OTHER_URL}}" lang="{{OTHER_LANG}}">{{s.other_lang}}</a>
+    <nav class="nav" aria-label="GovTech Nepal">{{NAV}}</nav>
+  </div>
+</div></header>
+
+<main id="main">
+{{VIEWS}}
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="fbar">
+    <img class="logo" src="{{BASE}}assets/logo-wide-reversed.svg" width="156" height="36" alt="GovTech Nepal">
+    <nav class="fnav" aria-label="GovTech Nepal">{{FOOT_LINKS}}<a href="{{SITE}}about/">{{s.nav_about}}</a><a href="{{SITE}}brand/">{{s.nav_brand}}</a><a href="https://github.com/nirajbhusal/GovTech" rel="noopener" target="_blank">GitHub</a></nav>
+  </div>
+  <p class="f-disc"><b>{{s.disc_b}}</b> {{s.disc_p}}</p>
+  <p class="f-line">GovTech Nepal · Gati <span class="sep">|</span> Niraj Bhusal</p>
+  <p class="muted">{{s.foot_tag}} {{FOOT_READ}}</p>
+</div></footer>
+<script>window.GTN={{JS_STRINGS}};</script>
+{{INDEX}}
+<script src="{{BASE}}home.js" defer></script>
+</body>
+</html>
