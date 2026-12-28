@@ -1,0 +1,252 @@
+[
+ {
+  "id": "svc-passport",
+  "svc": "passport",
+  "group": "services",
+  "home": true,
+  "status": "confirmed",
+  "q": {
+   "en": "How do I apply for a passport online?",
+   "ne": "राहदानीका लागि अनलाइन आवेदन कसरी दिने?"
+  },
+  "a": {
+   "en": "Fill the e-passport form on the Department of Passports' online system and book the date and time of your appointment. Choose first passport, renewal or replacement, then 34 or 66 pages, upload scans of your documents and submit. Take the form, printed or as its PDF, your original citizenship certificate, your national ID card or its number and the fee receipt to the appointment.",
+   "ne": "राहदानी विभागको अनलाइन प्रणालीमा ई-राहदानीको फाराम भर्नुहोस् र अपोइन्टमेन्टको मिति र समय लिनुहोस्। पहिलो राहदानी, नवीकरण वा सट्टा छान्नुहोस्, अनि ३४ वा ६६ पृष्ठ, कागजातको स्क्यान अपलोड गरेर पेस गर्नुहोस्। अपोइन्टमेन्टमा फाराम (प्रिन्ट वा PDF), नागरिकताको सक्कल प्रमाणपत्र, राष्ट्रिय परिचयपत्र वा त्यसको नम्बर र शुल्क तिरेको रसिद लैजानुहोस्।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Department of Passports: how to apply",
+     "ne": "राहदानी विभाग: आवेदन प्रक्रिया"
+    },
+    "url": "https://nepalpassport.gov.np/en/process/process-23"
+   }
+  ],
+  "read_on": "2026-12-28"
+ },
+ {
+  "id": "svc-passport-fee",
+  "svc": "passport",
+  "group": "services",
+  "home": true,
+  "status": "confirmed",
+  "q": {
+   "en": "How much does a passport cost?",
+   "ne": "राहदानीको शुल्क कति हो?"
+  },
+  "a": {
+   "en": "On the Department of Passports' fee page, a new or renewed passport is NPR 12,000 for 34 pages and NPR 20,000 for 66 pages. For a child under 10 it is NPR 9,500 and NPR 14,500. Replacing a lost or damaged passport is NPR 17,000 and NPR 25,000, or NPR 14,500 and NPR 19,500 for a child under 10. Fast-track fees and fees at missions abroad are not in yet.",
+   "ne": "राहदानी विभागको शुल्क पृष्ठअनुसार नयाँ वा नवीकरण गरिएको राहदानी ३४ पृष्ठको रु. १२,००० र ६६ पृष्ठको रु. २०,००० हो। १० वर्षमुनिका बालबालिकाका लागि रु. ९,५०० र रु. १४,५००। हराएको वा बिग्रिएको राहदानीको सट्टा रु. १७,००० र रु. २५,०००, १० वर्षमुनिका लागि रु. १४,५०० र रु. १९,५००। द्रुत सेवाको शुल्क र विदेशस्थित नियोगको शुल्क अझै राखिएको छैन।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Department of Passports: revenue for passport",
+     "ne": "राहदानी विभाग: राहदानी दस्तुर"
+    },
+    "url": "https://nepalpassport.gov.np/en/process/process-25"
+   }
+  ],
+  "read_on": "2026-12-28"
+ },
+ {
+  "id": "svc-enid",
+  "svc": "enid",
+  "group": "services",
+  "home": true,
+  "status": "confirmed",
+  "q": {
+   "en": "How do I download my national ID (eNID)?",
+   "ne": "राष्ट्रिय परिचयपत्र (eNID) कसरी डाउनलोड गर्ने?"
+  },
+  "a": {
+   "en": "Open the Citizen Portal of the Department of National ID and Civil Registration and choose Download Your eNID. Enter your name in Nepali and English, your date of birth in BS and your citizenship issue date, then the six-digit code sent by SMS to the mobile number linked to your national ID. The PDF opens with a password: the first four letters of your English full name in capitals, then the first four digits of your date of birth in BS.",
+   "ne": "राष्ट्रिय परिचयपत्र तथा पञ्जीकरण विभागको Citizen Portal खोलेर Download Your eNID छान्नुहोस्। आफ्नो नाम नेपाली र अङ्ग्रेजीमा, जन्म मिति (वि.सं.) र नागरिकता जारी मिति राख्नुहोस्, अनि राष्ट्रिय परिचयपत्रसँग जोडिएको मोबाइल नम्बरमा SMS बाट आएको ६ अङ्कको कोड। PDF पासवर्डले खुल्छ: अङ्ग्रेजी पूरा नामका पहिला चार अक्षर ठूला अक्षरमा, अनि जन्म मिति (वि.सं.) का पहिला चार अङ्क।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Department of National ID and Civil Registration: eNID manual",
+     "ne": "राष्ट्रिय परिचयपत्र तथा पञ्जीकरण विभाग: eNID कार्यविधि"
+    },
+    "url": "https://giwmscdnone.gov.np/media/pdf_upload/Manual-withOTP_q4p4emt.pdf"
+   }
+  ],
+  "read_on": "2026-12-28"
+ },
+ {
+  "id": "svc-ntc-esim",
+  "svc": "ntc-esim",
+  "group": "services",
+  "home": true,
+  "status": "confirmed",
+  "q": {
+   "en": "How do I get a Nepal Telecom eSIM?",
+   "ne": "नेपाल टेलिकमको eSIM कसरी लिने?"
+  },
+  "a": {
+   "en": "On Nepal Telecom's eSIM portal, choose Get New Prepaid eSIM or Physical SIM to eSIM. For a new eSIM you create an account with your email, fill in the KYC details, upload a clear colour photo of your citizenship or passport, wait for approval, pay the NPR 90 application fee and activate it. When converting a SIM, use WiFi: the physical SIM stops working once the eSIM is active.",
+   "ne": "नेपाल टेलिकमको eSIM पोर्टलमा Get New Prepaid eSIM वा Physical SIM to eSIM छान्नुहोस्। नयाँ eSIM का लागि इमेलबाट खाता बनाउनुहोस्, KYC विवरण भर्नुहोस्, नागरिकता वा राहदानीको प्रस्ट रङ्गीन फोटो अपलोड गर्नुहोस्, स्वीकृति पर्खनुहोस्, रु. ९० आवेदन शुल्क तिर्नुहोस् र सक्रिय गर्नुहोस्। SIM बदल्दा WiFi प्रयोग गर्नुहोस्: eSIM सक्रिय भएपछि पुरानो SIM बन्द हुन्छ।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Nepal Telecom: eSIM guide",
+     "ne": "नेपाल टेलिकम: eSIM मार्गदर्शन"
+    },
+    "url": "https://esim.ntc.net.np/new/customer_esim_guide.php"
+   }
+  ],
+  "read_on": "2026-12-28"
+ },
+ {
+  "id": "svc-driving-licence",
+  "svc": "driving-licence",
+  "group": "services",
+  "home": true,
+  "status": "confirmed",
+  "q": {
+   "en": "How do I apply for or renew a driving licence online?",
+   "ne": "सवारी चालक अनुमतिपत्रका लागि अनलाइन आवेदन वा नवीकरण कसरी गर्ने?"
+  },
+  "a": {
+   "en": "Each province runs its own driving licence portal. On Bagmati Province's portal you choose a new licence or a renewal, and a new licence starts with your national ID number or a QR code from the Nagarik App. The portal says the national ID is mandatory for every licence service. Fees and the renewal steps are not in yet.",
+   "ne": "प्रत्येक प्रदेशको आफ्नै सवारी चालक अनुमतिपत्र पोर्टल छ। बागमती प्रदेशको पोर्टलमा नयाँ अनुमतिपत्र वा नवीकरण छानिन्छ, र नयाँ अनुमतिपत्र राष्ट्रिय परिचयपत्र नम्बरबाट वा नागरिक एपको QR कोडबाट सुरु हुन्छ। सबै अनुमतिपत्र सेवाका लागि राष्ट्रिय परिचयपत्र अनिवार्य भनी पोर्टलमा लेखिएको छ। शुल्क र नवीकरणका चरण अझै राखिएको छैन।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Bagmati Province: driving licence portal",
+     "ne": "बागमती प्रदेश: सवारी चालक अनुमतिपत्र पोर्टल"
+    },
+    "url": "https://edlvrs.bagamati.gov.np/edl"
+   }
+  ],
+  "read_on": "2026-12-28"
+ },
+ {
+  "id": "svc-traffic-fine",
+  "svc": "traffic-fine",
+  "group": "services",
+  "home": true,
+  "status": "confirmed",
+  "q": {
+   "en": "How do I pay a traffic fine online?",
+   "ne": "ट्राफिक जरिवाना अनलाइन कसरी तिर्ने?"
+  },
+  "a": {
+   "en": "The Kathmandu Valley Traffic Police Office's notice says to pay from the Nagarik App or a wallet. In the Nagarik App, open the Driving License tab, go to Violation Records and press Pay Now, then pay with eSewa or Khalti. In a wallet app, search Traffic Fine Payment (Digital Chit) and enter the voucher number and the amount. The notice is dated 2081-09-16 BS.",
+   "ne": "काठमाडौं उपत्यका ट्राफिक प्रहरी कार्यालयको सूचनाअनुसार जरिवाना नागरिक एप वा वालेटबाट तिर्न सकिन्छ। नागरिक एपमा Driving License ट्याब खोलेर Violation Records मा Pay Now थिच्नुहोस्, अनि eSewa वा Khalti बाट तिर्नुहोस्। वालेट एपमा Traffic Fine Payment (Digital Chit) खोजेर भौचर नम्बर र रकम राख्नुहोस्। सूचनाको मिति २०८१-०९-१६ हो।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Kathmandu Valley Traffic Police Office: notice",
+     "ne": "काठमाडौं उपत्यका ट्राफिक प्रहरी कार्यालय: सूचना"
+    },
+    "url": "https://traffic.nepalpolice.gov.np/notices/63/"
+   }
+  ],
+  "read_on": "2026-12-28"
+ },
+ {
+  "id": "svc-police-report",
+  "svc": "police-report",
+  "group": "services",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "How do I get a police clearance report?",
+   "ne": "प्रहरी चारित्रिक प्रमाणपत्र कसरी लिने?"
+  },
+  "a": {
+   "en": "Register on Nepal Police's Online Police Clearance Registration System and submit your application there. Nepal Police's own answers say the certificate comes within 5 working days if your details match no suspect, and that it is download only, with no hard copy. Print it in colour if you need paper.",
+   "ne": "नेपाल प्रहरीको Online Police Clearance Registration System मा खाता दर्ता गरेर आवेदन पेस गर्नुहोस्। नेपाल प्रहरीकै प्रश्नोत्तरअनुसार तपाईंको विवरण कुनै अभियुक्तसँग नमिलेमा प्रमाणपत्र ५ कार्य दिनभित्र आउँछ, र यो डाउनलोड मात्र हो, छापिएको प्रति दिइँदैन। कागजमा चाहिए रङ्गीन प्रिन्ट गर्नुहोस्।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Nepal Police: questions and answers",
+     "ne": "नेपाल प्रहरी: प्रश्नोत्तर"
+    },
+    "url": "https://nepalpolice.gov.np/ne/faq/6/"
+   }
+  ],
+  "read_on": "2026-12-28"
+ },
+ {
+  "id": "svc-pan",
+  "svc": "pan",
+  "group": "services",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "How do I get a personal PAN online?",
+   "ne": "व्यक्तिगत PAN अनलाइन कसरी लिने?"
+  },
+  "a": {
+   "en": "On the Inland Revenue Department's Taxpayer Portal, choose Registration, then PPAN Registration. With a national ID, you enter the mobile number registered with it and continue. The later steps, the documents and what people without a national ID do are not in yet.",
+   "ne": "आन्तरिक राजस्व विभागको Taxpayer Portal मा Registration, अनि PPAN Registration छान्नुहोस्। राष्ट्रिय परिचयपत्र भए त्यससँग दर्ता भएको मोबाइल नम्बर राखेर अघि बढ्नुहोस्। त्यसपछिका चरण, कागजात र राष्ट्रिय परिचयपत्र नभएकाले के गर्ने भन्ने अझै राखिएको छैन।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Inland Revenue Department: Taxpayer Portal",
+     "ne": "आन्तरिक राजस्व विभाग: Taxpayer Portal"
+    },
+    "url": "https://taxpayerportalb.ird.gov.np/"
+   }
+  ],
+  "read_on": "2026-12-28"
+ },
+ {
+  "id": "svc-noc",
+  "svc": "noc",
+  "group": "services",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "How do I apply for an NOC to study abroad?",
+   "ne": "विदेश अध्ययनका लागि NOC कसरी लिने?"
+  },
+  "a": {
+   "en": "Apply on the NOC portal: enter your mobile number, confirm the code, set a password and verify your email. Then complete your profile with your citizenship and passport details and choose the country, the college or university, the level and the subject. Keep scans of your citizenship, passport, photo, transcript and offer letter ready. These steps come from the portal's own manual of 2020, so today's screens may differ. The fee is not in yet.",
+   "ne": "NOC पोर्टलमा आवेदन दिनुहोस्: मोबाइल नम्बर राख्नुहोस्, कोड पुष्टि गर्नुहोस्, पासवर्ड बनाउनुहोस् र इमेल प्रमाणित गर्नुहोस्। अनि नागरिकता र राहदानीको विवरणसहित प्रोफाइल पूरा गरी देश, कलेज वा विश्वविद्यालय, तह र विषय छान्नुहोस्। नागरिकता, राहदानी, फोटो, ट्रान्सक्रिप्ट र अफर लेटरको स्क्यान तयार राख्नुहोस्। यी चरण पोर्टलकै २०२० को प्रयोगकर्ता पुस्तिकाबाट हुन्, त्यसैले अहिलेका स्क्रिन फरक हुन सक्छन्। शुल्क अझै राखिएको छैन।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "NOC portal",
+     "ne": "NOC पोर्टल"
+    },
+    "url": "https://noc.moest.gov.np/"
+   }
+  ],
+  "read_on": "2026-12-28"
+ },
+ {
+  "id": "svc-loksewa",
+  "svc": "loksewa",
+  "group": "services",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "Where do I apply for a Lok Sewa vacancy?",
+   "ne": "लोक सेवाको विज्ञापनमा दरखास्त कहाँ दिने?"
+  },
+  "a": {
+   "en": "The Public Service Commission's bulletin of 2083 Mangsir 16 gives its online application system as the place to apply. Read the advertisement for the post, register if you are new, then log in and apply for the advertised post. The syllabus for each post is on the Commission's website.",
+   "ne": "लोक सेवा आयोगको २०८३ मंसिर १६ को सूचना-पत्रले दरखास्त दिने ठाउँ आयोगको अनलाइन दरखास्त प्रणाली भनेको छ। पदको विज्ञापन पढ्नुहोस्, नयाँ भए दर्ता गर्नुहोस्, अनि लगइन गरी विज्ञापित पदमा दरखास्त दिनुहोस्। प्रत्येक पदको पाठ्यक्रम आयोगको वेबसाइटमा छ।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Public Service Commission: bulletin of 2083 Mangsir 16",
+     "ne": "लोक सेवा आयोग: २०८३ मंसिर १६ को सूचना-पत्र"
+    },
+    "url": "https://psc.gov.np/site_uploads/files/2083-8-16--315648627.pdf"
+   }
+  ],
+  "read_on": "2026-12-28"
+ }
+]

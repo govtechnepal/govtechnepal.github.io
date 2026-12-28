@@ -821,14 +821,19 @@ class Site:
 
     def faq_items(self):
         """Common questions: the site's own, then answers from data/faq.json that carry an official source and are marked confirmed."""
-        out = [{"q": q[self.L], "a": a[self.L].format(**self.f), "links": links, "group": "site", "home": True} for _, q, a, links in FAQ]
-        f = DATA / "faq.json"
-        if f.exists():
+        out = []
+        for name in ("faq_services.json", "faq.json"):
+            f = DATA / name
+            if not f.exists():
+                continue
             for x in json.loads(f.read_text(encoding="utf-8")):
                 srcs = x.get("sources") or ([{"label": self.pick(x.get("src", "")), "url": x["src_url"]}] if x.get("src_url") else [])
+                srcs = [{"label": self.pick(y.get("label", "")), "url": y["url"]} for y in srcs]
                 if x.get("status") == "confirmed" and srcs:
-                    out.append({"q": self.pick(x["q"]), "a": self.pick(x["a"]), "links": [], "sources": srcs, "read_on": x.get("read_on", ""),
-                                "group": x.get("group", "money"), "home": x.get("home", True)})
+                    out.append({"q": self.pick(x["q"]), "a": self.pick(x["a"]), "links": [("svc", x["svc"], "faq_svc_go")] if x.get("svc") else [],
+                                "sources": srcs, "read_on": x.get("read_on", ""), "group": x.get("group", "money"), "home": x.get("home", True)})
+        # the questions about the website itself live on the About page
+        out += [{"q": q[self.L], "a": a[self.L].format(**self.f), "links": links, "group": "site", "home": False} for _, q, a, links in FAQ]
         return out
 
     def faq_html(self, cur, cls="", only=None):
@@ -846,7 +851,9 @@ class Site:
                 last = x["group"]
             links = ""
             for pid, oid, key in x["links"]:
-                if pid == "card":
+                if pid == "svc":
+                    links += f'<a class="btn line" data-nav="services" href="{self.link("services", cur=cur)}{("#svc-" + oid) if MULTI else ""}">{icon("card")}{s(key)}</a>'
+                elif pid == "card":
                     o = next((o for o in self.d["offices"] if o["id"] == oid), None)
                     if o:
                         links += f'<a class="btn line" href="{self.office_href(o)}" data-card data-id="{oid}">{icon("card")}{s(key)}</a>'
@@ -859,7 +866,7 @@ class Site:
                        + (f'. {s("read").capitalize()} {e(self.date(x["read_on"]))}.' if x.get("read_on") else "") + "</p>")
             rows.append(f'<details class="fq"><summary><span>{e(x["q"])}</span>{icon("chev", "i chev")}</summary><div class="fq-a"><p>{e(x["a"])}</p>'
                         + (f'<p class="fq-links">{links}</p>' if links else "") + src + "</div></details>")
-        head = s("faq_money_h") if only == "money" else s("faq_h")
+        head = s("faq_" + only + "_h") if only else s("faq_h")
         return f'<div class="faq {cls}" id="{"faq-" + only if only else "faq"}"><h2 class="faq-h">{head}</h2><div class="faq-list">{"".join(rows)}</div></div>'
 
     def people_list(self):
@@ -900,6 +907,7 @@ class Site:
 <ul class="hw mt"><li><b>{s("mt1_b").format(n=self.f["live"])}</b><span>{s("mt1_p")}</span></li><li><b>{s("mt2_b").format(n=self.f["listed"])}</b><span>{s("mt2_p")}</span></li><li><b>{s("mt3_b").format(n=self.f["unc"])}</b><span>{s("mt3_p")}</span></li></ul>
 <p class="svc-safe mt-safe">{icon("alert")}<span>{s("mt_safe")}</span></p>
 <h2 class="sec-h">{icon("alert")}{s("ab_not_h")}</h2><p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
+{self.faq_html("about", "faq-in", only="site")}
 <div class="people"><h2 class="sec-h">{icon("users")}{s("ab_who_h")}</h2><ul>{self.people_list()}</ul></div>
 <h2 class="sec-h" id="photos">{icon("info")}{s("ab_photo_h")}</h2><p class="sec-lead wide">{s("ab_photo_p")}</p><ul class="credits">{self.photo_credits()}</ul>
 <p class="cta"><a class="btn primary" data-nav="get-involved" href="{self.link("get-involved", cur="about")}">{icon("plus")}{s("ab_join")}</a>
@@ -986,6 +994,7 @@ class Site:
 <p class="sec-lead wide">{e(self.pick(self.svc_note))}</p>
 <div class="svc-list-all">{"".join(cards)}</div>
 <p class="svc-note">{icon("info")}<span>{s("sv_sample_note")}</span></p>
+{self.faq_html("services", "faq-in", only="services")}
 <p class="cta"><a class="btn line" data-nav="contact" href="{self.link("contact", cur="services")}">{icon("chat")}{s("suggest")}</a></p>
 {self.more("services")}</div>'''
         return self.view("services", head + body)
