@@ -763,6 +763,8 @@
    "tag": "Community project",
    "by": "Early build",
    "by_ne": "सुरुआती चरण",
+   "contrib": "Niraj Bhusal",
+   "contrib_url": "https://github.com/nirajbhusal",
    "summary": "Free, open source e-billing software for Nepali businesses, built to meet the Inland Revenue Department's e-billing procedure. Early build under a working name: its README says it has not been run against the IRD test server and is not listed by IRD.",
    "summary_ne": "नेपाली व्यवसायका लागि निःशुल्क, ओपन सोर्स विद्युतीय बिलिङ सफ्टवेयर, आन्तरिक राजस्व विभागको विद्युतीय बीजक कार्यविधिअनुसार बनाइएको। अस्थायी नामको सुरुआती संस्करण: यसको README अनुसार आन्तरिक राजस्व विभागको परीक्षण सर्भरमा चलाइएको छैन र विभागको सूचीमा छैन।",
    "url": "https://github.com/nirajbhusal/bijak",
