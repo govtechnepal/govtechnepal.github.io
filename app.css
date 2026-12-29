@@ -102,3 +102,41 @@
 
 @media (prefers-reduced-motion:reduce){.ab-inst,.ab-say,.top.tt .ab-t,.sheet.out>.sheet-panel{animation:none}.ab-pull.go svg{animation-duration:2s}}
 @media print{.ab-inst,.ab-say,.ab-pull,.ab-back{display:none!important}}
+
+/* ---- the opening: the Peak logo builds itself once a visit, then the page behind it is open ----
+   Marks on <html>, set in the head (src/home/app.py): data-intro="web" in a browser; "ios" goes on from the start screen, where the hills stand and the
+   rest is pale; "android" goes on from Chrome's own start screen, which shows the whole logo; "out" when the reader has touched, typed or scrolled.
+   Styles alone run it and end it, so it can never hold the page back. */
+.intro{position:fixed;inset:0;z-index:200;background:var(--bg);cursor:default;touch-action:none}
+:root[data-intro] .intro{display:block!important;animation:gtn-open .26s ease-out 1.16s both}
+:root[data-intro] .intro svg{animation:in-away .16s ease-in 1.02s both}   /* the logo is gone before the page's words show through */
+.intro svg{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;overflow:visible}
+@media (min-width:1024px){.intro svg{width:132px;height:132px;margin:-66px 0 0 -66px}}
+.in-h,.in-s,.in-w{fill:var(--in-a,#003893)}
+.in-r{fill:none;stroke:var(--in-a,#003893);stroke-width:13.5}
+.in-s,.in-w{fill:var(--in-b,#DC143C)}
+:root[data-gtn-theme=dark] .intro{--in-a:#FFFFFF;--in-b:#FF5C77}
+.in-t,.in-w{opacity:0}
+:root[data-intro=web] .in-h{animation:in-rise .5s cubic-bezier(.2,.8,.2,1) both}
+.in-draw{stroke-dasharray:1.01 2}
+:root:is([data-intro=web],[data-intro=ios]) .in-draw{animation:in-draw .6s cubic-bezier(.5,0,.25,1) .18s both}
+:root:is([data-intro=web],[data-intro=ios]) .in-up{animation:in-sun .42s cubic-bezier(.2,.9,.3,1) .6s both}
+@media (orientation:portrait){:root:is([data-intro=ios],[data-intro=android]) .intro svg{top:calc(100vh - var(--sh,100vh) / 2)}}   /* the start screen's middle is the phone's, not the page's */
+:root[data-intro=ios] .in-t{opacity:.14}
+:root[data-gtn-theme=dark][data-intro=ios] .in-t{opacity:.2}
+:root[data-intro=android] .intro{animation-delay:.8s}
+:root[data-intro=android] .intro svg{animation-delay:.72s}
+:root[data-intro=android] .in-up{transform-origin:84.55px 27.56px;animation:in-beat .5s ease-in-out .12s both}
+:root[data-intro=android] .in-w{transform-origin:84.55px 27.56px;animation:in-ring .55s ease-out .2s both}
+:root[data-intro=out] .intro{animation:gtn-open .14s ease-out both;pointer-events:none}
+@keyframes gtn-open{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
+@keyframes in-away{to{opacity:0;transform:scale(1.06)}}
+@keyframes in-rise{from{transform:translate(0,44px)}}
+@keyframes in-draw{from{stroke-dashoffset:1.01}to{stroke-dashoffset:0}}
+@keyframes in-sun{from{transform:translate(-16.5px,28.5px);visibility:hidden}}   /* out of sight until the hills stand before it */
+@keyframes in-beat{40%{transform:scale(1.28)}}
+@keyframes in-ring{from{opacity:.45}to{opacity:0;transform:scale(2.4)}}
+/* a page that is handing over to its Nepali twin stays blank; if that page does not come, this one shows */
+:root[data-go] body{visibility:hidden;animation:gtn-show 0s 2.5s both}
+@keyframes gtn-show{to{visibility:visible}}
+@media print{.intro{display:none!important}}

@@ -1328,11 +1328,15 @@
     var caret = el('span', 'caret'); caret.setAttribute('aria-hidden', 'true'); h.appendChild(caret);
     h.classList.add('typing');
     var k = 0;
-    (function tick() {
+    function tick() {
       if (k >= parts.length) { h.classList.remove('typing'); window.setTimeout(function () { if (caret.parentNode) caret.parentNode.removeChild(caret); }, 1800); return; }
       var p = parts[k++]; nodes[p[0]].nodeValue += p[1];
       window.setTimeout(tick, p[1] === ' ' ? 60 : 95);
-    })();
+    }
+    /* behind the opening logo (app.css) the greeting waits until the page is open */
+    if (!root.hasAttribute('data-intro') || !window.MutationObserver) { tick(); return; }
+    var mo = new MutationObserver(function () { if (!root.hasAttribute('data-intro')) { mo.disconnect(); tick(); } });
+    mo.observe(root, { attributes: true, attributeFilter: ['data-intro'] });
   })();
 
   /* home numbers: the tiles rise in one after another and each number slides up into place when it comes into view. The number itself is

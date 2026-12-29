@@ -246,7 +246,7 @@
     var base = (function () { var x = $('script[src*="app.js"]'); return x ? x.src.replace(/app\.js.*$/, '') : '/'; })();
     if (app) { btns.forEach(function (b) { b.hidden = true; }); set('localStorage', KEY, 'yes'); return; }
     /* the start screen an iPhone shows while the app opens; it is read when the site is added to the home screen */
-    var START = '1320x2868 1206x2622 1290x2796 1179x2556 1170x2532 1284x2778 1260x2736 1125x2436 1242x2688 828x1792 1242x2208 750x1334', STARTV = 'p1';   /* drawn by src/home/gen_app.py */
+    var START = '1320x2868 1206x2622 1290x2796 1179x2556 1170x2532 1284x2778 1260x2736 1125x2436 1242x2688 828x1792 1242x2208 750x1334', STARTV = 'p2';   /* drawn by src/home/gen_app.py */
     if (phone === 'ios' && w.screen) {
       var k = w.devicePixelRatio || 1, a = Math.min(screen.width, screen.height) * k, b = Math.max(screen.width, screen.height) * k;
       if (START.split(' ').indexOf(a + 'x' + b) >= 0) { var ln = mk('link'); ln.rel = 'apple-touch-startup-image'; ln.href = base + 'assets/start/' + a + 'x' + b + '.png?v=' + STARTV; d.head.appendChild(ln); }

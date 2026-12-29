@@ -1744,7 +1744,7 @@ class Site:
         return ("<script>(function(){try{var k='gtn-lang',m=/[?&]lang=(en|ne)(?:&|$)/.exec(location.search),v=m?m[1]:localStorage.getItem(k);"
                 "if(m)localStorage.setItem(k,v);"
                 "if(v!=='en'&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|embedly|pinterest|vkshare|validator/i.test(navigator.userAgent))"
-                "location.replace(" + json.dumps(ne_url) + "+location.search+location.hash)}catch(e){}})();</script>\n")
+                "{window.gtnGo=1;location.replace(" + json.dumps(ne_url) + "+location.search+location.hash)}}catch(e){}})();</script>\n")
 
     def social(self, title, desc, url, url_en, url_ne, image, kind="website"):
         """Tags a link preview and a search engine read."""
@@ -1797,7 +1797,7 @@ class Site:
         rep = {
             "LANG": self.lang, "BASE": self.base, "SITE": self.site, "OTHER_URL": e(self.lang_link(cur) + (("?lang=" + self.other) if LIVE and MULTI else "")), "OTHER_LANG": self.other, "LANGJS": self.lang_js(self.lang_link(cur)),
             "TITLE": e(self.title(cur)), "DESC": e(desc), "META": meta, "MODE": "multi" if MULTI else "single", "PAGE": cur,
-            "VIEWPORT": APP.VIEWPORT, "APPHEAD": APP.head(LIVE and cur == "home" and self.lang == "ne"), "ICONS": sprite(), "HOME": self.link("home", cur=cur), "HOME_ICON": icon("home"), "HOME_CUR": ' aria-current="page"' if cur == "home" else "", "NAV": nav, "CTA": cta, "TABBAR": tabbar, "VIEWS": "\n".join(views),
+            "VIEWPORT": APP.VIEWPORT, "APPHEAD": APP.head(LIVE and cur == "home" and self.lang == "ne", cur == "home"), "INTRO": APP.intro() + "\n" if cur == "home" else "", "ICONS": sprite(), "HOME": self.link("home", cur=cur), "HOME_ICON": icon("home"), "HOME_CUR": ' aria-current="page"' if cur == "home" else "", "NAV": nav, "CTA": cta, "TABBAR": tabbar, "VIEWS": "\n".join(views),
             "INVOLVED": self.link("get-involved", cur=cur),
             "PREVIEW_BAR": "" if LIVE else f'<p class="preview">{e(s("preview").format(date=self.date(read_on)))}</p>',
             "FOOT": self.footer(), "INDEX": index,
