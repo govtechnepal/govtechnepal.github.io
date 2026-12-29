@@ -48,9 +48,11 @@
   <url><loc>https://govtechnepal.com/systems/asycuda-necas</loc></url>
   <url><loc>https://govtechnepal.com/systems/bams</loc></url>
   <url><loc>https://govtechnepal.com/systems/bar-council-exam</loc></url>
+  <url><loc>https://govtechnepal.com/systems/bethanchowk-app</loc></url>
   <url><loc>https://govtechnepal.com/systems/bipad-portal</loc></url>
   <url><loc>https://govtechnepal.com/systems/bir-appointment</loc></url>
   <url><loc>https://govtechnepal.com/systems/bir-lab-report</loc></url>
+  <url><loc>https://govtechnepal.com/systems/biratnagar-app</loc></url>
   <url><loc>https://govtechnepal.com/systems/blood-donor</loc></url>
   <url><loc>https://govtechnepal.com/systems/blood-stock</loc></url>
   <url><loc>https://govtechnepal.com/systems/bmis</loc></url>
@@ -194,6 +196,7 @@
   <url><loc>https://govtechnepal.com/systems/job-fair</loc></url>
   <url><loc>https://govtechnepal.com/systems/kalimati-prices</loc></url>
   <url><loc>https://govtechnepal.com/systems/khabar-garau-1145</loc></url>
+  <url><loc>https://govtechnepal.com/systems/khajura-app</loc></url>
   <url><loc>https://govtechnepal.com/systems/kisan-portal</loc></url>
   <url><loc>https://govtechnepal.com/systems/krishi-prabidhi</loc></url>
   <url><loc>https://govtechnepal.com/systems/ktm-public-transport</loc></url>
@@ -224,7 +227,6 @@
   <url><loc>https://govtechnepal.com/systems/merokitta</loc></url>
   <url><loc>https://govtechnepal.com/systems/meroshare</loc></url>
   <url><loc>https://govtechnepal.com/systems/mnch</loc></url>
-  <url><loc>https://govtechnepal.com/systems/moctca-app</loc></url>
   <url><loc>https://govtechnepal.com/systems/mofa-mitra</loc></url>
   <url><loc>https://govtechnepal.com/systems/moic-social-complaint</loc></url>
   <url><loc>https://govtechnepal.com/systems/moics-dashboard</loc></url>
@@ -275,7 +277,6 @@
   <url><loc>https://govtechnepal.com/systems/nheicc-digital-library</loc></url>
   <url><loc>https://govtechnepal.com/systems/nhfr</loc></url>
   <url><loc>https://govtechnepal.com/systems/nhpc-exam</loc></url>
-  <url><loc>https://govtechnepal.com/systems/nhrc-app</loc></url>
   <url><loc>https://govtechnepal.com/systems/nhrc-complaint</loc></url>
   <url><loc>https://govtechnepal.com/systems/nhrc-elibrary</loc></url>
   <url><loc>https://govtechnepal.com/systems/nhtc-elibrary</loc></url>
@@ -323,7 +324,6 @@
   <url><loc>https://govtechnepal.com/systems/ntnc-epermit</loc></url>
   <url><loc>https://govtechnepal.com/systems/ntv-app</loc></url>
   <url><loc>https://govtechnepal.com/systems/ntv-vacancy</loc></url>
-  <url><loc>https://govtechnepal.com/systems/nwash-service-provider</loc></url>
   <url><loc>https://govtechnepal.com/systems/nwash</loc></url>
   <url><loc>https://govtechnepal.com/systems/oag-nams</loc></url>
   <url><loc>https://govtechnepal.com/systems/ocr-company-data</loc></url>
@@ -3759,9 +3759,11 @@
   <url><loc>https://govtechnepal.com/ne/systems/asycuda-necas</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/bams</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/bar-council-exam</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/bethanchowk-app</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/bipad-portal</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/bir-appointment</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/bir-lab-report</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/biratnagar-app</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/blood-donor</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/blood-stock</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/bmis</loc></url>
@@ -3905,6 +3907,7 @@
   <url><loc>https://govtechnepal.com/ne/systems/job-fair</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/kalimati-prices</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/khabar-garau-1145</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/khajura-app</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/kisan-portal</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/krishi-prabidhi</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/ktm-public-transport</loc></url>
@@ -3935,7 +3938,6 @@
   <url><loc>https://govtechnepal.com/ne/systems/merokitta</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/meroshare</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/mnch</loc></url>
-  <url><loc>https://govtechnepal.com/ne/systems/moctca-app</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/mofa-mitra</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/moic-social-complaint</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/moics-dashboard</loc></url>
@@ -3986,7 +3988,6 @@
   <url><loc>https://govtechnepal.com/ne/systems/nheicc-digital-library</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/nhfr</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/nhpc-exam</loc></url>
-  <url><loc>https://govtechnepal.com/ne/systems/nhrc-app</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/nhrc-complaint</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/nhrc-elibrary</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/nhtc-elibrary</loc></url>
@@ -4034,7 +4035,6 @@
   <url><loc>https://govtechnepal.com/ne/systems/ntnc-epermit</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/ntv-app</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/ntv-vacancy</loc></url>
-  <url><loc>https://govtechnepal.com/ne/systems/nwash-service-provider</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/nwash</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/oag-nams</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/ocr-company-data</loc></url>

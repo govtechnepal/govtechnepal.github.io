@@ -16,6 +16,12 @@ _L = next((p for p in (Path(__file__).resolve().parent / "data" / "office-logos.
 LOGOS = json.loads(_L.read_text(encoding="utf-8"))["logos"] if _L else {}
 LOGO = {i: k for k, v in LOGOS.items() for i in v["for"]}
 
+
+def wide(v):
+    """An office's header with its name beside the emblem needs a wide frame; a round or square mark sits in the square one."""
+    return v["w"] > 1.6 * v["h"]
+
+
 e = lambda s: html.escape(str(s or ""), quote=True)
 NE_ASCII = str.maketrans("०१२३४५६७८९", "0123456789")
 TRANS = re.compile(r"\{%\s*trans\s*'([^']*)'\s*%\s*\}")  # template leftovers some sites print in a label
@@ -124,6 +130,8 @@ def compact(o, dist_slug, group_ix):
         x["k"] = 2 if shared_site(o) else 1
     if o["id"] in LOGO:
         x["lg"] = LOGO[o["id"]]
+        if wide(LOGOS[x["lg"]]):
+            x["lw"] = 1
     if o.get("note"):
         x["nt"] = clean(o["note"])
     kw = str(o.get("keywords") or "")

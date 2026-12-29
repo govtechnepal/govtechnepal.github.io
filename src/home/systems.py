@@ -69,7 +69,7 @@ def logo(site, slug, icon, cls, up="", named=False):
     k, oid = LOGO.get(slug), OFFICE.get(slug)
     if not k and oid in OF.LOGO:
         v = OF.LOGOS[OF.LOGO[oid]]
-        return f'<span class="{cls} of"><img src="{up}{site.base}assets/off/{OF.LOGO[oid]}.webp" alt="" width="{v["w"]}" height="{v["h"]}" loading="lazy" decoding="async"></span>'
+        return f'<span class="{cls} of{" gd" if v.get("ground") else ""}"><img src="{up}{site.base}assets/off/{OF.LOGO[oid]}.webp" alt="" width="{v["w"]}" height="{v["h"]}" loading="lazy" decoding="async"></span>'
     if not k:
         return f'<span class="{cls} no">{icon("server")}</span>'
     v = LG["logos"][k]

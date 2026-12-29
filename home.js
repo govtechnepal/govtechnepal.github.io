@@ -392,7 +392,7 @@
   var OBASE = String(T.data || 'offices.js').replace(/offices\.js.*$/, '') + 'assets/off/';
   function offIco(x, cls) {
     var s = el('span', cls); if (!x.lg) { s.appendChild(icon(x.c)); return s; }
-    var m = el('img'); m.alt = ''; m.loading = 'lazy'; m.decoding = 'async'; s.className += ' lgo';
+    var m = el('img'); m.alt = ''; m.loading = 'lazy'; m.decoding = 'async'; s.className += x.lw ? ' lgo w' : ' lgo';
     m.addEventListener('error', function () { s.className = cls; s.textContent = ''; s.appendChild(icon(x.c)); });
     m.src = OBASE + x.lg + '.webp'; s.appendChild(m); return s;
   }

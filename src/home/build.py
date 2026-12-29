@@ -573,7 +573,7 @@ class Site:
         if not k:
             return f'<span class="{cls}">{icon(o["cat"])}</span>'
         v = OF.LOGOS[k]
-        return f'<span class="{cls} lgo"><img src="{up}{self.base}assets/off/{k}.webp" alt="" width="{v["w"]}" height="{v["h"]}" loading="lazy" decoding="async"></span>'
+        return f'<span class="{cls} lgo{" w" if OF.wide(v) else ""}"><img src="{up}{self.base}assets/off/{k}.webp" alt="" width="{v["w"]}" height="{v["h"]}" loading="lazy" decoding="async"></span>'
 
     def subgroup(self, title, rows, extra=None):
         return (f'<div class="sub" data-sub><h3>{e(title)} <span class="n">{self.num(len(rows))}</span></h3>'

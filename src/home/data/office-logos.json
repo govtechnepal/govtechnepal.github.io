@@ -1,0 +1,1135 @@
+{
+ "note": "Logos of the offices, as their own sites or apps show them. Written by designs/govtech-nepal-systems/source/make_logos_more.py.",
+ "read_on": "2026-12-29",
+ "logos": {
+  "o-moecdc": {
+   "for": [
+    "o-moecdc"
+   ],
+   "w": 252,
+   "h": 106,
+   "src": "https://moecdc.gov.np/",
+   "en": "Curriculum Development Center Nepal",
+   "ne": "पाठ्यक्रम विकास केन्द्र",
+   "ground": "own"
+  },
+  "o-dwri": {
+   "for": [
+    "o-dwri"
+   ],
+   "w": 287,
+   "h": 101,
+   "src": "https://dwri.gov.np/",
+   "en": "Department of Water Resource and Irrigation",
+   "ne": "जलस्रोत तथा सिँचाइ विभाग",
+   "ground": "own"
+  },
+  "o-dohs": {
+   "for": [
+    "o-dohs"
+   ],
+   "w": 287,
+   "h": 104,
+   "src": "https://dohs.gov.np/",
+   "en": "Department of Health Service",
+   "ne": "स्वास्थ्य सेवा विभाग",
+   "ground": "own"
+  },
+  "opmcm": {
+   "for": [
+    "opmcm"
+   ],
+   "w": 360,
+   "h": 87,
+   "src": "https://opmcm.gov.np/",
+   "en": "Office of Prime Minister and Council of Ministers",
+   "ne": "प्रधानमन्त्री तथा मन्त्रिपरिषद्को कार्यालय",
+   "ground": "own"
+  },
+  "erc": {
+   "for": [
+    "erc"
+   ],
+   "w": 104,
+   "h": 106,
+   "src": "https://erc.gov.np/contact-us",
+   "en": "Electricity Regulatory Commission",
+   "ne": "विद्युत नियमन आयोग",
+   "ground": "own"
+  },
+  "o-mec": {
+   "for": [
+    "o-mec"
+   ],
+   "w": 89,
+   "h": 88,
+   "src": "https://www.mec.gov.np/np/category/news",
+   "en": "Medical Education Commission",
+   "ne": "चिकित्सा शिक्षा आयोग"
+  },
+  "moes": {
+   "for": [
+    "moes"
+   ],
+   "w": 285,
+   "h": 83,
+   "src": "https://moest.gov.np/",
+   "en": "Ministry of Education and Sports",
+   "ne": "शिक्षा तथा खेलकुद मन्त्रालय",
+   "ground": "own"
+  },
+  "o-fmtc": {
+   "for": [
+    "o-fmtc"
+   ],
+   "w": 85,
+   "h": 86,
+   "src": "https://fmtc.org.np/",
+   "en": "FOOD MANAGEMENT & TRADING COMPANY LTD.",
+   "ne": "खाद्य व्यवस्था तथा व्यापार कम्पनी लिमिटेड",
+   "ground": "own"
+  },
+  "o-presscouncilnepal": {
+   "for": [
+    "o-presscouncilnepal"
+   ],
+   "w": 356,
+   "h": 79,
+   "src": "https://www.presscouncilnepal.gov.np/np/contact/",
+   "en": "Press Council Nepal",
+   "ne": "प्रेस काउन्सिल नेपाल"
+  },
+  "o-neb": {
+   "for": [
+    "o-neb"
+   ],
+   "w": 88,
+   "h": 86,
+   "src": "https://neb.gov.np/contact-us",
+   "en": "National Examinations Board",
+   "ne": "राष्ट्रिय परीक्षा बोर्ड",
+   "ground": "own"
+  },
+  "caan": {
+   "for": [
+    "caan"
+   ],
+   "w": 201,
+   "h": 49,
+   "src": "https://caanepal.gov.np/flight-status",
+   "en": "Civil Aviation Authority of Nepal",
+   "ne": "नेपाल नागरिक उड्डयन प्राधिकरण"
+  },
+  "o-nepalconsular": {
+   "for": [
+    "o-nepalconsular"
+   ],
+   "w": 205,
+   "h": 92,
+   "src": "https://nepalconsular.gov.np/",
+   "en": "Department of Consular Services",
+   "ne": "कन्सुलर सेवा विभाग",
+   "ground": "own"
+  },
+  "o-aepc": {
+   "for": [
+    "o-aepc"
+   ],
+   "w": 215,
+   "h": 52,
+   "src": "https://kms.aepc.gov.np/",
+   "en": "Alternative Energy Promotion Centre",
+   "ne": "वैकल्पिक ऊर्जा प्रबर्द्धन केन्द्र"
+  },
+  "o-nast": {
+   "for": [
+    "o-nast"
+   ],
+   "w": 88,
+   "h": 88,
+   "src": "https://nast.gov.np/contact",
+   "en": "Nepal Academy of Science and Technology (NAST)",
+   "ne": "नेपाल विज्ञान तथा प्रविधि प्रज्ञा-प्रतिष्ठान"
+  },
+  "o-nepalairlines": {
+   "for": [
+    "o-nepalairlines"
+   ],
+   "w": 137,
+   "h": 45,
+   "src": "https://www.nepalairlines.com.np/notices",
+   "en": "Nepal Airlines",
+   "ne": "नेपाल वायुसेवा निगम"
+  },
+  "dotm": {
+   "for": [
+    "dotm"
+   ],
+   "w": 262,
+   "h": 98,
+   "src": "https://dotm.gov.np/",
+   "en": "Department of Transport Management",
+   "ne": "यातायात व्यवस्था विभाग",
+   "ground": "own"
+  },
+  "customs": {
+   "for": [
+    "customs"
+   ],
+   "w": 196,
+   "h": 101,
+   "src": "https://customs.gov.np/",
+   "en": "Department of Customs",
+   "ne": "भन्सार विभाग",
+   "ground": "own"
+  },
+  "nrb": {
+   "for": [
+    "nrb"
+   ],
+   "w": 190,
+   "h": 48,
+   "src": "https://www.nrb.org.np/",
+   "en": "Nepal Rastra Bank",
+   "ne": "नेपाल राष्ट्र बैंक"
+  },
+  "epf": {
+   "for": [
+    "epf"
+   ],
+   "w": 227,
+   "h": 45,
+   "src": "https://epf.org.np/",
+   "en": "Employees Provident Fund",
+   "ne": "कर्मचारी सञ्चय कोष",
+   "ground": "own"
+  },
+  "o-wecs": {
+   "for": [
+    "o-wecs"
+   ],
+   "w": 336,
+   "h": 84,
+   "src": "https://www.wecs.gov.np/",
+   "en": "Water and Energy Commission Secretarait",
+   "ne": "जल तथा ऊर्जा आयोगको सचिवालय",
+   "ground": "own"
+  },
+  "nia": {
+   "for": [
+    "nia"
+   ],
+   "w": 234,
+   "h": 56,
+   "src": "https://nia.gov.np/contact-us",
+   "en": "Nepal Insurance Authority",
+   "ne": "नेपाल बीमा प्राधिकरण",
+   "ground": "own"
+  },
+  "mohfs": {
+   "for": [
+    "mohfs"
+   ],
+   "w": 336,
+   "h": 86,
+   "src": "https://mohp.gov.np/",
+   "en": "Ministry of Health and Food Safety",
+   "ne": "स्वास्थ्य तथा खाद्य स्वच्छता मन्त्रालय",
+   "ground": "own"
+  },
+  "o-dofe": {
+   "for": [
+    "o-dofe"
+   ],
+   "w": 262,
+   "h": 100,
+   "src": "https://dofe.gov.np/",
+   "en": "Department of Foreign Emplyment",
+   "ne": "वैदेशिक रोजगार विभाग",
+   "ground": "own"
+  },
+  "ugc": {
+   "for": [
+    "ugc"
+   ],
+   "w": 268,
+   "h": 70,
+   "src": "https://hemis.ugcnepal.edu.np/login",
+   "en": "University Grant Commission Nepal",
+   "ne": "विश्वविद्यालय अनुदान आयोग"
+  },
+  "o-cehrd": {
+   "for": [
+    "o-cehrd"
+   ],
+   "w": 279,
+   "h": 70,
+   "src": "https://learning.cehrd.gov.np/",
+   "en": "Center for Education and Human Resource Development",
+   "ne": "शिक्षा विभाग"
+  },
+  "ntb": {
+   "for": [
+    "ntb"
+   ],
+   "w": 204,
+   "h": 61,
+   "src": "https://ntb.gov.np/en",
+   "en": "Nepal Tourism Board",
+   "ne": "नेपाल पर्यटन बोर्ड"
+  },
+  "o-doanepal": {
+   "for": [
+    "o-doanepal"
+   ],
+   "w": 281,
+   "h": 104,
+   "src": "https://doanepal.gov.np/ne/complaint-us/",
+   "en": "Department of Agriculture",
+   "ne": "कृषि विभाग",
+   "ground": "own"
+  },
+  "moljpa": {
+   "for": [
+    "moljpa"
+   ],
+   "w": 296,
+   "h": 71,
+   "src": "https://www.moljpa.gov.np/",
+   "en": "Ministry of Law, Justice and Parliamentary Affairs",
+   "ne": "कानून, न्याय तथा संसदीय मामिला मन्त्रालय",
+   "ground": "own"
+  },
+  "o-lmtc": {
+   "for": [
+    "o-lmtc"
+   ],
+   "w": 360,
+   "h": 77,
+   "src": "https://lmtc.gov.np/",
+   "en": "Land Management Training Centre",
+   "ne": "भूमि व्यवस्थापन प्रशिक्षण केन्द्र",
+   "ground": "own"
+  },
+  "o-dwssm": {
+   "for": [
+    "o-dwssm"
+   ],
+   "w": 310,
+   "h": 120,
+   "src": "https://dwssm.gov.np/",
+   "en": "Department of Water and Sewerage Management",
+   "ne": "खानेपानी तथा ढल व्यवस्थापन विभाग",
+   "ground": "own"
+  },
+  "nvc": {
+   "for": [
+    "nvc"
+   ],
+   "w": 360,
+   "h": 120,
+   "src": "https://nvc.gov.np/",
+   "en": "National Vigilance Center",
+   "ne": "राष्ट्रिय सतर्कता केन्द्र",
+   "ground": "own"
+  },
+  "ciaa": {
+   "for": [
+    "ciaa"
+   ],
+   "w": 119,
+   "h": 120,
+   "src": "https://ciaa.gov.np/",
+   "en": "Commission for the Investigation of Abuse of Authority",
+   "ne": "अख्तियार दुरुपयोग अनुसन्धान आयोग"
+  },
+  "mosti": {
+   "for": [
+    "mosti"
+   ],
+   "w": 360,
+   "h": 116,
+   "src": "https://mosti.gov.np/",
+   "en": "Ministry of Science, Technology and Innovation",
+   "ne": "विज्ञान, प्रविधि तथा नवप्रवर्तन मन्त्रालय",
+   "ground": "own"
+  },
+  "o-pfmtc": {
+   "for": [
+    "o-pfmtc"
+   ],
+   "w": 277,
+   "h": 120,
+   "src": "https://pfmtc.gov.np/",
+   "en": "Public Finance Management Training Center, Lalitpur",
+   "ne": "सार्वजनिक वित्त व्यवस्थापन तालिम केन्द्र",
+   "ground": "own"
+  },
+  "o-aitc": {
+   "for": [
+    "o-aitc"
+   ],
+   "w": 314,
+   "h": 120,
+   "src": "https://aitc.gov.np/",
+   "en": "Agriculture and Information Center Hariharbhawan",
+   "ne": "कृषि सञ्चार तथा मानव संशाधन विकास केन्द्र",
+   "ground": "own"
+  },
+  "o-pension": {
+   "for": [
+    "o-pension"
+   ],
+   "w": 317,
+   "h": 120,
+   "src": "https://pension.gov.np/",
+   "en": "Pension Management Office",
+   "ne": "निवृत्तभरण व्यवस्थापन कार्यालय",
+   "ground": "own"
+  },
+  "o-narchives": {
+   "for": [
+    "o-narchives"
+   ],
+   "w": 360,
+   "h": 100,
+   "src": "https://repository.narchives.gov.np/",
+   "en": "National Archives",
+   "ne": "राष्ट्रिय अभिलेखालय"
+  },
+  "ndc": {
+   "for": [
+    "ndc"
+   ],
+   "w": 118,
+   "h": 120,
+   "src": "https://grievance.ndc.gov.np/",
+   "en": "National Dalit Commission",
+   "ne": "राष्ट्रिय दलित आयोग",
+   "ground": "own"
+  },
+  "o-nepalcopyright": {
+   "for": [
+    "o-nepalcopyright"
+   ],
+   "w": 360,
+   "h": 52,
+   "src": "https://nepalcopyright.gov.np/",
+   "en": "Nepal Copyright Registrar's Office",
+   "ne": "नेपाल प्रतिलिपि अधिकार रजिष्ट्रारको कार्यालय",
+   "ground": "own"
+  },
+  "supreme-court": {
+   "for": [
+    "supreme-court"
+   ],
+   "w": 360,
+   "h": 83,
+   "src": "https://supremecourt.gov.np/web/",
+   "en": "Supreme Court",
+   "ne": "सर्वोच्च अदालत नेपाल",
+   "ground": "own"
+  },
+  "o-doc": {
+   "for": [
+    "o-doc"
+   ],
+   "w": 360,
+   "h": 96,
+   "src": "https://doc.gov.np/",
+   "en": "Department of Commerce, Supplies and Consumer Protection",
+   "ne": "बाणिज्य आपूर्ति तथा उपभोक्ता संरक्षण विभाग",
+   "ground": "own"
+  },
+  "moics": {
+   "for": [
+    "moics"
+   ],
+   "w": 348,
+   "h": 120,
+   "src": "https://moics.gov.np/",
+   "en": "Ministry of Industry, Commerce and Supplies",
+   "ne": "उद्योग, वाणिज्य तथा आपूर्ति मन्त्रालय",
+   "ground": "own"
+  },
+  "o-npponepal": {
+   "for": [
+    "o-npponepal"
+   ],
+   "w": 360,
+   "h": 78,
+   "src": "https://npponepal.gov.np/",
+   "en": "Plant Quarantine and Pesticide Management Centre",
+   "ne": "राष्ट्रिय प्लाण्ट क्वारेन्टाइन तथा बायोसेक्युरिटी केन्द्र",
+   "ground": "own"
+  },
+  "o-nepalbarcouncil": {
+   "for": [
+    "o-nepalbarcouncil"
+   ],
+   "w": 114,
+   "h": 120,
+   "src": "https://nepalbarcouncil.org.np/",
+   "en": "Nepal Bar Council",
+   "ne": "नेपाल कानून व्यवसायी परिषद्"
+  },
+  "o-sqcc": {
+   "for": [
+    "o-sqcc"
+   ],
+   "w": 360,
+   "h": 112,
+   "src": "https://www.sqcc.gov.np/",
+   "en": "Seed Quality Control Center Hariharbhawan Pulchowk",
+   "ne": "बीउ बिजन गुणस्तर नियन्त्रण केन्द्र",
+   "ground": "own"
+  },
+  "hello-sarkar": {
+   "for": [
+    "hello-sarkar"
+   ],
+   "w": 154,
+   "h": 54,
+   "src": "https://gunaso.opmcm.gov.np/en",
+   "en": "Hello Sarkar Gunaso",
+   "ne": "हेलो सरकार",
+   "ground": "own"
+  },
+  "o-feb": {
+   "for": [
+    "o-feb"
+   ],
+   "w": 123,
+   "h": 120,
+   "src": "https://fewims.feb.gov.np/login",
+   "en": "Foreign Employment Board Secretariat",
+   "ne": "वैदेशिक रोजगार बोर्डको सचिवालय",
+   "ground": "own"
+  },
+  "moid": {
+   "for": [
+    "moid"
+   ],
+   "w": 334,
+   "h": 120,
+   "src": "https://moid.gov.np/",
+   "en": "Ministry of Infrastructure Development",
+   "ne": "पूर्वाधार विकास मन्त्रालय",
+   "ground": "own"
+  },
+  "nhrc": {
+   "for": [
+    "nhrc"
+   ],
+   "w": 108,
+   "h": 120,
+   "src": "https://www.nhrcnepal.org/",
+   "en": "National Human Rights Commission - Nepal",
+   "ne": "राष्ट्रिय मानव अधिकार आयोग"
+  },
+  "ndrrma": {
+   "for": [
+    "ndrrma"
+   ],
+   "w": 360,
+   "h": 39,
+   "src": "https://ndrrma.gov.np/en/",
+   "en": "National Disaster Risk Reduction and Management Authority",
+   "ne": "राष्ट्रिय विपद् जोखिम न्यूनीकरण तथा व्यवस्थापन प्राधिकरण"
+  },
+  "moafe": {
+   "for": [
+    "moafe"
+   ],
+   "w": 360,
+   "h": 91,
+   "src": "https://moald.gov.np/",
+   "en": "Ministry of Agriculture, Forest and Environment",
+   "ne": "कृषि, वन तथा पर्यावरण मन्त्रालय",
+   "ground": "own"
+  },
+  "psc": {
+   "for": [
+    "psc"
+   ],
+   "w": 122,
+   "h": 120,
+   "src": "https://psc.gov.np/",
+   "en": "Public Service Commission",
+   "ne": "लोक सेवा आयोग",
+   "ground": "own"
+  },
+  "o-dop": {
+   "for": [
+    "o-dop"
+   ],
+   "w": 309,
+   "h": 120,
+   "src": "https://www.dop.gov.np/",
+   "en": "Department of Printing",
+   "ne": "मुद्रण विभाग",
+   "ground": "own"
+  },
+  "o-sanskritiksansthan": {
+   "for": [
+    "o-sanskritiksansthan"
+   ],
+   "w": 360,
+   "h": 80,
+   "src": "https://www.sanskritiksansthan.gov.np/onlineservices",
+   "en": "Sanskritik Sansthan",
+   "ne": "सांस्कृतिक संस्थान"
+  },
+  "nta": {
+   "for": [
+    "nta"
+   ],
+   "w": 360,
+   "h": 78,
+   "src": "https://www.nta.gov.np/",
+   "en": "Nepal Telecommunications Authority",
+   "ne": "नेपाल दूरसञ्चार प्राधिकरण"
+  },
+  "sebon": {
+   "for": [
+    "sebon"
+   ],
+   "w": 121,
+   "h": 120,
+   "src": "https://www.sebon.gov.np/",
+   "en": "Securities Board of Nepal",
+   "ne": "नेपाल धितोपत्र बोर्ड"
+  },
+  "o-ppmo": {
+   "for": [
+    "o-ppmo"
+   ],
+   "w": 360,
+   "h": 109,
+   "src": "https://ppmo.gov.np/",
+   "en": "Public Procurement Monitoring Office",
+   "ne": "सार्वजनिक खरिद अनुगमन कार्यालय",
+   "ground": "own"
+  },
+  "moyle": {
+   "for": [
+    "moyle"
+   ],
+   "w": 360,
+   "h": 113,
+   "src": "https://moyle.gov.np/",
+   "en": "Ministry of Youth, Labour and Employment",
+   "ne": "युवा, श्रम तथा रोजगार मन्त्रालय",
+   "ground": "own"
+  },
+  "o-censorboard": {
+   "for": [
+    "o-censorboard"
+   ],
+   "w": 360,
+   "h": 118,
+   "src": "https://www.censorboard.gov.np/",
+   "en": "Central Board of Film Censor",
+   "ne": "केन्द्रीय चलचित्र जाँच समिति",
+   "ground": "own"
+  },
+  "o-lumbinidevtrust": {
+   "for": [
+    "o-lumbinidevtrust"
+   ],
+   "w": 130,
+   "h": 100,
+   "src": "https://tickets.lumbinidevtrust.gov.np/",
+   "en": "Lumbini Development Trust",
+   "ne": "लुम्बिनी विकास कोष"
+  },
+  "npc": {
+   "for": [
+    "npc"
+   ],
+   "w": 303,
+   "h": 120,
+   "src": "https://npc.gov.np/",
+   "en": "National Planning Commission",
+   "ne": "राष्ट्रिय योजना आयोग",
+   "ground": "own"
+  },
+  "o-narc": {
+   "for": [
+    "o-narc"
+   ],
+   "w": 116,
+   "h": 120,
+   "src": "https://narc.gov.np/",
+   "en": "Nepal Agricultural Research Council",
+   "ne": "नेपाल कृषि अनुसन्धान परिषद्"
+  },
+  "madhesi": {
+   "for": [
+    "madhesi"
+   ],
+   "w": 122,
+   "h": 120,
+   "src": "https://madheshicommission.gov.np/",
+   "en": "Madheshi Commission",
+   "ne": "मधेशी आयोग"
+  },
+  "donidcr": {
+   "for": [
+    "donidcr"
+   ],
+   "w": 360,
+   "h": 113,
+   "src": "https://donidcr.gov.np/",
+   "en": "Department of National ID and Civil Registration",
+   "ne": "राष्‍ट्रिय परिचयपत्र तथा पञ्‍जीकरण विभाग",
+   "ground": "own"
+  },
+  "o-ocor": {
+   "for": [
+    "o-ocor"
+   ],
+   "w": 360,
+   "h": 78,
+   "src": "https://ocor.gov.np/",
+   "en": "Office of the Cooperative Registrar",
+   "ne": "सहकारी रजिष्ट्रारको कार्यालय",
+   "ground": "own"
+  },
+  "o-dos": {
+   "for": [
+    "o-dos"
+   ],
+   "w": 360,
+   "h": 80,
+   "src": "https://dos.gov.np/",
+   "en": "Department of Survey",
+   "ne": "नापी विभाग",
+   "ground": "own"
+  },
+  "o-lirc": {
+   "for": [
+    "o-lirc"
+   ],
+   "w": 360,
+   "h": 109,
+   "src": "https://lirc.gov.np/",
+   "en": "Land Problem Settlement Commission",
+   "ne": "भूमि समस्या समाधान समिति",
+   "ground": "own"
+  },
+  "o-coopmc": {
+   "for": [
+    "o-coopmc"
+   ],
+   "w": 360,
+   "h": 80,
+   "src": "https://www.coopmc.gov.np/",
+   "en": "Office of the Problematic Cooperative Management Committee",
+   "ne": "समस्याग्रस्त सहकारी व्यवस्थापन समितिको कार्यालय",
+   "ground": "own"
+  },
+  "o-dftqc": {
+   "for": [
+    "o-dftqc"
+   ],
+   "w": 360,
+   "h": 101,
+   "src": "https://dftqc.gov.np/",
+   "en": "Department of Food Technology and Quality Control",
+   "ne": "खाद्य प्रविधि तथा गुण नियन्त्रण विभाग",
+   "ground": "own"
+  },
+  "o-doed": {
+   "for": [
+    "o-doed"
+   ],
+   "w": 353,
+   "h": 120,
+   "src": "https://doed.gov.np/",
+   "en": "Department of Electricity Development, Kathmandu",
+   "ne": "विद्युत विकास विभाग",
+   "ground": "own"
+  },
+  "oag": {
+   "for": [
+    "oag"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "https://oag.gov.np/",
+   "en": "Office of the Auditor General",
+   "ne": "महालेखापरीक्षकको कार्यालय"
+  },
+  "moic": {
+   "for": [
+    "moic"
+   ],
+   "w": 360,
+   "h": 111,
+   "src": "https://moic.gov.np/",
+   "en": "Ministry of Information and Communication",
+   "ne": "सूचना तथा सञ्चार मन्त्रालय",
+   "ground": "own"
+  },
+  "o-mcsipc": {
+   "for": [
+    "o-mcsipc"
+   ],
+   "w": 360,
+   "h": 106,
+   "src": "https://www.mcsipc.gov.np/",
+   "en": "Center for Promotion of Small Household and Small Industries",
+   "ne": "लघु, घरेलु तथा साना उद्योग प्रवर्द्धन केन्द्र",
+   "ground": "own"
+  },
+  "o-dor": {
+   "for": [
+    "o-dor"
+   ],
+   "w": 360,
+   "h": 116,
+   "src": "https://dor.gov.np/home",
+   "en": "Department Of Roads",
+   "ne": "सडक बिभाग",
+   "ground": "own"
+  },
+  "ibn": {
+   "for": [
+    "ibn"
+   ],
+   "w": 360,
+   "h": 76,
+   "src": "https://ibn.gov.np/",
+   "en": "Office of the Board of Investment",
+   "ne": "लगानी बोर्डको कार्यालय",
+   "ground": "own"
+  },
+  "biratnagar": {
+   "for": [
+    "biratnagar"
+   ],
+   "w": 360,
+   "h": 33,
+   "src": "https://biratnagarmun.gov.np/",
+   "en": "Biratnagar Metropolitan",
+   "ne": "विराटनगर महानगरपालिका नगर कार्यपालिकाको कार्यालय"
+  },
+  "lg-khajuramun": {
+   "for": [
+    "lg-khajuramun"
+   ],
+   "w": 360,
+   "h": 104,
+   "src": "https://khajuramun.gov.np/",
+   "en": "Rural municipality in Banke district",
+   "ne": "खजुरा गाउँपालिका, बाँके"
+  },
+  "immigration": {
+   "for": [
+    "immigration"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "https://play.google.com/store/apps/details?id=com.govnp.doi",
+   "en": "Department of Immigration",
+   "ne": "अध्यागमन विभाग"
+  },
+  "ntc": {
+   "for": [
+    "ntc"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "https://apps.apple.com/us/app/nepal-telecom/id977544513",
+   "en": "Nepal Telecom (Nepal Doorsanchar Company Limited)",
+   "ne": "नेपाल टेलिकम"
+  },
+  "o-apf": {
+   "for": [
+    "o-apf"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "https://play.google.com/store/apps/details?id=com.apf.mobileapp",
+   "en": "Armed Police Force, Nepal",
+   "ne": "सशस्त्र प्रहरी बल, नेपाल"
+  },
+  "nea": {
+   "for": [
+    "nea"
+   ],
+   "w": 119,
+   "h": 120,
+   "src": "https://play.google.com/store/apps/details?id=com.nepalelectricityauthority.nea",
+   "en": "Nepal Electricity Authority",
+   "ne": "नेपाल विद्युत प्राधिकरण"
+  },
+  "kukl": {
+   "for": [
+    "kukl"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "https://play.google.com/store/apps/details?id=com.kukl.kukl_customer_app",
+   "en": "Kathmandu Upatyaka Khanepani Limited",
+   "ne": "काठमाडौं उपत्यका खानेपानी लिमिटेड"
+  },
+  "cit": {
+   "for": [
+    "cit"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "https://apps.apple.com/us/app/cit-smart-mobile-app/id6448749422",
+   "en": "Citizen Investment Trust",
+   "ne": "नागरिक लगानी कोष"
+  },
+  "o-radionepal": {
+   "for": [
+    "o-radionepal"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "https://play.google.com/store/apps/details?id=com.newitventure.radionepal",
+   "en": "Radio Broadcasting Service, Radio Nepal",
+   "ne": "रेडियो नेपाल"
+  },
+  "o-ntv": {
+   "for": [
+    "o-ntv"
+   ],
+   "w": 119,
+   "h": 120,
+   "src": "https://play.google.com/store/apps/details?id=com.ott.ntv",
+   "en": "Nepal Television",
+   "ne": "नेपाल टेलिभिजन संस्थान"
+  },
+  "passports": {
+   "for": [
+    "passports"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "https://play.google.com/store/apps/details?id=com.dop.passport",
+   "en": "Department of Passports",
+   "ne": "राहदानी विभाग"
+  },
+  "o-epsnepal": {
+   "for": [
+    "o-epsnepal"
+   ],
+   "w": 119,
+   "h": 120,
+   "src": "https://play.google.com/store/apps/details?id=com.epssectionnepal",
+   "en": "E. P. S. Korea Section",
+   "ne": "रोजगार अनुमति प्रणाली (EPS) शाखा"
+  },
+  "ird": {
+   "for": [
+    "ird"
+   ],
+   "w": 154,
+   "h": 120,
+   "src": "https://play.google.com/store/apps/details?id=com.prixa.irdnepal",
+   "en": "Inland Revenue Department",
+   "ne": "आन्तरिक राजस्व विभाग"
+  },
+  "police": {
+   "for": [
+    "police"
+   ],
+   "w": 127,
+   "h": 120,
+   "src": "https://opcr.nepalpolice.gov.np/",
+   "en": "Nepal Police",
+   "ne": "नेपाल प्रहरी"
+  },
+  "ssf": {
+   "for": [
+    "ssf"
+   ],
+   "w": 119,
+   "h": 120,
+   "src": "https://sosys.ssf.gov.np/",
+   "en": "Social Security Fund",
+   "ne": "सामाजिक सुरक्षा कोष"
+  },
+  "ocr": {
+   "for": [
+    "ocr"
+   ],
+   "w": 360,
+   "h": 106,
+   "src": "https://camis.ocr.gov.np/",
+   "en": "Office of the Company Registrar",
+   "ne": "कम्पनी रजिष्ट्रारको कार्यालय"
+  },
+  "ecn": {
+   "for": [
+    "ecn"
+   ],
+   "w": 342,
+   "h": 76,
+   "src": "https://election.gov.np/np/",
+   "en": "Election Commission Nepal",
+   "ne": "निर्वाचन आयोग नेपाल"
+  },
+  "o-film": {
+   "for": [
+    "o-film"
+   ],
+   "w": 345,
+   "h": 68,
+   "src": "https://boxoffice.gov.np/",
+   "en": "Film Development Board",
+   "ne": "चलचित्र विकास बोर्ड"
+  },
+  "mof": {
+   "for": [
+    "mof"
+   ],
+   "w": 336,
+   "h": 120,
+   "src": "https://mof.gov.np/",
+   "en": "Ministry of Finance",
+   "ne": "अर्थ मन्त्रालय",
+   "ground": 1
+  },
+  "moha": {
+   "for": [
+    "moha"
+   ],
+   "w": 360,
+   "h": 113,
+   "src": "https://www.moha.gov.np/",
+   "en": "Ministry of Home Affairs",
+   "ne": "गृह मन्त्रालय"
+  },
+  "molcfaga": {
+   "for": [
+    "molcfaga"
+   ],
+   "w": 360,
+   "h": 29,
+   "src": "https://saruwa.mofaga.gov.np/",
+   "en": "Ministry of Land Management, Cooperatives, Federal Affairs and General Administration",
+   "ne": "भूमि व्यवस्था, सहकारी, सङ्घीय मामिला तथा सामान्य प्रशासन मन्त्रालय"
+  },
+  "o-fcgo": {
+   "for": [
+    "o-fcgo"
+   ],
+   "w": 360,
+   "h": 77,
+   "src": "https://ipfms.fcgo.gov.np/",
+   "en": "Financial Comptroller General Office",
+   "ne": "महालेखा नियन्त्रक कार्यालय"
+  },
+  "o-doind": {
+   "for": [
+    "o-doind"
+   ],
+   "w": 360,
+   "h": 110,
+   "src": "https://www.doind.gov.np/",
+   "en": "Department of Industry",
+   "ne": "उद्योग विभाग",
+   "ground": 1
+  },
+  "o-dudbc": {
+   "for": [
+    "o-dudbc"
+   ],
+   "w": 287,
+   "h": 120,
+   "src": "https://www.dudbc.gov.np/",
+   "en": "Department of Urban Development and Building Construction",
+   "ne": "शहरी बिकास तथा भवन निर्माण बिभाग",
+   "ground": 1
+  },
+  "nnrfc": {
+   "for": [
+    "nnrfc"
+   ],
+   "w": 360,
+   "h": 106,
+   "src": "https://plprs.nnrfc.gov.np/",
+   "en": "National Natural Resources and Finance Commission",
+   "ne": "राष्ट्रिय प्राकृतिक स्रोत तथा वित्त आयोग",
+   "ground": 1
+  },
+  "mowcgss": {
+   "for": [
+    "mowcgss"
+   ],
+   "w": 314,
+   "h": 120,
+   "src": "https://mowcgss.gov.np/",
+   "en": "Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",
+   "ne": "महिला, बालबालिका, लैङ्गिक तथा यौनिक अल्पसङ्ख्यक र सामाजिक सुरक्षा मन्त्रालय",
+   "ground": 1
+  },
+  "o-dmgnepal": {
+   "for": [
+    "o-dmgnepal"
+   ],
+   "w": 360,
+   "h": 95,
+   "src": "https://dmgnepal.gov.np/",
+   "en": "Department of Mines and Geology",
+   "ne": "खानी तथा भूगर्भ विभाग"
+  },
+  "o-tourismdepartment": {
+   "for": [
+    "o-tourismdepartment"
+   ],
+   "w": 360,
+   "h": 85,
+   "src": "https://cetmis.tourism.gov.np/",
+   "en": "Department of Tourism",
+   "ne": "पर्यटन विभाग"
+  },
+  "nic": {
+   "for": [
+    "nic"
+   ],
+   "w": 360,
+   "h": 78,
+   "src": "https://rtims.gov.np/",
+   "en": "National Information Commission",
+   "ne": "राष्ट्रिय सूचना आयोग"
+  },
+  "o-iedi": {
+   "for": [
+    "o-iedi"
+   ],
+   "w": 158,
+   "h": 120,
+   "src": "https://sams.iedi.gov.np/",
+   "en": "Industrial Enterprise Development Institute",
+   "ne": "औद्योगिक व्यवसाय विकास प्रतिष्ठान"
+  },
+  "o-dda": {
+   "for": [
+    "o-dda"
+   ],
+   "w": 349,
+   "h": 79,
+   "src": "https://dams.dda.gov.np/",
+   "en": "Department of Drug Administration",
+   "ne": "औषधि व्यवस्था विभाग"
+  },
+  "o-dolma": {
+   "for": [
+    "o-dolma"
+   ],
+   "w": 360,
+   "h": 84,
+   "src": "https://dolma.gov.np/",
+   "en": "Department of Land Management and Archive",
+   "ne": "भूमि व्यवस्थापन तथा अभिलेख विभाग",
+   "ground": 1
+  }
+ }
+}
