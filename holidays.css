@@ -70,3 +70,31 @@
 }
 /* a last card with nothing beside it takes the whole row */
 @media (min-width:760px){.hl-m .hl-i:nth-last-child(1 of :not([hidden])):nth-child(odd of :not([hidden])){grid-column:1/-1}}
+
+/* offices that stay open on public holidays */
+.ho{margin-top:2rem}
+.ho-t{font-size:1.4rem;font-weight:800;line-height:1.3}
+.ho-lead{color:var(--muted);margin-top:.15rem;max-width:64ch}
+.ho-bar{display:grid;gap:.7rem;margin-top:.9rem}
+.ho-bar .pc-chips{margin:0}
+.ho-g{display:grid;gap:.6rem;margin-top:.9rem;grid-template-columns:minmax(0,1fr)}
+.ho-i{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:.95rem 1rem;min-width:0;overflow-wrap:anywhere}
+.ho-i[hidden]{display:none}
+.ho-i h3{font-size:1.08rem;font-weight:700;line-height:1.4}
+.ho-i h3 a{color:var(--text);text-decoration:none}
+.ho-i h3 a:hover{color:var(--primary);text-decoration:underline;text-underline-offset:.2em}
+.ho-l{color:var(--muted);font-size:.94rem}
+.ho-s{margin-top:.35rem;line-height:1.45}
+.ho-d,.ho-h{margin-top:.45rem;font-size:.95rem;line-height:1.5;color:var(--muted)}
+.ho-d b,.ho-h b{font-weight:600;color:var(--text);margin-right:.35rem}
+.ho-d span::after{content:", "}
+.ho-d span:last-child::after{content:""}
+.ho-f{margin-top:auto;padding-top:.7rem;display:flex;flex-wrap:wrap;gap:.35rem .8rem;align-items:center;justify-content:space-between;font-size:.94rem}
+.ho-f a{display:inline-flex;align-items:center;min-height:2.2rem}
+.ho-p{font-weight:600;line-height:1.4;border-radius:999px;padding:.14rem .7rem;background:var(--tint);color:var(--primary)}
+.ho-p:empty{display:none}
+.ho-p.on{background:var(--ok-bg);color:var(--ok)}
+.ho~.hl-svc{margin-top:.9rem}
+@media (min-width:680px){.ho-g{grid-template-columns:repeat(2,minmax(0,1fr))}.ho-bar{grid-template-columns:minmax(0,1fr) minmax(12rem,auto);align-items:center}}
+@media (min-width:1000px){.ho-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{.ho-bar,.ho .hl-more,.ho-p{display:none!important}.ho-g{gap:.25rem}.ho-i{border-radius:6px;padding:.3rem .5rem;break-inside:avoid}}

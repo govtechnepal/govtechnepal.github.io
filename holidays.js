@@ -68,6 +68,37 @@
     });
   }
   /* a holiday picked in the site's search */
-  try { var g = JSON.parse(sessionStorage.getItem('gtn-q') || 'null'); if (g && g.p === 'holidays') { sessionStorage.removeItem('gtn-q'); q.value = g.q || ''; } } catch (e) {}
+  try { var g = JSON.parse(sessionStorage.getItem('gtn-q') || 'null'); if (g && g.p === 'holidays') { sessionStorage.removeItem('gtn-q'); var ho = $('.ho-t', root); if (ho && ho.textContent === g.q) window.gtnHo = 1; else q.value = g.q || ''; } } catch (e) {}
   list();
+})();
+
+/* offices that stay open on public holidays: which day comes next for each, the filters, and the first few before "show all" */
+(function () {
+  'use strict';
+  var root = document.querySelector('[data-ho]'); if (!root) return;
+  var $$ = function (s, r) { return [].slice.call((r || root).querySelectorAll(s)); };
+  var W = JSON.parse(root.getAttribute('data-ho-w')), first = +root.getAttribute('data-ho-first'), kind = '', all = false;
+  if (window.matchMedia && window.matchMedia('(max-width:679px)').matches) first = Math.ceil(first / 2);
+  var items = $$('.ho-i'), chips = $$('[data-ho-k]'), dist = root.querySelector('[data-ho-dist]'), more = root.querySelector('[data-ho-all]'), none = root.querySelector('[data-ho-none]');
+  function day(n) { return new Date(Date.now() + 345 * 60000 + (n || 0) * 864e5).toISOString().slice(0, 10); }
+  function draw() {
+    var now = day(), next = day(1), n = 0, hid = 0, whole = all || kind || dist.value;
+    $$('[data-ho-b]').forEach(function (s) { s.hidden = s.getAttribute('data-ho-b') < now; });
+    items.forEach(function (x) {
+      var ds = x.getAttribute('data-days').split(' ').filter(function (d) { return d && d >= now; }), daily = x.hasAttribute('data-daily'), p = x.querySelector('[data-ho-p]');
+      if (!daily) { p.textContent = ds[0] === now ? W.today : ds[0] === next ? W.tomorrow : ''; }
+      var on = (daily || ds.length || x.querySelector('.ho-d span:not([data-ho-b])')) && (!kind || x.getAttribute('data-k') === kind) && (!dist.value || x.getAttribute('data-d') === dist.value);
+      if (on && !whole && n >= first) { on = false; hid++; }
+      x.hidden = !on; if (on) n++;
+    });
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-ho-k') === kind)); });
+    more.hidden = !hid; none.hidden = n > 0;
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { kind = c.getAttribute('data-ho-k'); if (!kind) dist.value = ''; draw(); }); });
+  dist.addEventListener('change', function () { kind = ''; draw(); });
+  more.addEventListener('click', function () { all = true; draw(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) draw(); });
+  window.addEventListener('beforeprint', function () { all = true; draw(); });
+  draw();
+  if (window.gtnHo && root.scrollIntoView) root.scrollIntoView();
 })();

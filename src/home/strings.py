@@ -359,7 +359,7 @@ STR = {
     "nt_title": ("Public notices", "सार्वजनिक सूचना"), "nt_other": ("सार्वजनिक सूचना", "Public notices"),
     "nt_blurb": ("Current government notices that affect many people, in short, with a link to the original.", "धेरैलाई असर गर्ने अहिलेका सरकारी सूचना, छोटोमा, मूल सूचनाको लिङ्कसहित।"),
     "hl_title": ("Public holidays", "सार्वजनिक बिदा"), "hl_other": ("सार्वजनिक बिदा", "Public holidays"),
-    "hl_blurb": ("The government's public holidays for 2083, with who each one is for, and office hours.", "सरकारले तोकेका २०८३ का सार्वजनिक बिदा, कुन बिदा कसका लागि हो भन्नेसहित, र कार्यालय समय।"),
+    "hl_blurb": ("The government's public holidays for 2083, with who each one is for, office hours, and offices that stay open.", "सरकारले तोकेका २०८३ का सार्वजनिक बिदा, कुन बिदा कसका लागि हो भन्नेसहित, कार्यालय समय र बिदामा पनि खुल्ने कार्यालय।"),
     "sy_title": ("Government systems", "सरकारी प्रणाली"), "sy_other": ("सरकारी प्रणाली", "Government systems"),
     "sy_all": ("All {n} systems", "सबै {n} प्रणाली"),
     "ab_photo_sys": ("The logos beside the government systems were taken on {d} from the pages named here, trimmed and made smaller. They belong to their owners and are shown only to tell the systems apart. Where a system has no logo of its own, its office's is shown.",

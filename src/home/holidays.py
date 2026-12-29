@@ -11,6 +11,8 @@ import html
 import json
 from pathlib import Path
 
+import open_offices as OO  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 D = json.loads(next(p for p in (HERE / "data" / "holidays.json", HERE.parent / "data" / "holidays.json") if p.exists()).read_text(encoding="utf-8"))
 SRC, YEAR = D["sources"], D["year"]
@@ -30,14 +32,14 @@ W = {
     "hours": ("Office hours", "कार्यालय समय"), "hours_v": ("9 am to 5 pm", "बिहान ९ देखि अपरान्ह ५ बजेसम्म"), "hours_s": ("Until 4 pm from 16 Kartik to 15 Magh. Does not apply to schools and colleges.", "कात्तिक १६ देखि माघ १५ सम्म अपरान्ह ४ बजेसम्म। शैक्षिक संस्थामा लागू हुँदैन।"),
     "rule": ("In force since 23 Chaitra 2082 (6 April 2026).", "२०८२ चैत २३ (सन् २०२६ अप्रिल ६) देखि लागू।"),
     "und": ("No date in the notice", "सूचनामा मिति नतोकिएका"), "und_p": ("The holiday falls on the day of the festival.", "पर्व परेकै दिन बिदा हुन्छ।"),
-    "svc": ("Services that should stay open on some holidays", "केही बिदामा पनि चल्नुपर्ने सेवा"),
+    "svc": ("What the government's rule says", "सरकारको नियमले के भन्छ"),
     "svc_p": ("The notice tells ministries and offices to arrange these services on nationwide holidays, except on {x}. Ask the office before you go.", "देशभरका बिदामा यी सेवा चलाउन सम्बन्धित मन्त्रालय र निकायले प्रबन्ध मिलाउनुपर्ने सूचनामा छ। यी बिदा बाहेक: {x}। जानुअघि कार्यालयमा सोध्नुहोस्।"),
     "svc_d": ("Hospitals, police, telecom, immigration, fire brigades, post and similar daily services run on every public holiday.", "अस्पताल, प्रहरी, दूरसञ्चार, अध्यागमन, दमकल, हुलाकजस्ता दैनिक सेवा हरेक सार्वजनिक बिदामा चल्छन्।"),
     "open": ("Services such as citizenship and passports should run; ask the office first", "नागरिकता, राहदानीजस्ता सेवा चल्नुपर्ने दिन, जानुअघि कार्यालयमा सोध्नुहोस्"),
     "closed": ("New Year, Labour Day, Constitution Day, Dashain, Tihar, Chhath and Holi", "नव वर्ष, मजदुर दिवस, संविधान दिवस, दशैँ, तिहार, छठ र होली"),
     "prov": ("A province can add up to 6 days a year. Madhesh's list is in; the other six provinces' lists are not in yet.", "प्रदेशले वर्षमा थप ६ दिनसम्म बिदा दिन सक्छ। मधेश प्रदेशको सूची यहाँ छ; अरू छ प्रदेशको सूची आउन बाँकी छ।"),
     "src": ("Sources", "स्रोत"), "chk": ("Checked on {d}. The Home Ministry announces later changes on its notices page.", "{d} मा जाँचिएको। पछिका हेरफेर गृह मन्त्रालयले आफ्नो सूचना पृष्ठमा निकाल्छ।"),
-    "home_all": ("All holidays of {y}", "{y} का सबै बिदा"), "tell": ("Something wrong? Tell us", "केही मिलेन? हामीलाई भन्नुहोस्"),
+    "home_all": ("All holidays of {y} and offices that stay open", "{y} का बिदा र बिदामा खुल्ने कार्यालय"), "tell": ("Something wrong? Tell us", "केही मिलेन? हामीलाई भन्नुहोस्"),
 }
 
 
@@ -166,6 +168,8 @@ def view(site, icon, asset_v, dslug, provinces, moved_ne):
             f'<dl class="hl-rule"><div><dt>{icon("cal")}{t("week")}</dt><dd><b>{t("week_v")}</b><small>{t("week_s")}</small></dd></div>'
             f'<div><dt>{icon("clock")}{t("hours")}</dt><dd><b>{t("hours_v")}</b><small>{t("hours_s")}</small></dd></div>'
             f'<p class="hl-src">{t("rule")} {ext("hours")}</p></dl></div>'
+            f'{OO.section(site, icon, dslug, {x["id"]: x for x in D["days"]}, bs, BS)}'
+            f'<details class="fq hl-svc"><summary><span>{t("svc")}</span>{icon("chev", "i chev")}</summary><div class="fq-a"><p>{t("svc_p").format(x=t("closed"))}</p><ul>{sv}</ul><p>{t("svc_d")}</p></div></details>'
             f'<div class="hl-bar"><label class="sg-find">{icon("search")}<span class="sr">{t("find")}</span><input type="search" data-hl-q placeholder="{t("ph")}" autocomplete="off" spellcheck="false"></label>'
             f'<div class="pc-chips" role="group" aria-label="{t("find")}"><button type="button" class="pc-chip" data-hl-pick="wide" aria-pressed="true">{t("all")}</button><button type="button" class="pc-chip" data-hl-pick="" aria-pressed="false">{t("every")}</button></div>'
             f'<div class="hl-sels">{sel("dist", "dist", opts)}{sel("group", "group", gopts)}</div></div>'
@@ -174,7 +178,6 @@ def view(site, icon, asset_v, dslug, provinces, moved_ne):
             f'<a class="btn line" href="holidays/{YEAR}.ics" download>{icon("cal")}{t("cal_all")}</a>'
             f'<button type="button" class="btn line" data-hl-print hidden>{icon("doc")}{t("print")}</button></p>'
             f'<section class="hl-und"><h2 class="hl-mh">{t("und")}</h2><p>{t("und_p")}</p><ul>{und}</ul></section>'
-            f'<details class="fq hl-svc"><summary><span>{t("svc")}</span>{icon("chev", "i chev")}</summary><div class="fq-a"><p>{t("svc_p").format(x=t("closed"))}</p><ul>{sv}</ul><p>{t("svc_d")}</p></div></details>'
             f'<p class="sg-note">{icon("info")}<span>{t("prov")}</span></p>'
             f'<p class="sg-note">{icon("doc")}<span>{t("src")}: {", ".join(ext(k) for k in ("gazette", "hours", "bakrid", "milad", "chhath", "madhesh"))}. {t("chk").format(d=site.date(D["read_on"]))}</span></p>'
             f'<p class="cta"><a class="btn line" href="{site.link("contact", cur="holidays")}">{icon("chat")}{t("tell")}</a></p>')

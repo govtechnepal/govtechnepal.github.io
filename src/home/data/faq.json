@@ -67,6 +67,37 @@
   "kw": "office hours, office time, weekend, saturday sunday, karyalaya samaya, कार्यालय समय, साप्ताहिक बिदा, आइतबार"
  },
  {
+  "id": "open-on-holidays",
+  "group": "office",
+  "status": "confirmed",
+  "q": {
+   "en": "Is any government office open on a public holiday?",
+   "ne": "सार्वजनिक बिदाका दिन कुनै सरकारी कार्यालय खुल्छ?"
+  },
+  "a": {
+   "en": "Yes, on some holidays. The Department of Passports and several District Administration Offices give citizenship, passport and national ID services on many of them, but not in Dashain, Tihar, Chhath and Holi. Hospital emergency services run every day. The Public holidays page has the list with each office's own notice. Check with the office before you go.",
+   "ne": "केही बिदामा खुल्छ। राहदानी विभाग र केही जिल्ला प्रशासन कार्यालयले धेरै बिदामा नागरिकता, राहदानी र राष्ट्रिय परिचयपत्रको सेवा दिन्छन्, तर दशैँ, तिहार, छठ र होलीमा दिँदैनन्। अस्पतालको आकस्मिक सेवा हरेक दिन चल्छ। सूची र कार्यालयकै सूचना सार्वजनिक बिदा पृष्ठमा छ। जानुअघि कार्यालयमा सोध्नुहोस्।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Department of Passports",
+     "ne": "राहदानी विभाग"
+    },
+    "url": "https://nepalpassport.gov.np/updates/update-48"
+   },
+   {
+    "label": {
+     "en": "Nepal Gazette, vol. 75, no. 67, 18 Falgun 2082, on the Home Ministry's site",
+     "ne": "नेपाल राजपत्र, खण्ड ७५, संख्या ६७, २०८२ फागुन १८, गृह मन्त्रालयको साइटमा"
+    },
+    "url": "https://www.moha.gov.np/page/government-and-public-holidays-in-2083"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "open on holiday, offices open on public holiday, bida ma khulne karyalaya, bidama khulcha, बिदामा खुल्ने कार्यालय, बिदाको दिन खुला"
+ },
+ {
   "id": "dollar-card-how",
   "group": "money",
   "home": true,
