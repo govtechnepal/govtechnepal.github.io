@@ -89,9 +89,13 @@ GROUP_KW = {"Customs Office": "customs bhansar bhansaar karyalaya भन्स�
             "District Treasury and Controller Office": "treasury controller kolenika koleni kosh tatha lekha niyantrak dtco कोलेनिका कोष", "Office under the Financial Comptroller General Office": "treasury fcgo kumarichowk कोष लेखा"}
 
 
+# whose website it is: p a department, c the Supreme Court, u another parent office
+SHARED = {"ird.gov.np": "p", "dor.gov.np": "p", "dnpwc.gov.np": "p", "supremecourt.gov.np": "c", "ag.gov.np": "u", "election.gov.np": "u", "fcgo.gov.np": "u", "npponepal.gov.np": "u", "ciaa.gov.np": "u", "nrb.org.np": "u"}
+
+
 def shared_site(o):
     """The office has a page of its own on its parent's website, not a website: the tick then says so."""
-    return host(o.get("website")) in ("ird.gov.np",) and urlparse(o["website"]).path.strip("/") != "" and o.get("group") == "Inland Revenue Office"
+    return SHARED.get(host(o.get("website")), "") if o.get("cat") == "district" and urlparse(o.get("website") or "").path.strip("/") else ""
 
 
 def compact(o, dist_slug, group_ix):
@@ -150,6 +154,8 @@ def compact(o, dist_slug, group_ix):
         x["ro"] = o["read_on"]
     if ticked(o):
         x["k"] = 2 if shared_site(o) else 1
+        if shared_site(o) not in ("", "p"):
+            x["kt"] = shared_site(o)
     if o["id"] in LOGO:
         x["lg"] = LOGO[o["id"]]
         if wide(LOGOS[x["lg"]]):
@@ -227,6 +233,9 @@ def static_fields(x, s, place, date, how):
     heads = [person_html(p) for p in people if "office_head" in p["r"]]
     if heads:
         rows.append((s("c_head"), "".join(heads)))
+    rest = [person_html(p) for p in people if not any(r == "office_head" or any(r in roles for _, roles in ROLE_FIELDS) for r in p["r"])]
+    if rest:
+        rows.append((s("c_other"), "".join(rest)))
     src = (f'<a href="{e(x["src"])}" rel="noopener">{e(host(x["src"]))}</a>, ' if x.get("src") else "") + e(how) + ", " + e(s("read")) + " " + e(date)
     rows.append((s("c_source"), src))
     return rows

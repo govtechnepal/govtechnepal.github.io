@@ -376,9 +376,9 @@
      a plain picture inside a link or a button. The words come up on tap, hover or focus (tkShow). */
   function tick(on, plain, page) {
     var t = el(plain ? 'span' : 'button', 'tk'); if (plain) t.setAttribute('role', 'img'); else t.type = 'button';
-    t.setAttribute('aria-label', String((page ? C.tk_tp : C.tk_t) || '').replace('{date}', date(on))); t.appendChild(icon('tick')); return t;
+    t.setAttribute('aria-label', String((page ? C['tk_t' + page] : C.tk_t) || '').replace('{date}', date(on))); t.appendChild(icon('tick')); return t;
   }
-  function addTick(b, x, plain) { if (b && x.k) { b.appendChild(document.createTextNode(' ')); b.appendChild(tick(x.ro, plain, x.k === 2)); } }
+  function addTick(b, x, plain) { if (b && x.k) { b.appendChild(document.createTextNode(' ')); b.appendChild(tick(x.ro, plain, x.k === 2 ? x.kt || 'p' : '')); } }
   var tkB = null, tkOf = null, tkPin = false;
   function tkHide() { if (tkB && tkB.parentNode) tkB.parentNode.removeChild(tkB); tkB = tkOf = null; tkPin = false; }
   function tkShow(t) {
@@ -398,7 +398,7 @@
   document.addEventListener('focusin', function (e) { var t = tkAt(e), v = false; try { v = t && t.matches(':focus-visible'); } catch (x) {} if (v) tkShow(t); else if (!t) tkHide(); });
   document.addEventListener('scroll', function () { if (tkB) tkHide(); }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tkB) { e.preventDefault(); e.stopPropagation(); tkHide(); } }, true);
-  $$('.o-row[data-k]').forEach(function (r) { var b = $('.o-name b', r); if (b) addTick(b, { k: r.hasAttribute('data-kp') ? 2 : 1, ro: r.getAttribute('data-k') }); });
+  $$('.o-row[data-k]').forEach(function (r) { var b = $('.o-name b', r); if (b) addTick(b, { k: r.hasAttribute('data-kp') ? 2 : 1, kt: r.getAttribute('data-kp'), ro: r.getAttribute('data-k') }); });
 
   /* the office's own logo, or the sign of its kind where there is none; a picture that fails gives way to the sign */
   var OBASE = String(T.data || 'offices.js').replace(/offices\.js.*$/, '') + 'assets/off/';

@@ -570,7 +570,7 @@ class Site:
         if o["cat"] in ("district", "local"):
             at += f' data-g="{dslug(o.get("group", ""))}"'
         if OF.ticked(o):  # home.js puts the tick beside the name
-            at += f' data-k="{e(o["read_on"])}"' + (' data-kp' if OF.shared_site(o) else "")
+            at += f' data-k="{e(o["read_on"])}"' + (f' data-kp="{OF.shared_site(o)}"' if OF.shared_site(o) else "")
         chip = "" if st == "live" else f'<span class="st st-{st}">{icon(ST_ICON[st])}{s("st_" + st)}</span>'
         return (f'<li class="o-row" data-id="{e(o["id"])}" data-q="{e(q)}"{at}><div class="o-head">{self.office_logo(o, "ico sm")}<div class="o-name"><b{fl}>{e(first)}</b>{sec}{ex}</div></div>'
                 f'<ul class="o-facts">{"".join(facts)}</ul>'
@@ -2065,7 +2065,7 @@ class Site:
             first, second, fl = self.names(o)
             place = self.place(o)
             when = self.date(o.get("read_on") or self.meta["read_on"])
-            tt = e(s("tk_tp" if x.get("k") == 2 else "tk_t").format(date=when))
+            tt = e(s("tk_t" + (x.get("kt") or "p") if x.get("k") == 2 else "tk_t").format(date=when))
             tk = f' <span class="tk" role="img" aria-label="{tt}" title="{tt}">{ic("tick")}</span>' if x.get("k") else ""
             rows = OF.static_fields(x, s, place, when, OF.part_text(x["pl"], self.lang == "ne") if x.get("pl") else s("st_" + o["status"] + "_d"))
             dl = "".join(f"<div><dt>{e(k)}</dt><dd>{v or none}</dd></div>" for k, v in rows)
