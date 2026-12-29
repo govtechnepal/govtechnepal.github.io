@@ -1872,3 +1872,6 @@ html:lang(ne) .mp-h{font-weight:700;letter-spacing:0}
 @media (max-width:699px){.sg>.sgt:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center}.sg>.sgt:last-child:nth-child(odd) .svp{width:calc(50% - .3rem)}.sg>.sgt:last-child:nth-child(odd) .sg-t{flex:1 1 0}}
 @media (min-width:700px){.sg.n2,.sg.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.sg.n2>.sgt{flex-direction:row;align-items:center}.sg.n2 .svp{width:50%}.sg.n2 .sg-t{flex:1 1 0}}
 @media (min-width:1000px){.sg.n3,.sg.n6{grid-template-columns:repeat(3,minmax(0,1fr))}.sg.n4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.pol-rel a{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.pill.stage.sg-published{background:var(--tint);color:var(--primary)}

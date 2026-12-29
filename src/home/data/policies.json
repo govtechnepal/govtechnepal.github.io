@@ -6,6 +6,7 @@
   "policies",
   "drafts",
   "governance-agenda",
+  "reports",
   "nta",
   "nrb",
   "nrb-foreign-exchange",
@@ -1213,7 +1214,8 @@
    "src_url": "https://daobardiya.moha.gov.np/post/one-hundred-agendas-on-governance-reform",
    "read_on": "2026-12-28",
    "listed_only": false,
-   "keywords": ""
+   "keywords": "",
+   "related": "laws-022"
   },
   {
    "id": "governance-agenda-019",
@@ -1232,7 +1234,8 @@
    "src_url": "https://daobardiya.moha.gov.np/post/one-hundred-agendas-on-governance-reform",
    "read_on": "2026-12-28",
    "listed_only": false,
-   "keywords": ""
+   "keywords": "",
+   "related": "laws-022"
   },
   {
    "id": "governance-agenda-020",
@@ -1270,7 +1273,8 @@
    "src_url": "https://daobardiya.moha.gov.np/post/one-hundred-agendas-on-governance-reform",
    "read_on": "2026-12-28",
    "listed_only": false,
-   "keywords": ""
+   "keywords": "",
+   "related": "laws-022"
   },
   {
    "id": "governance-agenda-022",
@@ -1384,7 +1388,8 @@
    "src_url": "https://daobardiya.moha.gov.np/post/one-hundred-agendas-on-governance-reform",
    "read_on": "2026-12-28",
    "listed_only": false,
-   "keywords": ""
+   "keywords": "",
+   "related": "laws-022"
   },
   {
    "id": "governance-agenda-028",
@@ -1784,6 +1789,48 @@
    "read_on": "2026-12-28",
    "listed_only": false,
    "keywords": ""
+  },
+  {
+   "id": "report-001",
+   "group": "reports",
+   "name": "Good Governance Roadmap, 2082",
+   "name_ne": "सुशासन मार्गचित्र, २०८२",
+   "translated": true,
+   "tag": "Report",
+   "stage": "published",
+   "detail": "Published on 15 Chaitra 2082 (29 March 2026). Its file did not load for us, so its contents are not described here.",
+   "by": "Office of the Prime Minister and Council of Ministers",
+   "by_ne": "प्रधानमन्त्री तथा मन्त्रिपरिषद्को कार्यालय",
+   "year": "2082 (2026)",
+   "url": "https://opmcm.gov.np/content/498/good-governance-roadmap--2082/",
+   "src": "opmcm.gov.np",
+   "src_url": "https://opmcm.gov.np/content/498/good-governance-roadmap--2082/",
+   "read_on": "2026-12-29",
+   "listed_only": false,
+   "keywords": "report progress governance sushasan pragati pratibedan प्रतिवेदन सुशासन प्रगति",
+   "summary": "Published on 15 Chaitra 2082 (29 March 2026). Its file did not load for us, so its contents are not described here.",
+   "summary_ne": "२०८२ चैत १५ मा प्रकाशित। यसको फाइल हामीकहाँ खुलेन, त्यसैले विवरण यहाँ राखिएको छैन।"
+  },
+  {
+   "id": "report-002",
+   "group": "reports",
+   "name": "Annual progress report on the action plans of ministries and bodies, fiscal year 2081/82 (summary)",
+   "name_ne": "मन्त्रालय/निकायहरूको कार्ययोजना कार्यान्वयनको वार्षिक प्रगति प्रतिवेदन (सारांश), आ.व. २०८१/८२",
+   "translated": true,
+   "tag": "Report",
+   "stage": "published",
+   "detail": "By mid-July 2025, 65.1 percent of the 1,900 milestones in the plans of 28 bodies were completed, up from 48.5 percent a year before and 41.8 percent the year before that. Of 996 activities, 448 were completed.",
+   "by": "Office of the Prime Minister and Council of Ministers",
+   "by_ne": "प्रधानमन्त्री तथा मन्त्रिपरिषद्को कार्यालय",
+   "year": "2081/82 (2024/25)",
+   "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A4%20%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%AF%20%E0%A4%A8%E0%A4%BF%E0%A4%95%E0%A4%BE%E0%A4%AF%E0%A4%B9%E0%A4%B0%E0%A5%82%E0%A4%95%E0%A5%8B%20%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%E0%A4%BE%20%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8%E0%A5%8D%E0%A4%B5%E0%A4%AF%E0%A4%A8%E0%A4%95%E0%A5%8B%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%97%E0%A4%A4%E0%A4%BF%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A4%E0%A4%BF%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%A8%20_3qbgxer.pdf",
+   "src": "giwmscdnone.gov.np",
+   "src_url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A4%20%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%AF%20%E0%A4%A8%E0%A4%BF%E0%A4%95%E0%A4%BE%E0%A4%AF%E0%A4%B9%E0%A4%B0%E0%A5%82%E0%A4%95%E0%A5%8B%20%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%E0%A4%BE%20%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8%E0%A5%8D%E0%A4%B5%E0%A4%AF%E0%A4%A8%E0%A4%95%E0%A5%8B%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%97%E0%A4%A4%E0%A4%BF%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A4%E0%A4%BF%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%A8%20_3qbgxer.pdf",
+   "read_on": "2026-12-29",
+   "listed_only": false,
+   "keywords": "report progress governance sushasan pragati pratibedan प्रतिवेदन सुशासन प्रगति",
+   "summary": "By mid-July 2025, 65.1 percent of the 1,900 milestones in the plans of 28 bodies were completed, up from 48.5 percent a year before and 41.8 percent the year before that. Of 996 activities, 448 were completed.",
+   "summary_ne": "२०८२ असारसम्म २८ निकायका कार्ययोजनाका १,९०० माइलस्टोनमध्ये ६५.१ प्रतिशत सम्पन्न भए। त्यसअघिका दुई वर्षमा यो ४८.५ र ४१.८ प्रतिशत थियो।"
   },
   {
    "id": "nta-001",

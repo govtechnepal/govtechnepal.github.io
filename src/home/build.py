@@ -465,6 +465,10 @@ class Site:
         if x.get("summary"):  # what the document says, in two sentences
             two = re.split(r"(?<=[.\u0964]) ", x["summary_ne"] if lang == "ne" else x["summary"])[:2]
             detail = f'<p class="pol-d">{e(" ".join(two))}</p>'
+        rel = ""
+        if x.get("related"):  # another entry of the register that this one hangs together with
+            r = next(y for y in self.reg if y["id"] == x["related"])
+            rel = f'<p class="pol-d pol-rel"><b>{s("pol_rel")}:</b> <a href="{e(r["url"])}" rel="noopener" target="_blank">{e(r["name_ne"] if lang == "ne" else r["name"])}</a></p>'
         notes = [s("pol_listed")] if x.get("listed_only") else []
         if lang == "en" and x.get("translated") and x.get("name_ne"):
             notes.append(s("pol_tr"))
@@ -473,7 +477,7 @@ class Site:
                + (". " + e("; ".join(notes)).capitalize() if notes else "") + "</span></p>")
         return (f'<article class="card org pol" data-tag="{e(tag_show)}" data-stage="{e(stage)}" data-q="{e(q)}">'
                 f'<div class="org-pills">{pills}</div><h3><a class="org-link" href="{e(x["url"])}" rel="noopener" target="_blank">{e(primary)}</a></h3>'
-                + (f'<p class="ne" lang="{self.other}">{e(second)}</p>' if second else "") + detail + chk + "</article>")
+                + (f'<p class="ne" lang="{self.other}">{e(second)}</p>' if second else "") + detail + rel + chk + "</article>")
 
     def policy_register(self):
         """Every document of data/policies.json, in groups that open; the page's search box and status buttons reach inside."""

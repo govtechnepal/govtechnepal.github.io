@@ -27,7 +27,7 @@ READ_ON = "2026-12-28"  # most of it; an entry read later carries its own date
 STAGE = {"in_force": "in_force", "approved": "approved", "passed_parliament": "passed", "bill_in_parliament": "bill",
          "lapsed_or_withdrawn": "lapsed", "draft": "draft", "out_for_review": "review", "in_progress": "progress",
          "announced": "announced", "superseded": "superseded"}
-GROUP_ORDER = ["laws", "bills", "policies", "drafts", "governance-agenda", "nta", "nrb", "nrb-foreign-exchange", "nchl", "sebon", "nepse", "cdsc", "nia"]
+GROUP_ORDER = ["laws", "bills", "policies", "drafts", "governance-agenda", "reports", "nta", "nrb", "nrb-foreign-exchange", "nchl", "sebon", "nepse", "cdsc", "nia"]
 # Radio Frequency Policy 2069: the ministry's list and the regulator's page disagree.
 # From the stock exchange's Downloads list only its bylaws and procedures are listed, not the user manuals and the study report;
 # from the clearing house's rules page not the two brand guidelines: none of those is a rule with a status.
@@ -40,6 +40,14 @@ READ_29 = {"dollar-card-banks", "office-decision-time", "track-application-compl
 FAQ_OFFICE = {"office-decision-time", "track-application-complaint"}
 # register entries that show what the document says, not only its status: a summary written from its own full text
 SUMMARY = {"laws-022"}
+# reform items on the same subject as an entry of the register
+RELATED = {"governance-agenda-018": "laws-022", "governance-agenda-019": "laws-022", "governance-agenda-021": "laws-022", "governance-agenda-027": "laws-022"}
+# published reports: what each card says. Report 001: its file did not load, so nothing is said of its contents. Report 002: figures read on printed pages 28 and 29.
+REPORT = {
+    "report-001": {"en": "Published on 15 Chaitra 2082 (29 March 2026). Its file did not load for us, so its contents are not described here.",
+                   "ne": "२०८२ चैत १५ मा प्रकाशित। यसको फाइल हामीकहाँ खुलेन, त्यसैले विवरण यहाँ राखिएको छैन।", "year": "2082 (2026)", "src": "opmcm.gov.np"},
+    "report-002": {"en": "By mid-July 2025, 65.1 percent of the 1,900 milestones in the plans of 28 bodies were completed, up from 48.5 percent a year before and 41.8 percent the year before that. Of 996 activities, 448 were completed.",
+                   "ne": "२०८२ असारसम्म २८ निकायका कार्ययोजनाका १,९०० माइलस्टोनमध्ये ६५.१ प्रतिशत सम्पन्न भए। त्यसअघिका दुई वर्षमा यो ४८.५ र ४१.८ प्रतिशत थियो।", "year": "2081/82 (2024/25)", "src": "giwmscdnone.gov.np"}}
 
 # Answers read again at their sources on 28 Dec 2026: the two Nepal Rastra Bank circulars page by page, the ten bank pages,
 # the ADB project page, the ADB news release and the World Bank press release.
@@ -83,7 +91,13 @@ def main():
                     "detail": x["status_detail"], "by": x.get("by", ""), "by_ne": x.get("by_ne", ""), "year": x.get("year", ""),
                     "url": x.get("url") or x["src_url"], "src": x["src"], "src_url": x["src_url"], "read_on": x["read_on"],
                     "listed_only": x["confirmed_by"].startswith("named on an official list"), "keywords": x.get("keywords", ""),
-                    **({"summary": x["summary"], "summary_ne": x["summary_ne"]} if x["id"] in SUMMARY else {})})
+                    **({"summary": x["summary"], "summary_ne": x["summary_ne"]} if x["id"] in SUMMARY else {}),
+                    **({"related": RELATED[x["id"]]} if x["id"] in RELATED else {})})
+    for x in d["reports"]:
+        r = REPORT[x["id"]]
+        reg.append({"id": x["id"], "group": "reports", "name": x["name"], "name_ne": x["name_ne"], "translated": True, "tag": "Report", "stage": "published",
+                    "detail": r["en"], "by": x["by"], "by_ne": x["by_ne"], "year": r["year"], "url": x["url"], "src": r["src"], "src_url": x["url"], "read_on": x["read_on"],
+                    "listed_only": False, "keywords": "report progress governance sushasan pragati pratibedan प्रतिवेदन सुशासन प्रगति", "summary": r["en"], "summary_ne": r["ne"]})
     reg.sort(key=lambda r: GROUP_ORDER.index(r["group"]))
     (DATA / "policies.json").write_text(json.dumps({"read_on": READ_ON, "groups": GROUP_ORDER, "entries": reg}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

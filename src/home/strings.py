@@ -454,6 +454,7 @@ STR = {
     "pol_reg_p": ("Open a group, or use the search box and the status buttons above. Each line links to the official page it was read on.",
                   "समूह खोल्नुहोस्, वा माथिको खोज बाकस र अवस्थाका बटन प्रयोग गर्नुहोस्। हरेक प्रविष्टि आफू पढिएको आधिकारिक पृष्ठमा जोडिएको छ।"),
     "pol_listed": ("named on an official list, its own text not opened", "आधिकारिक सूचीमा नाम भएको, आफ्नै पाठ नखोलिएको"),
+    "pol_rel": ("Related", "सम्बन्धित"),
     "pol_tr": ("our translation of the name", "नामको हाम्रो अनुवाद"),
     "faq_g_site": ("About this directory", "यो निर्देशिकाबारे"),
     "faq_g_services": ("Government services", "सरकारी सेवा"),
@@ -702,7 +703,7 @@ SVC_TILE = {
 STAGES = {"in_force": ("In force", "लागू"), "approved": ("Approved", "स्वीकृत"), "passed": ("Passed by Parliament", "संसद्बाट पारित"),
           "bill": ("Bill in Parliament", "संसद्मा विचाराधीन"), "draft": ("Draft", "मस्यौदा"),
           "review": ("Out for review", "रायका लागि सार्वजनिक"), "progress": ("In progress", "प्रक्रियामा"),
-          "announced": ("Announced", "घोषित"), "superseded": ("Replaced", "प्रतिस्थापित"), "lapsed": ("Lapsed or withdrawn", "निष्क्रिय वा फिर्ता")}
+          "announced": ("Announced", "घोषित"), "published": ("Published report", "प्रकाशित प्रतिवेदन"), "superseded": ("Replaced", "प्रतिस्थापित"), "lapsed": ("Lapsed or withdrawn", "निष्क्रिय वा फिर्ता")}
 
 # the groups of the policy register (data/policies.json), in page order
 PGROUPS = {
@@ -711,6 +712,7 @@ PGROUPS = {
     "policies": ("Federal policies, frameworks, directives and standards", "संघीय नीति, कार्यढाँचा, निर्देशिका र मापदण्ड"),
     "drafts": ("Drafts and work in progress", "मस्यौदा र प्रक्रियामा रहेका"),
     "governance-agenda": ("Hundred governance reform items and the National Commitment", "शासकीय सुधारका एक सय कार्यसूची र राष्ट्रिय प्रतिबद्धता"),
+    "reports": ("Published reports", "प्रकाशित प्रतिवेदन"),
     "nta": ("Nepal Telecommunications Authority", "नेपाल दूरसञ्चार प्राधिकरण"),
     "nrb": ("Nepal Rastra Bank: payment systems", "नेपाल राष्ट्र बैंक: भुक्तानी प्रणाली"),
     "nrb-foreign-exchange": ("Nepal Rastra Bank: foreign exchange", "नेपाल राष्ट्र बैंक: विदेशी विनिमय"),
