@@ -1170,7 +1170,7 @@ class Site:
                 q = " ".join((title[0], title[1], hint[0], hint[1], c["q"]))
                 tiles += (f'<a class="sgt" href="#{c["pid"]}" data-sp="{c["pid"]}" data-q="{e(q)}">{c["art"]}'
                           f'<span class="sg-t"><b>{e(title[self.L])}</b><small>{e(hint[self.L])}</small></span>{icon("arrow", "i sg-go")}</a>')
-            groups.append(f'<section class="sg-grp"><h2 class="sg-h">{s("sg_" + gid)}</h2><div class="sg">{tiles}</div></section>')
+            groups.append(f'<section class="sg-grp"><h2 class="sg-h">{s("sg_" + gid)}</h2><div class="sg n{tiles.count('class="sgt"')}">{tiles}</div></section>')
         faq = self.faq_html("services", "faq-in", only="services")
         n_faq = faq.count('<details class="fq">')
         faq = (f'<details class="sg-faq"><summary>{icon("chat")}<span>{s("faq_services_h")}</span><i class="n">{self.num(n_faq)}</i>{icon("chev", "i chev")}</summary>{faq}</details>') if faq else ""
