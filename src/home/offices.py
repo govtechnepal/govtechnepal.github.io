@@ -34,6 +34,9 @@ def clean(s):
 def tel_href(number, tel=""):
     """A tel: address only when the number is one plain number; ranges and extensions are left as text."""
     t = (tel or "").strip()
+    r = re.search(r"[0-9]{6,}(\s*-\s*[0-9]{2,3})$", str(number or "").translate(NE_ASCII).strip())
+    if r:  # 082591175-76 is two lines, 75 and 76: the link calls the first
+        t = re.sub(r"[^0-9+]", "", str(number).translate(NE_ASCII).strip()[:r.start(1)])
     if not t:
         n = str(number or "").translate(NE_ASCII)
         if re.search(r"[/,;a-zA-Z\u0900-\u097F(]", n):
@@ -90,7 +93,7 @@ GROUP_KW = {"Customs Office": "customs bhansar bhansaar karyalaya भन्स�
 
 
 # whose website it is: p a department, c the Supreme Court, u another parent office
-SHARED = {"ird.gov.np": "p", "dor.gov.np": "p", "dnpwc.gov.np": "p", "supremecourt.gov.np": "c", "ag.gov.np": "u", "election.gov.np": "u", "fcgo.gov.np": "u", "npponepal.gov.np": "u", "ciaa.gov.np": "u", "nrb.org.np": "u"}
+SHARED = {"ird.gov.np": "p", "dor.gov.np": "p", "dnpwc.gov.np": "p", "supremecourt.gov.np": "c", "ag.gov.np": "u", "election.gov.np": "u", "fcgo.gov.np": "u", "npponepal.gov.np": "u", "ciaa.gov.np": "u", "nrb.org.np": "u", "koshi.nhrcnepal.org": "u", "lumbini.nhrcnepal.org": "u", "karnali.nhrcnepal.org": "u"}
 
 
 def shared_site(o):
