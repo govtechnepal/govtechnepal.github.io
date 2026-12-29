@@ -1966,17 +1966,17 @@ nav.op{margin-top:1rem;padding:0;max-width:none}
 @media print{.fm-cats{display:none}}
 
 /* the blue tick beside an office's name: details matched with its own website */
-.tk{display:inline-flex;align-items:center;justify-content:center;position:relative;width:1.05rem;height:1.05rem;padding:0;margin:0 .1rem;border:0;border-radius:.34rem;background:#003893;color:#fff;vertical-align:-.13em;flex:none}
-.o-name .tk,.o-name b .tk{display:inline-flex;color:#fff}
+/* the GovTech Nepal tick: a bright blue circle with the red dot of the Peak (designs/govtech-nepal-tick/tick-1-badge.svg), one picture for the whole site */
+button.tk,span.tk{display:inline-block;position:relative;width:1.2rem;height:1.2rem;padding:0;margin:0 .1rem;border:0;border-radius:.3rem;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%231668E3%22 d=%22M21.00 8.61A10.4 10.4 0 1 1 15.39 3.00A4.5 4.5 0 0 0 21.00 8.61Z%22/%3E%3Ccircle cx=%2219.7%22 cy=%224.3%22 r=%222.9%22 fill=%22%23DC143C%22/%3E%3Cpath d=%22M6.4 13.3 9.9 16.8 15.5 10.6%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/100% 100% no-repeat;vertical-align:-.18em;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.o-name .tk,.o-name b .tk{display:inline-block}
 button.tk{cursor:pointer}
 button.tk::after{content:"";position:absolute;inset:-.7rem}
 button.tk:focus-visible{outline:3px solid var(--focus,#F5A524);outline-offset:2px}
-.tk .i{width:.95rem;height:.95rem;color:#fff}
-.oc-name .tk,.oc-static h1 .tk{width:1.2rem;height:1.2rem;vertical-align:-.08em}
+button.tk .i,span.tk .i{display:none}
+.oc-name .tk,.oc-static h1 .tk{width:1.4rem;height:1.4rem;vertical-align:-.14em}
 .tk-b{position:fixed;left:0;top:0;z-index:90;max-width:17rem;padding:.5rem .7rem;border-radius:.7rem;background:#0B2A6B;color:#fff;font-family:var(--body,inherit);font-size:.92rem;font-weight:600;line-height:1.4;letter-spacing:0;text-align:left;box-shadow:0 8px 24px rgba(0,30,90,.22);pointer-events:none}
 .o-meta>.o-card:only-child{margin-left:0}
-:root[data-gtn-theme=dark] .tk{background:#5B8DEF;color:#0B1530}
-:root[data-gtn-theme=dark] .tk .i{color:#0B1530}
+:root[data-gtn-theme=dark] button.tk,:root[data-gtn-theme=dark] span.tk{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%233B82F6%22 d=%22M21.00 8.61A10.4 10.4 0 1 1 15.39 3.00A4.5 4.5 0 0 0 21.00 8.61Z%22/%3E%3Ccircle cx=%2219.7%22 cy=%224.3%22 r=%222.9%22 fill=%22%23DC143C%22/%3E%3Cpath d=%22M6.4 13.3 9.9 16.8 15.5 10.6%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E")}
 /* an office's own logo in place of the sign of its kind: on white in both themes, with its own shape */
 .ico.lgo{background:#fff;border:1px solid var(--line);padding:.2rem;overflow:hidden}
 .ico.lgo img{display:block;width:100%;height:100%;object-fit:contain}
