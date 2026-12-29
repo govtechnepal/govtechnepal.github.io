@@ -1985,7 +1985,10 @@ button.tk:focus-visible{outline:3px solid var(--focus,#F5A524);outline-offset:2p
 
 /* eight items in the main menu (forms beside services): less room around each, so that the row fits in both languages */
 @media (min-width:1140px) and (max-width:1215.98px){.nl{padding:0 .5rem}.nl[aria-current]::after,.mega.on>.nl::after{left:.5rem;right:.5rem}.pn{margin-left:.4rem}}
-@media (min-width:1024px) and (max-width:1099.98px){html:lang(en) .nl{padding:0 .3rem}html:lang(en) .nl[aria-current]::after,html:lang(en) .mega.on>.nl::after{left:.3rem;right:.3rem}}
+@media (min-width:1024px) and (max-width:1139.98px){html:lang(en) .nl{padding:0 .25rem;font-size:.94rem}html:lang(en) .nl[aria-current]::after,html:lang(en) .mega.on>.nl::after{left:.25rem;right:.25rem}}
+@media (min-width:1140px) and (max-width:1215.98px){html:lang(en) .nl{padding:0 .4rem}html:lang(en) .nl[aria-current]::after,html:lang(en) .mega.on>.nl::after{left:.4rem;right:.4rem}}
+/* English words are longer: More does without its sign, and the words are a little smaller */
+@media (min-width:1216px){html:lang(en) .nl{font-size:.95rem}html:lang(en) .mega>.nl .nl-i{display:none}}
 @media (min-width:1216px){
   .brand{margin-right:.7rem}
   .nl{gap:.28rem;padding:0 .24rem}
