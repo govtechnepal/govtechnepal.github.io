@@ -231,8 +231,7 @@ def main():
     files = [f for f in ROOT.rglob("*.html") if not str(f.relative_to(ROOT)).replace("\\", "/").startswith(skip) and ".git" not in f.parts]
     made_dirs = tuple(f"{l}{s}/" for l in ("", "ne/") for s in ("services", "data", "forms")) + tuple(f"{l}{p}/{x}.html" for l in ("", "ne/") for p, xs in SPOTS.items() for x in xs)
     # the version every page carries: the offline copy's name, new with every change of the pages (see home.js)
-    old = re.search(r"const CACHE = '(gtn-[0-9a-f]+)(-c)?';", (ROOT / "sw.js").read_text(encoding="utf-8"))
-    ver = old.group(1) + "-c"
+    ver = re.search(r"const CACHE = '(gtn-[0-9a-f]+)';", (ROOT / "sw.js").read_text(encoding="utf-8")).group(1)
     n = 0
     f = ROOT / "extension/privacy/index.html"  # the extension's privacy page keeps its words and address; only the icon links change
     f.write_text(icons(f.read_text(encoding="utf-8")), encoding="utf-8")
@@ -266,31 +265,9 @@ def main():
     for s in w.get("shortcuts", []):
         s["url"] = resolve(s["url"], "")
         for i in s.get("icons", []):
-            i["src"] = f"/assets/icon-192.png?v={ICON}"
+            i["src"] = "/" + i["src"].lstrip("/")
     w["icons"] = [{"src": f"/assets/icon-{k}{z}.png?v={ICON}", "sizes": f"{z}x{z}", "type": "image/png", "purpose": p} for k, p in (("", "any"), ("maskable-", "maskable")) for z in (192, 512)]
     m.write_text(json.dumps(w, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-
-    p = ROOT / "sw.js"  # the offline copy keeps the pages by their clean address
-    s = p.read_text(encoding="utf-8")
-    if "clean addresses" not in s:
-        i = s.index("const PAGES = ")
-        j = s.index("\n", i)
-        s = s[:i] + s[i:j].replace(".html", "") + s[j:]
-        a = "    const rest = url.pathname.indexOf(home) === 0 ? url.pathname.slice(home.length) : '';\n"
-        assert s.count(a) == 1
-        s = s.replace(a, "    const rest = (url.pathname.indexOf(home) === 0 ? url.pathname.slice(home.length) : '').replace(/\\.html$/, '');  // clean addresses; an old one means the same page\n")
-        b = "      .catch(() => caches.match(req, { ignoreSearch: true }).then((m) => m || caches.match(rest.indexOf('ne/') === 0 ? 'ne/' : './'))));\n"
-        assert s.count(b) == 1
-        s = s.replace(b, "      .catch(() => caches.match(req, { ignoreSearch: true })\n"
-                         "        .then((m) => m || caches.match(rest, { ignoreSearch: true }))                       // the page itself\n"
-                         "        .then((m) => m || (/\\/(services|data|about|get-involved)\\/|^(services|data|about|get-involved)\\//.test('/' + rest) || /forms\\//.test(rest) ? caches.match(rest.replace(/\\/[^/]*$/, ''), { ignoreSearch: true }) : null))  // a card's page: its list, which opens the card\n"
-                         "        .then((m) => m || caches.match(rest.indexOf('ne/') === 0 ? 'ne/' : './'))));\n")
-        for x in ("assets/favicon.svg", "assets/icon-192.png", "assets/icon-512.png"):  # the offline copy keeps what the pages ask for
-            assert s.count(f'"{x}"') == 1
-            s = s.replace(f'"{x}"', f'"{x}?v={ICON}"')
-        s = s.replace('"site.webmanifest"', f'"site.webmanifest?v={ICON}"')
-        s = re.sub(r"const CACHE = '(gtn-[0-9a-f]+)';", r"const CACHE = '\1-c';", s)
-        p.write_text(s, encoding="utf-8")
 
     sm = ROOT / "sitemap.xml"
     urls = [clean(u) for u in re.findall(r"<loc>(.*?)</loc>", sm.read_text(encoding="utf-8"))]

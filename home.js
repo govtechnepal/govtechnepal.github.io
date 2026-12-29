@@ -1150,7 +1150,7 @@
   /* the greeting types itself once when the home page opens */
   (function () {
     var h = $('h1[data-typed]');
-    if (!h || still() || !window.setTimeout) return;
+    if (!h || still() || root.hasAttribute('data-calm') || !window.setTimeout) return;   /* in the app: once each time it is opened */
     var v = h.closest ? h.closest('.view') : null; if (v && v.hidden) return;
     var nodes = [], walk = function (n) { for (var c = n.firstChild; c; c = c.nextSibling) { if (c.nodeType === 3) nodes.push(c); else walk(c); } };
     walk(h);
@@ -1176,7 +1176,7 @@
   /* home numbers: the tiles rise in one after another and each number slides up into place when it comes into view. The number itself is
      always the true one, never counted up to. Off when the reader asked for less motion. */
   (function () {
-    if (still() || !('IntersectionObserver' in window)) return;
+    if (still() || root.hasAttribute('data-calm') || !('IntersectionObserver' in window)) return;
     $$('.h-stats:not(.flat),[data-rise]').forEach(function (list) {
       list.classList.add('pre');
       var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { list.classList.add('in'); io.disconnect(); } }); }, { threshold: 0.12 });
@@ -1844,7 +1844,7 @@
 
   /* A phone can bring back a page it kept for hours. When the reader returns to one after ten minutes, the site's version is looked up,
      and a page that is out of date loads again, unless a card, a form or typed words would be lost. Nothing of the reader's is sent. */
-  if (CL && CL.v && window.fetch) (function () {
+  if (CL && CL.v && window.fetch && !root.hasAttribute('data-app')) (function () {   /* the installed app renews itself, see app.js */
     var seen = Date.now(), busy = false;
     function free() {
       return !document.querySelector('dialog[open],.ffv,.ask-on') && !$$('input,textarea').some(function (i) { return i.type !== 'hidden' && i.type !== 'checkbox' && i.type !== 'radio' && i.value; });

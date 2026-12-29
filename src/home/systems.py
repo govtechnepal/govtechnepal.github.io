@@ -8,6 +8,8 @@ import html
 import json
 from pathlib import Path
 
+import app as APP
+
 HERE = Path(__file__).resolve().parent
 D = json.loads(next(p for p in (HERE / "data" / "systems.json", HERE.parent / "data" / "systems.json") if p.exists()).read_text(encoding="utf-8"))
 SYS, SRC = D["systems"], D["source"]
@@ -174,17 +176,17 @@ def pages(site, outdir, icon, asset_v, canon, live):
 <html lang="{site.lang}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+{APP.VIEWPORT}
 {site.lang_js("../ne/systems/" + name)}<title>{e(title)}</title>
 {site.social(title, desc, url, url_en, url_ne, site.og_img("systems"), "article") if live else '<meta name="robots" content="noindex">'}
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#FFFFFF">
+{APP.head()}
 <link rel="icon" href="{ab}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{ab}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{ab}home.css{v("home.css")}">
+{APP.css(ab, v)}
 <link rel="stylesheet" href="{ab}systems.css{v("systems.css")}">
 <script type="application/ld+json">{ld}</script>
-<script>try{{if(localStorage.getItem('gtn-mode')==='dark')document.documentElement.setAttribute('data-gtn-theme','dark')}}catch(e){{}}</script>
 </head>
 <body data-mode="multi" data-page="system">
 <a class="skip" href="#main">{s("skip")}</a>
@@ -201,6 +203,7 @@ def pages(site, outdir, icon, asset_v, canon, live):
 </div></main>
 <footer class="foot"><div class="wrap"><p class="f-line">GovTech Nepal · Gati <span class="sep">|</span> Niraj Bhusal</p><p class="muted">{s("foot_tag")}</p></div></footer>
 <script src="../o/t.js{tv}"></script>
+{APP.js(ab, v)}
 <script src="{ab}home.js{v("home.js")}" defer></script>
 <script src="{ab}systems.js{v("systems.js")}" defer></script>
 </body>

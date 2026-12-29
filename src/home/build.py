@@ -25,6 +25,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from strings import STR, LEVELS, TAGS, COLS, WAYS, PROVINCES, PROVINCE_NE, GROUPS, GROUP_ORDER, CAT_BLURB, MENU, BIG, PLAIN, STAGES, PDESC, FAQ, PGROUPS  # noqa: E402
 from strings import SVC_GROUPS, SVC_TILE  # noqa: E402
+import app as APP  # noqa: E402
 import ask_kb  # noqa: E402
 import systems as SY  # noqa: E402
 import offices as OF  # noqa: E402
@@ -1753,7 +1754,7 @@ class Site:
         rep = {
             "LANG": self.lang, "BASE": self.base, "SITE": self.site, "OTHER_URL": e(self.lang_link(cur) + (("?lang=" + self.other) if LIVE and MULTI else "")), "OTHER_LANG": self.other, "LANGJS": self.lang_js(self.lang_link(cur)),
             "TITLE": e(self.title(cur)), "DESC": e(desc), "META": meta, "MODE": "multi" if MULTI else "single", "PAGE": cur,
-            "ICONS": sprite(), "HOME": self.link("home", cur=cur), "HOME_ICON": icon("home"), "HOME_CUR": ' aria-current="page"' if cur == "home" else "", "NAV": nav, "CTA": cta, "TABBAR": tabbar, "VIEWS": "\n".join(views),
+            "VIEWPORT": APP.VIEWPORT, "APPHEAD": APP.head(LIVE and cur == "home" and self.lang == "ne"), "ICONS": sprite(), "HOME": self.link("home", cur=cur), "HOME_ICON": icon("home"), "HOME_CUR": ' aria-current="page"' if cur == "home" else "", "NAV": nav, "CTA": cta, "TABBAR": tabbar, "VIEWS": "\n".join(views),
             "INVOLVED": self.link("get-involved", cur=cur),
             "PREVIEW_BAR": "" if LIVE else f'<p class="preview">{e(s("preview").format(date=self.date(read_on)))}</p>',
             "FOOT_LINKS": foot_links, "FOOT_READ": e(s("foot_read").format(date=self.date(read_on))), "INDEX": index,
@@ -1766,7 +1767,7 @@ class Site:
             tpl = tpl.replace("{{" + k + "}}", v)
         assert "{{s." not in tpl, "unfilled token: " + tpl[tpl.index("{{s."):tpl.index("{{s.") + 40]
         if LIVE:
-            for name in ("home.css", "home.js"):
+            for name in ("home.css", "home.js", "app.css", "app.js"):
                 assert tpl.count(self.base + name + '"') == 1, name
                 tpl = tpl.replace(self.base + name + '"', f'{self.base}{name}?v={asset_v(name)}"')
         if cur in ("systems", "home"):
@@ -1818,6 +1819,7 @@ class Site:
         up = "../"                # from o/ to the pages of this language
         ab = "../" + self.base     # from o/ to the site root, where styles, script and pictures are
         css, hjs = (("?v=" + asset_v("home.css")), ("?v=" + asset_v("home.js"))) if LIVE else ("", "")
+        av = lambda f: ("?v=" + asset_v(f)) if LIVE else ""
         tjs = "window.GTN=" + json.dumps(self.js_strings("office", up), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";document.body.insertAdjacentHTML('afterbegin'," + json.dumps(sprite()) + ");\n"
         (od / "t.js").write_text(tjs, encoding="utf-8")
         import hashlib
@@ -1860,16 +1862,16 @@ class Site:
 <html lang="{self.lang}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+{APP.VIEWPORT}
 {self.lang_js("../ne/o/" + name)}<title>{e(title)}</title>
 {self.social(title, desc, url, url_en, url_ne, self.og_img("cat-" + o["cat"]), "article") if LIVE else '<meta name="robots" content="noindex">'}
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#FFFFFF">
+{APP.head()}
 <link rel="icon" href="{ab}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{ab}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{ab}home.css{css}">
+{APP.css(ab, av)}
 <script type="application/ld+json">{ld}</script>
-<script>try{{if(localStorage.getItem('gtn-mode')==='dark')document.documentElement.setAttribute('data-gtn-theme','dark')}}catch(e){{}}</script>
 </head>
 <body data-mode="multi" data-page="office">
 <a class="skip" href="#main">{s("skip")}</a>
@@ -1888,6 +1890,7 @@ class Site:
 </div></main>
 <footer class="foot"><div class="wrap"><p class="f-line">GovTech Nepal · Gati <span class="sep">|</span> Niraj Bhusal</p><p class="muted">{s("foot_tag")} {e(s("foot_read").format(date=self.date(self.meta["read_on"])))}</p></div></footer>
 <script src="t.js{tv}"></script>
+{APP.js(ab, av)}
 <script src="{ab}home.js{hjs}" defer></script>
 </body>
 </html>
@@ -1995,6 +1998,9 @@ def build_postal(en, ne):
     return len(js.encode("utf-8"))
 
 
+SHOTS = [("home", "गृहपृष्ठ"), ("services", "धेरै सोधिने सेवा"), ("data", "सार्वजनिक तथ्याङ्क"), ("map", "जिल्ला नक्सा")]  # shown by Chrome on Android before it installs the app
+
+
 def write_pwa(out):
     """The live site as an installable app: site.webmanifest and sw.js in the site root.
 
@@ -2004,14 +2010,14 @@ def write_pwa(out):
     hub = [p + ".html" for p in PAGE_IDS if p != "home"]
     css = (out / "home.css").read_text(encoding="utf-8")
     fonts = sorted(set(re.findall(r"url\((assets/fonts/[^)]+?\.woff2)\)", css)))
-    core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "offices.js?v=" + asset_v("offices.js"), "forms.css?v=" + asset_v("forms.css"), "forms.js?v=" + asset_v("forms.js"), "systems.css?v=" + asset_v("systems.css"), "systems.js?v=" + asset_v("systems.js"), "assets/forms/forms-data.js?v=" + asset_v("assets/forms/forms-data.js"), "site.webmanifest", "assets/favicon.svg", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg", "assets/logo-live-colour.svg", "assets/logo-live-reversed.svg",
-            "assets/icon-192.png", "assets/icon-512.png"] + fonts + sorted("assets/logos/" + f.name for f in (out / "assets/logos").iterdir())
+    core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "app.css?v=" + asset_v("app.css"), "app.js?v=" + asset_v("app.js"), "offices.js?v=" + asset_v("offices.js"), "forms.css?v=" + asset_v("forms.css"), "forms.js?v=" + asset_v("forms.js"), "systems.css?v=" + asset_v("systems.css"), "systems.js?v=" + asset_v("systems.js"), "assets/forms/forms-data.js?v=" + asset_v("assets/forms/forms-data.js"), "site.webmanifest?v=a1", "assets/favicon.svg?v=a1", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg", "assets/logo-live-colour.svg", "assets/logo-live-reversed.svg",
+            "assets/icon-192.png?v=a1", "assets/icon-512.png?v=a1"] + fonts + sorted("assets/logos/" + f.name for f in (out / "assets/logos").iterdir())
     for f in core + hub + ["ne/" + p for p in hub] + ["assets/icon-maskable-192.png", "assets/icon-maskable-512.png"]:
-        assert (out / (f.split("?")[0] + "index.html" if f.endswith("/") else f.split("?")[0])).exists() or f == "site.webmanifest", "missing for the app: " + f
+        assert (out / (f.split("?")[0] + "index.html" if f.endswith("/") else f.split("?")[0])).exists() or f.startswith("site.webmanifest"), "missing for the app: " + f
     manifest = {
         "id": "./", "name": "GovTech Nepal", "short_name": "GovTech Nepal",
-        "description": "Directory of Nepal's government websites, tech bodies, initiatives, policies and budget lines. A community project, not a government site.",
-        "lang": "en", "dir": "ltr", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#FFFFFF", "theme_color": "#003893",
+        "description": "नेपालका सरकारी कार्यालयको फोन, इमेल र वेबसाइट, धेरै सोधिने सेवा, निवेदन फाराम, जिल्ला नक्सा र सार्वजनिक तथ्याङ्क। सामुदायिक परियोजना, सरकारी साइट होइन।",
+        "lang": "ne", "dir": "ltr", "start_url": "ne/?src=app", "scope": "./", "display": "standalone", "background_color": "#FFFFFF", "theme_color": "#FFFFFF",  # the app opens in Nepali; app.py takes a reader who picked English on
         "categories": ["government", "reference", "utilities"],
         "icons": [
             {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
@@ -2019,48 +2025,26 @@ def write_pwa(out):
             {"src": "assets/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
             {"src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
             {"src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml"}],
-        "shortcuts": [
-            {"name": "Government websites", "short_name": "Websites", "url": "websites.html", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192"}]},
-            {"name": "District map", "short_name": "Map", "url": "map.html", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192"}]},
-            {"name": "Tech budget", "short_name": "Budget", "url": "budget.html", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192"}]},
-            {"name": "Open source", "short_name": "Open source", "url": "open-source.html", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192"}]}],
+        "shortcuts": [{"name": n, "url": f"ne/{p}.html", "icons": [{"src": f"assets/start/s-{p}.png?v=a1", "sizes": "192x192", "type": "image/png"}]}
+                      for p, n in (("services", "सरकारी सेवा"), ("forms", "निवेदन फाराम"), ("websites", "कार्यालय र सम्पर्क"), ("map", "जिल्ला नक्सा"))],
+        "screenshots": [{"src": f"assets/start/shot-{k}.png?v=a1", "sizes": "1080x2160", "type": "image/png", "form_factor": "narrow", "label": n}
+                        for k, n in SHOTS if (out / f"assets/start/shot-{k}.png").exists()],
     }
+    if not manifest["screenshots"]:
+        del manifest["screenshots"]
     (out / "site.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     h = hashlib.sha1()
     for f in core + hub + ["ne/" + p for p in hub]:
         h.update((out / (f.split("?")[0] + "index.html" if f.endswith("/") else f.split("?")[0])).read_bytes())
-    sw = """/* GovTech Nepal: an offline copy of the directory pages. Written by src/home/build.py, do not edit by hand. */
-const CACHE = 'gtn-%s';
-const CORE = %s;
-const PAGES = { '': %s, 'ne/': %s };
-const fresh = (u) => new Request(u, { cache: 'no-cache' });
-const put = (req, res) => { if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; };
-const warm = (lang) => caches.open(CACHE).then((c) => Promise.all(PAGES[lang].map((u) => c.match(u).then((m) => m || c.add(fresh(u)).catch(() => {})))));
-self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map(fresh))).then(() => self.skipWaiting())); });
-self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.indexOf('gtn-') === 0 && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
-});
-self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-  if (req.mode === 'navigate') {
-    const home = new URL('./', self.registration.scope).pathname;
-    const rest = url.pathname.indexOf(home) === 0 ? url.pathname.slice(home.length) : '';
-    const hub = rest === '' || rest === 'ne/' || PAGES[''].indexOf(rest) >= 0 || PAGES['ne/'].indexOf(rest) >= 0;
-    if (hub) e.waitUntil(warm(rest.indexOf('ne/') === 0 ? 'ne/' : ''));
-    e.respondWith(fetch(req, { cache: 'no-cache' }).then((res) => (hub ? put(req, res) : res))
-      .catch(() => caches.match(req, { ignoreSearch: true }).then((m) => m || caches.match(rest.indexOf('ne/') === 0 ? 'ne/' : './'))));
-    return;
-  }
-  if (req.destination === 'style' || req.destination === 'script') {
-    e.respondWith(fetch(req, { cache: 'no-cache' }).then((res) => put(req, res)).catch(() => caches.match(req).then((m) => m || caches.match(req, { ignoreSearch: true }))));
-    return;
-  }
-  e.respondWith(caches.match(req).then((m) => { const net = fetch(req).then((res) => put(req, res)).catch(() => m); return m || net; }));
-});
-""" % (h.hexdigest()[:10], json.dumps(core), json.dumps(hub), json.dumps(["ne/" + p for p in hub]))
+    # the service worker's own text is in sw.template.js; it keeps the pages by their clean addresses (no .html)
+    pages = {"": [p[:-5] for p in hub], "ne/": ["ne/" + p[:-5] for p in hub]}
+    tpl = (HERE / "sw.template.js").read_text(encoding="utf-8")
+    h.update(tpl.encode())
+    cu = HERE.parent / "clean_urls.py"  # it rewrites every page after this step, so a change there is a new version too
+    if cu.exists():
+        h.update(cu.read_bytes())
+    sw = tpl.replace("{{TAG}}", h.hexdigest()[:10]).replace("{{CORE}}", json.dumps(core)).replace("{{PAGES}}", json.dumps(pages))
+    assert "{{" not in sw
     (out / "sw.js").write_text(sw, encoding="utf-8")
     return len(core)
 

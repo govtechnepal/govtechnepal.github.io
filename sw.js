@@ -1,34 +1,74 @@
-/* GovTech Nepal: an offline copy of the directory pages. Written by src/home/build.py, do not edit by hand. */
-const CACHE = 'gtn-5fd3d4279b-c';
-const CORE = ["./", "ne/", "home.css?v=0e62d78f", "home.js?v=612d48fa", "offices.js?v=9ee13532", "forms.css?v=14cbeeb8", "forms.js?v=b6cd59e6", "systems.css?v=3bf5163d", "systems.js?v=3617ab19", "assets/forms/forms-data.js?v=09513f39", "site.webmanifest?v=a1", "assets/favicon.svg?v=a1", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg", "assets/logo-live-colour.svg", "assets/logo-live-reversed.svg", "assets/icon-192.png?v=a1", "assets/icon-512.png?v=a1", "assets/fonts/Khand-Medium.woff2", "assets/fonts/Mukta-Bold.woff2", "assets/fonts/Mukta-Medium.woff2", "assets/fonts/Mukta-Regular.woff2", "assets/fonts/Mukta-SemiBold.woff2", "assets/fonts/inter-latin-wght-normal.woff2", "assets/fonts/khand-devanagari-600-normal.woff2", "assets/fonts/khand-devanagari-700-normal.woff2", "assets/fonts/khand-latin-600-normal.woff2", "assets/fonts/khand-latin-700-normal.woff2", "assets/logos/nta.png", "assets/logos/ntc.png", "assets/logos/oss-bijak.svg", "assets/logos/oss-gati.png", "assets/logos/oss-know-nepal.png", "assets/logos/oss-nepal-compliance.svg", "assets/logos/oss-neptype.png", "assets/logos/oss-open-knowledge-nepal.png", "assets/logos/oss-rasuwa-flood-bulletin.png", "assets/logos/sdoc.png"];
-const PAGES = { '': ["services", "forms", "systems", "directory", "websites", "map", "organisations", "initiatives", "policies", "highlighted", "budget", "data", "postal", "open-source", "get-involved", "about", "impact", "contact", "brand"], 'ne/': ["ne/services", "ne/forms", "ne/systems", "ne/directory", "ne/websites", "ne/map", "ne/organisations", "ne/initiatives", "ne/policies", "ne/highlighted", "ne/budget", "ne/data", "ne/postal", "ne/open-source", "ne/get-involved", "ne/about", "ne/impact", "ne/contact", "ne/brand"] };
+/* GovTech Nepal: an offline copy of the directory pages. Written by src/home/build.py, do not edit by hand.
+   In a browser a page always comes from the internet first, the saved copy only when there is none.
+   In the installed app the saved copy opens at once and the newest one is fetched behind it, so nothing can stay
+   old for more than one look. Pages are kept by their clean addresses: /ne/services.html and /ne/services are one page. Each build has its own cache: a new one replaces the whole old copy, never a part of it. */
+const CACHE = 'gtn-c4ee32e426';
+const CORE = ["./", "ne/", "home.css?v=0e62d78f", "home.js?v=b3f11682", "app.css?v=b7a9a151", "app.js?v=3511ea5e", "offices.js?v=9ee13532", "forms.css?v=14cbeeb8", "forms.js?v=b6cd59e6", "systems.css?v=3bf5163d", "systems.js?v=3617ab19", "assets/forms/forms-data.js?v=09513f39", "site.webmanifest?v=a1", "assets/favicon.svg?v=a1", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg", "assets/logo-live-colour.svg", "assets/logo-live-reversed.svg", "assets/icon-192.png?v=a1", "assets/icon-512.png?v=a1", "assets/fonts/Khand-Medium.woff2", "assets/fonts/Mukta-Bold.woff2", "assets/fonts/Mukta-Medium.woff2", "assets/fonts/Mukta-Regular.woff2", "assets/fonts/Mukta-SemiBold.woff2", "assets/fonts/inter-latin-wght-normal.woff2", "assets/fonts/khand-devanagari-600-normal.woff2", "assets/fonts/khand-devanagari-700-normal.woff2", "assets/fonts/khand-latin-600-normal.woff2", "assets/fonts/khand-latin-700-normal.woff2", "assets/logos/nta.png", "assets/logos/ntc.png", "assets/logos/oss-bijak.svg", "assets/logos/oss-gati.png", "assets/logos/oss-know-nepal.png", "assets/logos/oss-nepal-compliance.svg", "assets/logos/oss-neptype.png", "assets/logos/oss-open-knowledge-nepal.png", "assets/logos/oss-rasuwa-flood-bulletin.png", "assets/logos/sdoc.png"];
+const PAGES = {"": ["services", "forms", "systems", "directory", "websites", "map", "organisations", "initiatives", "policies", "highlighted", "budget", "data", "postal", "open-source", "get-involved", "about", "impact", "contact", "brand"], "ne/": ["ne/services", "ne/forms", "ne/systems", "ne/directory", "ne/websites", "ne/map", "ne/organisations", "ne/initiatives", "ne/policies", "ne/highlighted", "ne/budget", "ne/data", "ne/postal", "ne/open-source", "ne/get-involved", "ne/about", "ne/impact", "ne/contact", "ne/brand"]};
+const FLAG = 'gtnapp', MARK = new URL('__app', self.registration.scope).href;   /* set by app.js when it runs as an app; not a gtn- cache, so it outlives a new build */
+const SEEN = 60;   /* pages outside PAGES (one office, one system) kept after they were opened */
+const NEVER = /^(downloads|extension|feed)\/|^sw\.js$/;   /* large files, the extension's own feed, and this file: home.js reads the site's version in it */
+const scope = new URL('./', self.registration.scope).pathname;
+const plain = (path) => path.replace(/(index)?\.html$/, '');
+const rel = (url) => (url.pathname.indexOf(scope) === 0 ? plain(url.pathname.slice(scope.length)) : '');
 const fresh = (u) => new Request(u, { cache: 'no-cache' });
-const put = (req, res) => { if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; };
-const warm = (lang) => caches.open(CACHE).then((c) => Promise.all(PAGES[lang].map((u) => c.match(u).then((m) => m || c.add(fresh(u)).catch(() => {})))));
+const good = (res) => !!res && res.ok && !res.redirected && res.type === 'basic';
+const isPage = (res) => good(res) && /text\/html/.test(res.headers.get('content-type') || '');
+const isHub = (rest) => rest === '' || rest === 'ne/' || PAGES[''].indexOf(rest) >= 0 || PAGES['ne/'].indexOf(rest) >= 0;
+const ln = (rest) => (rest.indexOf('ne/') === 0 ? 'ne/' : '');
+
+let app = null;
+const inApp = () => (app !== null ? Promise.resolve(app) : caches.open(FLAG).then((c) => c.match(MARK)).then((m) => (m ? m.text() : 0)).then((t) => (app = Date.now() - Number(t) < 60 * 864e5), () => false));
+const save = (key, res) => { const copy = res.clone(); return caches.open(CACHE).then((c) => c.put(key, copy)).catch(() => {}); };
+const warm = (lang) => {
+  if (self.navigator.connection && self.navigator.connection.saveData) return Promise.resolve();
+  return caches.open(CACHE).then((c) => Promise.all(PAGES[lang].map((u) => c.match(u).then((m) => m || c.add(fresh(u)).catch(() => {})))));
+};
+const trim = () => caches.open(CACHE).then((c) => c.keys().then((ks) => {
+  const extra = ks.filter((k) => { const u = new URL(k.url); return !/\.[a-z0-9]+$/.test(u.pathname) && !isHub(rel(u)); });
+  return Promise.all(extra.slice(0, Math.max(0, extra.length - SEEN)).map((k) => c.delete(k)));
+}));
+
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map(fresh))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.indexOf('gtn-') === 0 && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
+self.addEventListener('message', (e) => {
+  if (!e.data || e.data.gtn !== 'app') return;
+  app = true;
+  e.waitUntil(caches.open(FLAG).then((c) => c.put(MARK, new Response(String(Date.now())))));
+});
+
+/* a card's own page, never opened before: its list opens the card */
+const list = (rest) => { const m = /^((?:ne\/)?(?:services|data|forms|about|get-involved))\//.exec(rest); return m ? m[1] : ''; };
+/* one copy of each page, whatever follows the ? in its address */
+function page(e, url) {
+  const key = url.origin + plain(url.pathname), rest = rel(url), hub = isHub(rest);
+  const net = fetch(e.request, { cache: 'no-cache' }).then((res) => {
+    if (isPage(res)) e.waitUntil(save(key, res).then(() => (hub ? 0 : trim())));
+    else if (res && (res.status === 404 || res.status === 410)) e.waitUntil(caches.open(CACHE).then((c) => c.delete(key)));
+    return res;
+  });
+  if (hub) e.waitUntil(net.then(() => warm(ln(rest))).catch(() => {}));
+  const kept = () => caches.open(CACHE).then((c) => c.match(key));
+  const without = () => kept().then((m) => m || (list(rest) ? caches.match(list(rest)) : null)).then((m) => m || caches.match(ln(rest) || './')).then((m) => m || Response.error());
+  return inApp().then((on) => (on ? kept() : null)).then((m) => {
+    if (m) { e.waitUntil(net.catch(() => {})); return m; }
+    return net.catch(without);
+  });
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET') return;
+  if (req.method !== 'GET' || req.headers.has('range')) return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-  if (req.mode === 'navigate') {
-    const home = new URL('./', self.registration.scope).pathname;
-    const rest = (url.pathname.indexOf(home) === 0 ? url.pathname.slice(home.length) : '').replace(/\.html$/, '');  // clean addresses; an old one means the same page
-    const hub = rest === '' || rest === 'ne/' || PAGES[''].indexOf(rest) >= 0 || PAGES['ne/'].indexOf(rest) >= 0;
-    if (hub) e.waitUntil(warm(rest.indexOf('ne/') === 0 ? 'ne/' : ''));
-    e.respondWith(fetch(req, { cache: 'no-cache' }).then((res) => (hub ? put(req, res) : res))
-      .catch(() => caches.match(req, { ignoreSearch: true })
-        .then((m) => m || caches.match(rest, { ignoreSearch: true }))                       // the page itself
-        .then((m) => m || (/\/(services|data|about|get-involved)\/|^(services|data|about|get-involved)\//.test('/' + rest) || /forms\//.test(rest) ? caches.match(rest.replace(/\/[^/]*$/, ''), { ignoreSearch: true }) : null))  // a card's page: its list, which opens the card
-        .then((m) => m || caches.match(rest.indexOf('ne/') === 0 ? 'ne/' : './'))));
-    return;
-  }
-  if (req.destination === 'style' || req.destination === 'script') {
-    e.respondWith(fetch(req, { cache: 'no-cache' }).then((res) => put(req, res)).catch(() => caches.match(req).then((m) => m || caches.match(req, { ignoreSearch: true }))));
-    return;
-  }
-  e.respondWith(caches.match(req).then((m) => { const net = fetch(req).then((res) => put(req, res)).catch(() => m); return m || net; }));
+  if (url.origin !== self.location.origin || NEVER.test(rel(url))) return;
+  if (req.mode === 'navigate') { e.respondWith(page(e, url)); return; }
+  const code = req.destination === 'style' || req.destination === 'script';
+  const net = fetch(req, code ? { cache: 'no-cache' } : {}).then((res) => { if (good(res)) e.waitUntil(save(req, res)); return res; });
+  const kept = (loose) => caches.open(CACHE).then((c) => c.match(req, loose ? { ignoreSearch: true } : {}));
+  e.respondWith((code ? inApp() : Promise.resolve(true)).then((first) => (first ? kept() : null)).then((m) => {
+    if (m) { e.waitUntil(net.catch(() => {})); return m; }
+    return net.catch(() => kept(code).then((x) => x || Response.error()));
+  }));
 });

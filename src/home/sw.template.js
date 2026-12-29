@@ -1,0 +1,74 @@
+/* GovTech Nepal: an offline copy of the directory pages. Written by src/home/build.py, do not edit by hand.
+   In a browser a page always comes from the internet first, the saved copy only when there is none.
+   In the installed app the saved copy opens at once and the newest one is fetched behind it, so nothing can stay
+   old for more than one look. Pages are kept by their clean addresses: /ne/services.html and /ne/services are one page. Each build has its own cache: a new one replaces the whole old copy, never a part of it. */
+const CACHE = 'gtn-{{TAG}}';
+const CORE = {{CORE}};
+const PAGES = {{PAGES}};
+const FLAG = 'gtnapp', MARK = new URL('__app', self.registration.scope).href;   /* set by app.js when it runs as an app; not a gtn- cache, so it outlives a new build */
+const SEEN = 60;   /* pages outside PAGES (one office, one system) kept after they were opened */
+const NEVER = /^(downloads|extension|feed)\/|^sw\.js$/;   /* large files, the extension's own feed, and this file: home.js reads the site's version in it */
+const scope = new URL('./', self.registration.scope).pathname;
+const plain = (path) => path.replace(/(index)?\.html$/, '');
+const rel = (url) => (url.pathname.indexOf(scope) === 0 ? plain(url.pathname.slice(scope.length)) : '');
+const fresh = (u) => new Request(u, { cache: 'no-cache' });
+const good = (res) => !!res && res.ok && !res.redirected && res.type === 'basic';
+const isPage = (res) => good(res) && /text\/html/.test(res.headers.get('content-type') || '');
+const isHub = (rest) => rest === '' || rest === 'ne/' || PAGES[''].indexOf(rest) >= 0 || PAGES['ne/'].indexOf(rest) >= 0;
+const ln = (rest) => (rest.indexOf('ne/') === 0 ? 'ne/' : '');
+
+let app = null;
+const inApp = () => (app !== null ? Promise.resolve(app) : caches.open(FLAG).then((c) => c.match(MARK)).then((m) => (m ? m.text() : 0)).then((t) => (app = Date.now() - Number(t) < 60 * 864e5), () => false));
+const save = (key, res) => { const copy = res.clone(); return caches.open(CACHE).then((c) => c.put(key, copy)).catch(() => {}); };
+const warm = (lang) => {
+  if (self.navigator.connection && self.navigator.connection.saveData) return Promise.resolve();
+  return caches.open(CACHE).then((c) => Promise.all(PAGES[lang].map((u) => c.match(u).then((m) => m || c.add(fresh(u)).catch(() => {})))));
+};
+const trim = () => caches.open(CACHE).then((c) => c.keys().then((ks) => {
+  const extra = ks.filter((k) => { const u = new URL(k.url); return !/\.[a-z0-9]+$/.test(u.pathname) && !isHub(rel(u)); });
+  return Promise.all(extra.slice(0, Math.max(0, extra.length - SEEN)).map((k) => c.delete(k)));
+}));
+
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map(fresh))).then(() => self.skipWaiting())); });
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.indexOf('gtn-') === 0 && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('message', (e) => {
+  if (!e.data || e.data.gtn !== 'app') return;
+  app = true;
+  e.waitUntil(caches.open(FLAG).then((c) => c.put(MARK, new Response(String(Date.now())))));
+});
+
+/* a card's own page, never opened before: its list opens the card */
+const list = (rest) => { const m = /^((?:ne\/)?(?:services|data|forms|about|get-involved))\//.exec(rest); return m ? m[1] : ''; };
+/* one copy of each page, whatever follows the ? in its address */
+function page(e, url) {
+  const key = url.origin + plain(url.pathname), rest = rel(url), hub = isHub(rest);
+  const net = fetch(e.request, { cache: 'no-cache' }).then((res) => {
+    if (isPage(res)) e.waitUntil(save(key, res).then(() => (hub ? 0 : trim())));
+    else if (res && (res.status === 404 || res.status === 410)) e.waitUntil(caches.open(CACHE).then((c) => c.delete(key)));
+    return res;
+  });
+  if (hub) e.waitUntil(net.then(() => warm(ln(rest))).catch(() => {}));
+  const kept = () => caches.open(CACHE).then((c) => c.match(key));
+  const without = () => kept().then((m) => m || (list(rest) ? caches.match(list(rest)) : null)).then((m) => m || caches.match(ln(rest) || './')).then((m) => m || Response.error());
+  return inApp().then((on) => (on ? kept() : null)).then((m) => {
+    if (m) { e.waitUntil(net.catch(() => {})); return m; }
+    return net.catch(without);
+  });
+}
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET' || req.headers.has('range')) return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin || NEVER.test(rel(url))) return;
+  if (req.mode === 'navigate') { e.respondWith(page(e, url)); return; }
+  const code = req.destination === 'style' || req.destination === 'script';
+  const net = fetch(req, code ? { cache: 'no-cache' } : {}).then((res) => { if (good(res)) e.waitUntil(save(req, res)); return res; });
+  const kept = (loose) => caches.open(CACHE).then((c) => c.match(req, loose ? { ignoreSearch: true } : {}));
+  e.respondWith((code ? inApp() : Promise.resolve(true)).then((first) => (first ? kept() : null)).then((m) => {
+    if (m) { e.waitUntil(net.catch(() => {})); return m; }
+    return net.catch(() => kept(code).then((x) => x || Response.error()));
+  }));
+});

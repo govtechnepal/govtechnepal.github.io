@@ -2,14 +2,14 @@
  "id": "./",
  "name": "GovTech Nepal",
  "short_name": "GovTech Nepal",
- "description": "Directory of Nepal's government websites, tech bodies, initiatives, policies and budget lines. A community project, not a government site.",
- "lang": "en",
+ "description": "नेपालका सरकारी कार्यालयको फोन, इमेल र वेबसाइट, धेरै सोधिने सेवा, निवेदन फाराम, जिल्ला नक्सा र सार्वजनिक तथ्याङ्क। सामुदायिक परियोजना, सरकारी साइट होइन।",
+ "lang": "ne",
  "dir": "ltr",
- "start_url": "./",
+ "start_url": "ne/?src=app",
  "scope": "./",
  "display": "standalone",
  "background_color": "#FFFFFF",
- "theme_color": "#003893",
+ "theme_color": "#FFFFFF",
  "categories": [
   "government",
   "reference",
@@ -43,46 +43,46 @@
  ],
  "shortcuts": [
   {
-   "name": "Government websites",
-   "short_name": "Websites",
-   "url": "/websites",
+   "name": "सरकारी सेवा",
+   "url": "/ne/services",
    "icons": [
     {
-     "src": "/assets/icon-192.png?v=a1",
-     "sizes": "192x192"
+     "src": "/assets/start/s-services.png?v=a1",
+     "sizes": "192x192",
+     "type": "image/png"
     }
    ]
   },
   {
-   "name": "District map",
-   "short_name": "Map",
-   "url": "/map",
+   "name": "निवेदन फाराम",
+   "url": "/ne/forms",
    "icons": [
     {
-     "src": "/assets/icon-192.png?v=a1",
-     "sizes": "192x192"
+     "src": "/assets/start/s-forms.png?v=a1",
+     "sizes": "192x192",
+     "type": "image/png"
     }
    ]
   },
   {
-   "name": "Tech budget",
-   "short_name": "Budget",
-   "url": "/budget",
+   "name": "कार्यालय र सम्पर्क",
+   "url": "/ne/websites",
    "icons": [
     {
-     "src": "/assets/icon-192.png?v=a1",
-     "sizes": "192x192"
+     "src": "/assets/start/s-websites.png?v=a1",
+     "sizes": "192x192",
+     "type": "image/png"
     }
    ]
   },
   {
-   "name": "Open source",
-   "short_name": "Open source",
-   "url": "/open-source",
+   "name": "जिल्ला नक्सा",
+   "url": "/ne/map",
    "icons": [
     {
-     "src": "/assets/icon-192.png?v=a1",
-     "sizes": "192x192"
+     "src": "/assets/start/s-map.png?v=a1",
+     "sizes": "192x192",
+     "type": "image/png"
     }
    ]
   }

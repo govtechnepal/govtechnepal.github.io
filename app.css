@@ -1,0 +1,104 @@
+/* GovTech Nepal on a phone, and as an installed app. Loaded after home.css on every page of the directory.
+   Two marks on <html>, set by the small script in the head (src/home/app.py):
+     data-phone="ios|android"  the page is on a phone or tablet
+     data-app="ios|android"    it was opened from the home screen
+   Nothing here applies from 1024 px up: the site on a computer stays as it is. */
+:root[data-app]{-webkit-tap-highlight-color:transparent;touch-action:manipulation;scroll-padding-top:4.6rem}
+
+@media (max-width:1023.98px){
+  :root[data-phone]{-webkit-tap-highlight-color:transparent}
+  :root[data-phone] :is(.top,.tabbar,.dlg-bar,.menu-top,button,summary,.btn){-webkit-user-select:none;user-select:none}
+  :root[data-phone] :is(.top a,.tabbar,.tabbar a,button,summary){-webkit-touch-callout:none}
+  :root[data-phone] select{font-size:max(16px,.96rem)}            /* under 16 px an iPhone zooms the page when a field is touched */
+  :root[data-phone] .tabbar{touch-action:none;padding-bottom:max(.3rem,calc(env(safe-area-inset-bottom) - .35rem))}
+  :root[data-phone] .sheet-panel{touch-action:pan-y}
+  :root[data-phone] :is(.dlg-body,.sheet-panel,.ask-log)::-webkit-scrollbar{display:none}
+  :root[data-phone] .dlg-body{padding-bottom:calc(1.6rem + env(safe-area-inset-bottom))}
+  :root[data-phone] .wrap{padding-left:max(1.1rem,env(safe-area-inset-left));padding-right:max(1.1rem,env(safe-area-inset-right))}
+  /* answers fit between the search box and the keyboard */
+  :root[data-phone][style*="--vvh"] .s-pop{max-height:max(11rem,calc(var(--vvh) - 10rem))}
+  :root[data-phone][style*="--vvh"] .ask-fab{display:none}
+  /* a press is felt at once */
+  :root[data-phone] .tb:active .tb-i{transform:scale(.92)}
+  :root[data-phone] .tb-i{transition:background-color .18s,color .18s,transform .12s}
+
+  /* ---- page changes: the bars hold still, only the page between them fades ---- */
+  @media (prefers-reduced-motion:no-preference){
+    @view-transition{navigation:auto}
+    .top{view-transition-name:gtn-top}
+    .tabbar{view-transition-name:gtn-tabs}
+    ::view-transition-group(gtn-top),::view-transition-group(gtn-tabs){animation:none;z-index:1}
+    ::view-transition-old(gtn-top),::view-transition-old(gtn-tabs){display:none}
+    ::view-transition-new(gtn-top),::view-transition-new(gtn-tabs){animation:none}
+    ::view-transition-old(root){animation:gtn-out .09s ease-in both}
+    ::view-transition-new(root){animation:gtn-in .2s .05s cubic-bezier(.2,.8,.2,1) both}
+  }
+
+  /* ---- sheets: a handle to pull, and they leave the way they came ---- */
+  .sheet.out>.sheet-panel{animation:gtn-down .17s ease-in both}
+  .sheet.out>summary::before,.sheet.drag>summary::before{opacity:var(--bk,0);transition:opacity .17s}
+  .sheet.drag>summary::before{transition:none}
+  .sheet.drag>.sheet-panel,.dlg.drag{animation:none!important;transition:none!important;will-change:transform}
+  .dlg.drag::backdrop{opacity:var(--bk,1)}
+}
+@keyframes gtn-out{to{opacity:0}}
+@keyframes gtn-in{from{opacity:0;transform:translateY(7px)}}
+@keyframes gtn-down{to{transform:translateY(100%)}}
+@media (max-width:559px){
+  .dlg::before{content:"";flex:none;width:2.6rem;height:.28rem;border-radius:999px;background:var(--line);margin:.5rem auto .1rem}
+  .dlg-bar{border-top:0;background:var(--surface);touch-action:none}
+  @media (prefers-reduced-motion:no-preference){
+    .dlg{transition:transform .2s ease-in,display .2s allow-discrete,overlay .2s allow-discrete}
+    .dlg:not([open]){transform:translateY(100%);pointer-events:none}
+    .dlg::backdrop{transition:opacity .2s,display .2s allow-discrete,overlay .2s allow-discrete}
+    .dlg:not([open])::backdrop{opacity:0}
+  }
+}
+
+/* ---- the installed app only ---- */
+@media (max-width:1023.98px){
+  :root[data-app] .top{position:sticky;top:0;border-bottom-color:transparent;transition:border-color .2s}
+  :root[data-app] .top.sc{border-bottom-color:var(--line)}
+  :root[data-app] .bar{min-height:3.5rem;gap:.35rem}
+  :root[data-app] :is(.crumbs,.foot .fbar,.top .home-btn){display:none}
+  :root[data-app] .foot{border-top:0}
+  .ab-back{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-.7rem;border:0;border-radius:50%;background:none;color:var(--primary);cursor:pointer}
+  .ab-back:active{background:var(--tint)}
+  .ab-back svg{width:1.6rem;height:1.6rem}
+  .ab-t{display:none;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--display);font-weight:700;font-size:1.12rem;line-height:1.5}
+  .top.tt .ab-t{display:block;animation:gtn-in .18s ease-out}
+  .top.tt .brand{display:none}
+  :root[data-app=ios] .ab-t{text-align:center}
+  .ab-pull{position:fixed;left:50%;top:4.2rem;z-index:39;width:2.1rem;height:2.1rem;margin-left:-1.05rem;padding:.4rem;border-radius:50%;background:var(--surface);box-shadow:var(--pop);color:var(--primary);opacity:0;pointer-events:none}
+  .ab-pull svg{display:block;width:100%;height:100%}
+  .ab-pull.go svg{animation:ab-spin .7s linear infinite}
+}
+@keyframes ab-spin{to{transform:rotate(1turn)}}
+
+/* a short word above the bottom bar: no internet, connection back */
+.ab-say{position:fixed;left:50%;bottom:calc(5.1rem + env(safe-area-inset-bottom));z-index:46;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 2rem);padding:.5rem 1.1rem;border-radius:999px;background:var(--blue);color:#fff;font-weight:600;font-size:.97rem;line-height:1.4;text-align:center;box-shadow:var(--pop);animation:gtn-in .2s ease-out}
+:root[data-gtn-theme=dark] .ab-say{background:#22305A}
+@media (max-width:1023.98px){:root.ab-saying .ask-fab{bottom:calc(8.3rem + env(safe-area-inset-bottom))}}
+
+/* ---- put it on the home screen: a small card above the bottom bar, and the guide in a sheet ---- */
+.ab-inst{position:fixed;left:.7rem;right:.7rem;bottom:calc(4.75rem + env(safe-area-inset-bottom));z-index:46;display:flex;align-items:center;gap:.7rem;max-width:30rem;margin:0 auto;padding:.6rem .3rem .6rem .8rem;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--pop);animation:gtn-in .25s ease-out}
+.ab-inst img{flex:none;width:40px;height:40px}
+.ab-inst p{flex:1 1 auto;min-width:0;line-height:1.35}
+.ab-inst p b,.ab-inst p span{display:block}
+.ab-inst p span{color:var(--muted);font-size:.92rem}
+.ab-inst .ab-go{flex:none;min-height:40px;background:var(--primary);color:var(--on-primary)}
+.ab-x{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:44px;border:0;background:none;color:var(--muted);cursor:pointer}
+.ab-x svg,.gi .dlg-x svg{width:1.15rem;height:1.15rem}
+:root[data-inst] .ask-fab{display:none}
+.gi-t{outline:none;color:var(--text);font-size:1.12rem;font-weight:700}
+.gi-s{counter-reset:g;display:grid;gap:.2rem}
+.gi-s li{display:flex;align-items:center;gap:.9rem;padding:.65rem 0;line-height:1.5}
+.gi-s li+li{border-top:1px solid var(--line)}
+.gi-i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:3rem;height:3rem;border-radius:14px;background:var(--tint);color:var(--primary)}
+.gi-i svg{width:1.6rem;height:1.6rem}
+.btn.gi-ok{display:flex;justify-content:center;width:100%;min-height:48px;margin-top:.9rem;background:var(--primary);color:var(--on-primary)}
+.btn.gi-ok:hover,.ab-inst .ab-go:hover{background:var(--primary);filter:brightness(.92)}
+@media (min-width:1024px){.ab-inst{display:none}}
+
+@media (prefers-reduced-motion:reduce){.ab-inst,.ab-say,.top.tt .ab-t,.sheet.out>.sheet-panel{animation:none}.ab-pull.go svg{animation-duration:2s}}
+@media print{.ab-inst,.ab-say,.ab-pull,.ab-back{display:none!important}}

@@ -2,15 +2,15 @@
 <html lang="{{LANG}}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+{{VIEWPORT}}
 {{LANGJS}}<title>{{TITLE}}</title>
 {{META}}
 <meta name="description" content="{{DESC}}">
-<meta name="theme-color" content="#FFFFFF">
+{{APPHEAD}}
 <link rel="icon" href="{{BASE}}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{BASE}}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{{BASE}}home.css">
-<script>try{if(localStorage.getItem('gtn-mode')==='dark')document.documentElement.setAttribute('data-gtn-theme','dark')}catch(e){}</script>
+<link rel="stylesheet" href="{{BASE}}app.css">
 </head>
 <body data-mode="{{MODE}}" data-page="{{PAGE}}">
 {{ICONS}}
@@ -45,6 +45,7 @@
 </div></footer>
 <script>window.GTN={{JS_STRINGS}};</script>
 {{INDEX}}
+<script src="{{BASE}}app.js" defer></script>
 <script src="{{BASE}}home.js" defer></script>
 </body>
 </html>
