@@ -1695,7 +1695,7 @@ i.c1,.k.c1{background:var(--c1)}i.c2,.k.c2{background:var(--c2)}i.c3,.k.c3{backg
 .bt-g{list-style:none;margin:.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
 .bt-full{margin-top:1.6rem}
 .bt{min-width:0;display:flex}
-.bt-nid{grid-column:1/-1}
+.bt-int{grid-column:1/-1}
 .bt>a{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;padding:.85rem .9rem .8rem;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--text);text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .2s}
 .bt>a:hover,.bt>a:focus-visible{border-color:var(--primary);transform:translateY(-3px);box-shadow:0 18px 34px -24px rgba(11,21,48,.5)}
 .bt>a:active{transform:scale(.985);background:var(--tint)}
@@ -1735,16 +1735,16 @@ u.c1{background:var(--c1)}u.c2{background:var(--c2)}u.c3{background:var(--c3)}
 .pvm text{font:700 33px/1 var(--body);text-anchor:middle;dominant-baseline:middle;fill:var(--text)}.pvm text.hi{fill:var(--on-map)}
 .bt-vot .bt-v{justify-content:center}
 @media (max-width:379px){.bt-n{font-size:1.65rem}.bt>a{padding:.75rem .75rem .7rem}}
-@media (max-width:759px){.bt-nid>a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:1rem}.bt-nid .bt-t{grid-column:1/-1}.bt-nid .bt-v{grid-column:2;grid-row:2/4;margin-top:.2rem}.bt-nid .bt-s{grid-column:1;grid-row:3;align-self:end}.bt-nid .bt-n{font-size:2.3rem}.bt-nid .bt-bars{gap:.3rem}}
+@media (max-width:759px){.bt-int>a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:1rem}.bt-int .bt-t{grid-column:1/-1}.bt-int .bt-v{grid-column:2;grid-row:2/4;margin-top:.2rem}.bt-int .bt-s{grid-column:1;grid-row:3;align-self:end}.bt-int .bt-n{font-size:2.3rem}.bt-int .bt-bars{gap:.3rem}}
 @media (min-width:760px){
   .bt-g{grid-template-columns:repeat(12,minmax(0,1fr));gap:.9rem}
   .bt{grid-column:span 6}
-  .bt-nid,.bt-vot,.bt-pas{grid-column:span 4}
+  .bt-int,.bt-vot,.bt-nid{grid-column:span 4}
   .bt>a{padding:1.05rem 1.15rem 1rem}
   .bt-n{font-size:2.3rem}
-  .bt-nid .bt-n,.bt-vot .bt-n,.bt-pas .bt-n{font-size:2.7rem}
+  .bt-int .bt-n,.bt-vot .bt-n,.bt-nid .bt-n{font-size:2.7rem}
 }
-@media (min-width:1080px){.bt:not(.bt-nid):not(.bt-vot):not(.bt-pas){grid-column:span 3}.bt-g{gap:1rem}.bt-nid .bt-n,.bt-vot .bt-n,.bt-pas .bt-n{font-size:3.1rem}.bt-nid .bt-c,.bt-vot .bt-c,.bt-pas .bt-c{font-size:1.05rem}}
+@media (min-width:1080px){.bt:not(.bt-int):not(.bt-vot):not(.bt-nid){grid-column:span 3}.bt-g{gap:1rem}.bt-int .bt-n,.bt-vot .bt-n,.bt-nid .bt-n{font-size:3.1rem}.bt-int .bt-c,.bt-vot .bt-c,.bt-nid .bt-c{font-size:1.05rem}}
 /* tiles come in one after another, then the charts grow */
 @media (prefers-reduced-motion:no-preference){
   .bt-g.pre .bt{opacity:0;transform:translateY(18px)}
@@ -1831,3 +1831,19 @@ u.c1{background:var(--c1)}u.c2{background:var(--c2)}u.c3{background:var(--c3)}
 .fh-r small{display:block;margin-top:.15rem;color:var(--muted);font-size:.9rem;line-height:1.4}
 @media (max-width:520px){.fh-r a{flex-direction:column;gap:.5rem;padding:.85rem .8rem}}
 @media (min-width:900px){.fh{grid-template-columns:minmax(0,3.4fr) minmax(0,8.6fr)}.fh-l{padding:1.6rem 1.5rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.fh-r{grid-template-columns:repeat(3,minmax(0,1fr))}.fh-r a{padding:1.2rem 1.1rem}}
+
+/* the header logo: larger, with clear space before the menu; the pale mark never reaches the words */
+.brand{margin-right:.3rem}
+.bar .logo{height:40px}
+.fbar .logo{height:42px}
+@media (max-width:379px){.bar .logo{height:35px}}
+@media (min-width:760px){.bar{min-height:4.2rem}.bar .logo{height:42px}}
+@media (min-width:1024px){.bar .logo{height:38px}.brand{margin-right:.5rem}.nl[aria-current]::after,.mega.on>.nl::after{bottom:calc(22px - 2.1rem)}}
+@media (min-width:1216px){
+  .nl[aria-current]::after,.mega.on>.nl::after{bottom:calc(22px - 2.3rem)}
+  .bar{min-height:4.6rem}.bar .logo{height:46px}.brand{margin-right:1.1rem}
+  html:lang(en) .nl[data-nav=home]>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
+.hero h1::after{top:0;height:100%;width:auto;aspect-ratio:1;max-height:4.4rem;transform:none}
+html:lang(en) .hero h1::after{display:none}
+@media (max-width:389px){.hero h1::after{display:none}}

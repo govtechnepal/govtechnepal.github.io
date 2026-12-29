@@ -1,5 +1,47 @@
 [
  {
+  "id": "office-decision-time",
+  "group": "office",
+  "home": true,
+  "status": "confirmed",
+  "q": {
+   "en": "How long can a government office take to decide on my application?",
+   "ne": "सरकारी कार्यालयले मेरो निवेदनमा कति समयमा निर्णय दिनुपर्छ?"
+  },
+  "a": {
+   "en": "For a routine service, the same day or the next day. That is the rule for federal public bodies since 28 September 2026 (12 Asoj 2083). If the officer cannot decide in that time, they have to send it to a higher officer with the reason. Each office also has to publish the longest time each of its services may take. An office may not ask for papers it does not need, and it may return a file only for one of four reasons, in writing: papers missing, against the law, outside its authority, or a factual mistake.",
+   "ne": "नियमित सेवाको निवेदनमा सोही दिन वा भोलिपल्टसम्म। सङ्घीय सार्वजनिक निकायका लागि यो नियम २०८३ असोज १२ (सन् २०२६ सेप्टेम्बर २८) देखि लागू छ। त्यो समयमा निर्णय दिन नसके अधिकारीले कारण खोली एक तह माथि पेस गर्नुपर्छ। हरेक निकायले आफ्ना सेवाको अधिकतम समयसीमा तोकेर सार्वजनिक गर्नुपर्छ। आवश्यक नभएको कागजात माग्न पाइँदैन। फाइल फिर्ता गर्न चार अवस्थामा मात्र मिल्छ, त्यो पनि कारण खुलाएको लिखित पत्रसहित: आवश्यक कागजात नपुगेमा, कानुन विपरीत भएमा, अधिकारक्षेत्र बाहिरको भएमा वा तथ्यगत त्रुटि भएमा।"
+  },
+  "sources": [
+   {
+    "label": "Government Decision Process (Simplification and Digitisation) Regulations, 2083, rules 6(3), 12, 13 and 26 (pages 7, 9, 10 and 14)",
+    "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%A3%E0%A4%AF%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE%20(%E0%A4%B8%E0%A4%B0%E0%A4%B2%E0%A5%80%E0%A4%95%E0%A4%B0%E0%A4%A3%20%E0%A4%B0%20%E0%A4%A1%E0%A4%BF%E0%A4%9C%E0%A4%BF%E0%A4%9F%E0%A4%B2%20%E0%A4%AC%E0%A4%A8%E0%A4%BE%E0%A4%89%E0%A4%A8%E0%A5%87)%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A5%80%20%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80%2C%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A9_sebckvw.pdf"
+   }
+  ],
+  "read_on": "2026-12-29"
+ },
+ {
+  "id": "track-application-complaint",
+  "group": "office",
+  "home": true,
+  "status": "confirmed",
+  "q": {
+   "en": "Can I track my application, and how do I complain about a service?",
+   "ne": "आफ्नो निवेदनको अवस्था कसरी थाहा पाउने र सेवाबारे गुनासो कसरी गर्ने?"
+  },
+  "a": {
+   "en": "The 2083 regulations say an office must give you a tracking number when you file, and let you see the status online, in an app or by SMS. They also let you file a complaint about a service digitally: you should get notice of registration within an hour, an officer should be named within 24 hours, and the complaint should be dealt with within a week. The single electronic system behind this is to run in all federal bodies within six months of 28 September 2026, so an office may still work on paper today.",
+   "ne": "२०८३ को नियमावलीअनुसार निवेदन दर्ता गर्दा कार्यालयले ट्र्याकिङ नम्बर दिनुपर्छ, र त्यसबाट अनलाइन, मोबाइल एप वा एसएमएसमा अवस्था हेर्न मिल्ने व्यवस्था गर्नुपर्छ। सेवाबारे गुनासो पनि डिजिटल माध्यमबाट दर्ता गर्न सकिन्छ: एक घण्टाभित्र दर्ताको जानकारी, चौबीस घण्टाभित्र जिम्मेवार अधिकारी र एक हप्ताभित्र सम्बोधन हुनुपर्छ। यसका लागि सबै सङ्घीय निकायमा एउटै विद्युतीय प्रणाली २०८३ असोज १२ बाट छ महिनाभित्र चलाउने भनिएको छ, त्यसैले अहिले कतिपय कार्यालयमा कागजी प्रक्रिया नै हुन सक्छ।"
+  },
+  "sources": [
+   {
+    "label": "Government Decision Process (Simplification and Digitisation) Regulations, 2083, rules 14, 15, 34 and 37 (pages 10, 11, 17 and 18)",
+    "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%A3%E0%A4%AF%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE%20(%E0%A4%B8%E0%A4%B0%E0%A4%B2%E0%A5%80%E0%A4%95%E0%A4%B0%E0%A4%A3%20%E0%A4%B0%20%E0%A4%A1%E0%A4%BF%E0%A4%9C%E0%A4%BF%E0%A4%9F%E0%A4%B2%20%E0%A4%AC%E0%A4%A8%E0%A4%BE%E0%A4%89%E0%A4%A8%E0%A5%87)%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A5%80%20%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80%2C%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A9_sebckvw.pdf"
+   }
+  ],
+  "read_on": "2026-12-29"
+ },
+ {
   "id": "dollar-card-how",
   "group": "money",
   "home": true,
@@ -46,8 +88,8 @@
    "ne": "कुन कुन बैंकले प्रिपेड डलर कार्ड जारी गर्छन्?"
   },
   "a": {
-   "en": "We read a dollar card page on the own sites of these banks on 28 December 2026: Global IME Bank, NMB Bank, Nepal Bank Limited, Laxmi Sunrise Bank, Everest Bank, Machhapuchchhre Bank, Prabhu Bank, Kumari Bank, NIC Asia Bank, Muktinath Bikas Bank, Nepal Investment Mega Bank, Prime Commercial Bank, Jyoti Bikash Bank. Other banks may issue one too; their pages did not open for our reader, so they are not listed yet.",
-   "ne": "सन् २०२६ डिसेम्बर २८ मा यी बैंकका आफ्नै साइटमा डलर कार्डको पृष्ठ पढियो: ग्लोबल आइएमई बैंक, एनएमबि बैंक, नेपाल बैंक, लक्ष्मी सनराइज बैंक, एभरेष्ट बैंक, माछापुच्छ्रे बैंक, प्रभु बैंक, कुमारी बैंक, एनआईसी एशिया बैंक, मुक्तिनाथ विकास बैंक, नेपाल इन्भेष्टमेन्ट मेगा बैंक, प्राइम कमर्सियल बैंक र ज्योति विकास बैंक। अरू बैंकले पनि जारी गरेका हुन सक्छन्; तिनका पृष्ठ हाम्रो पाठकमा नखुलेकाले अहिले सूचीमा छैनन्।"
+   "en": "We read about the dollar card on the own sites of these banks on 28 and 29 December 2026: Global IME Bank, NMB Bank, Nepal Bank Limited, Laxmi Sunrise Bank, Everest Bank, Machhapuchchhre Bank, Prabhu Bank, Kumari Bank, NIC Asia Bank, Muktinath Bikas Bank, Nabil Bank, Nepal Investment Mega Bank, Prime Commercial Bank, Jyoti Bikash Bank, Sanima Bank, Citizens Bank International, Siddhartha Bank. Other banks may issue one too; we list a bank only after reading its own page.",
+   "ne": "सन् २०२६ डिसेम्बर २८ र २९ मा यी बैंकका आफ्नै साइटमा डलर कार्डबारे पढियो: ग्लोबल आइएमई बैंक, एनएमबि बैंक, नेपाल बैंक, लक्ष्मी सनराइज बैंक, एभरेष्ट बैंक, माछापुच्छ्रे बैंक, प्रभु बैंक, कुमारी बैंक, एनआईसी एशिया बैंक, मुक्तिनाथ विकास बैंक, नबिल बैंक, नेपाल इन्भेष्टमेन्ट मेगा बैंक, प्राइम कमर्सियल बैंक, ज्योति विकास बैंक, सानिमा बैंक, सिटिजन्स बैंक इन्टरनेसनल र सिद्धार्थ बैंक। अरू बैंकले पनि जारी गरेका हुन सक्छन्; बैंकको आफ्नै पृष्ठ पढेपछि मात्र सूचीमा राख्छौँ।"
   },
   "sources": [
    {
@@ -95,6 +137,10 @@
     "url": "https://muktinathbank.com.np/digital-banking/digital-banking-submenu/ecommerce-card"
    },
    {
+    "label": "Nabil Bank: Nabil iCard",
+    "url": "https://www.nabilbank.com/service/nabil-icard"
+   },
+   {
     "label": "Nepal Investment Mega Bank: NIMB Virtual Prepaid International Card",
     "url": "https://www.nimb.com.np/digital-banking/services/card-services/nimb-virtual-prepaid-international-card"
    },
@@ -105,9 +151,21 @@
    {
     "label": "Jyoti Bikash Bank: Prepaid Card",
     "url": "https://jbbl.com.np/digital/prepaid-card"
+   },
+   {
+    "label": "Sanima Bank: Sanima USD eCard",
+    "url": "https://www.sanimabank.com/know-us/products/cards/sanima-usd-ecard"
+   },
+   {
+    "label": "Citizens Bank International: Citizens USD E-Com Card",
+    "url": "https://www.ctznbank.com/products/card/usd-ecom-card/"
+   },
+   {
+    "label": "Siddhartha Bank: SBL E-com Card",
+    "url": "https://www.siddharthabank.com/rates-charges-limit/transaction-limit/"
    }
   ],
-  "read_on": "2026-12-28"
+  "read_on": "2026-12-29"
  },
  {
   "id": "it-companies-foreign-payments",

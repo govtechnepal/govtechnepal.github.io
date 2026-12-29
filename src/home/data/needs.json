@@ -70,7 +70,71 @@
     "Figures from the telecom authority's monthly report",
     "दूरसञ्चार प्राधिकरणको मासिक प्रतिवेदनका तथ्याङ्क"
    ],
-   "k": "4g, 4g users, lte, ftth, ftth users, fiber users, fibre users, internet users, mobile users, mobile subscribers, sim users, broadband users, broadband subscribers, mis report, mis data, telecom data, telecom statistics, forji, फोरजी, एफटीटीएच, इन्टरनेट प्रयोगकर्ता, मोबाइल ग्राहक, मोबाइल प्रयोगकर्ता, ब्रोडब्यान्ड ग्राहक, दूरसञ्चार तथ्याङ्क"
+   "k": "4g, 4g users, lte, ftth, ftth users, fiber users, fibre users, mobile users, mobile subscribers, sim users, broadband users, broadband subscribers, mis report, mis data, telecom data, telecom statistics, forji, फोरजी, एफटीटीएच, मोबाइल ग्राहक, मोबाइल प्रयोगकर्ता, ब्रोडब्यान्ड ग्राहक, दूरसञ्चार तथ्याङ्क"
+  },
+  {
+   "id": "data-internet",
+   "t": [
+    "Internet use figures",
+    "इन्टरनेट प्रयोगको तथ्याङ्क"
+   ],
+   "to": {
+    "data": "internet"
+   },
+   "basis": "read",
+   "sub": [
+    "Shares of people who use the internet, from the national survey of 2024-25",
+    "इन्टरनेट चलाउने मानिसको हिस्सा, राष्ट्रिय सर्वेक्षण २०२४-२५ बाट"
+   ],
+   "k": "internet users, internet use, internet penetration, internet access, internet usage, how many people use internet, इन्टरनेट प्रयोगकर्ता, इन्टरनेट प्रयोग, इन्टरनेटको पहुँच, इन्टरनेट पहुँच"
+  },
+  {
+   "id": "data-reach",
+   "t": [
+    "Network reach and schools online",
+    "नेटवर्कको पहुँच र इन्टरनेट भएका विद्यालय"
+   ],
+   "to": {
+    "data": "reach"
+   },
+   "basis": "read",
+   "sub": [
+    "4G reach, optical fibre and schools, from the Economic Survey",
+    "फोरजीको पहुँच, अप्टिकल फाइबर र विद्यालय, आर्थिक सर्वेक्षणबाट"
+   ],
+   "k": "4g coverage, network coverage, 4g reach, schools with internet, school internet, ict lab, optical fibre, optical fiber, फोरजी पहुँच, नेटवर्कको पहुँच, विद्यालयमा इन्टरनेट, अप्टिकल फाइबर"
+  },
+  {
+   "id": "data-pan",
+   "t": [
+    "PAN figures",
+    "प्यानको तथ्याङ्क"
+   ],
+   "to": {
+    "data": "pan"
+   },
+   "basis": "read",
+   "sub": [
+    "Active PANs by kind, from the Economic Survey",
+    "किसिमअनुसार सक्रिय प्यान, आर्थिक सर्वेक्षणबाट"
+   ],
+   "k": "pan holders, how many pan, number of pan, pan count, प्यान संख्या, करदाता संख्या, प्यान तथ्याङ्क"
+  },
+  {
+   "id": "data-civil",
+   "t": [
+    "Civil registration figures",
+    "घटना दर्ताको तथ्याङ्क"
+   ],
+   "to": {
+    "data": "civil"
+   },
+   "basis": "read",
+   "sub": [
+    "Births, marriages, deaths and more registered online",
+    "अनलाइन दर्ता भएका जन्म, विवाह, मृत्यु र अरू घटना"
+   ],
+   "k": "births registered, how many births, birth count, deaths registered, marriages registered, civil registration data, जन्म दर्ता संख्या, घटना दर्ता संख्या, जन्म तथ्याङ्क, घटना दर्ता तथ्याङ्क"
   },
   {
    "id": "data-voters",
@@ -115,8 +179,8 @@
    },
    "basis": "read",
    "sub": [
-    "Telecom, voters and digital payments, each with its source",
-    "दूरसञ्चार, मतदाता र डिजिटल भुक्तानी, स्रोतसहित"
+    "Internet, national ID, PAN, licences, passports, telecom, voters and payments, each with its source",
+    "इन्टरनेट, परिचयपत्र, प्यान, अनुमतिपत्र, राहदानी, दूरसञ्चार, मतदाता र भुक्तानी, हरेकको स्रोतसहित"
    ],
    "k": "statistics, tathyanka, tathyank, तथ्याङ्क, तथ्यांक, dashboard, data dashboard, public data"
   },

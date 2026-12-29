@@ -452,6 +452,9 @@ class Site:
         if len(first) > 190:
             first = first[:190].rsplit(" ", 1)[0].rstrip(",;:") + " ..."
         detail = f'<p class="pol-d">{e(first)}.</p>' if (lang == "en" and first) else ""
+        if x.get("summary"):  # what the document says, in two sentences
+            two = re.split(r"(?<=[.\u0964]) ", x["summary_ne"] if lang == "ne" else x["summary"])[:2]
+            detail = f'<p class="pol-d">{e(" ".join(two))}</p>'
         notes = [s("pol_listed")] if x.get("listed_only") else []
         if lang == "en" and x.get("translated") and x.get("name_ne"):
             notes.append(s("pol_tr"))
@@ -1244,6 +1247,16 @@ class Site:
             f'<li><span class="pd-l">{e(pk(r["s"] if small else r["t"]))}</span><span class="pd-v">{self.short(r["v"]) if small else self.big(r["v"])}</span>'
             f'<span class="pd-bar" aria-hidden="true"><i class="c{r["c"]}" style="width:{100 * r["v"] / top:.1f}%"></i></span></li>' for r in c["rows"]) + "</ul>"
 
+    def ch_meter(self, c, small=False):
+        """Shares of 100 as progress bars: the pale track is the whole, always 100. The figure is the source's own."""
+        assert all(0 <= r["v"] <= 100 for r in c["rows"]), "a progress bar ends at 100"
+        return '<ul class="pd-rows ct">' + "".join(
+            f'<li><span class="pd-l">{e(self.pick(r["t"]))}</span><span class="pd-v">{self.pct(r["v"])}</span>'
+            f'<span class="pd-bar" aria-hidden="true"><i{f" class=c{r['c']}" if r.get("c") else ""} style="width:{r["v"]}%"></i></span></li>' for r in c["rows"]) + "</ul>"
+
+    def pct(self, v):
+        return f"{v}%" if self.lang == "en" else f"{v}%".translate(NE_DIG)
+
     def ch_rows(self, c):
         pk, top = self.pick, max(r["v"] for r in c["rows"])
         return '<ul class="pd-rows">' + "".join(
@@ -1320,25 +1333,35 @@ class Site:
             top = max(r["v"] for r in rows)
             return '<ul class="bt-cols" aria-hidden="true">' + "".join(
                 f'<li{" class=on" if i == main else " class=part" if r.get("part") else ""} data-tip="{e(pk(r["t"]))}: {self.big(r["v"])}"><i style="--h:{r["v"] / top:.3f}"></i><small>{e(pk(r["s"])) if i in (0, main) or len(rows) < 4 else ""}</small></li>' for i, r in enumerate(rows)) + "</ul>"
+        def shares(rows):  # progress bars: the track is always 100
+            return '<ul class="bt-bars">' + "".join(f'<li><span>{t}</span><b>{self.pct(v)}</b><i><u class="c{k}" style="width:{v}%"></u></i></li>' for t, v, k in rows) + "</ul>"
+        def split(rows, key):
+            return ('<div class="bt-split" aria-hidden="true">' + "".join(f'<i class="c{k}" style="flex-grow:{r["v"] / 1e5:.1f}"></i>' for r, k in zip(rows, (1, 2, 3))) + '</div><ul class="bt-key">'
+                    + "".join(f'<li><i class="k c{k}"></i>{e(pk(r["t"]))} <b>{self.short(r["v"])}</b></li>' for r, k in zip(rows[:key], (1, 2))) + "</ul>")
         nid, pas, lic, fib, four, vot = ch("nid", 0), ch("passport", 0), by["licence"]["tiles"], ch("telecom", 1), ch("telecom", 2), ch("voters", 1)
+        use, who, cov, pan, civ = ch("internet", 0)[0]["v"], ch("internet", 1), ch("reach", 0), ch("pan", 0), ch("civil", 0)
         main = max(i for i, r in enumerate(pas) if not r.get("part"))
         qr = next(r for r in by["payments"]["charts"][0]["rows"] if r["t"]["en"].startswith("QR"))
         names = by["payments"]["charts"][0]["names"]
-        split = ('<div class="bt-split" aria-hidden="true">' + "".join(f'<i class="c{k}" style="flex-grow:{r["v"] / 1e5:.1f}"></i>' for r, k in zip(four, (1, 2))) + '</div><ul class="bt-key">'
-                 + "".join(f'<li><i class="k c{k}"></i>{e(pk(r["t"]))} <b>{self.short(r["v"])}</b></li>' for r, k in zip(four, (1, 2))) + "</ul>")
-        T = [("nid", "nid", "hd_nid", nid[0]["v"], s("bt_nid"), bars([(r, r["v"]) for r in nid], lambda r: r["s"], nid[0]["v"]), "hd_es"),
+        T = [("int", "internet", "hd_int", self.pct(use), s("bt_int"), shares([(s("bt_int1"), use, 1), (e(pk(who[2]["t"])), who[2]["v"], 2), (e(pk(who[3]["t"])), who[3]["v"], 3)]), "hd_nso"),
+             ("nid", "nid", "hd_nid", nid[0]["v"], s("bt_nid"), bars([(r, r["v"]) for r in nid], lambda r: r["s"], nid[0]["v"]), "hd_don"),
              ("vot", "voters", "hd_vot", by["voters"]["tiles"][0]["v"], s("bt_vot"), self.pv_map(vot, own=MULTI or cur == "home"), "hd_ec"),
+             ("g4", "telecom", "hd_4g", by["telecom"]["tiles"][1]["v"], s("bt_sub"), split(four, 2), "hd_nta"),
+             ("fib", "telecom", "hd_ftth", fib[-1]["v"], s("bt_sub"), cols(fib, len(fib) - 1), "hd_nta"),
+             ("rea", "reach", "hd_rea", self.pct(cov[0]["v"]), s("bt_rea"), shares([(s(f"bt_rea{i + 1}"), r["v"], (1, 2, 3)[i]) for i, r in enumerate(cov)]), "hd_es"),
              ("pas", "passport", "hd_pas", pas[main]["v"], s("bt_pas").format(y=pk(pas[main]["t"])), cols(pas, main), "hd_es"),
              ("lic", "licence", "hd_lic", lic[0]["v"], s("bt_lic"), bars([(s("bt_lic1"), lic[0]["v"]), (s("bt_lic2"), lic[1]["v"])], lambda t: {"en": t, "ne": t}, lic[0]["v"], self.big), "hd_es"),
-             ("g4", "telecom", "hd_4g", by["telecom"]["tiles"][1]["v"], s("bt_sub"), split, "hd_nta"),
-             ("fib", "telecom", "hd_ftth", fib[-1]["v"], s("bt_sub"), cols(fib, len(fib) - 1), "hd_nta"),
+             ("pan", "pan", "hd_pan", by["pan"]["tiles"][0]["v"], s("bt_pan"), split(pan, 2), "hd_es"),
+             ("civ", "civil", "hd_civ", by["civil"]["tiles"][0]["v"], s("bt_civ"), bars([(r, r["v"]) for r in civ[:3]], lambda r: r["t"], civ[0]["v"]), "hd_don"),
              ("qr", "payments", "hd_qr", qr["v"][1], s("bt_qr"), bars([(n, v) for n, v in zip(names, qr["v"])], lambda n: n, max(qr["v"])), "hd_nrb")]
+        if cur == "home":  # the home page keeps to one large row and one small one
+            T = [x for x in T if x[0] in ("int", "nid", "vot", "g4", "pas", "lic", "qr")]
         li = []
         for k, (cls, sid, t, n, cap, vis, src) in enumerate(T):
-            v, unit = self.nu(n)
+            v, unit = (n[:-1], "%") if isinstance(n, str) else self.nu(n)
             sp = "" if cur == "home" and MULTI else f' data-sp="pd-{sid}"'
-            li.append(f'<li class="bt bt-{cls}{" t-k" if cls in ("nid", "g4") else " t-r" if cls == "pas" else ""}" style="--i:{k}"><a href="{self.link("data", "pd-" + sid, cur)}"{sp}>'
-                      f'<span class="bt-t">{s(t)}{icon("arrow")}</span><div class="bt-h"><b class="bt-n">{v}{f" <small>{unit}</small>" if unit else ""}</b><span class="bt-c">{e(cap)}</span></div>'
+            li.append(f'<li class="bt bt-{cls}{" t-k" if cls in ("int", "g4") else " t-r" if cls == "pas" else ""}" style="--i:{k}"><a href="{self.link("data", "pd-" + sid, cur)}"{sp}>'
+                      f'<span class="bt-t">{s(t)}{icon("arrow")}</span><div class="bt-h"><b class="bt-n">{v}{(("" if unit == "%" else " ") + f"<small>{unit}</small>") if unit else ""}</b><span class="bt-c">{e(cap)}</span></div>'
                       f'<div class="bt-v">{vis}</div><span class="bt-s">{s(src)}</span></a></li>')
         return f'<ul class="bt-g{" bt-full" if cur == "data" else ""}" data-rise>{"".join(li)}</ul>'
 
@@ -1357,7 +1380,7 @@ class Site:
         def rows(g):  # voters by province: the map beside the list
             return f'<div class="pd-map">{self.pv_map(g["rows"], own=False)}{self.ch_rows(g)}</div>' if g["t"]["en"] == "Voters by province" else self.ch_rows(g)
 
-        draw = {"cols": self.ch_cols, "split": self.ch_split, "steps": self.ch_steps, "rows": rows, "pair": self.ch_pair, "line": self.ch_line}
+        draw = {"cols": self.ch_cols, "split": self.ch_split, "steps": self.ch_steps, "rows": rows, "pair": self.ch_pair, "line": self.ch_line, "meter": self.ch_meter}
         cards = []
         for x in d["sets"]:
             pick = "".join(f'<a href="#pd-{y["id"]}" data-sp="pd-{y["id"]}"{" aria-current=true" if y is x else ""}>{e(pk(y["title"]))}</a>' for y in d["sets"])

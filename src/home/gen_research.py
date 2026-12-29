@@ -21,7 +21,7 @@ DATA = ROOT / "data"
 SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else DATA / "research" / "policies-and-investments.json"
 if not SRC.exists():
     SRC = Path("/mnt/project-files/designs/govtech-nepal-homepage/data/research/policies-and-investments.json")
-READ_ON = "2026-12-28"
+READ_ON = "2026-12-28"  # most of it; an entry read later carries its own date
 
 # research status -> stage key of strings.STAGES
 STAGE = {"in_force": "in_force", "approved": "approved", "passed_parliament": "passed", "bill_in_parliament": "bill",
@@ -34,8 +34,12 @@ GROUP_ORDER = ["laws", "bills", "policies", "drafts", "governance-agenda", "nta"
 SKIP = {"policies-007", "nepse-005", "nepse-006", "nepse-007", "nepse-009", "nepse-010", "nepse-011", "nchl-012", "nchl-014"}
 # names the research file cut short; the full name is in its own status note
 NAME_FIX = {"nepse-001": "Securities Trading Operation (Fourth Amendment) Bylaws, 2082", "nepse-003": "Securities Trading Operation (Third Amendment) Bylaws, 2079"}
-# a bank page the research read that did not open on the second read of 28 Dec 2026 (connection timed out): not listed until it is read again
-BANK_HOLD = {"en": "Nabil Bank, ", "ne": "नबिल बैंक, ", "label": "Nabil Bank"}
+# answers and entries read on 29 Dec 2026; the 13 other bank pages were read on the 28th, as the answer itself says
+READ_29 = {"dollar-card-banks", "office-decision-time", "track-application-complaint"}
+# questions about government offices stand in a group of their own, before the ones on cards and payments
+FAQ_OFFICE = {"office-decision-time", "track-application-complaint"}
+# register entries that show what the document says, not only its status: a summary written from its own full text
+SUMMARY = {"laws-022"}
 
 # Answers read again at their sources on 28 Dec 2026: the two Nepal Rastra Bank circulars page by page, the ten bank pages,
 # the ADB project page, the ADB news release and the World Bank press release.
@@ -43,9 +47,9 @@ DPI_A = {
     "en": "A joint World Bank and ADB project. The World Bank approved USD 50 million on 9 February 2026 and ADB approved a USD 40 million concessional loan on 10 March 2026; ADB's project page puts the total cost at about USD 90 million. The lenders say it funds an integrated citizen service portal, a secure government wide data exchange, a digital store for verifiable credentials, an integrated social registry, cyber security and data governance, and the digitalisation of about 11 high impact services, among them land administration.",
     "ne": "विश्व बैंक र एसियाली विकास बैंक (एडीबी) को संयुक्त परियोजना। विश्व बैंकले सन् २०२६ फेब्रुअरी ९ मा ५ करोड अमेरिकी डलर र एडीबीले सन् २०२६ मार्च १० मा ४ करोड अमेरिकी डलरको सहुलियतपूर्ण ऋण स्वीकृत गरेका हुन्; एडीबीको परियोजना पृष्ठले कुल लागत करिब ९ करोड अमेरिकी डलर देखाएको छ। ऋणदाताका अनुसार यसले एकीकृत नागरिक सेवा पोर्टल, सरकारभरिको सुरक्षित डाटा एक्सचेन्ज, प्रमाणित कागजात राख्ने डिजिटल भण्डार, एकीकृत सामाजिक रजिस्ट्री, साइबर सुरक्षा र डाटा सुशासन, र भूमि प्रशासनसहित करिब ११ वटा बढी प्रभाव पार्ने सेवाको डिजिटलीकरणमा लगानी गर्छ।",
 }
-FAQ_KEEP = ["dollar-card-how", "dollar-card-banks", "it-companies-foreign-payments", "freelancers-service-exporters",
+FAQ_KEEP = ["office-decision-time", "track-application-complaint", "dollar-card-how", "dollar-card-banks", "it-companies-foreign-payments", "freelancers-service-exporters",
             "telecom-and-it-other-changes", "dpi-90-million"]
-HOME = {"dollar-card-how", "dollar-card-banks", "it-companies-foreign-payments", "freelancers-service-exporters", "dpi-90-million"}
+HOME = {"office-decision-time", "track-application-complaint", "dollar-card-how", "dollar-card-banks", "it-companies-foreign-payments", "freelancers-service-exporters", "dpi-90-million"}
 
 
 def ne_num(n):
@@ -78,7 +82,8 @@ def main():
                     "translated": bool(x.get("name_is_translation")), "tag": x["tag"], "stage": STAGE[x["status"]],
                     "detail": x["status_detail"], "by": x.get("by", ""), "by_ne": x.get("by_ne", ""), "year": x.get("year", ""),
                     "url": x.get("url") or x["src_url"], "src": x["src"], "src_url": x["src_url"], "read_on": x["read_on"],
-                    "listed_only": x["confirmed_by"].startswith("named on an official list"), "keywords": x.get("keywords", "")})
+                    "listed_only": x["confirmed_by"].startswith("named on an official list"), "keywords": x.get("keywords", ""),
+                    **({"summary": x["summary"], "summary_ne": x["summary_ne"]} if x["id"] in SUMMARY else {})})
     reg.sort(key=lambda r: GROUP_ORDER.index(r["group"]))
     (DATA / "policies.json").write_text(json.dumps({"read_on": READ_ON, "groups": GROUP_ORDER, "entries": reg}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
@@ -106,8 +111,8 @@ def main():
     # 4. notes that name the counts
     n_pol = sum(1 for e in ent["entries"] if e["c"] == "policies") + len(reg)
     ent["notes"]["policies"] = {
-        "en": f"{n_pol} documents and commitments, each named on an official page or document read on 28 Dec 2026. The status is what that page showed on that day. English names of documents published only in Nepali are our translations. Whether an announced commitment was carried out was not checked. Not in yet: the Good Governance Roadmap 2082, whose page did not open for our reader.",
-        "ne": f"{ne_num(n_pol)} दस्तावेज र प्रतिबद्धता, हरेक सन् २०२६ डिसेम्बर २८ मा पढिएको आधिकारिक पृष्ठ वा दस्तावेजमा उल्लेख भएको। अवस्था त्यस दिन सो पृष्ठले देखाएअनुसार हो। नेपालीमा मात्र प्रकाशित दस्तावेजका अङ्ग्रेजी नाम हाम्रा अनुवाद हुन्। घोषित प्रतिबद्धता कार्यान्वयन भए नभएको जाँचिएको छैन। अझै नराखिएको: सुशासन मार्गचित्र २०८२, जसको पृष्ठ हाम्रो पाठकमा खुलेन।"}
+        "en": f"{n_pol} documents and commitments, each named on an official page or document read on 28 or 29 Dec 2026. The status is what that page showed on that day. English names of documents published only in Nepali are our translations. Whether an announced commitment was carried out was not checked. Not in yet: the contents of the Good Governance Roadmap 2082, published on 15 Chaitra 2082; its file did not load.",
+        "ne": f"{ne_num(n_pol)} दस्तावेज र प्रतिबद्धता, हरेक सन् २०२६ डिसेम्बर २८ वा २९ मा पढिएको आधिकारिक पृष्ठ वा दस्तावेजमा उल्लेख भएको। अवस्था त्यस दिन सो पृष्ठले देखाएअनुसार हो। नेपालीमा मात्र प्रकाशित दस्तावेजका अङ्ग्रेजी नाम हाम्रा अनुवाद हुन्। घोषित प्रतिबद्धता कार्यान्वयन भए नभएको जाँचिएको छैन। अझै नराखिएको: २०८२ चैत १५ मा प्रकाशित सुशासन मार्गचित्र २०८२ को विवरण, किनभने त्यसको फाइल खुलेन।"}
     ent["notes"]["highlighted"] = {
         "en": "3 confirmed entries. A project appears here only when an official page or document names it. News reports about a data centre project at the Nepal Infrastructure Summit give differing figures, so that one waits for an official page.",
         "ne": "३ वटा पुष्टि भएका प्रविष्टि। आधिकारिक पृष्ठ वा दस्तावेजमा नाम आएपछि मात्र परियोजना यहाँ राखिन्छ। नेपाल पूर्वाधार सम्मेलनको डाटा सेन्टर परियोजनाबारे समाचारमा फरक फरक अङ्क छन्, त्यसैले त्यसका लागि आधिकारिक पृष्ठ कुरिएको छ।"}
@@ -121,11 +126,7 @@ def main():
         assert f["status"].startswith("confirmed"), fid
         a = DPI_A if fid == "dpi-90-million" else dict(f["a"])
         srcs = [{"label": s["label"].replace("clause 7 (pages 178 to 180)", "clause 7 (printed pages 178 to 180)"), "url": s["url"]} for s in f["sources"]]
-        if fid == "dollar-card-banks":
-            assert BANK_HOLD["en"] in a["en"] and BANK_HOLD["ne"] in a["ne"]
-            a = {"en": a["en"].replace(BANK_HOLD["en"], ""), "ne": a["ne"].replace(BANK_HOLD["ne"], "")}
-            srcs = [s for s in srcs if not s["label"].startswith(BANK_HOLD["label"])]
-        faq.append({"id": fid, "group": "money", "home": fid in HOME, "status": "confirmed", "q": f["q"], "a": a, "sources": srcs, "read_on": READ_ON})
+        faq.append({"id": fid, "group": "office" if fid in FAQ_OFFICE else "money", "home": fid in HOME, "status": "confirmed", "q": f["q"], "a": a, "sources": srcs, "read_on": "2026-12-29" if fid in READ_29 else READ_ON})
     (DATA / "faq.json").write_text(json.dumps(faq, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     txt = json.dumps([[{k: v for k, v in r.items() if k not in ("url", "src_url")} for r in reg], [(f["q"], f["a"]) for f in faq], inv], ensure_ascii=False)

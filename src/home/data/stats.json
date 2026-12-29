@@ -3,6 +3,676 @@
  "note": "Every figure is copied from the publishing body's own document, read in the cloud browser on 29 Dec 2026. Telecom: tables 1.1, 1.2, 1.4, 2.1, 2.2 of the NTA report. Voters: annex 1, page 1, and the press release of 30 Asoj 2083. Payments: tables A and B of the NRB sheet. Nothing is estimated or added up here; the percentages are the source's own. National ID, driving licence and passport: Economic Survey 2082/83 (Ministry of Finance, 13 Jestha 2083), printed pages 154, 191, 192, 198 and 199, read in Chrome on 29 Dec 2026; the newer figures in the notes are as two news sites report them, since the departments' own files did not open. Mangsir 2081 and 2082 telecom figures: table 2.1 of those months' own reports; Kartik 2082 payment figures: the prior-year column of the same NRB sheet, table B; both read on 29 Dec 2026.",
  "sets": [
   {
+   "id": "internet",
+   "icon": "globe",
+   "title": {
+    "en": "Internet use",
+    "ne": "इन्टरनेट प्रयोग"
+   },
+   "office": {
+    "en": "National Statistics Office, with UNICEF",
+    "ne": "राष्ट्रिय तथ्याङ्क कार्यालय, युनिसेफसँग मिलेर"
+   },
+   "office_id": null,
+   "when": {
+    "en": "Surveyed December 2024 to May 2025",
+    "ne": "सन् २०२४ डिसेम्बरदेखि २०२५ मेसम्मको सर्वेक्षण"
+   },
+   "doc": {
+    "en": "Nepal Multiple Indicator Cluster Survey 2024-25, tables LN.6.1 and LN.6.2, pages 243 to 246",
+    "ne": "नेपाल बहुसूचक क्लस्टर सर्वेक्षण २०२४-२५, तालिका LN.6.1 र LN.6.2, पृष्ठ २४३ देखि २४६"
+   },
+   "src": "https://www.unicef.org/nepal/reports/multiple-indicator-cluster-survey-2024-25",
+   "published": "2026-02-09",
+   "links": [
+    {
+     "t": {
+      "en": "The report as a PDF",
+      "ne": "प्रतिवेदनको पीडीएफ"
+     },
+     "u": "https://www.unicef.org/nepal/media/28566/file/Final_Nepal%20Multiple%20Indicator%20Cluster%20Survey%202024-25.pdf.pdf"
+    }
+   ],
+   "tiles": [],
+   "notes": [
+    {
+     "en": "Each bar ends at 100 percent. People are those aged 15 to 49 who used the internet at least once in the three months before the survey (18,408 asked, in 12,802 homes); children and people over 49 are not in it.",
+     "ne": "हरेक पट्टी १०० प्रतिशतमा सकिन्छ। यसमा सर्वेक्षणअघिका तीन महिनामा कम्तीमा एक पटक इन्टरनेट चलाएका १५ देखि ४९ वर्षका मानिस गनिएका छन् (१२,८०२ घरका १८,४०८ जना); बालबालिका र ४९ वर्षमाथिका मानिस यसमा छैनन्।"
+    }
+   ],
+   "kw": "internet penetration users online how many percent people use internet home smartphone computer province rural urban women men इन्टरनेट प्रयोगकर्ता पहुँच प्रतिशत कति घर स्मार्टफोन कम्प्युटर प्रदेश गाउँ सहर महिला पुरुष",
+   "charts": [
+    {
+     "k": "meter",
+     "id": "use",
+     "t": {
+      "en": "Who has the internet",
+      "ne": "इन्टरनेट कति जनासम्म पुग्यो"
+     },
+     "tab": null,
+     "rows": [
+      {
+       "t": {
+        "en": "People aged 15 to 49 who use the internet",
+        "ne": "इन्टरनेट चलाउने १५ देखि ४९ वर्षका मानिस"
+       },
+       "v": 75.1,
+       "c": 1
+      },
+      {
+       "t": {
+        "en": "Homes with internet",
+        "ne": "इन्टरनेट भएका घर"
+       },
+       "v": 82.0
+      }
+     ]
+    },
+    {
+     "k": "meter",
+     "id": "who",
+     "t": {
+      "en": "People who use it",
+      "ne": "चलाउने को को"
+     },
+     "tab": null,
+     "rows": [
+      {
+       "t": {
+        "en": "Men",
+        "ne": "पुरुष"
+       },
+       "v": 78.4
+      },
+      {
+       "t": {
+        "en": "Women",
+        "ne": "महिला"
+       },
+       "v": 72.7
+      },
+      {
+       "t": {
+        "en": "Urban",
+        "ne": "सहरी"
+       },
+       "v": 78.2
+      },
+      {
+       "t": {
+        "en": "Rural",
+        "ne": "ग्रामीण"
+       },
+       "v": 68.1
+      }
+     ]
+    },
+    {
+     "k": "meter",
+     "id": "prov",
+     "wide": true,
+     "t": {
+      "en": "People who use it, by province",
+      "ne": "चलाउने मानिस, प्रदेशअनुसार"
+     },
+     "tab": null,
+     "rows": [
+      {
+       "t": {
+        "en": "Koshi",
+        "ne": "कोशी"
+       },
+       "v": 74.5
+      },
+      {
+       "t": {
+        "en": "Madhesh",
+        "ne": "मधेश"
+       },
+       "v": 64.4
+      },
+      {
+       "t": {
+        "en": "Bagmati",
+        "ne": "बागमती"
+       },
+       "v": 82.8
+      },
+      {
+       "t": {
+        "en": "Gandaki",
+        "ne": "गण्डकी"
+       },
+       "v": 91.3,
+       "c": 1
+      },
+      {
+       "t": {
+        "en": "Lumbini",
+        "ne": "लुम्बिनी"
+       },
+       "v": 80.1
+      },
+      {
+       "t": {
+        "en": "Karnali",
+        "ne": "कर्णाली"
+       },
+       "v": 60.6
+      },
+      {
+       "t": {
+        "en": "Sudurpashchim",
+        "ne": "सुदूरपश्चिम"
+       },
+       "v": 63.9
+      }
+     ]
+    },
+    {
+     "k": "meter",
+     "id": "dev",
+     "t": {
+      "en": "Devices",
+      "ne": "साधन"
+     },
+     "tab": null,
+     "rows": [
+      {
+       "t": {
+        "en": "People with their own smartphone",
+        "ne": "आफ्नै स्मार्टफोन भएका मानिस"
+       },
+       "v": 76.7
+      },
+      {
+       "t": {
+        "en": "Homes with a computer or tablet",
+        "ne": "कम्प्युटर वा ट्याब्लेट भएका घर"
+       },
+       "v": 16.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telecom",
+   "icon": "phone",
+   "title": {
+    "en": "Telecom and internet",
+    "ne": "दूरसञ्चार र इन्टरनेट"
+   },
+   "office": {
+    "en": "Nepal Telecommunications Authority",
+    "ne": "नेपाल दूरसञ्चार प्राधिकरण"
+   },
+   "office_id": "nta",
+   "when": {
+    "en": "As of the end of November 2026",
+    "ne": "सन् २०२६ नोभेम्बर मसान्तसम्म"
+   },
+   "doc": {
+    "en": "Telecommunication Indicators, Mangsir 2083 (MIS report)",
+    "ne": "दूरसञ्चार सूचक, मंसिर २०८३ (एमआईएस प्रतिवेदन)"
+   },
+   "src": "https://www.nta.gov.np/uploads/contents/MIS%20Mangsir_2083.pdf",
+   "published": "2026-12-22",
+   "links": [
+    {
+     "t": {
+      "en": "Report of Mangsir 2082",
+      "ne": "२०८२ मंसिरको प्रतिवेदन"
+     },
+     "u": "https://www.nta.gov.np/uploads/contents/NTA_MIS_%202082Mangsir.pdf"
+    },
+    {
+     "t": {
+      "en": "Report of Mangsir 2081",
+      "ne": "२०८१ मंसिरको प्रतिवेदन"
+     },
+     "u": "https://www.nta.gov.np/uploads/contents/MIS_2081%20Mangsir.pdf"
+    },
+    {
+     "t": {
+      "en": "All monthly reports",
+      "ne": "सबै मासिक प्रतिवेदन"
+     },
+     "u": "https://www.nta.gov.np/mispdf"
+    }
+   ],
+   "tiles": [
+    {
+     "t": {
+      "en": "Mobile subscriptions (SIMs)",
+      "ne": "मोबाइल ग्राहक (सिम)"
+     },
+     "v": 29822497
+    },
+    {
+     "t": {
+      "en": "4G subscriptions",
+      "ne": "फोरजी ग्राहक"
+     },
+     "v": 26853101
+    },
+    {
+     "t": {
+      "en": "FTTH (fibre) subscriptions",
+      "ne": "एफटीटीएच (फाइबर) ग्राहक"
+     },
+     "v": 3633759
+    },
+    {
+     "t": {
+      "en": "Broadband subscriptions, all kinds",
+      "ne": "ब्रोडब्यान्ड ग्राहक, सबै प्रकार"
+     },
+     "v": 31243950
+    }
+   ],
+   "notes": [
+    {
+     "en": "The report counts subscriptions, so a person with two SIMs is counted twice. By its own count, mobile subscriptions are 102.256% of the population it uses (29,164,578).",
+     "ne": "प्रतिवेदनले ग्राहक संख्या (सिम र जडान) गन्छ, त्यसैले दुई सिम भएको व्यक्ति दुई पटक गनिन्छ। प्रतिवेदनकै गणनाअनुसार मोबाइल ग्राहक उसले लिएको जनसंख्या (२,९१,६४,५७८) को १०२.२५६% छन्।"
+    },
+    {
+     "en": "Earlier years are read from the same table of the Mangsir 2081 and Mangsir 2082 reports. The report of Mangsir 2080 counts users, not subscriptions, so it is not put beside them.",
+     "ne": "अघिल्ला वर्षका संख्या २०८१ र २०८२ मंसिरका प्रतिवेदनको उही तालिकाबाट लिइएका हुन्। २०८० मंसिरको प्रतिवेदनले ग्राहक होइन, प्रयोगकर्ता गनेकाले त्यसलाई सँगै राखिएको छैन।"
+    },
+    {
+     "en": "Penetration here is subscriptions set against the population, not the share of people online. Each fixed line is counted as 4.37 people. The authority's total of all kinds is 149.45%, because the same person is counted in more than one.",
+     "ne": "यहाँ घनत्व भनेको जनसङ्ख्याको तुलनामा ग्राहक संख्या हो, इन्टरनेट चलाउने मानिसको हिस्सा होइन। एउटा स्थिर लाइनलाई ४.३७ जना मानिएको छ। एउटै मानिस एकभन्दा बढी ठाउँमा गनिने हुँदा सबै प्रकारको जम्मा १४९.४५% पुग्छ।"
+    }
+   ],
+   "kw": "4g lte ftth fiber fibre broadband internet mobile sim subscribers users telecom nta mis ntc ncell isp data dashboard statistics tathyanka फोरजी एफटीटीएच फाइबर ब्रोडब्यान्ड इन्टरनेट मोबाइल सिम ग्राहक प्रयोगकर्ता दूरसञ्चार तथ्याङ्क",
+   "charts": [
+    {
+     "k": "cols",
+     "id": "4g",
+     "t": {
+      "en": "4G subscriptions, each Mangsir",
+      "ne": "फोरजी ग्राहक, हरेक मंसिरमा"
+     },
+     "tab": "2.1",
+     "rows": [
+      {
+       "t": {
+        "en": "Mangsir 2081",
+        "ne": "२०८१ मंसिर"
+       },
+       "s": {
+        "en": "2081",
+        "ne": "२०८१"
+       },
+       "v": 25260293
+      },
+      {
+       "t": {
+        "en": "Mangsir 2082",
+        "ne": "२०८२ मंसिर"
+       },
+       "s": {
+        "en": "2082",
+        "ne": "२०८२"
+       },
+       "v": 26142180
+      },
+      {
+       "t": {
+        "en": "Mangsir 2083",
+        "ne": "२०८३ मंसिर"
+       },
+       "s": {
+        "en": "2083",
+        "ne": "२०८३"
+       },
+       "v": 26853101
+      }
+     ]
+    },
+    {
+     "k": "cols",
+     "id": "ftth",
+     "t": {
+      "en": "FTTH (fibre) subscriptions, each Mangsir",
+      "ne": "एफटीटीएच (फाइबर) ग्राहक, हरेक मंसिरमा"
+     },
+     "tab": "2.1",
+     "rows": [
+      {
+       "t": {
+        "en": "Mangsir 2081",
+        "ne": "२०८१ मंसिर"
+       },
+       "s": {
+        "en": "2081",
+        "ne": "२०८१"
+       },
+       "v": 2952379
+      },
+      {
+       "t": {
+        "en": "Mangsir 2082",
+        "ne": "२०८२ मंसिर"
+       },
+       "s": {
+        "en": "2082",
+        "ne": "२०८२"
+       },
+       "v": 3341809
+      },
+      {
+       "t": {
+        "en": "Mangsir 2083",
+        "ne": "२०८३ मंसिर"
+       },
+       "s": {
+        "en": "2083",
+        "ne": "२०८३"
+       },
+       "v": 3633759
+      }
+     ]
+    },
+    {
+     "k": "split",
+     "t": {
+      "en": "4G by operator",
+      "ne": "अपरेटरअनुसार फोरजी"
+     },
+     "tab": "2.1",
+     "rows": [
+      {
+       "t": {
+        "en": "Nepal Telecom",
+        "ne": "नेपाल टेलिकम"
+       },
+       "v": 14753495,
+       "c": 1
+      },
+      {
+       "t": {
+        "en": "Ncell",
+        "ne": "एनसेल"
+       },
+       "v": 12099606,
+       "c": 2
+      }
+     ]
+    },
+    {
+     "k": "split",
+     "t": {
+      "en": "FTTH by provider",
+      "ne": "प्रदायकअनुसार एफटीटीएच"
+     },
+     "tab": "2.1",
+     "rows": [
+      {
+       "t": {
+        "en": "Internet service providers",
+        "ne": "इन्टरनेट सेवा प्रदायक"
+       },
+       "v": 3225578,
+       "c": 3
+      },
+      {
+       "t": {
+        "en": "Nepal Telecom",
+        "ne": "नेपाल टेलिकम"
+       },
+       "v": 408181,
+       "c": 1
+      }
+     ]
+    },
+    {
+     "k": "split",
+     "t": {
+      "en": "Mobile subscriptions by operator",
+      "ne": "अपरेटरअनुसार मोबाइल ग्राहक"
+     },
+     "tab": "1.1",
+     "rows": [
+      {
+       "t": {
+        "en": "Nepal Telecom",
+        "ne": "नेपाल टेलिकम"
+       },
+       "v": 16056830,
+       "c": 1
+      },
+      {
+       "t": {
+        "en": "Ncell",
+        "ne": "एनसेल"
+       },
+       "v": 13765667,
+       "c": 2
+      }
+     ]
+    },
+    {
+     "k": "split",
+     "t": {
+      "en": "Broadband by kind",
+      "ne": "प्रकारअनुसार ब्रोडब्यान्ड"
+     },
+     "tab": "2.2",
+     "rows": [
+      {
+       "t": {
+        "en": "Mobile broadband",
+        "ne": "मोबाइल ब्रोडब्यान्ड"
+       },
+       "v": 27581251,
+       "pct": "88.28",
+       "c": 1
+      },
+      {
+       "t": {
+        "en": "Fixed, wired",
+        "ne": "फिक्स्ड, तारसहित"
+       },
+       "v": 3633949,
+       "pct": "11.63",
+       "c": 2
+      },
+      {
+       "t": {
+        "en": "Fixed, wireless",
+        "ne": "फिक्स्ड, ताररहित"
+       },
+       "v": 28750,
+       "pct": "0.09",
+       "c": 3
+      }
+     ]
+    },
+    {
+     "k": "meter",
+     "id": "pen",
+     "t": {
+      "en": "Broadband penetration, by the authority's count",
+      "ne": "ब्रोडब्यान्ड घनत्व, प्राधिकरणको गणनाअनुसार"
+     },
+     "tab": "2.4",
+     "rows": [
+      {
+       "t": {
+        "en": "Mobile broadband",
+        "ne": "मोबाइल ब्रोडब्यान्ड"
+       },
+       "v": 94.57
+      },
+      {
+       "t": {
+        "en": "Fixed broadband, wired",
+        "ne": "स्थिर ब्रोडब्यान्ड, तारबाट"
+       },
+       "v": 54.45
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reach",
+   "icon": "district",
+   "title": {
+    "en": "Network and schools",
+    "ne": "सञ्जाल र विद्यालय"
+   },
+   "office": {
+    "en": "Ministry of Finance",
+    "ne": "अर्थ मन्त्रालय"
+   },
+   "office_id": "mof",
+   "when": {
+    "en": "Up to Falgun 2082 (mid-March 2026)",
+    "ne": "२०८२ फागुनसम्म (सन् २०२६ मध्य मार्च)"
+   },
+   "doc": {
+    "en": "Economic Survey 2082/83, paragraph 10.35, table 10(ja) and box 11(ka), pages 157, 158 and 181",
+    "ne": "आर्थिक सर्वेक्षण २०८२/८३, बुँदा १०.३५, तालिका १०(ज) र मञ्जुषा ११(क), पृष्ठ १५७, १५८ र १८१"
+   },
+   "src": "https://mof.gov.np/content/1738/economic-survey-2082-83/",
+   "published": "2026-05-27",
+   "links": [
+    {
+     "t": {
+      "en": "The survey as a PDF",
+      "ne": "सर्वेक्षणको पीडीएफ"
+     },
+     "u": "https://giwmscdnone.gov.np/media/pdf_upload/Economic%20Survey%202082%2083%20(1)_cimkjjb.pdf"
+    }
+   ],
+   "tiles": [
+    {
+     "t": {
+      "en": "Local level centres with broadband, out of 753",
+      "ne": "ब्रोडब्यान्ड पुगेका स्थानीय तहका केन्द्र, ७५३ मध्ये"
+     },
+     "v": 753
+    }
+   ],
+   "notes": [
+    {
+     "en": "4G coverage means the share of people living where a 4G signal reaches, not the share who use it. The school figures are out of 27,010 community schools.",
+     "ne": "फोरजीको पहुँच भनेको सिग्नल पुगेको ठाउँमा बस्ने मानिसको हिस्सा हो, चलाउनेको होइन। विद्यालयका अङ्क २७,०१० सामुदायिक विद्यालयमध्येका हुन्।"
+    }
+   ],
+   "kw": "4g coverage optical fibre fiber km schools internet ict lab local level broadband फोरजी पहुँच अप्टिकल फाइबर विद्यालय इन्टरनेट प्रविधि ल्याब स्थानीय तह ब्रोडब्यान्ड",
+   "charts": [
+    {
+     "k": "meter",
+     "id": "cover",
+     "t": {
+      "en": "How far it reaches",
+      "ne": "कहाँसम्म पुग्यो"
+     },
+     "tab": null,
+     "rows": [
+      {
+       "t": {
+        "en": "People within 4G coverage",
+        "ne": "फोरजी पुगेको जनसङ्ख्या"
+       },
+       "v": 89.6
+      },
+      {
+       "t": {
+        "en": "Community schools with internet",
+        "ne": "इन्टरनेट भएका सामुदायिक विद्यालय"
+       },
+       "v": 85.4
+      },
+      {
+       "t": {
+        "en": "Community schools with an ICT lab",
+        "ne": "सूचना प्रविधि ल्याब भएका सामुदायिक विद्यालय"
+       },
+       "v": 29.6
+      }
+     ]
+    },
+    {
+     "k": "cols",
+     "id": "fibre",
+     "t": {
+      "en": "Optical fibre laid, 24 cores or more, km",
+      "ne": "बिछ्याइएको अप्टिकल फाइबर, २४ कोर र बढी, किलोमिटर"
+     },
+     "tab": {
+      "en": "Table 10(ja)",
+      "ne": "तालिका १०(ज)"
+     },
+     "rows": [
+      {
+       "t": {
+        "en": "Asar 2079",
+        "ne": "२०७९ असार"
+       },
+       "v": 12224,
+       "s": {
+        "en": "2079",
+        "ne": "२०७९"
+       }
+      },
+      {
+       "t": {
+        "en": "Asar 2080",
+        "ne": "२०८० असार"
+       },
+       "v": 12338,
+       "s": {
+        "en": "2080",
+        "ne": "२०८०"
+       }
+      },
+      {
+       "t": {
+        "en": "Asar 2081",
+        "ne": "२०८१ असार"
+       },
+       "v": 15000,
+       "s": {
+        "en": "2081",
+        "ne": "२०८१"
+       }
+      },
+      {
+       "t": {
+        "en": "Asar 2082",
+        "ne": "२०८२ असार"
+       },
+       "v": 17649,
+       "s": {
+        "en": "2082",
+        "ne": "२०८२"
+       }
+      },
+      {
+       "t": {
+        "en": "Falgun 2082",
+        "ne": "२०८२ फागुन"
+       },
+       "v": 19239,
+       "s": {
+        "en": "2082",
+        "ne": "२०८२"
+       },
+       "part": {
+        "en": "Falgun",
+        "ne": "फागुन"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "nid",
    "icon": "user",
    "title": {
@@ -15,33 +685,30 @@
    },
    "office_id": "donidcr",
    "when": {
-    "en": "Up to Falgun 2082 (mid-March 2026)",
-    "ne": "२०८२ फागुनसम्म (सन् २०२६ मध्य मार्च)"
+    "en": "Up to Asoj 2083 (mid-October 2026)",
+    "ne": "२०८३ असोजसम्म (सन् २०२६ मध्य अक्टोबर)"
    },
    "doc": {
-    "en": "Economic Survey 2082/83, Ministry of Finance, paragraph 11.87 and table 11(sha)",
-    "ne": "आर्थिक सर्वेक्षण २०८२/८३, अर्थ मन्त्रालय, बुँदा ११.८७ र तालिका ११(श)"
+    "en": "The department's report for Shrawan to Asoj 2083, page 17; earlier totals from Economic Survey 2082/83, table 11(sha)",
+    "ne": "विभागको २०८३ साउनदेखि असोजसम्मको स्वतः प्रकाशन, पृष्ठ १७; अघिल्ला जम्मा आर्थिक सर्वेक्षण २०८२/८३, तालिका ११(श)"
    },
-   "src": "https://mof.gov.np/content/1738/economic-survey-2082-83/",
-   "published": "2026-05-27",
+   "src": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%A4%E0%A4%83%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B6%E0%A4%A8%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A5%E0%A4%AE%20%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%88%E0%A4%AE%E0%A4%BE%E0%A4%B8%E0%A4%BF%E0%A4%95%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A9-%E0%A5%AE%E0%A5%AA_zz0u2gu.pdf",
    "links": [
     {
      "t": {
-      "en": "The survey as a PDF",
-      "ne": "सर्वेक्षणको पीडीएफ"
+      "en": "The Economic Survey",
+      "ne": "आर्थिक सर्वेक्षण"
      },
-     "u": "https://giwmscdnone.gov.np/media/pdf_upload/Economic%20Survey%202082%2083%20(1)_cimkjjb.pdf"
-    },
-    {
-     "t": {
-      "en": "Nepal Khabar, 13 Nov 2026",
-      "ne": "नेपाल खबर, २०२६ नोभेम्बर १३"
-     },
-     "u": "https://nepalkhabar.com/society/291588-2026-11-13-9-58-43"
+     "u": "https://mof.gov.np/content/1738/economic-survey-2082-83/"
     }
    ],
    "tiles": [],
-   "notes": [],
+   "notes": [
+    {
+     "en": "Of the people whose details are collected, 20,737,101 have a valid national ID number. 7,906,481 cards were sent to the districts. The systems of 15 bodies are linked to it, passports, PAN and the Nagarik App among them.",
+     "ne": "विवरण सङ्कलन भएकामध्ये २,०७,३७,१०१ को मान्य राष्ट्रिय परिचय नम्बर छ। ७९,०६,४८१ कार्ड जिल्लामा पठाइएका छन्। राहदानी, प्यान र नागरिक एपसहित १५ निकायका प्रणाली राष्ट्रिय परिचयपत्रसँग जोडिएका छन्।"
+    }
+   ],
    "kw": "national id nid enid card registered printed distributed dispatched how many rastriya parichaya patra data statistics राष्ट्रिय परिचयपत्र छापिएका वितरण दर्ता संख्या कति तथ्याङ्क",
    "charts": [
     {
@@ -61,8 +728,8 @@
         "en": "Collected",
         "ne": "सङ्कलन"
        },
-       "v": 20013553,
-       "c": 1
+       "v": 21782803,
+       "c": 3
       },
       {
        "t": {
@@ -73,7 +740,7 @@
         "en": "Printed",
         "ne": "छपाइ"
        },
-       "v": 7581183,
+       "v": 8013428,
        "c": 2
       },
       {
@@ -85,8 +752,8 @@
         "en": "Distributed",
         "ne": "वितरण"
        },
-       "v": 4033040,
-       "c": 3
+       "v": 4802117,
+       "c": 1
       }
      ]
     },
@@ -96,10 +763,7 @@
       "en": "How the totals grew",
       "ne": "जम्मा संख्या कसरी बढ्यो"
      },
-     "tab": {
-      "en": "Table 11(sha)",
-      "ne": "तालिका ११(श)"
-     },
+     "tab": null,
      "x": [
       {
        "m": {
@@ -140,6 +804,14 @@
        },
        "y": 2082,
        "at": 44
+      },
+      {
+       "m": {
+        "en": "Asoj",
+        "ne": "असोज"
+       },
+       "y": 2083,
+       "at": 51
       }
      ],
      "series": [
@@ -148,13 +820,14 @@
         "en": "Collected",
         "ne": "सङ्कलन"
        },
-       "c": 1,
+       "c": 3,
        "v": [
         8075046,
         13154742,
         15165643,
         18112478,
-        20013553
+        20013553,
+        21782803
        ]
       },
       {
@@ -168,7 +841,8 @@
         1630014,
         4328373,
         7208390,
-        7581183
+        7581183,
+        8013428
        ]
       },
       {
@@ -176,28 +850,361 @@
         "en": "Distributed",
         "ne": "वितरण"
        },
-       "c": 3,
+       "c": 1,
        "v": [
         117025,
         173068,
         727340,
         2906011,
-        4033040
+        4033040,
+        4802117
        ]
       }
      ]
     }
-   ],
-   "news": {
-    "by": {
-     "en": "As reported by Nepal Khabar, 13 Nov 2026",
-     "ne": "नेपाल खबरले लेखेअनुसार, २०२६ नोभेम्बर १३"
-    },
-    "p": {
-     "en": "Details of 21,582,803 people collected, 7,906,481 cards sent to the districts and 4,802,117 distributed, from the department's report for Shrawan to Asoj 2083. We could not open the report itself.",
-     "ne": "२,१५,८२,८०३ नागरिकको विवरण सङ्कलन, ७९,०६,४८१ कार्ड जिल्लामा पठाइएको र ४८,०२,११७ वितरण, २०८३ साउनदेखि असोजसम्मको विभागीय विवरण उद्धृत गर्दै। विभागको मूल विवरण हामीले खोल्न सकेनौँ।"
+   ]
+  },
+  {
+   "id": "pan",
+   "icon": "card",
+   "title": {
+    "en": "PAN holders",
+    "ne": "स्थायी लेखा नम्बर (प्यान)"
+   },
+   "office": {
+    "en": "Inland Revenue Department",
+    "ne": "आन्तरिक राजस्व विभाग"
+   },
+   "office_id": "ird",
+   "when": {
+    "en": "Up to Falgun 2082 (mid-March 2026)",
+    "ne": "२०८२ फागुनसम्म (सन् २०२६ मध्य मार्च)"
+   },
+   "doc": {
+    "en": "Economic Survey 2082/83, Ministry of Finance, paragraph 2.59 and table 2(pa), page 49",
+    "ne": "आर्थिक सर्वेक्षण २०८२/८३, अर्थ मन्त्रालय, बुँदा २.५९ र तालिका २(प), पृष्ठ ४९"
+   },
+   "src": "https://mof.gov.np/content/1738/economic-survey-2082-83/",
+   "published": "2026-05-27",
+   "links": [
+    {
+     "t": {
+      "en": "The survey as a PDF",
+      "ne": "सर्वेक्षणको पीडीएफ"
+     },
+     "u": "https://giwmscdnone.gov.np/media/pdf_upload/Economic%20Survey%202082%2083%20(1)_cimkjjb.pdf"
     }
-   }
+   ],
+   "tiles": [
+    {
+     "t": {
+      "en": "Active PANs in all",
+      "ne": "जम्मा सक्रिय प्यान"
+     },
+     "v": 7600316
+    },
+    {
+     "t": {
+      "en": "Added in the first eight months of 2082/83",
+      "ne": "२०८२/८३ को पहिलो आठ महिनामा थपिएका"
+     },
+     "v": 600966
+    }
+   ],
+   "notes": [
+    {
+     "en": "Only active PANs are counted, as the table's own note says.",
+     "ne": "तालिकाको टिप्पणीअनुसार सक्रिय स्थायी लेखा नम्बर मात्र गनिएको हो।"
+    }
+   ],
+   "kw": "pan permanent account number personal business how many प्यान स्थायी लेखा नम्बर करदाता व्यक्तिगत व्यावसायिक संख्या कति",
+   "charts": [
+    {
+     "k": "split",
+     "t": {
+      "en": "Who holds them",
+      "ne": "कसका कति"
+     },
+     "tab": {
+      "en": "Table 2(pa)",
+      "ne": "तालिका २(प)"
+     },
+     "rows": [
+      {
+       "t": {
+        "en": "Personal",
+        "ne": "व्यक्तिगत"
+       },
+       "v": 5431103,
+       "c": 1
+      },
+      {
+       "t": {
+        "en": "Business",
+        "ne": "व्यावसायिक"
+       },
+       "v": 2132204,
+       "c": 2
+      },
+      {
+       "t": {
+        "en": "Bodies that withhold tax",
+        "ne": "कर कट्टी गर्ने निकाय"
+       },
+       "v": 37009,
+       "c": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "payments",
+   "icon": "budget",
+   "title": {
+    "en": "Digital payments",
+    "ne": "डिजिटल भुक्तानी"
+   },
+   "office": {
+    "en": "Nepal Rastra Bank, Payment Systems Department",
+    "ne": "नेपाल राष्ट्र बैंक, भुक्तानी प्रणाली विभाग"
+   },
+   "office_id": "nrb",
+   "when": {
+    "en": "Kartik 2083 (mid-November 2026)",
+    "ne": "कात्तिक २०८३ (सन् २०२६ मध्य नोभेम्बर)"
+   },
+   "doc": {
+    "en": "Monthly Payment Systems Indicators: Kartik, 2083 (Mid-Nov 2026)",
+    "ne": "मासिक भुक्तानी प्रणाली सूचक: कात्तिक २०८३ (सन् २०२६ मध्य नोभेम्बर)"
+   },
+   "src": "https://www.nrb.org.np/psd/payment-systems-indicators-of-2083-katik/",
+   "published": "2026-12-18",
+   "links": [
+    {
+     "t": {
+      "en": "Payment Systems Department",
+      "ne": "भुक्तानी प्रणाली विभाग"
+     },
+     "u": "https://www.nrb.org.np/departments/psd/"
+    }
+   ],
+   "tiles_h": {
+    "en": "Access to payment systems, numbers at mid-November 2026",
+    "ne": "भुक्तानी प्रणालीमा पहुँच, सन् २०२६ मध्य नोभेम्बरको संख्या"
+   },
+   "tiles": [
+    {
+     "t": {
+      "en": "Mobile banking",
+      "ne": "मोबाइल बैंकिङ"
+     },
+     "v": 30892667
+    },
+    {
+     "t": {
+      "en": "Wallet",
+      "ne": "वालेट"
+     },
+     "v": 28668243
+    },
+    {
+     "t": {
+      "en": "Debit cards",
+      "ne": "डेबिट कार्ड"
+     },
+     "v": 13778277
+    },
+    {
+     "t": {
+      "en": "connectIPS users",
+      "ne": "कनेक्ट आईपीएस प्रयोगकर्ता"
+     },
+     "v": 1636577
+    }
+   ],
+   "notes": [
+    {
+     "en": "Faster payment systems covers connectIPS, Fonepay-IBFT, InstaFund and SCT-IBFT, as the sheet's own note says.",
+     "ne": "द्रुत भुक्तानी प्रणालीमा कनेक्ट आईपीएस, फोनपे-आईबीएफटी, इन्स्टाफन्ड र एससीटी-आईबीएफटी पर्छन्, तालिकाकै टिप्पणीअनुसार।"
+    }
+   ],
+   "kw": "digital payments qr wallet mobile banking connectips transactions debit cards atm fonepay esewa khalti nrb rastra bank data statistics डिजिटल भुक्तानी क्यूआर वालेट मोबाइल बैंकिङ कारोबार डेबिट कार्ड एटीएम राष्ट्र बैंक तथ्याङ्क",
+   "charts": [
+    {
+     "k": "pair",
+     "t": {
+      "en": "Transactions in the month of Kartik, last year and this year",
+      "ne": "कात्तिक महिनाको कारोबार संख्या, गत वर्ष र यस वर्ष"
+     },
+     "tab": "B",
+     "wide": true,
+     "names": [
+      {
+       "en": "Kartik 2082",
+       "ne": "२०८२ कात्तिक"
+      },
+      {
+       "en": "Kartik 2083",
+       "ne": "२०८३ कात्तिक"
+      }
+     ],
+     "rows": [
+      {
+       "t": {
+        "en": "Mobile banking",
+        "ne": "मोबाइल बैंकिङ"
+       },
+       "v": [
+        58875367,
+        69580696
+       ]
+      },
+      {
+       "t": {
+        "en": "QR-based payments",
+        "ne": "क्यूआरमा आधारित भुक्तानी"
+       },
+       "v": [
+        36492296,
+        58776931
+       ]
+      },
+      {
+       "t": {
+        "en": "Wallet",
+        "ne": "वालेट"
+       },
+       "v": [
+        37852538,
+        46749688
+       ]
+      },
+      {
+       "t": {
+        "en": "Faster payment systems",
+        "ne": "द्रुत भुक्तानी प्रणाली"
+       },
+       "v": [
+        15868888,
+        18613742
+       ]
+      },
+      {
+       "t": {
+        "en": "ATM cash withdrawal",
+        "ne": "एटीएमबाट नगद झिकेको"
+       },
+       "v": [
+        9413274,
+        8251941
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "civil",
+   "icon": "doc",
+   "title": {
+    "en": "Civil registration online",
+    "ne": "अनलाइन घटना दर्ता"
+   },
+   "office": {
+    "en": "Department of National ID and Civil Registration",
+    "ne": "राष्ट्रिय परिचयपत्र तथा पञ्जीकरण विभाग"
+   },
+   "office_id": "donidcr",
+   "when": {
+    "en": "Up to Asoj 2083 (mid-October 2026)",
+    "ne": "२०८३ असोजसम्म (सन् २०२६ मध्य अक्टोबर)"
+   },
+   "doc": {
+    "en": "The department's report for Shrawan to Asoj 2083, page 20",
+    "ne": "विभागको २०८३ साउनदेखि असोजसम्मको स्वतः प्रकाशन, पृष्ठ २०"
+   },
+   "src": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%A4%E0%A4%83%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B6%E0%A4%A8%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A5%E0%A4%AE%20%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%88%E0%A4%AE%E0%A4%BE%E0%A4%B8%E0%A4%BF%E0%A4%95%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A9-%E0%A5%AE%E0%A5%AA_zz0u2gu.pdf",
+   "links": [
+    {
+     "t": {
+      "en": "The department's list of reports",
+      "ne": "विभागका प्रतिवेदनको सूची"
+     },
+     "u": "https://donidcr.gov.np/category/proactive/"
+    }
+   ],
+   "tiles": [
+    {
+     "t": {
+      "en": "Events registered online so far",
+      "ne": "हालसम्म अनलाइन दर्ता भएका घटना"
+     },
+     "v": 9452194
+    },
+    {
+     "t": {
+      "en": "Of these, in Shrawan to Asoj 2083",
+      "ne": "तीमध्ये २०८३ साउनदेखि असोजसम्म"
+     },
+     "v": 312000
+    }
+   ],
+   "notes": [
+    {
+     "en": "From 6,741 ward offices and 16 Nepali missions abroad.",
+     "ne": "६,७४१ वडा कार्यालय र विदेशस्थित १६ नेपाली नियोगबाट।"
+    }
+   ],
+   "kw": "vital civil registration online birth death marriage divorce migration ward घटना दर्ता अनलाइन जन्म मृत्यु विवाह सम्बन्ध विच्छेद बसाइँसराइ वडा",
+   "charts": [
+    {
+     "k": "rows",
+     "t": {
+      "en": "By kind of event",
+      "ne": "घटनाअनुसार"
+     },
+     "tab": null,
+     "wide": true,
+     "rows": [
+      {
+       "t": {
+        "en": "Birth",
+        "ne": "जन्म"
+       },
+       "v": 4907371
+      },
+      {
+       "t": {
+        "en": "Marriage",
+        "ne": "विवाह"
+       },
+       "v": 1986315
+      },
+      {
+       "t": {
+        "en": "Death",
+        "ne": "मृत्यु"
+       },
+       "v": 1365383
+      },
+      {
+       "t": {
+        "en": "Migration",
+        "ne": "बसाइँसराइ"
+       },
+       "v": 1056648
+      },
+      {
+       "t": {
+        "en": "Divorce",
+        "ne": "सम्बन्ध विच्छेद"
+       },
+       "v": 136477
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "licence",
@@ -419,298 +1426,6 @@
    ]
   },
   {
-   "id": "telecom",
-   "icon": "phone",
-   "title": {
-    "en": "Telecom and internet",
-    "ne": "दूरसञ्चार र इन्टरनेट"
-   },
-   "office": {
-    "en": "Nepal Telecommunications Authority",
-    "ne": "नेपाल दूरसञ्चार प्राधिकरण"
-   },
-   "office_id": "nta",
-   "when": {
-    "en": "As of the end of November 2026",
-    "ne": "सन् २०२६ नोभेम्बर मसान्तसम्म"
-   },
-   "doc": {
-    "en": "Telecommunication Indicators, Mangsir 2083 (MIS report)",
-    "ne": "दूरसञ्चार सूचक, मंसिर २०८३ (एमआईएस प्रतिवेदन)"
-   },
-   "src": "https://www.nta.gov.np/uploads/contents/MIS%20Mangsir_2083.pdf",
-   "published": "2026-12-22",
-   "links": [
-    {
-     "t": {
-      "en": "Report of Mangsir 2082",
-      "ne": "२०८२ मंसिरको प्रतिवेदन"
-     },
-     "u": "https://www.nta.gov.np/uploads/contents/NTA_MIS_%202082Mangsir.pdf"
-    },
-    {
-     "t": {
-      "en": "Report of Mangsir 2081",
-      "ne": "२०८१ मंसिरको प्रतिवेदन"
-     },
-     "u": "https://www.nta.gov.np/uploads/contents/MIS_2081%20Mangsir.pdf"
-    },
-    {
-     "t": {
-      "en": "All monthly reports",
-      "ne": "सबै मासिक प्रतिवेदन"
-     },
-     "u": "https://www.nta.gov.np/mispdf"
-    }
-   ],
-   "tiles": [
-    {
-     "t": {
-      "en": "Mobile subscriptions (SIMs)",
-      "ne": "मोबाइल ग्राहक (सिम)"
-     },
-     "v": 29822497
-    },
-    {
-     "t": {
-      "en": "4G subscriptions",
-      "ne": "फोरजी ग्राहक"
-     },
-     "v": 26853101
-    },
-    {
-     "t": {
-      "en": "FTTH (fibre) subscriptions",
-      "ne": "एफटीटीएच (फाइबर) ग्राहक"
-     },
-     "v": 3633759
-    },
-    {
-     "t": {
-      "en": "Broadband subscriptions, all kinds",
-      "ne": "ब्रोडब्यान्ड ग्राहक, सबै प्रकार"
-     },
-     "v": 31243950
-    }
-   ],
-   "notes": [
-    {
-     "en": "The report counts subscriptions, so a person with two SIMs is counted twice. By its own count, mobile subscriptions are 102.256% of the population it uses (29,164,578).",
-     "ne": "प्रतिवेदनले ग्राहक संख्या (सिम र जडान) गन्छ, त्यसैले दुई सिम भएको व्यक्ति दुई पटक गनिन्छ। प्रतिवेदनकै गणनाअनुसार मोबाइल ग्राहक उसले लिएको जनसंख्या (२,९१,६४,५७८) को १०२.२५६% छन्।"
-    },
-    {
-     "en": "Earlier years are read from the same table of the Mangsir 2081 and Mangsir 2082 reports. The report of Mangsir 2080 counts users, not subscriptions, so it is not put beside them.",
-     "ne": "अघिल्ला वर्षका संख्या २०८१ र २०८२ मंसिरका प्रतिवेदनको उही तालिकाबाट लिइएका हुन्। २०८० मंसिरको प्रतिवेदनले ग्राहक होइन, प्रयोगकर्ता गनेकाले त्यसलाई सँगै राखिएको छैन।"
-    }
-   ],
-   "kw": "4g lte ftth fiber fibre broadband internet mobile sim subscribers users telecom nta mis ntc ncell isp data dashboard statistics tathyanka फोरजी एफटीटीएच फाइबर ब्रोडब्यान्ड इन्टरनेट मोबाइल सिम ग्राहक प्रयोगकर्ता दूरसञ्चार तथ्याङ्क",
-   "charts": [
-    {
-     "k": "cols",
-     "id": "4g",
-     "t": {
-      "en": "4G subscriptions, each Mangsir",
-      "ne": "फोरजी ग्राहक, हरेक मंसिरमा"
-     },
-     "tab": "2.1",
-     "rows": [
-      {
-       "t": {
-        "en": "Mangsir 2081",
-        "ne": "२०८१ मंसिर"
-       },
-       "s": {
-        "en": "2081",
-        "ne": "२०८१"
-       },
-       "v": 25260293
-      },
-      {
-       "t": {
-        "en": "Mangsir 2082",
-        "ne": "२०८२ मंसिर"
-       },
-       "s": {
-        "en": "2082",
-        "ne": "२०८२"
-       },
-       "v": 26142180
-      },
-      {
-       "t": {
-        "en": "Mangsir 2083",
-        "ne": "२०८३ मंसिर"
-       },
-       "s": {
-        "en": "2083",
-        "ne": "२०८३"
-       },
-       "v": 26853101
-      }
-     ]
-    },
-    {
-     "k": "cols",
-     "id": "ftth",
-     "t": {
-      "en": "FTTH (fibre) subscriptions, each Mangsir",
-      "ne": "एफटीटीएच (फाइबर) ग्राहक, हरेक मंसिरमा"
-     },
-     "tab": "2.1",
-     "rows": [
-      {
-       "t": {
-        "en": "Mangsir 2081",
-        "ne": "२०८१ मंसिर"
-       },
-       "s": {
-        "en": "2081",
-        "ne": "२०८१"
-       },
-       "v": 2952379
-      },
-      {
-       "t": {
-        "en": "Mangsir 2082",
-        "ne": "२०८२ मंसिर"
-       },
-       "s": {
-        "en": "2082",
-        "ne": "२०८२"
-       },
-       "v": 3341809
-      },
-      {
-       "t": {
-        "en": "Mangsir 2083",
-        "ne": "२०८३ मंसिर"
-       },
-       "s": {
-        "en": "2083",
-        "ne": "२०८३"
-       },
-       "v": 3633759
-      }
-     ]
-    },
-    {
-     "k": "split",
-     "t": {
-      "en": "4G by operator",
-      "ne": "अपरेटरअनुसार फोरजी"
-     },
-     "tab": "2.1",
-     "rows": [
-      {
-       "t": {
-        "en": "Nepal Telecom",
-        "ne": "नेपाल टेलिकम"
-       },
-       "v": 14753495,
-       "c": 1
-      },
-      {
-       "t": {
-        "en": "Ncell",
-        "ne": "एनसेल"
-       },
-       "v": 12099606,
-       "c": 2
-      }
-     ]
-    },
-    {
-     "k": "split",
-     "t": {
-      "en": "FTTH by provider",
-      "ne": "प्रदायकअनुसार एफटीटीएच"
-     },
-     "tab": "2.1",
-     "rows": [
-      {
-       "t": {
-        "en": "Internet service providers",
-        "ne": "इन्टरनेट सेवा प्रदायक"
-       },
-       "v": 3225578,
-       "c": 3
-      },
-      {
-       "t": {
-        "en": "Nepal Telecom",
-        "ne": "नेपाल टेलिकम"
-       },
-       "v": 408181,
-       "c": 1
-      }
-     ]
-    },
-    {
-     "k": "split",
-     "t": {
-      "en": "Mobile subscriptions by operator",
-      "ne": "अपरेटरअनुसार मोबाइल ग्राहक"
-     },
-     "tab": "1.1",
-     "rows": [
-      {
-       "t": {
-        "en": "Nepal Telecom",
-        "ne": "नेपाल टेलिकम"
-       },
-       "v": 16056830,
-       "c": 1
-      },
-      {
-       "t": {
-        "en": "Ncell",
-        "ne": "एनसेल"
-       },
-       "v": 13765667,
-       "c": 2
-      }
-     ]
-    },
-    {
-     "k": "split",
-     "t": {
-      "en": "Broadband by kind",
-      "ne": "प्रकारअनुसार ब्रोडब्यान्ड"
-     },
-     "tab": "2.2",
-     "rows": [
-      {
-       "t": {
-        "en": "Mobile broadband",
-        "ne": "मोबाइल ब्रोडब्यान्ड"
-       },
-       "v": 27581251,
-       "pct": "88.28",
-       "c": 1
-      },
-      {
-       "t": {
-        "en": "Fixed, wired",
-        "ne": "फिक्स्ड, तारसहित"
-       },
-       "v": 3633949,
-       "pct": "11.63",
-       "c": 2
-      },
-      {
-       "t": {
-        "en": "Fixed, wireless",
-        "ne": "फिक्स्ड, ताररहित"
-       },
-       "v": 28750,
-       "pct": "0.09",
-       "c": 3
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "voters",
    "icon": "users",
    "title": {
@@ -865,174 +1580,13 @@
      ]
     }
    ]
-  },
-  {
-   "id": "payments",
-   "icon": "budget",
-   "title": {
-    "en": "Digital payments",
-    "ne": "डिजिटल भुक्तानी"
-   },
-   "office": {
-    "en": "Nepal Rastra Bank, Payment Systems Department",
-    "ne": "नेपाल राष्ट्र बैंक, भुक्तानी प्रणाली विभाग"
-   },
-   "office_id": "nrb",
-   "when": {
-    "en": "Kartik 2083 (mid-November 2026)",
-    "ne": "कात्तिक २०८३ (सन् २०२६ मध्य नोभेम्बर)"
-   },
-   "doc": {
-    "en": "Monthly Payment Systems Indicators: Kartik, 2083 (Mid-Nov 2026)",
-    "ne": "मासिक भुक्तानी प्रणाली सूचक: कात्तिक २०८३ (सन् २०२६ मध्य नोभेम्बर)"
-   },
-   "src": "https://www.nrb.org.np/psd/payment-systems-indicators-of-2083-katik/",
-   "published": "2026-12-18",
-   "links": [
-    {
-     "t": {
-      "en": "Payment Systems Department",
-      "ne": "भुक्तानी प्रणाली विभाग"
-     },
-     "u": "https://www.nrb.org.np/departments/psd/"
-    }
-   ],
-   "tiles_h": {
-    "en": "Access to payment systems, numbers at mid-November 2026",
-    "ne": "भुक्तानी प्रणालीमा पहुँच, सन् २०२६ मध्य नोभेम्बरको संख्या"
-   },
-   "tiles": [
-    {
-     "t": {
-      "en": "Mobile banking",
-      "ne": "मोबाइल बैंकिङ"
-     },
-     "v": 30892667
-    },
-    {
-     "t": {
-      "en": "Wallet",
-      "ne": "वालेट"
-     },
-     "v": 28668243
-    },
-    {
-     "t": {
-      "en": "Debit cards",
-      "ne": "डेबिट कार्ड"
-     },
-     "v": 13778277
-    },
-    {
-     "t": {
-      "en": "connectIPS users",
-      "ne": "कनेक्ट आईपीएस प्रयोगकर्ता"
-     },
-     "v": 1636577
-    }
-   ],
-   "notes": [
-    {
-     "en": "Faster payment systems covers connectIPS, Fonepay-IBFT, InstaFund and SCT-IBFT, as the sheet's own note says.",
-     "ne": "द्रुत भुक्तानी प्रणालीमा कनेक्ट आईपीएस, फोनपे-आईबीएफटी, इन्स्टाफन्ड र एससीटी-आईबीएफटी पर्छन्, तालिकाकै टिप्पणीअनुसार।"
-    }
-   ],
-   "kw": "digital payments qr wallet mobile banking connectips transactions debit cards atm fonepay esewa khalti nrb rastra bank data statistics डिजिटल भुक्तानी क्यूआर वालेट मोबाइल बैंकिङ कारोबार डेबिट कार्ड एटीएम राष्ट्र बैंक तथ्याङ्क",
-   "charts": [
-    {
-     "k": "pair",
-     "t": {
-      "en": "Transactions in the month of Kartik, last year and this year",
-      "ne": "कात्तिक महिनाको कारोबार संख्या, गत वर्ष र यस वर्ष"
-     },
-     "tab": "B",
-     "wide": true,
-     "names": [
-      {
-       "en": "Kartik 2082",
-       "ne": "२०८२ कात्तिक"
-      },
-      {
-       "en": "Kartik 2083",
-       "ne": "२०८३ कात्तिक"
-      }
-     ],
-     "rows": [
-      {
-       "t": {
-        "en": "Mobile banking",
-        "ne": "मोबाइल बैंकिङ"
-       },
-       "v": [
-        58875367,
-        69580696
-       ]
-      },
-      {
-       "t": {
-        "en": "QR-based payments",
-        "ne": "क्यूआरमा आधारित भुक्तानी"
-       },
-       "v": [
-        36492296,
-        58776931
-       ]
-      },
-      {
-       "t": {
-        "en": "Wallet",
-        "ne": "वालेट"
-       },
-       "v": [
-        37852538,
-        46749688
-       ]
-      },
-      {
-       "t": {
-        "en": "Faster payment systems",
-        "ne": "द्रुत भुक्तानी प्रणाली"
-       },
-       "v": [
-        15868888,
-        18613742
-       ]
-      },
-      {
-       "t": {
-        "en": "ATM cash withdrawal",
-        "ne": "एटीएमबाट नगद झिकेको"
-       },
-       "v": [
-        9413274,
-        8251941
-       ]
-      }
-     ]
-    }
-   ]
   }
  ],
  "gaps": [
   {
    "title": {
-    "en": "National ID: the department's own report for Shrawan to Asoj 2083",
-    "ne": "राष्ट्रिय परिचयपत्र: २०८३ साउनदेखि असोजसम्मको विभागीय विवरण"
-   },
-   "office": {
-    "en": "Department of National ID and Civil Registration",
-    "ne": "राष्ट्रिय परिचयपत्र तथा पञ्जीकरण विभाग"
-   },
-   "office_id": "donidcr",
-   "why": {
-    "en": "The department has put this report on its site, but the file did not open on 29 Dec 2026.",
-    "ne": "विभागले यो विवरण आफ्नो साइटमा राखेको छ, तर सन् २०२६ डिसेम्बर २९ मा फाइल खुलेन।"
-   }
-  },
-  {
-   "title": {
-    "en": "Driving licence: the department's own report for Shrawan to Asoj 2083",
-    "ne": "सवारी चालक अनुमतिपत्र: २०८३ साउनदेखि असोजसम्मको विभागीय विवरण"
+    "en": "Driving licence: figures after Falgun 2082",
+    "ne": "सवारी चालक अनुमतिपत्र: २०८२ फागुनपछिका अङ्क"
    },
    "office": {
     "en": "Department of Transport Management",
@@ -1040,8 +1594,8 @@
    },
    "office_id": "dotm",
    "why": {
-    "en": "The department has put this report on its site, but the file did not open on 29 Dec 2026.",
-    "ne": "विभागले यो विवरण आफ्नो साइटमा राखेको छ, तर सन् २०२६ डिसेम्बर २९ मा फाइल खुलेन।"
+    "en": "We read the pages on work done in the department's report for Shrawan to Asoj 2083. They give no count of licences.",
+    "ne": "विभागको २०८३ साउनदेखि असोजसम्मको प्रतिवेदनमा सम्पादित कामका पृष्ठ हामीले पढ्यौँ। त्यहाँ अनुमतिपत्रको संख्या छैन।"
    }
   },
   {
@@ -1057,6 +1611,21 @@
    "why": {
     "en": "The department's site opened, but we found no newer count on it.",
     "ne": "विभागको साइट खुल्यो, तर नयाँ संख्या त्यहाँ भेटिएन।"
+   }
+  },
+  {
+   "title": {
+    "en": "Nagarik App users",
+    "ne": "नागरिक एपका प्रयोगकर्ता"
+   },
+   "office": {
+    "en": "Ministry of Information and Communication",
+    "ne": "सूचना तथा सञ्चार मन्त्रालय"
+   },
+   "office_id": "moic",
+   "why": {
+    "en": "We found counts in news reports only, not in an official document.",
+    "ne": "संख्या समाचारमा मात्र भेटियो, सरकारी कागजातमा भेटिएन।"
    }
   }
  ]

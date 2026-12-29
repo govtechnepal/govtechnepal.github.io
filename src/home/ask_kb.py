@@ -333,7 +333,8 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
     t["A"]["limit"] = {"p": ["USD 500 in one year, at once or in parts. If you earn dollars online, what you earned plus USD 500, up to USD 10,000.", "एक वर्षमा ५०० अमेरिकी डलर, एकै पटक वा पटक पटक। अनलाइन सेवा बेचेर डलर कमाउनेले कमाएको रकम र ५०० डलरसम्म, बढीमा १०,००० डलर।"]}
     t["A"]["docs"] = {"p": ["An account at the bank, updated KYC, a PAN, and your declaration that you hold no such card at another bank.", "सोही बैंकमा खाता, अद्यावधिक केवाईसी, प्यान, र अर्को बैंकबाट यस्तो कार्ड नलिएको स्वघोषणा।"]}
     bk = fq("dollar-card-banks")
-    t["A"]["banks"] = {"p": ["Thirteen banks show a dollar card on their own sites. Others may issue one too.", "१३ बैंकका आफ्नै साइटमा डलर कार्ड भेटियो। अरूले पनि दिएका हुन सक्छन्।"], "li": [], "src": [], "on": bk["on"]}
+    N_BANK = len(F["dollar-card-banks"]["a"]["en"].split("2026: ")[1].split(". Other")[0].split(", "))
+    t["A"]["banks"] = {"p": [f"{N_BANK} banks show a dollar card on their own sites. Others may issue one too.", f"{ne_n(N_BANK)} बैंकका आफ्नै साइटमा डलर कार्ड भेटियो। अरूले पनि दिएका हुन सक्छन्।"], "li": [], "src": [], "on": bk["on"]}
     t["A"]["fee"] = {"p": ["Each bank sets its own fee, so ask the bank.", "शुल्क बैंकअनुसार फरक हुन्छ, त्यसैले बैंकमै सोध्नुहोस्।"]}
     t["sp"] = [{"k": "atm, pos, एटीएम", "p": ["No. The prepaid dollar card works for online payments only, not at an ATM or a card machine.", "चल्दैन। प्रिपेड डलर कार्ड अनलाइन भुक्तानीमा मात्र चल्छ, एटीएम वा कार्ड मेसिनमा होइन।"]}]
     t["nx"] = ["limit", "banks", "docs"]
@@ -352,6 +353,10 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
         ["Since 10 December 2026, a bank may issue an IT based industry a card of up to USD 3,000 a year for software. A service exporter's card limit is now USD 10,000 a year.", "सन् २०२६ डिसेम्बर १० देखि आईटीमा आधारित उद्योगले सफ्टवेयरका लागि वार्षिक ३,००० अमेरिकी डलरसम्मको कार्ड पाउन सक्छ। सेवा निर्यात गर्नेको सीमा अब वार्षिक १०,००० डलर छ।"], o="nrb")
     one("telecom-rules", ids["tele"], ["Foreign exchange rules of October 2026", "२०८३ असोजको विदेशी विनिमय व्यवस्था"], "satellite, स्याटेलाइट, starlink, foreign exchange rules, foreign currency guarantee, service import limit",
         ["Telecom providers may pay up to USD 500,000 a year for rented satellite service, up from USD 100,000. Two other limits changed too.", "दूरसञ्चार सेवा प्रदायकले भाडाको स्याटेलाइट सेवाबापत वार्षिक ५ लाख अमेरिकी डलरसम्म तिर्न पाउँछन्, पहिले १ लाख थियो। अरू दुई सीमा पनि फेरिएका छन्।"], o="nrb")
+    one("office-time", "office-decision-time", ["How fast an office must decide", "कार्यालयले निर्णय दिने समय"], "how long office decide, how long can an office take, decision time, decide on my application, office delay, same day decision, file return, निर्णय दिने समय, निवेदनमा निर्णय, कति दिनमा निर्णय, कार्यालय ढिलाइ, सोही दिन निर्णय",
+        ["The same day or the next day for a routine service. This is the rule for federal offices since 12 Asoj 2083.", "नियमित सेवामा सोही दिन वा भोलिपल्टसम्म। २०८३ असोज १२ देखि सङ्घीय कार्यालयका लागि यही नियम छ।"], rel=["office-track"])
+    one("office-track", "track-application-complaint", ["Tracking an application at an office", "निवेदनको अवस्था हेर्ने"], "track my application, track application, application status, tracking number, file status, complain about service, निवेदनको अवस्था, निवेदन ट्र्याक, ट्र्याकिङ नम्बर, फाइल कहाँ पुग्यो",
+        ["The 2083 rules say the office must give you a tracking number when you file. One system for all federal offices is due within six months of 12 Asoj 2083, so some may still work on paper.", "२०८३ को नियमअनुसार दर्ता गर्दा कार्यालयले ट्र्याकिङ नम्बर दिनुपर्छ। सबै सङ्घीय कार्यालयको एउटै प्रणाली २०८३ असोज १२ बाट छ महिनाभित्र चलाउने भनिएको छ, त्यसैले कतिपयमा कागजी प्रक्रिया नै हुन सक्छ।"], rel=["office-time", "gunaso"])
     one("wb-project", ids["wb"], ["World Bank and ADB digital project", "विश्व बैंक र एडीबीको डिजिटल परियोजना"], "world bank, विश्व बैंक, adb, एडीबी, 90 million, dpi, digital public infrastructure, world bank digital project",
         ["A joint project of about USD 90 million: USD 50 million from the World Bank and USD 40 million from ADB, both approved in early 2026.", "करिब ९ करोड अमेरिकी डलरको संयुक्त परियोजना: विश्व बैंकको ५ करोड र एडीबीको ४ करोड, दुवै सन् २०२६ को सुरुमा स्वीकृत।"])
     topic("india-qr", ["Paying in India from a Nepali app", "नेपाली एपबाट भारतमा भुक्तानी"], "india qr, qr india, india payment, payment india, paying india, pay india, india esewa, esewa india, india khalti, fonepay india, भारतमा भुक्तानी, भारत क्यूआर, भारतमा क्यूआर, india ma payment, upi", o="nrb")["A"]["about"] = {
@@ -372,8 +377,10 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
     st = X["nid"]["charts"][0]["rows"]
     w = X["nid"]["when"]
     v = [x["v"] for x in st]
-    count("national-id", "nid", [f"{en_n(v[2])} national ID cards were distributed up to Falgun 2082 (mid-March 2026).", f"२०८२ फागुनसम्म {ne_n(v[2])} राष्ट्रिय परिचयपत्र वितरण भएका छन्।"], [row(st[0]), row(st[1])],
-          {"more": [["Newer count: " + X["nid"]["news"]["by"]["en"][0].lower() + X["nid"]["news"]["by"]["en"][1:], "नयाँ संख्या: " + X["nid"]["news"]["by"]["ne"]], {"p": T(X["nid"]["news"]["p"])}]})
+    count("national-id", "nid", [f"{en_n(v[2])} national ID cards were distributed up to Asoj 2083 (mid-October 2026).", f"२०८३ असोजसम्म {ne_n(v[2])} राष्ट्रिय परिचयपत्र वितरण भएका छन्।"], [row(st[0]), row(st[1])],
+          {"more": [["How the count works", "यो कसरी गनिएको हो"], {"p": T(X["nid"]["notes"][0])}]})
+    pz = X["pan"]["tiles"][0]["v"]
+    count("pan", "pan", [f"There were {en_n(pz)} active PANs at Falgun 2082 (mid-March 2026).", f"२०८२ फागुनसम्म {ne_n(pz)} सक्रिय प्यान थिए।"], [row(x) for x in X["pan"]["charts"][0]["rows"][:2]])
     tl = X["licence"]["tiles"]
     count("driving-licence", "licence", [f"{en_n(tl[0]['v'])} smart-card licences were distributed up to Falgun 2082 (mid-March 2026).", f"२०८२ फागुनसम्म {ne_n(tl[0]['v'])} स्मार्ट कार्ड अनुमतिपत्र वितरण भएका छन्।"], None,
           {"more": [T(X["licence"]["news"]["by"]), {"p": T(X["licence"]["news"]["p"])}]})
@@ -399,8 +406,16 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
     om = next(c for c in op if c["t"]["en"] == "Mobile subscriptions by operator")["rows"]
     when = ("at the end of November 2026", "सन् २०२६ नोभेम्बर मसान्तसम्म")
     fig("data-4g", "telecom", ["4G users", "फोरजी प्रयोगकर्ता"], "4g, 4g users, 4g user, lte, फोरजी, फोर जी, 4g subscribers", [f"There were {en_n(g4['v'])} 4G subscriptions {when[0]}. A person with two SIMs counts twice.", f"{when[1]} {ne_n(g4['v'])} फोरजी ग्राहक छन्। दुई सिम भएको व्यक्ति दुई पटक गनिन्छ।"], [row(x) for x in og], o="nta", rel=["data-ftth", "data-mobile"])
-    fig("data-ftth", "telecom", ["Fibre internet users", "फाइबर इन्टरनेट प्रयोगकर्ता"], "ftth, fiber, fibre, fiber internet, fibre internet, फाइबर, फाइबर इन्टरनेट, internet users, broadband, ब्रोडब्यान्ड, internet user, इन्टरनेट प्रयोगकर्ता", [f"There were {en_n(ft['v'])} fibre (FTTH) subscriptions {when[0]}.", f"{when[1]} {ne_n(ft['v'])} फाइबर (एफटीटीएच) ग्राहक छन्।"], [row(x) for x in of] + [row(bb)], o="nta", rel=["data-4g"])
+    fig("data-ftth", "telecom", ["Fibre internet users", "फाइबर इन्टरनेट प्रयोगकर्ता"], "ftth, fiber, fibre, fiber internet, fibre internet, फाइबर, फाइबर इन्टरनेट, broadband, ब्रोडब्यान्ड", [f"There were {en_n(ft['v'])} fibre (FTTH) subscriptions {when[0]}.", f"{when[1]} {ne_n(ft['v'])} फाइबर (एफटीटीएच) ग्राहक छन्।"], [row(x) for x in of] + [row(bb)], o="nta", rel=["data-4g"])
     fig("data-mobile", "telecom", ["Mobile users", "मोबाइल ग्राहक"], "mobile users, mobile user, sim users, mobile subscribers, sim cards users, मोबाइल प्रयोगकर्ता, मोबाइल ग्राहक", [f"There were {en_n(sim['v'])} mobile subscriptions (SIMs) {when[0]}.", f"{when[1]} {ne_n(sim['v'])} मोबाइल ग्राहक (सिम) छन्।"], [row(x) for x in om], o="nta", rel=["data-4g"])
+    share = lambda x: [T(x["t"]), [[f'{x["v"]}%', f'{x["v"]}%'.translate(str.maketrans("0123456789", "०१२३४५६७८९"))]]]
+    net = {c["id"]: c["rows"] for c in X["internet"]["charts"]}
+    z = share(net["use"][0])[1][0]
+    q = fig("data-internet", "internet", ["Internet users", "इन्टरनेट प्रयोगकर्ता"], "internet users, internet user, internet penetration, internet use, internet access, how many people use internet, इन्टरनेट प्रयोगकर्ता, इन्टरनेट प्रयोग, इन्टरनेटको पहुँच, internet prayogkarta",
+        [f"{z[0]} of people aged 15 to 49 use the internet, in the national survey of 2024-25.", f"राष्ट्रिय सर्वेक्षण २०२४-२५ अनुसार १५ देखि ४९ वर्षका {z[1]} मानिसले इन्टरनेट चलाउँछन्।"], [share(net["use"][1]), share(net["who"][2]), share(net["who"][3])], rel=["data-4g", "data-ftth"])
+    q["A"]["count"]["more"] = [["By province", "प्रदेशअनुसार"], {"tb": [None, [share(x) for x in net["prov"]]]}]
+    cv = X["civil"]["tiles"][0]["v"]
+    fig("data-civil", "civil", ["Civil registration figures", "घटना दर्ताको तथ्याङ्क"], "how many births, births registered, how many births registered, civil registration count, जन्म दर्ता संख्या, घटना दर्ता संख्या, कति जन्म दर्ता", [f"{en_n(cv)} events were registered online up to Asoj 2083 (mid-October 2026).", f"२०८३ असोजसम्म {ne_n(cv)} घटना अनलाइन दर्ता भएका छन्।"], [row(x) for x in X["civil"]["charts"][0]["rows"][:3]], o="donidcr")
     pp = X["payments"]
     qr = next(x for x in pp["charts"][0]["rows"] if x["t"]["en"] == "QR-based payments")
     ptl = pp["tiles"]
@@ -408,8 +423,8 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
         [f"{en_n(qr['v'][1])} QR payments were made in Kartik 2083, up from {en_n(qr['v'][0])} a year before.", f"२०८३ कात्तिकमा {ne_n(qr['v'][1])} क्यूआर भुक्तानी भए, अघिल्लो वर्षको कात्तिकमा {ne_n(qr['v'][0])} थिए।"], None, o="nrb")
     q["A"]["count"]["tb"] = [None, [[["Mobile banking users", "मोबाइल बैंकिङ प्रयोगकर्ता"], [[en_n(ptl[0]["v"]), ne_n(ptl[0]["v"])]]], [["Wallet users", "वालेट प्रयोगकर्ता"], [[en_n(ptl[1]["v"]), ne_n(ptl[1]["v"])]]]]]
     t = topic("data", ["Public figures", "सार्वजनिक तथ्याङ्क"], "statistics, tathyanka, tathyank, तथ्याङ्क, तथ्यांक, dashboard, public data, data, figures")
-    t["A"]["about"] = {"p": ["The site has six sets of public figures, each with its source and date. Which one?", "यस साइटमा स्रोत र मितिसहित छ विषयका सार्वजनिक तथ्याङ्क छन्। कुन हेर्ने?"], "go": ["data", "", ["Open the Data page", "तथ्याङ्क पृष्ठ खोल्नुहोस्"]]}
-    t["rel"] = ["national-id:count", "voter:count", "data-4g:count", "passport:count"]
+    t["A"]["about"] = {"p": [f"The site has {len(X)} sets of public figures, each with its source and date. Which one?", f"यस साइटमा स्रोत र मितिसहित {ne_n(len(X))} विषयका सार्वजनिक तथ्याङ्क छन्। कुन हेर्ने?"], "go": ["data", "", ["Open the Data page", "तथ्याङ्क पृष्ठ खोल्नुहोस्"]]}
+    t["rel"] = ["data-internet:count", "national-id:count", "voter:count", "passport:count"]
 
     # ------------------------------------------------------------ budget
     it = [x for y in budget["years"] for x in y["items"] if x["kind"] == "amount"]
@@ -467,8 +482,8 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
     out["embassy"] = {"id": "embassy", "n": ["Nepali embassies abroad", "विदेशस्थित नेपाली दूतावास"], "k": next(n["k"] for n in needs if n["id"] == "embassy"), "A": {"about": {"p": ["The directory lists Nepal's embassies and consulates. Which country?", "निर्देशिकामा नेपालका दूतावास र महावाणिज्य दूतावास छन्। कुन देशको?"]}}, "no": {}, "sp": [], "nx": [], "slot": "embassy"}
     banks = F["dollar-card-banks"]
     en_b = banks["a"]["en"].split("2026: ")[1].split(". Other")[0].split(", ")
-    ne_b = banks["a"]["ne"].split("पढियो: ")[1].split("। अरू")[0].replace(" र ज्योति", ", ज्योति").split(", ")
-    assert len(en_b) == len(ne_b) == 13, (en_b, ne_b)
+    ne_b = banks["a"]["ne"].split("पढियो: ")[1].split("। अरू")[0].replace(" र सिद्धार्थ", ", सिद्धार्थ").split(", ")
+    assert len(en_b) == len(ne_b) == N_BANK == 17, (en_b, ne_b)
     out["dollar-card"]["A"]["banks"]["li"] = [[a, b] for a, b in zip(en_b, ne_b)]
     add_forms(out, topic, forms)
     rows = list(out.values())
