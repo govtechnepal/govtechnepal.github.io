@@ -756,8 +756,8 @@ class Site:
                 f'<p class="ph-blurb">{e(blurb)}</p>{flt}</div><div class="art">{ART[pid]}</div></div></header>')
 
     def more(self, pid):
-        ids = [p for p in PAGE_IDS if p not in ("home", "directory")]
-        i = ids.index(pid)
+        ids = [p for p in PAGE_IDS if p not in ("home", "directory", "how-search-works")]
+        i = ids.index(pid) if pid in ids else -1
         picks = [ids[(i + k) % len(ids)] for k in (1, 2, 3)]
         return (f'<nav class="more" aria-label="{self.s("more_h")}"><h2>{self.s("more_h")}</h2><div class="more-g">'
                 + "".join(self.menu_item(p, pid, "mi mc") for p in picks) + "</div></nav>")
@@ -989,6 +989,7 @@ class Site:
     # The Nagarik App has its own logo instead. To change a picture, put the new file in assets/svc/ and its source here.
     SVC_PHOTOS = {
         "enid": ("National Identity Card (Nepal).png", "Government of Nepal", "", "", "Blank format of the national identity card", "राष्ट्रिय परिचयपत्रको खाली ढाँचा"),
+        "farmer-listing": ("Paddy plantation during rain.jpg", "Mithunkunwar9", "CC BY-SA 4.0", "by-sa/4.0", "Farmers planting rice in the rain, Nepal", "पानीमा धान रोप्दै गरेका किसान, नेपाल"),
         "rates": ("Various Two-Rupee coins from Nepal.jpg", "Billjones94", "CC BY-SA 4.0", "by-sa/4.0", "Nepali two-rupee coins", "नेपाली दुई रुपैयाँका सिक्का"),
         "imei": ("Mobile phone IMEI.jpg", "Echtner", "CC BY 3.0", "by/3.0", "The IMEI label of a phone", "फोनको IMEI लेबल"),
         "passport-status": ("Nepal Passport Office.jpg", "Sandeep Raut", "CC BY-SA 4.0", "by-sa/4.0", "Gate of the Department of Passports", "राहदानी विभागको गेट"),
@@ -1043,7 +1044,7 @@ class Site:
         The postal code tile opens its search here on the home page; the others open their card on the Services page."""
         s = self.s
         tile = lambda href, art, t, sub, more="": f'<a class="sv" href="{href}"{more}>{art}<span class="sv-t"><b>{e(t)}</b><small>{e(sub)}</small></span></a>'
-        cards = [tile(self.link("services", "svc-" + x["id"], "home"), self.svc_photo(x["id"]), self.pick(x["title"]), self.pick(x["short"])) for x in self.services]
+        cards = [tile(self.link("services", "svc-" + x["id"], "home"), self.svc_photo(x["id"]), self.pick(x["title"]), self.pick(x["short"])) for x in self.services if x.get("home", True)]  # "home": false keeps a service on the Services page only, so the twelve tiles stay even
         own = lambda sid: (SVC_TILE[sid][1][self.L], SVC_TILE[sid][2][self.L])
         cards.insert(5, tile(self.link("postal", cur="home"), self.svc_photo("postal"), *own("postal"), ' data-sp="dx-postal"'))
         store = f'<div class="sp-store" data-sp-store hidden>{self.postal_box()}</div>' if MULTI else ""  # the one-file preview has the card on its Services page
@@ -1603,11 +1604,34 @@ class Site:
 {self.more("contact")}</div>'''
         return self.view("contact", head + body)
 
+    def how_search_view(self):
+        """How search works: what is searched, in what order, a few searches to try, and what to do when something is missing."""
+        from urllib.parse import quote
+        s, pid = self.s, "how-search-works"
+        head = self.page_head(pid, s("hs_title"), s("hs_other"), s("hs_blurb"), with_filter=False)
+        stats = "".join(f'<li><a href="{self.link(c, cur=pid)}" data-nav="{c}"><b>{self.num(self.counts[c])}</b><span>{s("hs_" + c)}</span>{icon("arrow", "i hs-go")}</a></li>'
+                        for c in GLANCE if self.counts[c])
+        n = self.num(len(all_needs()))
+        cards = "".join(f'<li><b>{s(f"hs{i}_b")}</b><span>{s(f"hs{i}_p").replace("{n}", n)}</span></li>' for i in (1, 2, 3))
+        home = self.link("home", cur=pid)
+        tries = ["kisan bargikaran", "pay electricity bill", "नाता प्रमाणित", "nagarikta palpa", "swasthya bima"]
+        chips = "".join(f'<a class="btn line sm" href="{home}?q={quote(t)}">{icon("search")}{t}</a>' if MULTI else "" for t in tries)
+        tried = f'<h2 class="sec-h">{icon("search")}{s("hs_try_h")}</h2><p class="svc-links" style="margin-top:.7rem">{chips}</p>' if MULTI else ""
+        body = f'''<div class="wrap pb">
+<h2 class="sec-h">{icon("list")}{s("hs_order_h")}</h2><ul class="hw">{cards}</ul>
+{tried}
+<h2 class="sec-h">{icon("grid")}{s("hs_what_h")}</h2><p class="sec-lead wide">{s("hs_what_p")}</p><ul class="h-stats flat">{stats}</ul>
+<h2 class="sec-h">{icon("info")}{s("hs_not_h")}</h2><p class="sec-lead wide">{s("hs_not_p")}</p>
+<p class="cta"><a class="btn primary" data-nav="contact" href="{self.link("contact", cur=pid)}">{icon("chat")}{s("suggest")}</a>
+<a class="btn line" href="https://github.com/govtechnepal/govtechnepal.github.io/tree/main/src/home/data" rel="noopener" target="_blank">{icon("code")}{s("hs_code")}</a></p>
+<p class="svc-safe" style="margin-top:1rem">{icon("check")}<span>{s("hs_priv")}</span></p></div>'''
+        return self.view(pid, head + body)
+
     def section_cards(self, cur):
         s, num = self.s, self.num
         cards = []
         for p in PAGE_IDS:
-            if p in ("home", "directory"):
+            if p in ("home", "directory", "how-search-works"):
                 continue
             _, ic, tone, label, short = MEN[p]
             title = s(PLAIN[p][0]) if p in PLAIN else s("gi_title") if p == "get-involved" else COL[p][1][self.L]
@@ -1783,6 +1807,7 @@ class Site:
         views["get-involved"] = self.involved_view()
         views["about"], views["impact"], views["contact"] = self.about_view(), self.impact_view(), self.contact_view()
         views["brand"] = self.brand_view()
+        views["how-search-works"] = self.how_search_view()
         views["services"] = self.services_view()
         views["data"] = self.data_view()
         views["postal"] = self.postal_view()
@@ -1920,6 +1945,19 @@ class Site:
         return total
 
 
+def all_needs():
+    """The needs of needs.json with the extra key words and the further needs of needs_more.json."""
+    raw = lambda f: json.loads((DATA / f).read_text(encoding="utf-8"))
+    base = raw("needs.json")["needs"]
+    if not (DATA / "needs_more.json").exists():
+        return base
+    more = raw("needs_more.json")
+    ids = [n["id"] for n in base + more["needs"]]
+    assert len(ids) == len(set(ids)), "a need is written twice"
+    assert set(more["more"]) <= {n["id"] for n in base}, "extra words for a need that does not exist"
+    return [{**n, "k": n["k"] + ", " + more["more"][n["id"]]} if n["id"] in more["more"] else n for n in base] + more["needs"]
+
+
 def build_data(en, ne):
     """offices.js for the pop-up cards, once for both languages. Returns each office as the cards read it."""
     groups, gix, comp = [], {}, []
@@ -1932,21 +1970,24 @@ def build_data(en, ne):
         comp.append(OF.compact(o, dslug(x["name"]) if x else "", gix[key]))
     places = {"pv": [[p, en.pname(p), ne.pname(p)] for p in PROVINCES],
               "d": [[dslug(x["name"]), en.dname(x), ne.dname(x), PROVINCES.index(x["prov"])] for x in en.map["districts"]]}
-    needs = []
-    nf = DATA / "needs.json"
-    if nf.exists():
+    needs, needsx = [], []  # needsx: kinds of target that older copies of home.js (the browser extension) do not know; they skip that list
+    form_ids = {f["id"] for f in json.loads((DATA / "forms" / "forms.json").read_text(encoding="utf-8"))["forms"]} if (DATA / "forms" / "forms.json").exists() else set()
+    if (DATA / "needs.json").exists():
         ids = {x["i"] for x in comp}
         svc = {x["id"] for x in en.services}
-        for n in json.loads(nf.read_text(encoding="utf-8"))["needs"]:
+        for n in all_needs():
             to = n["to"]
             assert "o" not in to or to["o"] in ids, ("need points to an office that is not in the directory", n["id"])
             assert "svc" not in to or to["svc"] in svc, ("need points to a missing service card", n["id"])
             assert "direct" not in to or to["direct"] in {c["id"] for c in en.direct_data()["cards"]}, ("need points to a missing direct card", n["id"])
             assert "data" not in to or to["data"] in {""} | {x["id"] for x in en.stats["sets"]}, ("need points to a missing data set", n["id"])
-            assert set(to) <= {"o", "svc", "direct", "data", "dao", "find", "local", "postal"}, ("need has a target the page script does not know", n["id"], to)
+            assert "form" not in to or to["form"] in form_ids, ("need points to a missing form", n["id"])
+            assert "page" not in to or to["page"] in PAGE_IDS, ("need points to a missing page", n["id"])
+            assert "u" not in to or (to["u"].startswith("https://") and n.get("src")), ("an official page outside the directory needs the page it was read on", n["id"])
+            assert set(to) <= {"o", "svc", "direct", "data", "dao", "find", "local", "postal", "form", "page", "u", "site", "ask"}, ("need has a target the page script does not know", n["id"], to)
             assert "\u2014" not in n["t"][0] + n["t"][1], n["id"]
-            needs.append({"id": n["id"], "t": n["t"], "k": n["k"], "to": to, "al": [a for a in n.get("also", []) if a in ids], **({"sub": n["sub"]} if n.get("sub") else {})})
-    size = OF.write_data(OUT, comp, places, groups, en.meta["read_on"] + "-" + str(len(comp)), needs)
+            (needsx if set(to) & {"form", "page", "u", "ask"} else needs).append({"id": n["id"], "t": n["t"], "k": n["k"], "to": to, "al": [a for a in n.get("also", []) if a in ids], **({"sub": n["sub"]} if n.get("sub") else {})})
+    size = OF.write_data(OUT, comp, places, groups, en.meta["read_on"] + "-" + str(len(comp)), needs, needsx)
     en.comp = ne.comp = {x["i"]: x for x in comp}
     return size
 
@@ -1964,7 +2005,7 @@ def build_ask(en, ne):
                     "src": [[x["label"], y["label"], x["url"]] for x, y in zip(a.get("sources") or [], b.get("sources") or [])]})
     sv = [{"id": x["id"], "t": [x["title"]["en"], x["title"]["ne"]], "s": [x["sum"]["en"], x["sum"]["ne"]], "kw": x["kw"]} for x in en.services]
     raw = lambda name: json.loads((DATA / name).read_text(encoding="utf-8"))
-    top = ask_kb.build(raw("services.json")["services"], raw("direct.json")["cards"], raw("stats.json")["sets"], raw("budget.json"), raw("needs.json")["needs"], raw("faq.json"), len(en.comp), json.loads((DATA / "forms" / "forms.json").read_text(encoding="utf-8"))["forms"])
+    top = ask_kb.build(raw("services.json")["services"], raw("direct.json")["cards"], raw("stats.json")["sets"], raw("budget.json"), raw("needs.json")["needs"] + [n for n in all_needs() if "u" in n["to"]], raw("faq.json"), len(en.comp), json.loads((DATA / "forms" / "forms.json").read_text(encoding="utf-8"))["forms"])
     ids = set(en.comp)
     for t in top:
         for o in [t.get("o")] + t.get("al", []) + [a.get("of") for a in t.get("A", {}).values()]:

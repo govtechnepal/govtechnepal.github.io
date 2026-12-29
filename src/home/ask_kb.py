@@ -40,7 +40,7 @@ def T(x):
     return [x["en"], x["ne"]]
 
 
-LABEL = {"passport": ["Open the online form", "अनलाइन फाराम खोल्नुहोस्"], "enid": ["Open the Citizen Portal", "Citizen Portal खोल्नुहोस्"], "voter": ["Start registration", "दर्ता सुरु गर्नुहोस्"],
+LABEL = {"farmer-listing": ["Open the farmer form", "किसान दर्ता फारम खोल्नुहोस्"], "passport": ["Open the online form", "अनलाइन फाराम खोल्नुहोस्"], "enid": ["Open the Citizen Portal", "Citizen Portal खोल्नुहोस्"], "voter": ["Start registration", "दर्ता सुरु गर्नुहोस्"],
          "ntc-esim": ["Open the eSIM portal", "eSIM पोर्टल खोल्नुहोस्"], "nagarik-app": ["Open the app's site", "एपको साइट खोल्नुहोस्"], "police-report": ["Open the police portal", "प्रहरीको पोर्टल खोल्नुहोस्"],
          "pan": ["Open the Taxpayer Portal", "Taxpayer Portal खोल्नुहोस्"], "noc": ["Open the NOC portal", "NOC पोर्टल खोल्नुहोस्"], "loksewa": ["Open the application system", "दरखास्त प्रणाली खोल्नुहोस्"]}
 
@@ -315,6 +315,14 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
                "fee": ["Application fees are not on the site yet. Look in the Commission's advertisement.", "दरखास्त दस्तुर यस साइटमा अझै छैन। आयोगको विज्ञापनमा हेर्नुहोस्।"]}
     t["nx"] = ["how", "contact"]
 
+    t = from_service("farmer-listing", "farmer-listing", "farmer, farmers, kisan, kishan, krishak, किसान, कृषक, farmer listing, farmer registration, farmer card, farmer id card, suchikaran, सूचीकरण, सूचिकरण, vargikaran, bargikaran, वर्गीकरण, kisan suchikaran, kisan bargikaran, kisan card, किसान परिचयपत्र", ["Farmer listing and card", "किसान सूचीकरण र परिचयपत्र"])
+    t["o"] = "o-aitc"
+    t["A"]["where"] = {"p": ["Online in the Farmer Listing System. Your ward office checks the application.", "किसान सूचीकरण प्रणालीमा अनलाइन। निवेदन वडा कार्यालयले जाँच्छ।"]}
+    t["A"]["renew"] = {"p": ["The sample card says it is valid for three years and is then renewed every three years.", "नमुना परिचयपत्रअनुसार अवधि ३ वर्ष हुन्छ, त्यसपछि प्रत्येक ३ वर्षमा नवीकरण गर्नुपर्छ।"]}
+    t["no"] = {"time": ["How long the listing takes is not on the site yet. Call the helpline, toll free 16600195000.", "सूचीकरणमा कति समय लाग्छ भन्ने यस साइटमा अझै छैन। टोल फ्री १६६००१९५००० मा सोध्नुहोस्।"],
+               "fee": ["The site found no fee named in the directive. Ask the helpline, toll free 16600195000.", "निर्देशिकामा शुल्कको कुरा भेटिएन। टोल फ्री १६६००१९५००० मा सोध्नुहोस्।"]}
+    t["nx"] = ["how", "docs", "contact"]
+
     t = from_service("traffic-fine", "traffic-fine", "traffic fine, traffic, ट्राफिक, traffic jariwana, jariwana, jarivana, जरिवाना, chit, चिट, violation, ट्राफिक जरिवाना, traffic challan", ["Traffic fine", "ट्राफिक जरिवाना"])
     t["A"]["about"] = t["A"]["how"] = {"p": ["Pay from the Nagarik App, or in eSewa or Khalti under Traffic Fine Payment (Digital Chit).", "नागरिक एपबाट, वा eSewa वा Khalti मा Traffic Fine Payment (Digital Chit) खोजेर तिर्नुहोस्।"], "ol": t["A"]["how"]["ol"]}
     t["A"]["offline"] = {"p": ["You can also pay at Rastriya Banijya Bank and keep the voucher.", "राष्ट्रिय वाणिज्य बैंकमा तिरेर भौचर राख्न पनि सकिन्छ।"]}
@@ -522,6 +530,11 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
              "local": {}}
     skip = {"data-telecom", "data-voters", "data-payments", "data", "local"} | set(out)
     for n in needs:
+        if "u" in n["to"] and n["id"] not in out:  # an official page outside the directory: whose it is, and the way to it
+            t = topic(n["id"], n["t"], n["k"])
+            t["src"], t["on"] = srcs((*n["to"]["site"], n["src"])), "2026-12-29"
+            t["A"]["about"] = t["A"]["how"] = {"p": [f"{n['to']['site'][0]} has the official page for this.", f"यसको आधिकारिक पृष्ठ {n['to']['site'][1]}को हो।"], "go": ["u", n["to"]["u"], ["Open the official page", "आधिकारिक पृष्ठ खोल्नुहोस्"]]}
+            continue
         if n["id"] in skip or "o" not in n["to"]:
             continue
         e = extra.get(n["id"], {})

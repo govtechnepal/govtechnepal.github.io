@@ -853,6 +853,101 @@
     "ne": "चरण अहिले पनि उही छन् कि छैनन्: सूचना २०८१-०९-१६ को हो र काठमाडौं उपत्यकाको कार्यालयको हो।"
    },
    "kw": "traffic fine chit challan jarimana ट्राफिक जरिवाना चिट digital chit"
+  },
+  {
+   "id": "farmer-listing",
+   "confirmed": "yes",
+   "home": false,
+   "read_on": "2026-12-29",
+   "title": {
+    "en": "Farmer listing and farmer card",
+    "ne": "किसान सूचीकरण र किसान परिचयपत्र"
+   },
+   "short": {
+    "en": "Listing, classification, card",
+    "ne": "सूचीकरण, वर्गीकरण, परिचयपत्र"
+   },
+   "office": {
+    "en": "Agricultural Communication and Human Resource Development Centre, Ministry of Agriculture, Forest and Environment",
+    "ne": "कृषि सञ्चार तथा मानव संशाधन विकास केन्द्र, कृषि, वन तथा पर्यावरण मन्त्रालय"
+   },
+   "sum": {
+    "en": "Put your details in the Farmer Listing System. After the ward and the local level check them, you are classified as a farmer and receive a farmer card.",
+    "ne": "किसान सूचीकरण प्रणालीमा आफ्नो विवरण राख्नुहोस्। वडा र पालिकाले जाँचेपछि किसानको वर्ग तोकिन्छ र परिचयपत्र पाइन्छ।"
+   },
+   "start": "https://farmer.moald.gov.np/register/",
+   "src": "https://farmer.moald.gov.np/notices/media/5/",
+   "links": [
+    {
+     "t": {
+      "en": "Farmers, land and classes by place: public figures",
+      "ne": "ठाउँअनुसार किसान, जग्गा र वर्ग: सार्वजनिक तथ्याङ्क"
+     },
+     "u": "https://farmer.moald.gov.np/public/dashboard/"
+    },
+    {
+     "t": {
+      "en": "Laws and directive of the system",
+      "ne": "सूचीकरणका ऐन, नियम र निर्देशिका"
+     },
+     "u": "https://farmer.moald.gov.np/laws/"
+    }
+   ],
+   "steps": [
+    {
+     "en": "Fill in the basic details form of the Farmer Listing System: name, date of birth in BS, address, farm address, citizenship number and kind of farming. Your mobile number becomes your login.",
+     "ne": "किसान सूचीकरण प्रणालीको आधारभूत विवरण फारम भर्नुहोस्: नाम, जन्म मिति (वि.सं.), ठेगाना, खेती गरेको ठाउँ, नागरिकता नम्बर र कृषि कार्यको क्षेत्र। मोबाइल नम्बर नै लगइन हुन्छ।"
+    },
+    {
+     "en": "The application goes to your ward office through the system. If you farm in more than one local level, choose one of them.",
+     "ne": "निवेदन प्रणालीमार्फत वडा कार्यालयमा जान्छ। एकभन्दा बढी पालिकामा खेती गर्नेले रोजेको एउटा पालिकामा निवेदन दिनुहोस्।"
+    },
+    {
+     "en": "The ward committee publishes the list for 15 days so that anyone can object, then recommends it to the municipality or rural municipality.",
+     "ne": "वडा समितिले दाबी विरोधका लागि १५ दिनको सार्वजनिक सूचना निकाल्छ, अनि पालिकामा सिफारिस गर्छ।"
+    },
+    {
+     "en": "The local level checks the details and sends them to the centre, which sets your class.",
+     "ne": "पालिकाले विवरण जाँचेर केन्द्रमा पठाउँछ, र केन्द्रले किसानको वर्ग तोक्छ।"
+    },
+    {
+     "en": "Your municipality or rural municipality hands out the farmer card, which has a 13-digit number.",
+     "ne": "१३ अङ्कको दर्ता नम्बर भएको किसान परिचयपत्र पालिकाले वितरण गर्छ।"
+    }
+   ],
+   "needs": [
+    {
+     "en": "Citizenship certificate",
+     "ne": "नेपाली नागरिकताको प्रमाणपत्र"
+    },
+    {
+     "en": "Proof that you live there permanently or farm there",
+     "ne": "स्थायी बसोबासको वा कृषि कर्म गरेको प्रमाण"
+    },
+    {
+     "en": "Proof that you own the land, or of the contract if you farm on contract",
+     "ne": "जग्गाको स्वामित्वको प्रमाण, करारमा खेती गरेको भए त्यसको प्रमाण"
+    }
+   ],
+   "notes": [
+    {
+     "en": "Four classes: subsistence, small commercial, medium commercial and large commercial. They rest on land, livestock, fish ponds and yearly production.",
+     "ne": "चार वर्ग: निर्वाहमुखी, साना व्यावसायिक, मझौला व्यावसायिक र ठूला व्यावसायिक। आधार: जग्गा, पशुपन्छी, माछा पोखरी र वार्षिक उत्पादन।"
+    },
+    {
+     "en": "The sample card says it is valid for three years and is then renewed every three years.",
+     "ne": "नमुना परिचयपत्रअनुसार यसको अवधि ३ वर्ष हुन्छ, त्यसपछि प्रत्येक ३ वर्षमा नवीकरण गर्नुपर्छ।"
+    },
+    {
+     "en": "Help: toll free 16600195000, phone 01-5422258. Forgot the password: ask your local level or agriculture office.",
+     "ne": "सहयोग: टोल फ्री १६६००१९५०००, फोन ०१-५४२२२५८। पासवर्ड बिर्से पालिका वा कृषि कार्यालयमा सम्पर्क गर्नुहोस्।"
+    }
+   ],
+   "gap": {
+    "en": "How long it takes, and which local levels already hand out the card.",
+    "ne": "कति समय लाग्छ, र कुन पालिकाले परिचयपत्र दिन थालिसके।"
+   },
+   "kw": "farmer listing registration classification card kisan suchikaran bargikaran vargikaran krishak किसान सूचीकरण वर्गीकरण परिचयपत्र कृषक दर्ता"
   }
  ]
 }

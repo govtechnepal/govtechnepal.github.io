@@ -78,6 +78,7 @@ TEXT = {
     "about": ("About GovTech Nepal", "गभटेक नेपालको|बारेमा", "Community project", "सामुदायिक परियोजना"),
     "impact": ("Impact so far", "हालसम्मको प्रभाव", "{o} offices", "{o} कार्यालय"),
     "contact": ("Contact and feedback", "सम्पर्क र प्रतिक्रिया", "Tell us what is missing", "के छुट्यो भन्नुहोस्"),
+    "how-search-works": ("How search works", "खोज कसरी चल्छ", "No AI, on your phone", "एआई होइन, तपाईंकै फोनमा"),
     "brand": ("Our brand", "हाम्रो ब्रान्ड", "Logos and colours", "लोगो र रङ"),
 }
 

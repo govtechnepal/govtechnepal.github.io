@@ -38,26 +38,83 @@
     var src = ascii(norm(text)).replace(/\u091C\u094D\u091E/g, 'gy'), lat = '';
     for (var i = 0; i < src.length; i++) {
       var ch = src.charAt(i), code = src.charCodeAt(i);
+      if (ch === '\u092E' && src.charAt(i + 1) === '\u094D' && /[\u092A-\u092D\u0935]/.test(src.charAt(i + 2))) { lat += '\u0001n\u0001'; continue; }  /* m before p, b, v sounds like the dot of an anusvara */
       if (code >= 0x0900 && code <= 0x097F) { lat += '\u0001' + (DV[ch] || '') + '\u0001'; continue; }
       lat += /[a-z0-9]/.test(ch) ? ch : ' ';
     }
+    lat = lat.replace(/m(?=[pbvwf])/g, 'n');
     /* Latin digraphs are folded only inside Latin runs; \u0001 keeps Devanagari letters from joining into one by accident */
     lat = lat.replace(/chh|ch/g, 'C').replace(/kh/g, 'k').replace(/gh/g, 'g').replace(/jh/g, 'j').replace(/th/g, 't').replace(/dh/g, 'd')
       .replace(/ph|f/g, 'p').replace(/bh/g, 'b').replace(/sh/g, 's').replace(/x/g, 'ks').replace(/[vw]/g, 'b').replace(/z/g, 'j').replace(/q/g, 'k')
       .replace(/c(?=[eiy])/g, 's').replace(/c/g, 'k').replace(/C/g, 'c').replace(/\u0001/g, '').replace(/[aeiou]/g, '').replace(/([a-z])\1+/g, '$1');
     return lat.replace(/\s+/g, ' ').trim();
   }
-  var SKEL = {};
-  function skelOf(text) { var k = SKEL[text]; if (k == null) k = SKEL[text] = ' ' + skel(text) + ' '; return k; }
+  /* The words of a text, each with its sound (s: the consonants) and its reading (z: the Latin spelling with long and short vowels,
+     v and b, sh and s, and a silent last a made equal). The same sound counts only when the readings are close too: "mausam" and
+     "museum" share their consonants and are not one word. Everything here runs on the reader's own device. */
+  var DVV = { '\u093E': 'a', '\u093F': 'i', '\u0940': 'i', '\u0941': 'u', '\u0942': 'u', '\u0943': 'ri', '\u0947': 'e', '\u0948': 'ai', '\u094B': 'o', '\u094C': 'au',
+    '\u0905': 'a', '\u0906': 'a', '\u0907': 'i', '\u0908': 'i', '\u0909': 'u', '\u090A': 'u', '\u090B': 'ri', '\u090F': 'e', '\u0910': 'ai', '\u0913': 'o', '\u0914': 'au' };
+  function reading(w) {
+    var src = w.replace(/\u091C\u094D\u091E/g, '\u0917\u094D\u092F'), out = '', i, ch, nx;
+    if (/[\u0900-\u097F]/.test(src)) {
+      for (i = 0; i < src.length; i++) {
+        ch = src.charAt(i); nx = src.charAt(i + 1);
+        if (DVV[ch]) { out += DVV[ch]; continue; }
+        if (!DV[ch]) { if (/[a-z0-9]/.test(ch)) out += ch; continue; }
+        out += ch === '\u092E' && nx === '\u094D' && /[\u092A-\u092D\u0935]/.test(src.charAt(i + 2)) ? 'n' : DV[ch].toLowerCase();
+        if (ch !== '\u0902' && ch !== '\u0901' && ch !== '\u090B' && ch !== '\u0943' && nx !== '\u094D' && !/[\u093E-\u094C]/.test(nx)) out += 'a';
+      }
+    } else {
+      out = src.replace(/chh|ch/g, 'C').replace(/([kgjtdb])h/g, '$1').replace(/ph|f/g, 'p').replace(/sh/g, 's').replace(/x/g, 'ks').replace(/[vw]/g, 'b').replace(/z/g, 'j')
+        .replace(/q/g, 'k').replace(/c(?=[eiy])/g, 's').replace(/c/g, 'k').replace(/C/g, 'c').replace(/m(?=[pb])/g, 'n');
+    }
+    out = out.replace(/ee|ii/g, 'i').replace(/oo|uu/g, 'u').replace(/([a-z])\1+/g, '$1');
+    return out.length > 3 ? out.replace(/a$/, '') : out;
+  }
+  function apart(a, b, max) {   /* how many letters two spellings differ by, counted no further than max */
+    if (a === b) return 0;
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev = [], cur, i, j, low;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i]; low = i;
+      for (j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1)); if (cur[j] < low) low = cur[j]; }
+      if (low > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  var WORDS = {}, SPLIT = {};
+  function word(w) { return WORDS['_' + w] || (WORDS['_' + w] = { w: w, s: skel(w), z: reading(w), dv: /[\u0900-\u097F]/.test(w) }); }
+  function wordsOf(text) { return SPLIT[text] || (SPLIT[text] = norm(text).split(/[^a-z0-9\u0900-\u0963\u0966-\u097F]+/).filter(Boolean).map(word)); }
+  /* 0.9 the same reading, 0.8 the same sound and a close reading, 0.7 the same but for a y (shiksha, shikshya), 0.6 one letter off, 0 another word */
+  function alike(t, k) {
+    if (/\d/.test(t.w) || /\d/.test(k.w)) return 0;
+    if (t.z === k.z && t.z.length > 2) return 0.9;
+    var n = Math.max(t.z.length, k.z.length), max = n <= 5 || Math.min(t.s.length, k.s.length) <= 3 ? 1 : 2;
+    if (t.s.length >= 3 && k.s.length >= 3) {
+      if (t.s === k.s && apart(t.z, k.z, max) <= max) return 0.8;
+      if (t.s.charAt(0) === k.s.charAt(0) && t.s.replace(/y/g, '') === k.s.replace(/y/g, '') && t.s.replace(/y/g, '').length >= 3 && apart(t.z, k.z, max) <= max) return 0.7;
+    }
+    if (!t.dv && !k.dv && t.w.length >= 6 && k.w.length >= 5 && t.w.charAt(0) === k.w.charAt(0) && apart(t.w, k.w, 1) <= 1) return 0.6;
+    return 0;
+  }
   function hitz(text, toks) {
-    var sk = null;
+    var ws = null, all = null;
     for (var i = 0; i < toks.length; i++) {
       if (text.indexOf(toks[i]) >= 0) continue;
-      var t = skel(toks[i]);
-      if (t.length < 2 || t.indexOf(' ') >= 0) return false;
-      if (sk == null) sk = skelOf(text);
-      if (t.length === 2) { if (sk.indexOf(' ' + t + ' ') < 0) return false; continue; }
-      if (sk.indexOf(' ' + t) < 0 && !(t.length >= 4 && sk.indexOf(t) >= 0)) return false;
+      if (/\d/.test(ascii(toks[i]))) return false;
+      var t = word(toks[i]), ok = false;
+      if (t.s.length < 2 || t.s.indexOf(' ') >= 0) return false;
+      if (!ws) ws = wordsOf(text);
+      for (var j = 0; j < ws.length && !ok; j++) {
+        var k = ws[j];
+        ok = (t.s === k.s && t.s.length === 2 && t.z === k.z) || alike(t, k) > 0
+          || (t.s.length >= 4 && k.s.length > t.s.length && k.s.indexOf(t.s) >= 0 && (k.s.indexOf(t.s) > 0 || apart(t.z, k.z.slice(0, t.z.length), 2) <= 2));
+      }
+      /* two words typed as one, or one as two: kisansuchikaran */
+      if (!ok && t.s.length >= 6) { if (all == null) all = ws.map(function (x) { return x.s; }).join(''); ok = all.indexOf(t.s) >= 0; }
+      if (!ok) return false;
     }
     return true;
   }
@@ -129,7 +186,7 @@
       x.q = norm(parts.join(' '));
     });
     DATA = { offices: d.offices, byId: byId, pv: d.places.pv, dist: d.places.d, dBySlug: dBySlug, groups: d.groups, needs: [] };
-    try { DATA.needs = prepNeeds(d.needs || []); } catch (e) {}
+    try { DATA.needs = prepNeeds((d.needs || []).concat(d.needsx || [])); } catch (e) {}
     var w = waiting; waiting = []; w.forEach(function (cb) { try { cb(DATA); } catch (e) {} });
   }
   function withData(cb) {
@@ -929,17 +986,24 @@
     + '\u0924\u093F\u0930\u094D\u0928\u0947 \u0924\u093F\u0930\u094D\u0928\u0941 \u092C\u0928\u093E\u0909\u0928\u0947 \u092C\u0928\u093E\u0909\u0928\u0941 \u0917\u0930\u094D\u0928\u0947 \u0917\u0930\u094D\u0928\u0941 \u0932\u093F\u0928\u0947 \u0932\u093F\u0928\u0941 \u0926\u0930\u094D\u0924\u093E \u0928\u0935\u0940\u0915\u0930\u0923 \u092D\u0930\u094D\u0928\u0947 \u0916\u094B\u0932\u094D\u0928\u0947 \u0939\u0947\u0930\u094D\u0928\u0947 \u0906\u0935\u0947\u0926\u0928 \u092B\u093E\u0930\u092E \u0905\u0928\u0932\u093E\u0907\u0928 \u0928\u092F\u093E\u0901 \u092C\u093F\u0932 \u092D\u0941\u0915\u094D\u0924\u093E\u0928\u0940 \u0917\u0941\u0928\u093E\u0938\u094B \u0909\u091C\u0941\u0930\u0940 \u092A\u094D\u0930\u092E\u093E\u0923\u092A\u0924\u094D\u0930 \u0915\u093E\u0930\u094D\u092F\u093E\u0932\u092F \u0936\u0941\u0932\u094D\u0915 \u092E\u093F\u0924\u093F')
     .split(' ').forEach(function (w) { N_WEAK[w] = 1; });
   var N_SUF = ['\u0939\u0930\u0942\u0915\u094B', '\u0939\u0930\u0942', '\u0932\u093E\u0908', '\u092C\u093E\u091F', '\u0938\u0901\u0917', '\u0915\u094B', '\u0915\u093E', '\u0915\u0940', '\u092E\u093E', '\u0932\u0947'];
+  var KEYW = {};
   function nStem(w) {
-    if (!/[\u0900-\u097F]/.test(w)) return w;
+    if (!/[\u0900-\u097F]/.test(w) || KEYW['_' + w]) return w;   /* the last letters of a key word are not an ending: the last part of the word for insurance */
     for (var i = 0; i < N_SUF.length; i++) { var x = N_SUF[i]; if (w.length > x.length + 1 && w.slice(-x.length) === x) return w.slice(0, -x.length); }
     return w;
   }
-  function nWord(w) { return { w: w, s: skel(w), dv: /[\u0900-\u097F]/.test(w) }; }
+  function nWord(w) { return word(w); }
   function nTokens(text) {
     return norm(String(text || '').replace(/[?!.,;:"'()\/\-+\u0964\u2019\u2018]/g, ' ')).split(' ')
       .map(nStem).filter(function (w) { return w.length > 1 && !N_STOP[w]; }).map(nWord);
   }
   /* 1 = the same word, 0.8 = the start of it, a plural or the same sound, 0 = no */
+  var NAMEW = null;
+  function nameWord(w) {
+    if (!DATA) return false;
+    if (!NAMEW) { NAMEW = {}; DATA.offices.forEach(function (x) { norm(x.n[0] + ' ' + x.n[1]).split(/[^a-z0-9\u0900-\u0963]+/).forEach(function (y) { NAMEW['_' + y] = 1; }); }); }
+    return !!NAMEW['_' + w];
+  }
   function nMatch(t, k) {
     if (t.w === k.w) return 1;
     if (t.w === k.w + 's' || t.w === k.w + 'es') return 0.8;
@@ -947,29 +1011,49 @@
       if (k.w.indexOf(t.w) === 0 && t.w.length / k.w.length >= 0.6) return 0.8;
       if (t.w.indexOf(k.w) === 0 && t.w.length - k.w.length <= 3) return 0.8;
     }
-    if (!t.s || t.s !== k.s || t.s.indexOf(' ') >= 0) return 0;
-    if (t.dv !== k.dv) return t.s.length >= 3 ? 0.8 : 0;
-    return t.s.length >= 4 ? 0.8 : 0;
+    /* a word that is itself a key word, or part of an office's name, is not taken for another that only sounds like it: voter is not water, Butwal is not a bill */
+    if (KEYW['_' + t.w] || nameWord(t.w)) return t.z === k.z && t.dv !== k.dv ? 0.9 : 0;
+    return alike(t, k);
   }
+  /* in a search these words never decide alone either: the subject is the farmer in "farmer id card", the teacher in "teacher licence" */
+  var S_WEAK = {}, S_FILL = {};
+  ('open start kholna kholnu licence license lisence laisens anumati anumatipatra permit parichaya patra parichayapatra pramanpatra pramanit identity id exam vacancy price mulya bhau daam rate board ayog bibhag vibhag karyakram program programme number list service services karyalaya karyalay station '
+    + '\u0932\u093E\u0907\u0938\u0947\u0928\u094D\u0938 \u0905\u0928\u0941\u092E\u0924\u093F\u092A\u0924\u094D\u0930 \u092A\u0930\u093F\u091A\u092F\u092A\u0924\u094D\u0930 \u092A\u094D\u0930\u092E\u093E\u0923\u093F\u0924 \u0906\u092F\u094B\u0917 \u0935\u093F\u092D\u093E\u0917 \u092C\u094B\u0930\u094D\u0921 \u0915\u093E\u0930\u094D\u092F\u0915\u094D\u0930\u092E \u0938\u0947\u0935\u093E')
+    .split(' ').forEach(function (w) { S_WEAK[w] = 1; });
+  ('nepal nepali nepalma nepalko government sarkar sarkari jane janu garna garnu gareko garera banauna linu lina parne ani aayena aaena gayo bhayo bhaeko bhako kahile kasto naam name bhayena chaina harayo bigriyo payena payeko paina pauna print printed phone contact address thegana samparka chaiyo chahinchha milcha paincha thau sahayog help find search '
+    + '\u0928\u0947\u092A\u093E\u0932 \u0928\u0947\u092A\u093E\u0932\u0940 \u0938\u0930\u0915\u093E\u0930\u0940 \u0917\u0930\u094D\u0928 \u0917\u0930\u094D\u0928\u0941 \u092C\u0928\u093E\u0909\u0928 \u0932\u093F\u0928 \u092A\u0930\u094D\u0928\u0947 \u092B\u094B\u0928 \u0920\u0947\u0917\u093E\u0928\u093E \u0938\u092E\u094D\u092A\u0930\u094D\u0915')
+    .split(' ').forEach(function (w) { S_FILL[w] = 1; });
+  function joined(a, b) { if (a === b) return 1; if (a.length < 7 || Math.abs(a.length - b.length) > 8) return 0; a = word(a); b = word(b); return a.z === b.z ? 0.9 : a.s.length > 3 && a.s === b.s && apart(a.z, b.z, 2) <= 2 ? 0.8 : 0; }
   function prepNeeds(list) {
     return list.map(function (n) {
-      n.ph = String(n.k || '').split(',').map(function (p) { return norm(p).split(' ').filter(Boolean).map(nWord); }).filter(function (p) { return p.length; });
+      n.jo = {};
+      n.ph = String(n.k || '').split(',').map(function (p) { return norm(p).split(' ').filter(Boolean).map(function (w) { KEYW['_' + w] = 1; return nWord(w); }); }).filter(function (p) { return p.length; });
       return n;
     });
   }
   function needsFor(text) {
     if (!DATA || !DATA.needs || !DATA.needs.length) return [];
     var toks = nTokens(text); if (!toks.length || toks.length > 12) return [];
-    var content = []; toks.forEach(function (t, i) { if (!N_WEAK[t.w]) content.push(i); });
+    var content = []; toks.forEach(function (t, i) { if (!N_WEAK[t.w] && !S_WEAK[t.w] && !S_FILL[t.w]) content.push(i); });
+    if (!content.length) toks.forEach(function (t, i) { if (!N_WEAK[t.w] && !S_FILL[t.w]) content.push(i); });
     var onlyWeak = !content.length;
     if (onlyWeak) content = toks.map(function (t, i) { return i; });
+    if (onlyWeak && toks.some(function (t) { return !S_FILL[t.w]; })) content = content.filter(function (i) { return !S_FILL[toks[i].w]; });
     var place = null, pi = -1;
     toks.forEach(function (t, i) { if (place) return; DATA.dist.forEach(function (d) { if (!place && (t.w === norm(d[1]) || t.w === d[0] || t.w === norm(d[2]))) { place = d; pi = i; } }); });
     var out = [];
     DATA.needs.forEach(function (n) {
       var cov = {}, bonus = 0;
-      n.ph.forEach(function (ph) {
+      n.ph.forEach(function (ph, pn) {
         var used = [], qual = [];
+        /* one word typed as two (khane pani, lok sewa) or two as one (kisansuchikaran, basaisarai) */
+        if (toks.length > 1 && ph.length === 1 && ph[0].w.length > 5) {
+          for (var a = 0; a + 1 < toks.length; a++) { var jq = joined(toks[a].w + toks[a + 1].w, ph[0].w); if (jq) { cov[a] = Math.max(cov[a] || 0, jq); cov[a + 1] = Math.max(cov[a + 1] || 0, jq); bonus = Math.max(bonus, 0.5); } }
+        }
+        if (ph.length > 1 && ph.length < 4) {
+          var one = n.jo[pn] || (n.jo[pn] = ph.map(function (x) { return x.w; }).join(''));
+          for (var c1 = 0; c1 < toks.length; c1++) { var oq = toks[c1].w.length > 5 ? joined(toks[c1].w, one) : 0; if (oq) { cov[c1] = Math.max(cov[c1] || 0, oq); bonus = Math.max(bonus, 0.5); } }
+        }
         for (var i = 0; i < ph.length; i++) {
           var f = -1, fq = 0;
           for (var j = 0; j < toks.length; j++) { if (used.indexOf(j) >= 0) continue; var m = nMatch(toks[j], ph[i]); if (onlyWeak && m < 1) m = 0; if (m > fq) { fq = m; f = j; if (m === 1) break; } }
@@ -988,12 +1072,12 @@
       var c = got / content.length;
       if (c < 0.5) return;
       if (n.to.o && !o) return;
-      out.push({ n: n, o: o, cov: c, score: score, q: q });
+      out.push({ n: n, o: o, cov: c, score: score, q: q, left: content.filter(function (j) { return !cov[j]; }).map(function (j) { return toks[j].w; }) });
     });
     out.sort(function (a, b) { return b.cov - a.cov || b.score - a.score; });
     if (out.length && out[0].cov >= 1) out = out.filter(function (r) { return r.cov >= 1 || r.score >= out[0].score * 0.5; });
     /* a need that fits the typed words exactly wins over needs that only sound alike */
-    if (out.some(function (r) { return r.cov >= 1 && r.q >= 1; })) out = out.filter(function (r) { return r.q >= 1; });
+    if (out.some(function (r) { return r.q >= 1; })) out = out.filter(function (r) { return r.q >= 1; });
     return out.slice(0, 3);
   }
   function needGo(r) {
@@ -1002,14 +1086,21 @@
     if (to.direct) { var dp = PAGES.services; return { sub: r.n.sub ? r.n.sub[T.ne ? 1 : 0] : C.s_need_svc, href: dp ? (MULTI ? cardUrl(dp.u, 'dx-' + to.direct) : dp.u) : '#', ic: 'globe' }; }
     if (to.data !== undefined) { var xp = PAGES.data; return { sub: r.n.sub ? r.n.sub[T.ne ? 1 : 0] : C.s_need_data, href: xp ? (MULTI && to.data ? cardUrl(xp.u, 'pd-' + to.data) : xp.u) : '#', ic: 'chart' }; }
     if (to.postal) { var zp = PAGES.postal; return { sub: C.s_need_postal, href: zp ? zp.u : '#', ic: 'mail', pc: 1 }; }
+    if (to.form) { var fp = PAGES.forms; return { sub: C.s_need_form, href: fp ? formUrl(fp, to.form) : '#', ic: 'doc' }; }
+    if (to.page) { var gp = PAGES[to.page]; return { sub: C.s_need_page, href: gp ? gp.u : '#', ic: gp ? gp.i : 'info' }; }
+    if (to.u) return { sub: to.site[T.ne ? 1 : 0] + ' \u00B7 ' + host(to.u), href: to.u, ic: 'globe', ext: 1 };
+    if (to.ask) return { sub: C.s_need_ask, href: '#', ic: 'chat', ask: to.ask };
     if (to.svc) { var sp = PAGES.services; return { sub: C.s_need_svc, href: sp ? (MULTI ? cardUrl(sp.u, 'svc-' + to.svc) : sp.u) : '#', ic: 'card' }; }
     if (to.dao || to.find) { var wp = PAGES.websites || { u: '#' }; return { sub: to.dao ? C.s_need_dao : C.s_need_find, href: wp.u, ic: 'district', find: to.find || 'District Administration Office' }; }
     var mp = PAGES.map || PAGES.websites || { u: '#' }; return { sub: C.s_need_local, href: mp.u, ic: 'district' };
   }
+  /* the address of one form, in this one place */
+  function formUrl(p, id) { return p.u + (id ? (CL ? '/' : '#f=') + id : ''); }
   function needClick(a, g, text) {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (g.card) { e.preventDefault(); remember(text); openDlg(viewCard(g.card)); }
+      else if (g.ask) { e.preventDefault(); if (window.GTN_ask) { remember(text); closePop(); window.GTN_ask(g.ask); } }
       else if (g.find) goFiltered('websites', g.find, e);
       else if (g.pc) goFiltered('postal', text, e);
       else remember(text);
@@ -1017,17 +1108,81 @@
   }
   function needItem(r, text) {
     var g = needGo(r), a = item(g.ic, r.n.t[T.ne ? 1 : 0], g.sub, '', g.href);
-    a.className += ' s-need'; needClick(a, g, text); return a;
+    a.className += ' s-need'; if (g.ext) { a.target = '_blank'; a.rel = 'noopener'; }
+    needClick(a, g, text); return a;
   }
   window.GTN_needs = function (text) { return needsFor(text).map(function (r) { return [r.n.id, r.o ? r.o.i : '', r.cov, r.score]; }); };
+  /* the nearest results: when nothing holds every word typed, what holds the words that tell most. A word found in many entries counts
+     little, one found in few counts much; a word in a name counts more than one in a description. */
+  var NEAR = null;
+  function nearIndex() {
+    if (NEAR) return NEAR;
+    var rows = [], post = {}, list = [];
+    function add(row, name, more) {
+      var n = rows.push(row) - 1, seen = {};
+      [[name, 1], [more, 0.45]].forEach(function (p) {
+        wordsOf(p[0] || '').forEach(function (k) {
+          if (seen['_' + k.w] || k.w.length < 2 || N_STOP[k.w]) return; seen['_' + k.w] = 1;
+          var x = post['_' + k.w]; if (!x) { x = post['_' + k.w] = { k: k, at: [] }; list.push(x); }
+          x.at.push([n, p[1]]);
+        });
+      });
+    }
+    DATA.offices.forEach(function (x) { add({ o: x }, x.n[0] + ' ' + x.n[1], gLabel(x) + ' ' + placeOf(x)); });
+    loadIndex().forEach(function (r) { add({ r: r }, r[1], r[4]); });
+    NEAR = { rows: rows, list: list }; return NEAR;
+  }
+  function nearest(list, max, text) {
+    var toks = list.map(word).filter(function (t) { return t.w.length > 1 && !N_STOP[t.w] && !S_FILL[t.w]; });
+    var strong = toks.filter(function (t) { return !N_WEAK[t.w] && !S_WEAK[t.w]; }); if (strong.length) toks = strong;
+    if (!toks.length) return [];
+    var ix = nearIndex(), got = {}, total = ix.rows.length, palika = /palika|municipality|\u092A\u093E\u0932\u093F\u0915\u093E/.test(norm(text));
+    toks.forEach(function (t) {
+      var best = {}, n = 0;
+      ix.list.forEach(function (x) {
+        var m = nMatch(t, x.k); if (!m) return;
+        x.at.forEach(function (p) { var v = m * p[1]; if (v < 0.4) return; if (!best[p[0]]) n++; if (!(best[p[0]] >= v)) best[p[0]] = v; });
+      });
+      if (!n || n > total * 0.25) return;
+      var w = Math.log(1 + total / n);
+      Object.keys(best).forEach(function (i) { got[i] = (got[i] || 0) + best[i] * w; });
+    });
+    var out = Object.keys(got).map(function (i) { var o = ix.rows[i].o; return { row: ix.rows[i], v: got[i] * (palika && o && o.c === 'local' ? 2 : 1) }; }).sort(function (a, b) { return b.v - a.v; });
+    return out.filter(function (x) { return x.v >= out[0].v * 0.6; }).slice(0, max);
+  }
+  function resultHref(pid, p, r) {
+    return pid === 'systems' ? p.u.replace(/systems(\.html)?$/, 'systems/') + r[3] + EXT : pid === 'forms' ? formUrl(p, r[3]) : p.u;
+  }
+  function nearRows(list, text, max) {
+    var rows = nearest(list, max, text); if (!rows.length) return 0;
+    pop.appendChild(group(C.s_near));
+    rows.forEach(function (x) {
+      var b, o = x.row.o, r = x.row.r;
+      if (o) {
+        b = item(o.c, names(o)[0], [kindOf(o, gLabel(o)), placeOf(o)].filter(Boolean).join(' \u00B7 '), '', (T.o || '') + o.i + EXT);
+        b.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); remember(text); openDlg(viewCard(o.i)); });
+      } else {
+        var p = PAGES[r[0]]; if (!p) return;
+        b = item(p.i, r[1], r[2], p.tone, resultHref(r[0], p, r));
+        if (r[0] !== 'systems' && r[0] !== 'forms') b.addEventListener('click', function (ev) { goFiltered(r[0], r[1], ev); });
+      }
+      pop.appendChild(b);
+    });
+    return rows.length;
+  }
+  function howLink() { var hp = PAGES['how-search-works']; if (!hp) return null; var a = link('s-more', null, hp.t, hp.u); a.appendChild(icon('arrow')); return a; }
+  /* a word at the start of a word comes before the same letters inside one: "mal" is not looked for in "normal" first */
+  function starts(text, toks) { for (var i = 0; i < toks.length; i++) { if ((' ' + text).search(new RegExp('[^a-z0-9\\u0900-\\u097F]' + toks[i].replace(/[^a-z0-9\u0900-\u097F]/g, '\\$&'))) < 0) return false; } return true; }
   function search(keep) { return searchRun(keep, hit); }
-  function searchRun(keep, M) {
+  function plainer(toks) { var out = toks.filter(function (w) { return !N_STOP[w] && !S_FILL[w]; }); return out.length && out.length < toks.length ? out : null; }
+  function searchRun(keep, M, less) {
     if (!q || !pop) return 0;
-    var text = q.value.trim(), toks = tokens(text);
+    var text = q.value.trim(), toks = less || tokens(text);
     if (!toks.length) { if (keep || document.activeElement === q) idle(); else closePop(); return 0; }
     pop.textContent = '';
     var total = 0, low = norm(text);
     var nd = DATA ? needsFor(text) : [], ndTop = nd.length && (nd[0].cov >= 1 || (nd[0].cov >= 0.5 && toks.length > 2 && !DATA.offices.some(function (x) { return M(x.q, toks); })));  /* a need that fits most of a longer sentence leads too */
+    if (ndTop && DATA.offices.some(function (x) { return norm(x.n[0]) === low || norm(x.n[1]) === low; })) ndTop = false;   /* the full name of an office leads to the office */
     function showNeeds() { pop.appendChild(group(C.s_need, nd.length)); total += nd.length; nd.forEach(function (r) { pop.appendChild(needItem(r, text)); }); }
     if (ndTop) showNeeds();
     /* places */
@@ -1047,7 +1202,7 @@
       /* offices */
       var offs = DATA.offices.filter(function (x) { return M(x.q, toks); });
       if (offs.length) {
-        offs.forEach(function (x) { var a = norm(x.n[0]), b = norm(x.n[1]); x._r = (a.indexOf(low) === 0 || b.indexOf(low) === 0) ? 0 : (a.indexOf(low) >= 0 || b.indexOf(low) >= 0) ? 1 : 2; });
+        offs.forEach(function (x) { var a = norm(x.n[0]), b = norm(x.n[1]); x._r = (a.indexOf(low) === 0 || b.indexOf(low) === 0) ? 0 : (a.indexOf(low) >= 0 || b.indexOf(low) >= 0) ? (M === hit && !starts(a + ' ' + b, toks) ? 1.5 : 1) : M === hit && !starts(x.q, toks) ? 3 : 2; });
         offs.sort(function (a, b) { return a._r - b._r || CAT_ORDER[a.c] - CAT_ORDER[b.c]; });
         total += offs.length;
         var p = PAGES.websites || { t: '', u: '#' };
@@ -1071,26 +1226,31 @@
       pop.appendChild(group(p.t, rws.length));
       rws.slice(0, 3).forEach(function (r) {
         var a = item(p.i, r[1], r[2], p.tone, p.u);
-        if (pid === 'systems') a.href = p.u.replace(/systems(\.html)?$/, 'systems/') + r[3] + EXT;  /* every system has a page of its own */
-        else if (pid === 'forms') a.href = p.u + (r[3] ? (CL ? '/' : '#f=') + r[3] : '');  /* a form opens by its own address */
+        if (pid === 'systems' || pid === 'forms') a.href = resultHref(pid, p, r);  /* every system and every form has an address of its own */
         else a.addEventListener('click', function (ev) { goFiltered(pid, r[1], ev); });
         pop.appendChild(a);
       });
       if (rws.length > 3) { var more = link('s-more', null, fill(T.seeAll || 'See all {n}', rws.length), p.u); more.appendChild(icon('arrow')); if (pid !== 'forms') more.addEventListener('click', function (ev) { goFiltered(pid, text, ev); }); pop.appendChild(more); }
     });
-    if (!total && DATA && M === hit) return searchRun(keep, hitz);
+    if (!total && DATA && M === hit) { var pl = less ? null : plainer(toks); return pl ? searchRun(keep, hit, pl) : searchRun(keep, hitz, less); }
     var plainN = total - (ndTop ? nd.length : 0);
     if (nd.length && !ndTop) showNeeds();
-    if (!total && DATA) {
+    /* part of the words matched a need: the nearest entries for the rest of them (a place, say). Nothing matched: the nearest for all */
+    var near = 0;
+    if (DATA && nd.length && nd[0].cov < 1 && total === nd.length && nd[0].left.length) near = nearRows(nd[0].left, text, 3);
+    else if (DATA && !total) near = nearRows(nTokens(text).map(function (t) { return t.w; }), text, 6);
+    if (near) {
+      if (!total) { pop.insertBefore(el('p', 's-tip s-fz', C.s_near_tip), pop.firstChild); var hw = howLink(); if (hw) pop.appendChild(hw); }
+    } else if (!total && DATA) {
       var none = el('div', 's-none'); none.appendChild(el('b', '', T.noneH)); none.appendChild(el('p', '', T.noneP));
       if (T.ask && C.s_ask_btn) { var ak = btn('btn primary', 'chat', C.s_ask_btn); ak.addEventListener('click', function () { closePop(); window.GTN_ask(text); }); none.appendChild(ak); none.appendChild(document.createTextNode(' ')); }
       none.appendChild(link('btn line', 'plus', T.suggest, (T.issues || '#') + '?title=' + encodeURIComponent('Suggest an entry') + '&body=' + encodeURIComponent('Searched for: ' + text + '\nOfficial page:'), true));
-      pop.appendChild(none);
+      pop.appendChild(none); var how = howLink(); if (how) pop.appendChild(how);
     }
     if (total) { var head = el('p', 's-line', fill(total === 1 ? T.result1 : T.resultN, total, text)); pop.insertBefore(head, pop.firstChild);
       if (M === hitz && C.s_fuzzy && plainN) pop.insertBefore(el('p', 's-tip s-fz', C.s_fuzzy), head.nextSibling); }
     openPop();
-    return total;
+    return total + near;
   }
   if (q && pop) {
     q.addEventListener('input', function () { search(true); });

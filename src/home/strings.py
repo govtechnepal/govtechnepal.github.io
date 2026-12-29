@@ -220,7 +220,7 @@ STR = {
     "sg_find": ("Find a service", "सेवा खोज्नुहोस्"), "sg_ph": ("Find a service: passport, PAN, eSIM", "सेवा खोज्नुहोस्: राहदानी, PAN, eSIM"),
     "sg_none": ("No service here matches.", "यहाँ कुनै सेवा मिलेन।"), "sg_none_a": ("Search the whole site", "पूरै साइटमा खोज्नुहोस्"),
     "sg_docs": ("Identity and documents", "परिचय र कागजात"), "sg_money": ("Money and tax", "पैसा र कर"), "sg_phone": ("Phone, SIM and post", "मोबाइल, सिम र हुलाक"),
-    "sg_voice": ("Complaints", "गुनासो र उजुरी"), "sg_work": ("Jobs and study", "रोजगारी र अध्ययन"),
+    "sg_voice": ("Complaints", "गुनासो र उजुरी"), "sg_work": ("Jobs, study and farming", "रोजगारी, अध्ययन र कृषि"),
     "s_sp_crumb": ("Services", "सेवा"),
     "br_title": ("Brand", "ब्रान्ड"), "br_other": ("ब्रान्ड", "Brand"),
     "br_blurb": ("Logos, colours and type of GovTech Nepal. Free to use when you refer to the project.",
@@ -398,6 +398,11 @@ STR = {
     "s_need_dao": ("The District Administration Office of your district", "तपाईंको जिल्लाको जिल्ला प्रशासन कार्यालय"),
     "s_need_find": ("Open the list", "सूची खोल्नुहोस्"),
     "s_need_local": ("Your municipality or rural municipality: choose the province, then the district", "तपाईंको नगरपालिका वा गाउँपालिका: प्रदेश छानेर जिल्ला छान्नुहोस्"),
+    "s_need_form": ("Application form: fill in here, then print", "निवेदन फाराम: यहीँ भर्नुहोस्, छाप्नुहोस्"),
+    "s_need_page": ("Open the page", "पृष्ठ खोल्नुहोस्"),
+    "s_need_ask": ("See the answer", "जवाफ हेर्नुहोस्"),
+    "s_near": ("Nearest results", "नजिकका नतिजा"),
+    "s_near_tip": ("Nothing has all of these words. These have some of them.", "सबै शब्द मिल्ने केही भेटिएन। केही शब्द मिल्ने नतिजा यहाँ छन्।"),
     "s_ask_btn": ("Ask", "सोध्नुहोस्"),
     "s_ask_title": ("Ask GovTech Nepal", "गभटेक नेपाललाई सोध्नुहोस्"),
     "s_ask_sub": ("Answers from this site only", "यसै साइटको जानकारीबाट जवाफ"),
@@ -410,6 +415,20 @@ STR = {
                    "यो एआई मोडेल होइन र सरकारी सेवा पनि होइन। तपाईंले लेखेको कुरा तपाईंको उपकरणबाट बाहिर जाँदैन।"),
     "s_fuzzy": ("No exact match. These names sound like what you typed.", "ठ्याक्कै मिलेन। तपाईंले लेखेजस्तै सुनिने नाम देखाइएको छ।"),
     "lead_how": ("How entries are checked", "प्रविष्टि कसरी जाँचिन्छ"),
+    # the page on how search works
+    "hs_title": ("How search works", "खोज कसरी चल्छ"), "hs_other": ("खोज कसरी चल्छ", "How search works"),
+    "hs_blurb": ("Type what you need, an office or a place, in Nepali, English or Roman Nepali.", "काम, कार्यालय वा ठाउँको नाम नेपाली, अङ्ग्रेजी वा रोमन नेपालीमा लेख्नुहोस्।"),
+    "hs_what_h": ("What is searched", "के के खोजिन्छ"),
+    "hs_what_p": ("Search reads the entries of this site. It does not look inside other websites.", "खोजले यसै साइटका प्रविष्टि हेर्छ। अरू वेबसाइटभित्र खोज्दैन।"),
+    "hs_order_h": ("Which answer comes first", "कुन नतिजा पहिले आउँछ"),
+    "hs1_b": ("1. Your need", "१. तपाईंको काम"), "hs1_p": ("A hand-written list of {n} everyday needs leads to the office, service or form.", "हातले तयार गरेको {n} दैनिक कामको सूचीले कार्यालय, सेवा वा फारामसम्म पुर्‍याउँछ।"),
+    "hs2_b": ("2. The words", "२. शब्द"), "hs2_p": ("Then the entries that hold every word you typed: name, place, phone, email or description.", "त्यसपछि तपाईंले लेखेका सबै शब्द भएका प्रविष्टि: नाम, ठाउँ, फोन, इमेल वा विवरण।"),
+    "hs3_b": ("3. The sound", "३. उच्चारण"), "hs3_p": ("No match? Words that sound the same count as one: bargikaran, vargikaran, वर्गीकरण. After that, the nearest results.", "नमिले उस्तै सुनिने शब्द एउटै मानिन्छ: bargikaran, vargikaran, वर्गीकरण। त्यसपछि नजिकका नतिजा।"),
+    "hs_try_h": ("Try one", "खोजी हेर्नुहोस्"),
+    "hs_not_h": ("When something is missing", "केही नभेटिए"),
+    "hs_not_p": ("An entry goes in only after it was read at an official source, so some things are not in yet. Tell us what you searched for and we will check it.", "आधिकारिक स्रोतमा पढेपछि मात्र प्रविष्टि राखिन्छ, त्यसैले केही कुरा अझै छुटेका छन्। के खोज्नुभएको थियो भन्नुहोस्, हामी जाँच्छौँ।"),
+    "hs_priv": ("Search runs on your own device and is not an AI model. What you type is not sent to us. Recent searches stay in your browser, and you can clear them.", "खोज तपाईंकै फोन वा कम्प्युटरमा चल्छ, यो एआई मोडेल होइन। तपाईंले लेखेको कुरा हामीकहाँ आउँदैन। हालैका खोज तपाईंकै ब्राउजरमा बस्छन्, हटाउन पनि मिल्छ।"),
+    "hs_code": ("The list of needs, open on GitHub", "कामको सूची, GitHub मा खुला"),
     "mt_h": ("How entries are checked", "प्रविष्टि कसरी जाँचिन्छ"),
     "mt_lead": ("Every office carries one of three marks and the date it was read.", "हरेक कार्यालयमा तीनमध्ये एउटा चिन्ह र पढिएको मिति हुन्छ।"),
     "mt1_b": ("{n} read live", "{n} साइटमै पढिएका"),
@@ -652,10 +671,11 @@ MENU = [
     ("impact", "star", "gold", ("Impact", "प्रभाव"), ("What is in and what was built", "के छ र के बनाइयो")),
     ("contact", "chat", "", ("Contact and feedback", "सम्पर्क र प्रतिक्रिया"), ("Report, suggest, tell us", "देखाउनुहोस्, सुझाउनुहोस्, भन्नुहोस्")),
     ("brand", "swatch", "", ("Brand", "ब्रान्ड"), ("Logos, colours and type", "लोगो, रङ र अक्षर")),
+    ("how-search-works", "search", "", ("How search works", "खोज कसरी चल्छ"), ("What is searched and in what order", "के खोजिन्छ र कुन क्रममा")),
 ]
 
 # pages that are plain text pages, not lists: id -> (title key, other-language title key, blurb key)
-PLAIN = {"about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb"), "brand": ("br_title", "br_other", "br_blurb"), "services": ("sv_title", "sv_other", "sv_blurb"), "data": ("dt_title", "dt_other", "dt_blurb"), "postal": ("pc_title", "pc_other", "pc_blurb"), "forms": ("fm_title", "fm_other", "fm_blurb"), "systems": ("sy_title", "sy_other", "sy_blurb"), "map": ("mp_title", "mp_other", "mp_blurb")}
+PLAIN = {"how-search-works": ("hs_title", "hs_other", "hs_blurb"), "about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb"), "brand": ("br_title", "br_other", "br_blurb"), "services": ("sv_title", "sv_other", "sv_blurb"), "data": ("dt_title", "dt_other", "dt_blurb"), "postal": ("pc_title", "pc_other", "pc_blurb"), "forms": ("fm_title", "fm_other", "fm_blurb"), "systems": ("sy_title", "sy_other", "sy_blurb"), "map": ("mp_title", "mp_other", "mp_blurb")}
 
 # the Services page: its groups in order, and for every service its group, the short name on its tile and a few words under it
 SVC_GROUPS = ["docs", "money", "phone", "voice", "work"]
@@ -675,6 +695,7 @@ SVC_TILE = {
     "postal": ("phone", ("Postal code", "हुलाक कोड"), ("Find your area's code", "आफ्नो ठाउँको कोड")),
     "hello-sarkar": ("voice", ("Hello Sarkar complaint", "हेलो सरकारमा गुनासो"), ("Official form, no sign-in", "आधिकारिक फारम, साइन इन बिना")),
     "ciaa": ("voice", ("Report corruption", "भ्रष्टाचारको उजुरी"), ("Official form, no sign-in", "आधिकारिक फारम, साइन इन बिना")),
+    "farmer-listing": ("work", ("Farmer listing and card", "किसान सूचीकरण र परिचयपत्र"), ("Listing and classification", "सूचीकरण र वर्गीकरण")),
     "loksewa": ("work", ("Lok Sewa application", "लोक सेवा दरखास्त"), ("Public Service Commission", "लोक सेवा आयोग")),
     "noc": ("work", ("NOC to study abroad", "विदेश अध्ययनका लागि NOC"), ("No Objection Certificate", "अनापत्ति प्रमाणपत्र")),
 }
