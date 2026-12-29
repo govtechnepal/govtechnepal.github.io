@@ -969,7 +969,6 @@ class Site:
     SVC_PHOTOS = {
         "passport": ("Nepal Passport.jpg", "Ram nam", "CC0 1.0", "zero/1.0", "Cover of a Nepali passport", "नेपाली राहदानीको आवरण"),
         "enid": ("National Identity Card (Nepal).png", "Government of Nepal", "", "", "Blank format of the national identity card", "राष्ट्रिय परिचयपत्रको खाली ढाँचा"),
-        "police-report": ("District police office Baitadi, Nepal.jpg", "Nirajan pant", "CC BY-SA 4.0", "by-sa/4.0", "District Police Office, Baitadi", "जिल्ला प्रहरी कार्यालय, बैतडी"),
         "noc": ("Education Ministry 02.jpg", "Krish Dulal", "CC BY-SA 3.0", "by-sa/3.0", "Ministry of Education", "शिक्षा मन्त्रालय"),
         "traffic-fine": ("Traffic Police officer during Maha Shivaratri Celebrations near Jaya Bageshwori Road, Kathmandu, Nepal-070A6986.jpg", "Bijay Chaurasia", "CC BY-SA 4.0", "by-sa/4.0", "A traffic police officer in Kathmandu", "काठमाडौँमा ट्राफिक प्रहरी"),
         "rates": ("Various Two-Rupee coins from Nepal.jpg", "Billjones94", "CC BY-SA 4.0", "by-sa/4.0", "Nepali two-rupee coins", "नेपाली दुई रुपैयाँका सिक्का"),
@@ -987,6 +986,7 @@ class Site:
         "voter": ("Sample of the voter card", "मतदाता परिचयपत्रको नमुना", None),
         "pan": ("Sample of the PAN card", "स्थायी लेखा नम्बर परिचयपत्रको नमुना", None),
         "ntc-esim": ("Nepal Telecom's eSIM picture", "नेपाल टेलिकमको eSIM को तस्बिर", ("Nepal Telecom", "नेपाल टेलिकम")),
+        "police-report": ("Mark of Nepal Police, from the screen of its online clearance system", "नेपाल प्रहरीको चिह्न, अनलाइन चारित्रिक प्रमाणपत्र प्रणालीको स्क्रिनबाट", ("Nepal Police", "नेपाल प्रहरी")),
         "loksewa": ("Mark of the Public Service Commission", "लोक सेवा आयोगको चिह्न", ("Public Service Commission", "लोक सेवा आयोग")),
         "nagarik-app": ("Logo of the Nagarik App", "नागरिक एपको लोगो", ("Nagarik App, Government of Nepal", "नागरिक एप, नेपाल सरकार")),
     }
