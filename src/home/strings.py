@@ -632,8 +632,8 @@ PGROUPS = {
 
 # what a search engine and a link preview say about each page; {total}, {cats}, {all_local} come from the data
 PDESC = {
-    "home": ("Find any government office of Nepal: {total} offices with phone, email, website, spokesperson and grievance contacts, by province, district and local level. Plus tech policies, budget and projects.",
-             "नेपालको जुनसुकै सरकारी कार्यालय खोज्नुहोस्: {total} कार्यालयको फोन, इमेल, वेबसाइट, प्रवक्ता र गुनासो सम्पर्क, प्रदेश, जिल्ला र स्थानीय तहअनुसार। साथै प्रविधि नीति, बजेट र परियोजना।"),
+    "home": ("Find any government office of Nepal: {total} offices with phone, email, website, spokesperson and grievance contacts, by province, district and local level. Plus most-asked services, public data, tech policies and budget.",
+             "नेपालको जुनसुकै सरकारी कार्यालय खोज्नुहोस्: {total} कार्यालयको फोन, इमेल, वेबसाइट, प्रवक्ता र गुनासो सम्पर्क, प्रदेश, जिल्ला र स्थानीय तहअनुसार। साथै धेरै सोधिने सेवा, सार्वजनिक तथ्याङ्क, प्रविधि नीति र बजेट।"),
     "directory": ("All sections of the GovTech Nepal directory: government websites, tech organisations, initiatives, policies and laws, tech budget and open source projects.",
                   "गभटेक नेपाल निर्देशिकाका सबै खण्ड: सरकारी वेबसाइट, प्रविधि निकाय, पहल, नीति र कानून, प्रविधि बजेट र ओपन सोर्स परियोजना।"),
     "websites": ("Websites and contacts of {total} government offices of Nepal in {cats} categories: ministries, commissions, departments, provinces, all 77 districts and all {all_local} local levels.",

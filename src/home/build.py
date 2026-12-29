@@ -1308,6 +1308,15 @@ class Site:
               "read": s("read"), "mon": MON_EN if self.lang == "en" else MON_NE, "nosite": s("w_nosite"), "all": s("d_all")}
         return js
 
+    def og_img(self, name):
+        """Address of a share picture. The stamp changes when the picture does, so apps that keep a picture by its address fetch the new one."""
+        import hashlib
+        f = f"{name}-{self.lang}.png"
+        for base in (ROOT / "assets" / "og", ROOT.parent / "assets" / "og"):
+            if (base / f).exists():
+                return f"{CANON}assets/og/{f}?v=" + hashlib.sha1((base / f).read_bytes()).hexdigest()[:8]
+        return f"{CANON}assets/og/{f}"
+
     def social(self, title, desc, url, url_en, url_ne, image, kind="website"):
         """Tags a link preview and a search engine read."""
         loc, alt = ("en_US", "ne_NP") if self.lang == "en" else ("ne_NP", "en_US")
@@ -1315,8 +1324,8 @@ class Site:
                 f'<meta name="robots" content="index,follow,max-image-preview:large">'
                 f'<meta property="og:site_name" content="GovTech Nepal"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
                 f'<meta property="og:type" content="{kind}"><meta property="og:url" content="{url}"><meta property="og:locale" content="{loc}"><meta property="og:locale:alternate" content="{alt}">'
-                f'<meta property="og:image" content="{image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(title)}">'
-                f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{image}">')
+                f'<meta property="og:image" content="{image}"><meta property="og:image:secure_url" content="{image}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(title)}">'
+                f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{image}"><meta name="twitter:image:alt" content="{e(title)}"><link rel="image_src" href="{image}">')
 
     def shell(self, cur, views, with_index):
         s = self.s
@@ -1346,7 +1355,7 @@ class Site:
                 ld["@graph"].append({"@type": "BreadcrumbList", "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": s("nav_home"), "item": CANON + ("" if self.lang == "en" else "ne/")},
                     {"@type": "ListItem", "position": 2, "name": self.title(cur).split(" · ")[0], "item": url}]})
-            meta = (self.social(self.title(cur), desc, url, CANON + tail, CANON + "ne/" + tail, f"{CANON}assets/og/{cur}-{self.lang}.png")
+            meta = (self.social(self.title(cur), desc, url, CANON + tail, CANON + "ne/" + tail, self.og_img(cur))
                     + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
                     + f'<link rel="manifest" href="{self.base}site.webmanifest"><meta name="mobile-web-app-capable" content="yes">'
                     f'<meta name="apple-mobile-web-app-title" content="GovTech Nepal">')
@@ -1459,7 +1468,7 @@ class Site:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
-{self.social(title, desc, url, url_en, url_ne, f"{CANON}assets/og/cat-{o['cat']}-{self.lang}.png", "article") if LIVE else '<meta name="robots" content="noindex">'}
+{self.social(title, desc, url, url_en, url_ne, self.og_img("cat-" + o["cat"]), "article") if LIVE else '<meta name="robots" content="noindex">'}
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="{ab}assets/favicon.svg" type="image/svg+xml">

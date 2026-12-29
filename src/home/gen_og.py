@@ -99,6 +99,8 @@ TEXT = {
     "home_p": ("Phone, email, website, spokesperson and grievance contacts, by province, district and local level.",
                "फोन, इमेल, वेबसाइट, प्रवक्ता र गुनासो सम्पर्क, प्रदेश, जिल्ला र स्थानीय तहअनुसार।"),
     "kick": ("Open directory", "सार्वजनिक निर्देशिका"),
+    "home_p2": ("Office contacts, most-asked services and public data, in English and Nepali.",
+                "कार्यालयका सम्पर्क, धेरै सोधिने सेवा र सार्वजनिक तथ्याङ्क, नेपाली र अङ्ग्रेजीमा।"),
     "offices": ("offices", "कार्यालय"), "locals": ("local levels", "स्थानीय तह"), "dists": ("districts", "जिल्ला"),
     "card_t": ("Government office contact cards", "सरकारी कार्यालयका सम्पर्क कार्ड"),
     "card_p": ("Name, location, phone, email, website, spokesperson, information officer and grievance contact, ready to share.",
@@ -111,7 +113,7 @@ def docs(site):
     c = site.meta["counts"]
     T = lambda k: TEXT[k][L]
     big = [chip(num(site.meta["total"]), T("offices")), chip(num(c["local"]["total"]), T("locals")), chip(num(77), T("dists"))]
-    out = {"home": page(site, T("kick"), T("home_t"), T("home_p"), big, map_svg(site))}
+    out = {"home": page(site, T("kick"), T("home_t"), T("home_p2"), big, map_svg(site))}
     for pid in B.PAGE_IDS:
         if pid == "home":
             continue
