@@ -968,7 +968,7 @@ h1[data-typed]{min-height:1.2em}
 .pill.stage{background:var(--tint);color:var(--primary)}
 .pill.sg-draft,.pill.sg-review,.pill.sg-progress{background:var(--warn-bg);color:var(--warn)}
 .pill.sg-in_force,.pill.sg-passed{background:var(--ok-bg);color:var(--ok)}
-.tag.sg{border-style:dashed}
+.tag.stg{border-style:dashed}
 
 @media (prefers-reduced-motion:reduce){.dlg[open]{animation:none}.pin-ring,.caret{animation:none}.np-pin,.fq summary .chev{transition:none}}
 
@@ -1223,6 +1223,7 @@ html{scroll-padding-bottom:5rem}
 .svc-b,.svc-list-all,.svc{min-width:0;max-width:100%}
 .svc-steps{list-style:decimal;margin:0;padding-left:1.6rem;display:grid;gap:.4rem;max-width:72ch}
 .svc-steps li::marker{font-weight:700;color:var(--primary)}
+.svc-steps:lang(ne){list-style-type:devanagari}
 .svc-list{list-style:disc;margin:0;padding-left:1.3rem;display:grid;gap:.3rem;max-width:72ch}
 .svc-tw{overflow-x:auto}
 .svc-fee{border-collapse:collapse;min-width:20rem;font-size:1rem}

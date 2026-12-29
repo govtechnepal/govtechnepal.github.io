@@ -906,16 +906,16 @@
         var b = el('button', 'tag', t); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
         b.addEventListener('click', function () {
           var on = tag === t; tag = on ? '' : t;
-          $$('.tag:not(.sg)', tagBox).forEach(function (x) { x.setAttribute('aria-pressed', String(!on && x === b)); });
+          $$('.tag:not(.stg)', tagBox).forEach(function (x) { x.setAttribute('aria-pressed', String(!on && x === b)); });
           apply();
         });
         tagBox.appendChild(b);
       });
       if (stages.length > 1) stages.forEach(function (t) {
-        var b = el('button', 'tag sg', t); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+        var b = el('button', 'tag stg', t); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
         b.addEventListener('click', function () {
           var on = stage === t; stage = on ? '' : t;
-          $$('.tag.sg', tagBox).forEach(function (x) { x.setAttribute('aria-pressed', String(!on && x === b)); });
+          $$('.tag.stg', tagBox).forEach(function (x) { x.setAttribute('aria-pressed', String(!on && x === b)); });
           apply();
         });
         tagBox.appendChild(b);
