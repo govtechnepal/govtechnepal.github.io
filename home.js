@@ -2002,22 +2002,64 @@
     }
   })();
 
-  /* A phone can bring back a page it kept for hours. When the reader returns to one after ten minutes, the site's version is looked up,
-     and a page that is out of date loads again, unless a card, a form or typed words would be lost. Nothing of the reader's is sent. */
-  if (CL && CL.v && window.fetch && !root.hasAttribute('data-app')) (function () {   /* the installed app renews itself, see app.js */
-    var seen = Date.now(), busy = false;
-    function free() {
-      return !document.querySelector('dialog[open],.ffv,.ask-on') && !$$('input,textarea').some(function (i) { return i.type !== 'hidden' && i.type !== 'checkbox' && i.type !== 'radio' && i.value; });
+  /* A newer version of the site: a slim notice with one button. Looked for when the reader comes back to the page, every ten minutes
+     while it stays open, and when the offline copy was renewed. Nothing reloads by itself. Shown once for each version. Only the
+     site's own version file is read; nothing of the reader's is sent. */
+  if (CL && CL.v && window.fetch && body) (function () {
+    var AT = 'gtn-at', TOLD = 'gtn-told', seen = Date.now(), busy = false, box = null, wait = 0;
+    function get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+    function set(k, v) { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} }
+    /* back to the place on the page after the refresh */
+    (function () {
+      var a; try { a = JSON.parse(get(AT) || 'null'); } catch (e) {}
+      set(AT); if (!a || a.p !== location.pathname + location.search || !(a.y > 0)) return;
+      function go() { window.scrollTo(0, a.y); }
+      if (document.readyState === 'complete') go(); else window.addEventListener('load', function () { setTimeout(go, 60); });
+    })();
+    function typed() {   /* words that a refresh would take away */
+      return !!(window.GTN_typed && window.GTN_typed()) || $$('textarea,input').some(function (i) { return /^(text|email|tel|number|date|textarea)$/.test(i.type) && i.value && i.value !== i.defaultValue; });
     }
-    function look() {
-      if (document.hidden || busy || Date.now() - seen < 600000) return;
+    function shut() { if (box && box.parentNode) box.parentNode.removeChild(box); box = null; root.classList.remove('nv-on'); }
+    function say(t) { var p = box && $('p', box); if (p) p.textContent = t; }
+    function load(v) {
+      var b = $('.nv-go', box), done = false; b.disabled = true; box.classList.add('go');
+      function go() {
+        if (done) return; done = true; set(TOLD, v); set(AT, JSON.stringify({ p: location.pathname + location.search, y: Math.round(window.pageYOffset || 0) }));
+        /* this page's saved copy goes first, so the new one comes from the internet, in the app too */
+        var u = location.origin + location.pathname, drop = window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('gtn-') === 0; }).map(function (k) { return caches.open(k).then(function (c) { return c.delete(u, { ignoreSearch: true }); }); })); }) : Promise.resolve();
+        drop.catch(function () {}).then(function () { location.reload(); });
+      }
+      version().then(function () {   /* the internet answers: let the offline copy renew itself first, six seconds at most */
+        var sw = navigator.serviceWorker; if (!sw || !sw.controller) { go(); return; }
+        sw.addEventListener('controllerchange', go); setTimeout(go, 6000);
+        sw.getRegistration().then(function (r) { if (!r) { go(); return; } return r.update().then(function () { if (!r.installing && !r.waiting) go(); }); }).catch(go);
+      }).catch(function () { b.disabled = false; box.classList.remove('go'); say(C.s_nv_off); });
+    }
+    function show(v) {
+      if (box || get(TOLD) === v) return;
+      if (root.classList.contains('ff-on') || body.classList.contains('ask-on')) { clearTimeout(wait); wait = setTimeout(function () { show(v); }, 3000); return; }   /* never over an open form or the helper */
+      box = el('div', 'nv'); box.setAttribute('role', 'status');
+      var go = el('button', 'btn sm primary nv-go', C.s_nv_go), x = btn('nv-x', 'close'); go.type = 'button'; x.setAttribute('aria-label', C.s_nv_x);
+      box.appendChild(el('p', '', C.s_nv)); box.appendChild(go); box.appendChild(x);
+      x.addEventListener('click', function () { set(TOLD, v); shut(); });
+      go.addEventListener('click', function () {
+        if (typed() && !box.gtnSure) { box.gtnSure = true; box.classList.add('warn'); say(C.s_nv_lost); go.textContent = C.s_nv_any; return; }   /* told first, asked again */
+        load(v);
+      });
+      body.appendChild(box); root.classList.add('nv-on');
+    }
+    function version() {   /* the address changes every minute, so no saved copy answers */
+      return fetch(T.sw + '?n=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { var m = /CACHE = '([^']+)'/.exec(t); return m ? m[1] : ''; });
+    }
+    function look(gap) {
+      if (document.hidden || busy || box || Date.now() - seen < gap) return;
       busy = true;
-      fetch(T.sw, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
-        busy = false; seen = Date.now(); var m = /CACHE = '([^']+)'/.exec(t);
-        if (m && m[1] !== CL.v && free()) location.reload();
-      }).catch(function () { busy = false; });
+      version().then(function (v) { busy = false; seen = Date.now(); if (v && v !== CL.v) show(v); }).catch(function () { busy = false; });
     }
-    document.addEventListener('visibilitychange', look); window.addEventListener('pageshow', look); window.addEventListener('focus', look);
+    function back() { look(60000); }
+    document.addEventListener('visibilitychange', back); window.addEventListener('pageshow', back); window.addEventListener('focus', back);
+    setInterval(function () { look(590000); }, 60000);
+    if (navigator.serviceWorker && navigator.serviceWorker.addEventListener) navigator.serviceWorker.addEventListener('controllerchange', function () { setTimeout(function () { look(0); }, 400); });
   })();
 
   /* Ctrl K or Cmd K jumps to the search of the page; a page without one goes to the home page's search */

@@ -1852,3 +1852,18 @@ html:lang(ne) .mp-h{font-weight:700;letter-spacing:0}
   .mp-g .pk-row{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;overflow:visible;padding:.1rem}
   .mp-g .pk-row .pk{flex:none;min-height:6.6rem}.mp-g .pk-row .pk:last-child{grid-column:span 2}
 }
+
+/* ---- a newer version is live: one slim bar above the bottom bar on a phone, at the bottom in the middle on a computer ---- */
+.nv{position:fixed;left:.7rem;right:.7rem;bottom:calc(4.75rem + env(safe-area-inset-bottom));z-index:46;display:flex;align-items:center;gap:.6rem;max-width:26rem;margin:0 auto;padding:.4rem .2rem .4rem 1rem;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--pop);animation:nv-in .25s ease-out}
+.nv p{flex:1 1 auto;min-width:0;margin:0;font-weight:600;font-size:1rem;line-height:1.4}
+.nv .nv-go{flex:none;min-height:40px}
+.nv.go .nv-go{opacity:.6}
+.nv-x{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:44px;border:0;background:none;color:var(--muted);cursor:pointer}
+.nv-x .i{width:1.15rem;height:1.15rem}
+@keyframes nv-in{from{opacity:0;transform:translateY(8px)}}
+:root.nv-on .ab-inst,:root.nv-on .ab-say{display:none}
+@media (max-width:1023.98px){:root.nv-on .ask-fab{bottom:calc(9.1rem + env(safe-area-inset-bottom))}}
+@media (max-width:359.98px){.nv{gap:.35rem;padding-left:.75rem}.nv p{font-size:.95rem}}
+@media (min-width:1024px){.nv{left:50%;right:auto;bottom:1.1rem;transform:translateX(-50%);width:max-content;max-width:32rem;animation:none}}
+@media (prefers-reduced-motion:reduce){.nv{animation:none}}
+@media print{.nv{display:none!important}}

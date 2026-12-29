@@ -160,6 +160,7 @@ var CL=(window.GTN||{}).cl||null,FB=CL?CL.b+"forms":"",LT=CL&&CL.t||document.tit
 function at(id){return CL?FB+"/"+id:"#f="+id}
 /* fill view */
 var view=null,cur=null,vals=null,last=null,hush=false;
+window.GTN_typed=function(){return Object.keys(mem).some(function(i){var m=mem[i];return Object.keys(m).some(function(k){return m[k]!==""&&m[k]!=null&&m[k]!==0})})};  /* home.js asks before it loads a newer version */
 function dirty(){return Object.keys(vals).some(function(k){return vals[k]!==""&&vals[k]!=null&&vals[k]!==0})}
 function slash(p,t){(t.match(/[^\/]*\/|[^\/]+/g)||[]).forEach(function(x,i){if(i)p.appendChild(document.createElement("wbr"));p.appendChild(document.createTextNode(x))})}
 function fit(b){b.classList.remove("long");if(b.textContent&&b.getBoundingClientRect().width>parseFloat(getComputedStyle(b).minWidth)+1)b.classList.add("long")}

@@ -227,28 +227,16 @@
   w.addEventListener('online', function () { if (!off) return; off = false; say(SAY.on[L], 1800); });
   if (n.onLine === false) offline();
 
-  /* ------------------------------------------------------------------ the newest version, quietly */
+  /* ------------------------------------------------------------------ the offline copy: this is the app, and look for a newer one now and then.
+     The notice that a new version is live, and its button, are in home.js; nothing reloads by itself. */
   (function () {
     var sw = n.serviceWorker;
     if (!app || !sw) return;
-    var had = !!sw.controller, newer = false, touched = false, born = Date.now(), left = 0, asked = Date.now();
+    var asked = Date.now();
     sw.ready.then(function (r) { if (r.active) r.active.postMessage({ gtn: 'app' }); }).catch(function () {});   /* pages may now open from the saved copy first, see sw.js */
-    function busy() { var a = d.activeElement; return covered() || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !!a.value); }
-    function renew() {
-      if (!newer || busy() || n.onLine === false) return;
-      if (Date.now() - (+get('sessionStorage', 'gtn-new') || 0) < 300000) return;   /* never twice in five minutes */
-      set('sessionStorage', 'gtn-new', String(Date.now())); w.location.reload();
-    }
-    ['touchstart', 'keydown'].forEach(function (k) { w.addEventListener(k, function () { touched = true; }, { passive: true, once: true }); });
-    sw.addEventListener('controllerchange', function () {
-      if (!had) { had = true; return; }
-      newer = true;   /* the next page is new in any case; this one is renewed only while nobody is using it */
-      if (!touched && Date.now() - born < 10000) renew();
-    });
     d.addEventListener('visibilitychange', function () {
-      if (d.visibilityState === 'hidden') { left = Date.now(); return; }
-      if (left && Date.now() - left > 60000) renew();
-      if (Date.now() - asked > 1800000) { asked = Date.now(); sw.getRegistration().then(function (r) { if (r) r.update().catch(function () {}); }).catch(function () {}); }
+      if (d.visibilityState === 'hidden' || Date.now() - asked < 1800000) return;
+      asked = Date.now(); sw.getRegistration().then(function (r) { if (r) r.update().catch(function () {}); }).catch(function () {});
     });
   })();
 
