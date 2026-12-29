@@ -1785,20 +1785,20 @@ u.c1{background:var(--c1)}u.c2{background:var(--c2)}u.c3{background:var(--c3)}
 .pd-gapx>p{color:var(--muted)}.pd-gapx .cta{margin:1rem 0 1.2rem}
 @media (min-width:640px){.dlg .pd-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.dlg .pd-g.wide{grid-column:1/-1}.pd-map{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
 
-/* the public data in red, white and black. Red marks the one thing to read; black and grey carry the rest.
-   Two black tiles, one red, four white; in the dark design the white ones are charcoal and the black ones get an edge. The rest of the page keeps its blue. */
-.bt>a,.dlg:has(.pd),.sp.pd{--surface:#fff;--text:#0F1115;--muted:#545A63;--line:#DDDFE3;--primary:#0F1115;--on-primary:#fff;--link:#0F1115;--blue:#0F1115;--navy:#0F1115;--tint:#ECEDF0;--bg-alt:#F4F5F6;--track:#ECEDF0;
-  --c1:#DC143C;--c2:#0F1115;--c3:#8C929B;--map:#0F1115;--on-map:#fff;--ico-a:#ECEDF0;--ico-b:#ECEDF0}
-:root[data-gtn-theme=dark] :where(.bt>a,.dlg:has(.pd),.sp.pd){--surface:#24272E;--text:#fff;--muted:#BCC0C8;--line:#3A3E47;--primary:#fff;--on-primary:#0F1115;--link:#fff;--blue:#fff;--navy:#000;--tint:#343841;--bg-alt:#1A1C21;--track:#343841;
-  --c1:#E8203F;--c2:#fff;--c3:#858B95;--map:#fff;--on-map:#0F1115}
-.t-k>a,:root[data-gtn-theme=dark] .t-k>a{--surface:#0F1115;--text:#fff;--muted:#BCC0C8;--line:#0F1115;--primary:#fff;--tint:#1F2228;--track:#2B2F36;--c1:#E8203F;--c2:#fff;--c3:#858B95}
-:root[data-gtn-theme=dark] .t-k>a{--line:#4B505A}
-.t-r>a,:root[data-gtn-theme=dark] .t-r>a{--surface:#DC143C;--text:#fff;--muted:#fff;--line:#DC143C;--primary:#fff;--tint:#C00F33;--c1:#fff;--c2:#0F1115;--c3:#0F1115}
+/* the public data in blue, red and white, with no black. Red marks the one thing to read; blue and pale blue carry the rest.
+   Two blue tiles, one red, four white; on a coloured tile white marks the one thing. In the dark design the white ones are deep blue. */
+.bt>a,.dlg:has(.pd),.sp.pd{--surface:#fff;--text:#002A75;--muted:#465C8C;--line:#D3DEF3;--primary:#003893;--on-primary:#fff;--link:#003893;--blue:#003893;--navy:#003893;--tint:#E8EFFC;--bg-alt:#F3F7FE;--track:#E8EFFC;
+  --c1:#DC143C;--c2:#003893;--c3:#7FA0DE;--map:#003893;--on-map:#fff;--ico-a:#E8EFFC;--ico-b:#E8EFFC}
+:root[data-gtn-theme=dark] :where(.bt>a,.dlg:has(.pd),.sp.pd){--surface:#12295E;--text:#fff;--muted:#C3D2F5;--line:#2A4584;--primary:#fff;--on-primary:#003893;--link:#fff;--blue:#fff;--navy:#1F52C4;--tint:#213D7E;--bg-alt:#0D2050;--track:#213D7E;
+  --c1:#F5304F;--c2:#fff;--c3:#7C9BDE;--map:#fff;--on-map:#002A75}
+.t-k>a,:root[data-gtn-theme=dark] .t-k>a{--surface:#003893;--text:#fff;--muted:#D5E1FB;--line:#003893;--primary:#fff;--tint:#1A4CA3;--track:#1A4CA3;--c1:#fff;--c2:#A9C2F2;--c3:#7599E3}
+:root[data-gtn-theme=dark] .t-k>a{--surface:#1F52C4;--line:#1F52C4;--tint:#3565D0;--track:#3565D0;--c2:#C3D5FA;--c3:#94B2F2}
+.t-r>a,:root[data-gtn-theme=dark] .t-r>a{--surface:#DC143C;--text:#fff;--muted:#fff;--line:#DC143C;--primary:#fff;--tint:#C00F33;--c1:#fff;--c2:#002A75;--c3:#002A75}
 .t-r .bt-t .i,.t-k .bt-t .i{opacity:.8}
 .bt.t-k>a:hover,.bt.t-r>a:hover{border-color:transparent}
 .pd-pick a[aria-current],.pd-pick a[aria-current]:hover{color:var(--on-primary)}
-.dlg .pd .pd-tiles li:first-child{background:#0F1115;box-shadow:inset 0 0 0 1px var(--line)}
-.dlg .pd .pd-tiles li:first-child b{color:#fff}.dlg .pd .pd-tiles li:first-child span{color:#D3D6DB}
+.dlg .pd .pd-tiles li:first-child{background:#003893;box-shadow:none}:root[data-gtn-theme=dark] .dlg .pd .pd-tiles li:first-child{background:#1F52C4}
+.dlg .pd .pd-tiles li:first-child b{color:#fff}.dlg .pd .pd-tiles li:first-child span{color:#D5E1FB}
 .dlg .pd .ico{color:var(--primary);background:var(--tint);box-shadow:none}
 :root[data-gtn-theme=dark] .dlg .pd h2,:root[data-gtn-theme=dark] .dlg .pd h3{color:#fff}
 .pd-news{border-left-color:var(--c1)}

@@ -1273,7 +1273,7 @@ class Site:
         return v[0], v[1] if len(v) > 1 else ""
 
     def pv_map(self, rows, own=True):
-        """The seven provinces in steps of black by count, the largest in red. The second map on a page reuses the shapes of the first and names each province."""
+        """The seven provinces in steps of blue by count, the largest in red. The second map on a page reuses the shapes of the first and names each province."""
         pk, top = self.pick, max(r["v"] for r in rows)
         by = {r["t"]["en"]: r for r in rows}
         step = lambda n: .12 + .88 * (by[n]["v"] / top) ** 2
