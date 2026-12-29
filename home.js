@@ -2171,64 +2171,43 @@
     }
   })();
 
-  /* A newer version of the site: a slim notice with one button. Looked for when the reader comes back to the page, every ten minutes
-     while it stays open, and when the offline copy was renewed. Nothing reloads by itself. Shown once for each version. Only the
-     site's own version file is read; nothing of the reader's is sent. */
+  /* A newer version of the site comes by itself: the next page a reader opens is the new one (sw.js), and a page left for a minute or more is
+     renewed when the reader comes back to it. Never when something was typed or chosen on it or is open over it, and never after the first touch:
+     then the next page does it. Nothing is shown. Only the site's own version file is read; nothing of the reader's is sent. */
   if (CL && CL.v && window.fetch && body) (function () {
-    var AT = 'gtn-at', TOLD = 'gtn-told', seen = Date.now(), busy = false, box = null, wait = 0;
+    var AT = 'gtn-at', DONE = 'gtn-new', left = 0, used = false, touched = false, busy = false;
     function get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
-    function set(k, v) { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} }
-    /* back to the place on the page after the refresh */
+    function set(k, v) { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); return true; } catch (e) { return false; } }
+    /* back to the place on the page */
     (function () {
       var a; try { a = JSON.parse(get(AT) || 'null'); } catch (e) {}
       set(AT); if (!a || a.p !== location.pathname + location.search || !(a.y > 0)) return;
       function go() { window.scrollTo(0, a.y); }
       if (document.readyState === 'complete') go(); else window.addEventListener('load', function () { setTimeout(go, 60); });
     })();
-    function typed() {   /* words that a refresh would take away */
-      return !!(window.GTN_typed && window.GTN_typed()) || $$('textarea,input').some(function (i) { return /^(text|email|tel|number|date|textarea)$/.test(i.type) && i.value && i.value !== i.defaultValue; });
-    }
-    function shut() { if (box && box.parentNode) box.parentNode.removeChild(box); box = null; root.classList.remove('nv-on'); }
-    function say(t) { var p = box && $('p', box); if (p) p.textContent = t; }
-    function load(v) {
-      var b = $('.nv-go', box), done = false; b.disabled = true; box.classList.add('go');
-      function go() {
-        if (done) return; done = true; set(TOLD, v); set(AT, JSON.stringify({ p: location.pathname + location.search, y: Math.round(window.pageYOffset || 0) }));
-        /* this page's saved copy goes first, so the new one comes from the internet, in the app too */
-        var u = location.origin + location.pathname, drop = window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('gtn-') === 0; }).map(function (k) { return caches.open(k).then(function (c) { return c.delete(u, { ignoreSearch: true }); }); })); }) : Promise.resolve();
-        drop.catch(function () {}).then(function () { location.reload(); });
-      }
-      version().then(function () {   /* the internet answers: let the offline copy renew itself first, six seconds at most */
-        var sw = navigator.serviceWorker; if (!sw || !sw.controller) { go(); return; }
-        sw.addEventListener('controllerchange', go); setTimeout(go, 6000);
-        sw.getRegistration().then(function (r) { if (!r) { go(); return; } return r.update().then(function () { if (!r.installing && !r.waiting) go(); }); }).catch(go);
-      }).catch(function () { b.disabled = false; box.classList.remove('go'); say(C.s_nv_off); });
-    }
-    function show(v) {
-      if (box || get(TOLD) === v) return;
-      if (root.classList.contains('ff-on') || body.classList.contains('ask-on')) { clearTimeout(wait); wait = setTimeout(function () { show(v); }, 3000); return; }   /* never over an open form or the helper */
-      box = el('div', 'nv'); box.setAttribute('role', 'status');
-      var go = el('button', 'btn sm primary nv-go', C.s_nv_go), x = btn('nv-x', 'close'); go.type = 'button'; x.setAttribute('aria-label', C.s_nv_x);
-      box.appendChild(el('p', '', C.s_nv)); box.appendChild(go); box.appendChild(x);
-      x.addEventListener('click', function () { set(TOLD, v); shut(); });
-      go.addEventListener('click', function () {
-        if (typed() && !box.gtnSure) { box.gtnSure = true; box.classList.add('warn'); say(C.s_nv_lost); go.textContent = C.s_nv_any; return; }   /* told first, asked again */
-        load(v);
-      });
-      body.appendChild(box); root.classList.add('nv-on');
+    ['input', 'change'].forEach(function (t) { document.addEventListener(t, function () { used = true; }, true); });   /* typed or chosen: this page is never renewed */
+    ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { touched = true; }, { capture: true, passive: true }); });
+    function free() {
+      return !used && !touched && !document.hidden && !(window.GTN_typed && window.GTN_typed()) && !root.classList.contains('ff-on') && !body.classList.contains('ask-on') && !body.classList.contains('dlg-on') &&
+        !$('dialog[open],details.sheet[open],details.mega[open]') && !$$('textarea,input').some(function (i) { return /^(text|search|email|tel|number|date|textarea)$/.test(i.type) && i.value && i.value !== i.defaultValue; });
     }
     function version() {   /* the address changes every minute, so no saved copy answers */
       return fetch(T.sw + '?n=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { var m = /CACHE = '([^']+)'/.exec(t); return m ? m[1] : ''; });
     }
-    function look(gap) {
-      if (document.hidden || busy || box || Date.now() - seen < gap) return;
-      busy = true;
-      version().then(function (v) { busy = false; seen = Date.now(); if (v && v !== CL.v) show(v); }).catch(function () { busy = false; });
+    function renew(v) {
+      var sw = navigator.serviceWorker;
+      if (sw && sw.getRegistration) sw.getRegistration().then(function (r) { if (r) r.update().catch(function () {}); }).catch(function () {});   /* the offline copy renews behind the page */
+      if (!free() || get(DONE) === v || !set(DONE, v)) return;   /* once for each version */
+      set(AT, JSON.stringify({ p: location.pathname + location.search, y: Math.round(window.pageYOffset || 0) }));
+      location.reload();   /* sw.js answers a page that is loaded again from the internet */
     }
-    function back() { look(60000); }
-    document.addEventListener('visibilitychange', back); window.addEventListener('pageshow', back); window.addEventListener('focus', back);
-    setInterval(function () { look(590000); }, 60000);
-    if (navigator.serviceWorker && navigator.serviceWorker.addEventListener) navigator.serviceWorker.addEventListener('controllerchange', function () { setTimeout(function () { look(0); }, 400); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { left = Date.now(); return; }
+      touched = false;
+      if (busy || !left || Date.now() - left < 60000) return;
+      busy = true;
+      version().then(function (v) { busy = false; if (v && v !== CL.v) renew(v); }).catch(function () { busy = false; });
+    });
   })();
 
   /* Ctrl K or Cmd K jumps to the search of the page; a page without one goes to the home page's search */

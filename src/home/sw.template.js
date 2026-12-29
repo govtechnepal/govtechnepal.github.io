@@ -1,11 +1,14 @@
 /* GovTech Nepal: an offline copy of the directory pages. Written by src/home/build.py, do not edit by hand.
    In a browser a page always comes from the internet first, the saved copy only when there is none.
    In the installed app the saved copy opens at once and the newest one is fetched behind it, so nothing can stay
-   old for more than one look. Pages are kept by their clean addresses: /ne/services.html and /ne/services are one page. Each build has its own cache: a new one replaces the whole old copy, never a part of it. */
+   old for more than one look. Pages are kept by their clean addresses: /ne/services.html and /ne/services are one page. Each build has its own cache: a new one replaces the whole old copy, never a part of it.
+   A style or script is asked for by its own version (?v=), so a kept one is always the right one. Those of the build before stay for
+   the pages that are still open: old and new files never mix on one page. */
 const CACHE = 'gtn-{{TAG}}';
 const CORE = {{CORE}};
 const PAGES = {{PAGES}};
 const FLAG = 'gtnapp', MARK = new URL('__app', self.registration.scope).href;   /* set by app.js when it runs as an app; not a gtn- cache, so it outlives a new build */
+const CODE = /\.(css|js)\?v=[^&]+$/;   /* a style or script with its version */
 const SEEN = 60;   /* pages outside PAGES (one office, one system) kept after they were opened */
 const NEVER = /^(downloads|extension|feed)\/|^sw\.js$/;   /* large files, the extension's own feed, and this file: home.js reads the site's version in it */
 const scope = new URL('./', self.registration.scope).pathname;
@@ -19,6 +22,7 @@ const ln = (rest) => (rest.indexOf('ne/') === 0 ? 'ne/' : '');
 
 let app = null;
 const inApp = () => (app !== null ? Promise.resolve(app) : caches.open(FLAG).then((c) => c.match(MARK)).then((m) => (m ? m.text() : 0)).then((t) => (app = Date.now() - Number(t) < 60 * 864e5), () => false));
+const now = (u, o) => caches.open(CACHE).then((c) => c.match(u, o));
 const save = (key, res) => { const copy = res.clone(); return caches.open(CACHE).then((c) => c.put(key, copy)).catch(() => {}); };
 const warm = (lang) => {
   if (self.navigator.connection && self.navigator.connection.saveData) return Promise.resolve();
@@ -31,7 +35,12 @@ const trim = () => caches.open(CACHE).then((c) => c.keys().then((ks) => {
 
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map(fresh))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.indexOf('gtn-') === 0 && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  /* the build before this one keeps its styles and scripts, everything older goes */
+  e.waitUntil(caches.keys().then((ks) => {
+    const old = ks.filter((k) => k.indexOf('gtn-') === 0 && k !== CACHE), last = old.pop();
+    const trimmed = last ? caches.open(last).then((c) => c.keys().then((qs) => Promise.all(qs.filter((q) => !CODE.test(q.url)).map((q) => c.delete(q))))) : 0;
+    return Promise.all(old.map((k) => caches.delete(k)).concat(trimmed));
+  }).then(() => self.clients.claim()));
 });
 self.addEventListener('message', (e) => {
   if (!e.data || e.data.gtn !== 'app') return;
@@ -51,8 +60,9 @@ function page(e, url) {
   });
   if (hub) e.waitUntil(net.then(() => warm(ln(rest))).catch(() => {}));
   const kept = () => caches.open(CACHE).then((c) => c.match(key));
-  const without = () => kept().then((m) => m || (list(rest) ? caches.match(list(rest)) : null)).then((m) => m || caches.match(ln(rest) || './')).then((m) => m || Response.error());
-  return inApp().then((on) => (on ? kept() : null)).then((m) => {
+  const without = () => kept().then((m) => m || (list(rest) ? now(list(rest)) : null)).then((m) => m || now(ln(rest) || './')).then((m) => m || Response.error());
+  const again = e.request.cache === 'reload' || e.request.cache === 'no-cache';   /* loaded again: the newest one */
+  return inApp().then((on) => (on && !again ? kept() : null)).then((m) => {
     if (m) { e.waitUntil(net.catch(() => {})); return m; }
     return net.catch(without);
   });
@@ -64,11 +74,15 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin || NEVER.test(rel(url))) return;
   if (req.mode === 'navigate') { e.respondWith(page(e, url)); return; }
-  const code = req.destination === 'style' || req.destination === 'script';
-  const net = fetch(req, code ? { cache: 'no-cache' } : {}).then((res) => { if (good(res)) e.waitUntil(save(req, res)); return res; });
-  const kept = (loose) => caches.open(CACHE).then((c) => c.match(req, loose ? { ignoreSearch: true } : {}));
-  e.respondWith((code ? inApp() : Promise.resolve(true)).then((first) => (first ? kept() : null)).then((m) => {
-    if (m) { e.waitUntil(net.catch(() => {})); return m; }
-    return net.catch(() => kept(code).then((x) => x || Response.error()));
+  const own = CODE.test(url.href), code = own || req.destination === 'style' || req.destination === 'script';
+  const net = () => fetch(req, code ? { cache: 'no-cache' } : {}).then((res) => { if (good(res)) e.waitUntil(save(req, res)); return res; });
+  if (own) {   /* the exact version, from this build or the one before; another version only when there is no internet */
+    e.respondWith(caches.match(req).then((m) => m || net().catch(() => now(req, { ignoreSearch: true }).then((x) => x || Response.error()))));
+    return;
+  }
+  const got = net();
+  e.respondWith((code ? inApp() : Promise.resolve(true)).then((first) => (first ? now(req) : null)).then((m) => {
+    if (m) { e.waitUntil(got.catch(() => {})); return m; }
+    return got.catch(() => now(req, code ? { ignoreSearch: true } : {}).then((x) => x || Response.error()));
   }));
 });

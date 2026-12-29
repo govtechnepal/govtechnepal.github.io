@@ -228,7 +228,7 @@
   if (n.onLine === false) offline();
 
   /* ------------------------------------------------------------------ the offline copy: this is the app, and look for a newer one now and then.
-     The notice that a new version is live, and its button, are in home.js; nothing reloads by itself. */
+     A page left alone is renewed by home.js; nothing is shown. */
   (function () {
     var sw = n.serviceWorker;
     if (!app || !sw) return;
