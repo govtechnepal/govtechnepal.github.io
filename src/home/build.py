@@ -1417,9 +1417,9 @@ class Site:
   </div>
   {self.hero_map()}
 </div></section>
+<section class="sec s-stats"><div class="wrap"><ul class="h-stats">{hero_stats}</ul></div></section>
 {self.svc_row()}
-<section class="sec s-stats"><div class="wrap"><ul class="h-stats">{hero_stats}</ul>
-  <p class="home-go"><a class="btn line" data-nav="directory" href="{self.link("directory", cur="home")}">{icon("grid")}{s("explore_h")}{icon("arrow")}</a></p>
+<section class="sec s-stats"><div class="wrap"><p class="home-go"><a class="btn line" data-nav="directory" href="{self.link("directory", cur="home")}">{icon("grid")}{s("explore_h")}{icon("arrow")}</a></p>
   <nav class="home-links" aria-label="{s("home_links")}">{more}</nav>
 </div></section>
 <section class="sec s-faq"><div class="wrap">{self.faq_html("home")}</div></section>''')

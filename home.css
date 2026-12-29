@@ -1556,3 +1556,7 @@ html{scroll-padding-bottom:5rem}
 @media (max-width:520px){.sv-t,.sg-t{padding:.55rem .7rem .75rem}.sgt{padding:0;min-height:0}.dx-hd .svp,.sp-h .svp{width:5.6rem;border-radius:10px}}
 @media (prefers-reduced-motion:reduce){.svp img{transition:none}.sv:hover .svp img,.sgt:hover .svp img{transform:none}}
 .sg-find{margin-top:1.2rem}
+
+/* home: the six numbers come straight after the hero, the services under them, then the way on */
+.hero+.sec.s-stats{padding-bottom:.9rem}
+.s-svc+.sec.s-stats .home-go{margin-top:0}
