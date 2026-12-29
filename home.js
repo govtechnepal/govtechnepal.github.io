@@ -926,23 +926,26 @@
       });
       var o = n.to.o ? DATA.byId[n.to.o] : null;
       if (n.to.dao && place && Object.keys(cov).length) { o = DATA.byId['dao' + place[0]] || null; if (o) cov[pi] = 1; }
-      var got = 0, score = bonus;
-      content.forEach(function (j) { if (cov[j]) { got++; score += cov[j]; } });
+      var got = 0, score = bonus, q = 0;
+      content.forEach(function (j) { if (cov[j]) { got++; score += cov[j]; if (cov[j] > q) q = cov[j]; } });
       if (!got) return;
       toks.forEach(function (t, j) { if (cov[j] && content.indexOf(j) < 0) score += 0.25; });
       var c = got / content.length;
       if (c < 0.5) return;
       if (n.to.o && !o) return;
-      out.push({ n: n, o: o, cov: c, score: score });
+      out.push({ n: n, o: o, cov: c, score: score, q: q });
     });
     out.sort(function (a, b) { return b.cov - a.cov || b.score - a.score; });
     if (out.length && out[0].cov >= 1) out = out.filter(function (r) { return r.cov >= 1 || r.score >= out[0].score * 0.5; });
+    /* a need that fits the typed words exactly wins over needs that only sound alike */
+    if (out.some(function (r) { return r.cov >= 1 && r.q >= 1; })) out = out.filter(function (r) { return r.q >= 1; });
     return out.slice(0, 3);
   }
   function needGo(r) {
     var to = r.n.to;
     if (r.o) return { sub: names(r.o)[0] + (r.o.w ? ' \u00B7 ' + host(r.o.w) : ''), href: (T.o || '') + r.o.i + '.html', ic: r.o.c, card: r.o.i };
     if (to.direct) { var dp = PAGES.services; return { sub: r.n.sub ? r.n.sub[T.ne ? 1 : 0] : C.s_need_svc, href: dp ? dp.u + (MULTI ? '#dx-' + to.direct : '') : '#', ic: 'globe' }; }
+    if (to.data !== undefined) { var xp = PAGES.data; return { sub: r.n.sub ? r.n.sub[T.ne ? 1 : 0] : C.s_need_data, href: xp ? xp.u + (MULTI && to.data ? '#pd-' + to.data : '') : '#', ic: 'chart' }; }
     if (to.svc) { var sp = PAGES.services; return { sub: C.s_need_svc, href: sp ? sp.u + (MULTI ? '#svc-' + to.svc : '') : '#', ic: 'card' }; }
     if (to.dao || to.find) { var wp = PAGES.websites || { u: '#' }; return { sub: to.dao ? C.s_need_dao : C.s_need_find, href: wp.u, ic: 'district', find: to.find || 'District Administration Office' }; }
     var mp = PAGES.map || PAGES.websites || { u: '#' }; return { sub: C.s_need_local, href: mp.u, ic: 'district' };

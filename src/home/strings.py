@@ -162,6 +162,17 @@ STR = {
     "nav_explore": ("Explore", "सबै खण्ड"),
     "nav_menu": ("Menu", "मेनु"),
     "nav_main": ("Main navigation", "मुख्य नेभिगेसन"),
+    "dt_title": ("Public data", "सार्वजनिक तथ्याङ्क"), "dt_other": ("सार्वजनिक तथ्याङ्क", "Public data"),
+    "dt_blurb": ("Figures that public bodies publish on telecom, voters and digital payments, each with its date and a link to the source.",
+                 "दूरसञ्चार, मतदाता र डिजिटल भुक्तानीबारे सार्वजनिक निकायले प्रकाशित गरेका तथ्याङ्क, प्रत्येकको मिति र स्रोतको लिङ्कसहित।"),
+    "dt_lead": ("Every figure here is copied as the publishing body gives it. We estimate nothing and add nothing up.",
+                "यहाँका प्रत्येक तथ्याङ्क प्रकाशित गर्ने निकायले दिएअनुसार नै राखिएका छन्। हामीले कुनै अनुमान वा जोडघटाउ गरेका छैनौँ।"),
+    "dt_src": ("Source", "स्रोत"), "dt_pub": ("published {date}", "{date} मा प्रकाशित"), "dt_read": ("read on {date}", "{date} मा पढिएको"),
+    "dt_tab": ("Table {n}", "तालिका {n}"), "dt_office": ("Office card", "कार्यालयको कार्ड"),
+    "dt_gap_h": ("Not in yet", "अझै राखिएको छैन"),
+    "dt_gap_p": ("Figures we looked for at the source and could not read. They go in when an official page gives them.",
+                 "स्रोतमा खोजिएका तर पढ्न नसकिएका तथ्याङ्क। आधिकारिक पृष्ठले दिएपछि यहाँ राखिनेछन्।"),
+    "dt_tell": ("Know the official page? Tell us", "आधिकारिक पृष्ठ थाहा छ? हामीलाई भन्नुहोस्"),
     "nav_services": ("Services", "सेवा"),
     "sv_title": ("Most-asked services", "धेरै सोधिने सेवा"), "sv_other": ("धेरै सोधिने सेवा", "Most-asked services"),
     "sv_blurb": ("Ten services people ask about most, with the official link and the steps as the official page gives them.",
@@ -309,6 +320,7 @@ STR = {
     "s_dx_imei_bad": ("The last digit does not fit the first fourteen. Look for a typing mistake.", "अन्तिम अङ्क अघिल्ला चौध अङ्कसँग मिलेन। टाइप गर्दा गल्ती भएको छ कि हेर्नुहोस्।"),
     "s_dx_copied": ("Copied, ready to paste.", "कपी भयो, पेस्ट गर्न तयार।"),
     "s_need_svc": ("Service card: steps, fee and official link", "सेवा कार्ड: चरण, शुल्क र आधिकारिक लिङ्क"),
+    "s_need_data": ("Public figures with source and date", "स्रोत र मितिसहित सार्वजनिक तथ्याङ्क"),
     "s_need_dao": ("The District Administration Office of your district", "तपाईंको जिल्लाको जिल्ला प्रशासन कार्यालय"),
     "s_need_find": ("Open the list", "सूची खोल्नुहोस्"),
     "s_need_local": ("Your municipality or rural municipality: choose the province, then the district", "तपाईंको नगरपालिका वा गाउँपालिका: प्रदेश छानेर जिल्ला छान्नुहोस्"),
@@ -558,6 +570,7 @@ MENU = [
     ("policies", "policy", "", ("Policies and laws", "नीति र कानून"), ("Acts, policies and bylaws", "ऐन, नीति र विनियमावली")),
     ("highlighted", "star", "red", ("Highlighted", "अघि सारिएका"), ("Projects the government put forward", "सरकारले अघि सारेका परियोजना")),
     ("budget", "budget", "gold", ("Tech budget", "प्रविधिमा बजेट"), ("Budget lines by fiscal year", "आर्थिक वर्षअनुसार बजेटका बुँदा")),
+    ("data", "chart", "", ("Data", "तथ्याङ्क"), ("Public figures with source and date", "स्रोत र मितिसहित सार्वजनिक तथ्याङ्क")),
     ("open-source", "code", "green", ("Open GovTech projects", "ओपन गभटेक परियोजना"), ("Open source products for Nepal", "नेपालका लागि ओपन सोर्स उत्पादन")),
     ("get-involved", "users", "red", ("Get involved", "सहभागी हुनुहोस्"), ("Suggest, fix, contribute", "सुझाउनुहोस्, सच्याउनुहोस्, योगदान गर्नुहोस्")),
     ("about", "info", "", ("About us", "हाम्रो बारेमा"), ("What this is and who builds it", "यो के हो र कसले बनाउँछ")),
@@ -567,7 +580,7 @@ MENU = [
 ]
 
 # pages that are plain text pages, not lists: id -> (title key, other-language title key, blurb key)
-PLAIN = {"about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb"), "brand": ("br_title", "br_other", "br_blurb"), "services": ("sv_title", "sv_other", "sv_blurb")}
+PLAIN = {"about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb"), "brand": ("br_title", "br_other", "br_blurb"), "services": ("sv_title", "sv_other", "sv_blurb"), "data": ("dt_title", "dt_other", "dt_blurb")}
 
 # where a policy or law stands; an entry may carry "stage": one of these keys
 STAGES = {"in_force": ("In force", "लागू"), "approved": ("Approved", "स्वीकृत"), "passed": ("Passed by Parliament", "संसद्बाट पारित"),

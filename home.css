@@ -1370,3 +1370,46 @@ html{scroll-padding-bottom:5rem}
 .dx .svc-src{margin-top:.9rem}
 .sv-more{display:flex;flex-wrap:wrap;gap:.5rem}
 @media (max-width:640px){.dx-row input{flex-basis:100%;letter-spacing:.02em}.dx-row .btn{flex:1 1 auto}}
+
+/* ---------------------------------------------------------------- public data page */
+.pd-lead{display:flex;gap:.6rem;align-items:flex-start;background:var(--bg-alt);color:var(--muted);border-radius:var(--r);padding:.7rem .85rem;line-height:1.5}
+.pd-lead .i{flex:none;width:1.25rem;height:1.25rem;margin-top:.15rem}
+.pd-list{display:grid;gap:1.2rem;margin-top:1.2rem}
+.pd{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:1.1rem 1.1rem 1.2rem;min-width:0;scroll-margin-top:5rem}
+.pd-h{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .9rem}
+.pd-ht{flex:1 1 14rem;min-width:0}
+.pd-h h2{font-family:var(--display);font-weight:800;font-size:1.4rem;line-height:1.25;color:var(--primary)}
+.pd-of{color:var(--muted);line-height:1.4}
+.pd-oc{display:inline-flex;align-items:center;gap:.25rem;margin-left:.5rem;font-weight:600;white-space:nowrap}
+.pd-oc .i{width:1rem;height:1rem}
+.pd-when{display:inline-flex;align-items:center;gap:.35rem;background:var(--tint);color:var(--primary);border-radius:999px;padding:.25rem .8rem .25rem .6rem;font-weight:600;font-size:.98rem;line-height:1.35}
+.pd-when .i{flex:none;width:1.05rem;height:1.05rem}
+.pd-th{margin-top:1rem;color:var(--muted);font-weight:600}
+.pd-tiles{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem;margin:1rem 0 0;padding:0}
+.pd-th+.pd-tiles{margin-top:.5rem}
+.pd-tiles li{background:var(--bg-alt);border-radius:var(--r);padding:.75rem .85rem .8rem;min-width:0}
+.pd-tiles b{display:block;font-family:var(--num);font-weight:800;font-size:1.5rem;line-height:1.2;color:var(--primary);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.pd-tiles span{display:block;margin-top:.15rem;color:var(--muted);font-size:1rem;line-height:1.35}
+.pd-groups{display:grid;gap:1.2rem 1.8rem;margin-top:1.3rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.pd-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.pd-g.wide{grid-column:1/-1}.pd-g.wide .pd-rows{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.8rem}}
+.pd-g h3{font-family:var(--display);font-weight:800;font-size:1.08rem;line-height:1.3}
+.pd-g h3 small{font-weight:500;color:var(--muted);font-size:.92rem;margin-left:.35rem;white-space:nowrap}
+.pd-rows{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.6rem}
+.pd-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .8rem;align-items:baseline}
+.pd-v{font-family:var(--num);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pd-v small{color:var(--muted);font-weight:500;margin-left:.4rem}
+.pd-bar{grid-column:1/-1;height:.5rem;border-radius:999px;background:var(--tint);overflow:hidden}
+.pd-bar i{display:block;height:100%;border-radius:999px;background:var(--primary);transform-origin:left center;animation:pd-grow .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pd-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.pd-bar i{animation:none}}
+.pd-note{color:var(--muted);margin-top:1rem;max-width:78ch;line-height:1.5}
+.pd-src{display:flex;flex-wrap:wrap;gap:.3rem .9rem;align-items:baseline;margin-top:1rem;padding-top:.85rem;border-top:1px solid var(--line);color:var(--muted);font-size:.98rem;line-height:1.5;word-break:break-word}
+.pd-src b{color:var(--text)}
+.pd-src a .i{width:.95rem;height:.95rem;margin-left:.2rem;vertical-align:-.1rem}
+.pd-gaps{list-style:none;margin:.9rem 0 0;padding:0;display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.pd-gaps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pd-gaps li{border:1px dashed var(--line);border-radius:var(--r);background:var(--bg-alt);padding:.85rem .9rem .9rem;min-width:0}
+.pd-gaps b{display:block;font-weight:700;line-height:1.35}
+.pd-gaps span{display:block;color:var(--muted);margin-top:.15rem;line-height:1.4}
+.pd-gaps p{margin-top:.5rem;line-height:1.5}
+@media (max-width:520px){.pd{padding:.95rem .85rem 1.05rem}.pd-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.pd-tiles b{font-size:1.28rem}.pd-oc{margin-left:0;display:flex}}

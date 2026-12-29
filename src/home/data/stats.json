@@ -1,0 +1,485 @@
+{
+ "read_on": "2026-12-29",
+ "note": "Every figure is copied from the publishing body's own document, read in the cloud browser on 29 Dec 2026. Telecom: tables 1.1, 1.2, 1.4, 2.1, 2.2 of the NTA report. Voters: annex 1, page 1, and the press release of 30 Asoj 2083. Payments: tables A and B of the NRB sheet. Nothing is estimated or added up here; the percentages are the source's own. Not read: national ID and driving licence (donidcr.gov.np, enid.donidcr.gov.np, dotm.gov.np and applydlnew.dotm.gov.np did not open), passport (nepalpassport.gov.np opened; no running count on it).",
+ "sets": [
+  {
+   "id": "telecom",
+   "icon": "phone",
+   "title": {
+    "en": "Telecom and internet",
+    "ne": "दूरसञ्चार र इन्टरनेट"
+   },
+   "office": {
+    "en": "Nepal Telecommunications Authority",
+    "ne": "नेपाल दूरसञ्चार प्राधिकरण"
+   },
+   "office_id": "nta",
+   "when": {
+    "en": "As of the end of November 2026",
+    "ne": "सन् २०२६ नोभेम्बर मसान्तसम्म"
+   },
+   "doc": {
+    "en": "Telecommunication Indicators, Mangsir 2083 (MIS report)",
+    "ne": "दूरसञ्चार सूचक, मंसिर २०८३ (एमआईएस प्रतिवेदन)"
+   },
+   "src": "https://www.nta.gov.np/uploads/contents/MIS%20Mangsir_2083.pdf",
+   "published": "2026-12-22",
+   "links": [
+    {
+     "t": {
+      "en": "All monthly reports",
+      "ne": "सबै मासिक प्रतिवेदन"
+     },
+     "u": "https://www.nta.gov.np/mispdf"
+    }
+   ],
+   "tiles": [
+    {
+     "t": {
+      "en": "Mobile subscriptions (SIMs)",
+      "ne": "मोबाइल ग्राहक (सिम)"
+     },
+     "v": 29822497
+    },
+    {
+     "t": {
+      "en": "4G subscriptions",
+      "ne": "फोरजी ग्राहक"
+     },
+     "v": 26853101
+    },
+    {
+     "t": {
+      "en": "FTTH (fibre) subscriptions",
+      "ne": "एफटीटीएच (फाइबर) ग्राहक"
+     },
+     "v": 3633759
+    },
+    {
+     "t": {
+      "en": "Broadband subscriptions, all kinds",
+      "ne": "ब्रोडब्यान्ड ग्राहक, सबै प्रकार"
+     },
+     "v": 31243950
+    }
+   ],
+   "bars": [
+    {
+     "t": {
+      "en": "4G by operator",
+      "ne": "अपरेटरअनुसार फोरजी"
+     },
+     "tab": "2.1",
+     "rows": [
+      {
+       "t": {
+        "en": "Nepal Telecom",
+        "ne": "नेपाल टेलिकम"
+       },
+       "v": 14753495
+      },
+      {
+       "t": {
+        "en": "Ncell",
+        "ne": "एनसेल"
+       },
+       "v": 12099606
+      }
+     ]
+    },
+    {
+     "t": {
+      "en": "FTTH by provider",
+      "ne": "प्रदायकअनुसार एफटीटीएच"
+     },
+     "tab": "2.1",
+     "rows": [
+      {
+       "t": {
+        "en": "Internet service providers",
+        "ne": "इन्टरनेट सेवा प्रदायक"
+       },
+       "v": 3225578
+      },
+      {
+       "t": {
+        "en": "Nepal Telecom",
+        "ne": "नेपाल टेलिकम"
+       },
+       "v": 408181
+      }
+     ]
+    },
+    {
+     "t": {
+      "en": "Broadband by kind",
+      "ne": "प्रकारअनुसार ब्रोडब्यान्ड"
+     },
+     "tab": "2.2",
+     "rows": [
+      {
+       "t": {
+        "en": "Mobile broadband",
+        "ne": "मोबाइल ब्रोडब्यान्ड"
+       },
+       "v": 27581251,
+       "pct": "88.28"
+      },
+      {
+       "t": {
+        "en": "Fixed, wired",
+        "ne": "फिक्स्ड, तारसहित"
+       },
+       "v": 3633949,
+       "pct": "11.63"
+      },
+      {
+       "t": {
+        "en": "Fixed, wireless",
+        "ne": "फिक्स्ड, ताररहित"
+       },
+       "v": 28750,
+       "pct": "0.09"
+      }
+     ]
+    },
+    {
+     "t": {
+      "en": "Mobile subscriptions by operator",
+      "ne": "अपरेटरअनुसार मोबाइल ग्राहक"
+     },
+     "tab": "1.1",
+     "rows": [
+      {
+       "t": {
+        "en": "Nepal Telecom",
+        "ne": "नेपाल टेलिकम"
+       },
+       "v": 16056830
+      },
+      {
+       "t": {
+        "en": "Ncell",
+        "ne": "एनसेल"
+       },
+       "v": 13765667
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "en": "The report counts subscriptions, so a person with two SIMs is counted twice. By its own count, mobile subscriptions are 102.256% of the population it uses (29,164,578).",
+     "ne": "प्रतिवेदनले ग्राहक संख्या (सिम र जडान) गन्छ, त्यसैले दुई सिम भएको व्यक्ति दुई पटक गनिन्छ। प्रतिवेदनकै गणनाअनुसार मोबाइल ग्राहक उसले लिएको जनसंख्या (२,९१,६४,५७८) को १०२.२५६% छन्।"
+    }
+   ],
+   "kw": "4g lte ftth fiber fibre broadband internet mobile sim subscribers users telecom nta mis ntc ncell isp data dashboard statistics tathyanka फोरजी एफटीटीएच फाइबर ब्रोडब्यान्ड इन्टरनेट मोबाइल सिम ग्राहक प्रयोगकर्ता दूरसञ्चार तथ्याङ्क"
+  },
+  {
+   "id": "voters",
+   "icon": "users",
+   "title": {
+    "en": "Voters",
+    "ne": "मतदाता"
+   },
+   "office": {
+    "en": "Election Commission, Nepal",
+    "ne": "निर्वाचन आयोग, नेपाल"
+   },
+   "office_id": "ecn",
+   "when": {
+    "en": "Final voter roll of 30 Asoj 2083",
+    "ne": "२०८३ असोज ३० को अन्तिम मतदाता नामावली"
+   },
+   "doc": {
+    "en": "Press release on the final voter roll, 30 Asoj 2083",
+    "ne": "अन्तिम मतदाता नामावलीसम्बन्धी प्रेस विज्ञप्ति, २०८३ असोज ३०"
+   },
+   "src": "https://election.gov.np/admin/public//storage/Press%20Release/Press_Release_2083_06_30.pdf",
+   "links": [
+    {
+     "t": {
+      "en": "Tables by province, district and local level",
+      "ne": "प्रदेश, जिल्ला र स्थानीय तहअनुसार तालिका"
+     },
+     "u": "https://election.gov.np/admin/public//storage/notice/%E0%A4%85%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A4%BF%E0%A4%AE%20%E0%A4%AE%E0%A4%A4%E0%A4%A6%E0%A4%BE%E0%A4%A4%E0%A4%BE%20%E0%A4%A8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80%20%E0%A4%AC%E0%A4%AE%E0%A5%8B%E0%A4%9C%E0%A4%BF%E0%A4%AE%20%E0%A4%AE%E0%A4%A4%E0%A4%A6%E0%A4%BE%E0%A4%A4%E0%A4%BE%20%E0%A4%B8%E0%A4%82%E0%A4%96%E0%A5%8D%E0%A4%AF%E0%A4%BE.pdf"
+    }
+   ],
+   "tiles": [
+    {
+     "t": {
+      "en": "Voters on the final roll",
+      "ne": "अन्तिम नामावलीमा मतदाता"
+     },
+     "v": 19091375
+    },
+    {
+     "t": {
+      "en": "Women",
+      "ne": "महिला"
+     },
+     "v": 9321336
+    },
+    {
+     "t": {
+      "en": "Men",
+      "ne": "पुरुष"
+     },
+     "v": 9769825
+    },
+    {
+     "t": {
+      "en": "Other",
+      "ne": "अन्य"
+     },
+     "v": 214
+    },
+    {
+     "t": {
+      "en": "Polling locations",
+      "ne": "मतदान स्थल"
+     },
+     "v": 10967
+    }
+   ],
+   "bars": [
+    {
+     "t": {
+      "en": "Voters by province",
+      "ne": "प्रदेशअनुसार मतदाता"
+     },
+     "tab": {
+      "en": "Annex 1",
+      "ne": "अनुसूची १"
+     },
+     "wide": true,
+     "rows": [
+      {
+       "t": {
+        "en": "Koshi",
+        "ne": "कोशी"
+       },
+       "v": 3589765
+      },
+      {
+       "t": {
+        "en": "Madhesh",
+        "ne": "मधेश"
+       },
+       "v": 3707080
+      },
+      {
+       "t": {
+        "en": "Bagmati",
+        "ne": "बागमती"
+       },
+       "v": 3709299
+      },
+      {
+       "t": {
+        "en": "Gandaki",
+        "ne": "गण्डकी"
+       },
+       "v": 1871739
+      },
+      {
+       "t": {
+        "en": "Lumbini",
+        "ne": "लुम्बिनी"
+       },
+       "v": 3426843
+      },
+      {
+       "t": {
+        "en": "Karnali",
+        "ne": "कर्णाली"
+       },
+       "v": 1046649
+      },
+      {
+       "t": {
+        "en": "Sudurpashchim",
+        "ne": "सुदूरपश्चिम"
+       },
+       "v": 1740000
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "en": "The roll counts people who were 18 by 15 Bhadra 2083. The Commission's release says it has 187,686 more voters than the roll kept for the House of Representatives election, 2082 (18,903,689).",
+     "ne": "नामावलीमा २०८३ भदौ १५ सम्म १८ वर्ष पूरा भएका व्यक्ति छन्। आयोगको विज्ञप्तिअनुसार प्रतिनिधि सभा सदस्य निर्वाचन, २०८२ मा कायम नामावली (१,८९,०३,६८९) भन्दा १,८७,६८६ मतदाता बढी छन्।"
+    }
+   ],
+   "kw": "voters voter roll list number how many election commission matdata namawali women men polling data statistics मतदाता नामावली संख्या कति निर्वाचन आयोग महिला पुरुष मतदान स्थल तथ्याङ्क"
+  },
+  {
+   "id": "payments",
+   "icon": "budget",
+   "title": {
+    "en": "Digital payments",
+    "ne": "डिजिटल भुक्तानी"
+   },
+   "office": {
+    "en": "Nepal Rastra Bank, Payment Systems Department",
+    "ne": "नेपाल राष्ट्र बैंक, भुक्तानी प्रणाली विभाग"
+   },
+   "office_id": "nrb",
+   "when": {
+    "en": "Kartik 2083 (mid-November 2026)",
+    "ne": "कात्तिक २०८३ (सन् २०२६ मध्य नोभेम्बर)"
+   },
+   "doc": {
+    "en": "Monthly Payment Systems Indicators: Kartik, 2083 (Mid-Nov 2026)",
+    "ne": "मासिक भुक्तानी प्रणाली सूचक: कात्तिक २०८३ (सन् २०२६ मध्य नोभेम्बर)"
+   },
+   "src": "https://www.nrb.org.np/psd/payment-systems-indicators-of-2083-katik/",
+   "published": "2026-12-18",
+   "links": [
+    {
+     "t": {
+      "en": "Payment Systems Department",
+      "ne": "भुक्तानी प्रणाली विभाग"
+     },
+     "u": "https://www.nrb.org.np/departments/psd/"
+    }
+   ],
+   "tiles_h": {
+    "en": "Access to payment systems, numbers at mid-November 2026",
+    "ne": "भुक्तानी प्रणालीमा पहुँच, सन् २०२६ मध्य नोभेम्बरको संख्या"
+   },
+   "tiles": [
+    {
+     "t": {
+      "en": "Mobile banking",
+      "ne": "मोबाइल बैंकिङ"
+     },
+     "v": 30892667
+    },
+    {
+     "t": {
+      "en": "Wallet",
+      "ne": "वालेट"
+     },
+     "v": 28668243
+    },
+    {
+     "t": {
+      "en": "Debit cards",
+      "ne": "डेबिट कार्ड"
+     },
+     "v": 13778277
+    },
+    {
+     "t": {
+      "en": "connectIPS users",
+      "ne": "कनेक्ट आईपीएस प्रयोगकर्ता"
+     },
+     "v": 1636577
+    }
+   ],
+   "bars": [
+    {
+     "t": {
+      "en": "Transactions in the month of Kartik 2083, by number",
+      "ne": "कात्तिक २०८३ महिनाको कारोबार, संख्यामा"
+     },
+     "tab": "B",
+     "wide": true,
+     "rows": [
+      {
+       "t": {
+        "en": "Mobile banking",
+        "ne": "मोबाइल बैंकिङ"
+       },
+       "v": 69580696
+      },
+      {
+       "t": {
+        "en": "QR-based payments",
+        "ne": "क्यूआरमा आधारित भुक्तानी"
+       },
+       "v": 58776931
+      },
+      {
+       "t": {
+        "en": "Wallet",
+        "ne": "वालेट"
+       },
+       "v": 46749688
+      },
+      {
+       "t": {
+        "en": "Faster payment systems",
+        "ne": "द्रुत भुक्तानी प्रणाली"
+       },
+       "v": 18613742
+      },
+      {
+       "t": {
+        "en": "ATM cash withdrawal",
+        "ne": "एटीएमबाट नगद झिकेको"
+       },
+       "v": 8251941
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "en": "Faster payment systems covers connectIPS, Fonepay-IBFT, InstaFund and SCT-IBFT, as the sheet's own note says.",
+     "ne": "द्रुत भुक्तानी प्रणालीमा कनेक्ट आईपीएस, फोनपे-आईबीएफटी, इन्स्टाफन्ड र एससीटी-आईबीएफटी पर्छन्, तालिकाकै टिप्पणीअनुसार।"
+    }
+   ],
+   "kw": "digital payments qr wallet mobile banking connectips transactions debit cards atm fonepay esewa khalti nrb rastra bank data statistics डिजिटल भुक्तानी क्यूआर वालेट मोबाइल बैंकिङ कारोबार डेबिट कार्ड एटीएम राष्ट्र बैंक तथ्याङ्क"
+  }
+ ],
+ "gaps": [
+  {
+   "title": {
+    "en": "National ID: registrations, cards printed, cards distributed",
+    "ne": "राष्ट्रिय परिचयपत्र: दर्ता, छापिएका र वितरण भएका कार्ड"
+   },
+   "office": {
+    "en": "Department of National ID and Civil Registration",
+    "ne": "राष्ट्रिय परिचयपत्र तथा पञ्जीकरण विभाग"
+   },
+   "office_id": "donidcr",
+   "why": {
+    "en": "The department's site did not open from here on 29 Dec 2026, so no figure was read.",
+    "ne": "सन् २०२६ डिसेम्बर २९ मा विभागको साइट यहाँबाट खुलेन, त्यसैले कुनै तथ्याङ्क पढिएन।"
+   }
+  },
+  {
+   "title": {
+    "en": "Driving licence: licences issued, cards printed",
+    "ne": "सवारी चालक अनुमतिपत्र: जारी र छापिएका कार्ड"
+   },
+   "office": {
+    "en": "Department of Transport Management",
+    "ne": "यातायात व्यवस्था विभाग"
+   },
+   "office_id": "dotm",
+   "why": {
+    "en": "The department's site did not open from here on 29 Dec 2026, so no figure was read.",
+    "ne": "सन् २०२६ डिसेम्बर २९ मा विभागको साइट यहाँबाट खुलेन, त्यसैले कुनै तथ्याङ्क पढिएन।"
+   }
+  },
+  {
+   "title": {
+    "en": "Passport: printed and delivered",
+    "ne": "राहदानी: छापिएका र वितरण भएका"
+   },
+   "office": {
+    "en": "Department of Passports",
+    "ne": "राहदानी विभाग"
+   },
+   "office_id": "passports",
+   "why": {
+    "en": "The department's site opened, but we found no running count of passports printed or delivered on it.",
+    "ne": "विभागको साइट खुल्यो, तर छापिएका वा वितरण भएका राहदानीको चालु संख्या त्यहाँ भेटिएन।"
+   }
+  }
+ ]
+}

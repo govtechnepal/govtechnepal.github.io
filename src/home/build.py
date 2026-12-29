@@ -139,6 +139,7 @@ SYM = {
     "download": '<path d="M12 4v11"/><path d="M7.5 11l4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/>',
     "card": '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16a3 3 0 0 1 5.4 0"/><path d="M14 10h4M14 13.5h3"/>',
     "filter": '<path d="M4 6.5h16M7 12h10M10 17.5h4"/>',
+    "chart": '<path d="M4 20.5h16"/><path d="M7 17v-5"/><path d="M12 17V6"/><path d="M17 17v-8"/>',
     "swatch": '<path d="M12 3.5c3.2 3.6 5.6 6.4 5.6 9.4a5.6 5.6 0 0 1-11.2 0c0-3 2.4-5.800 5.600-9.400z"/><path d="M9.300 13.500a2.700 2.700 0 0 0 2.700 2.700"/>',
 }
 
@@ -186,6 +187,8 @@ class Site:
         _sv = json.loads((DATA / "services.json").read_text(encoding="utf-8"))
         self.services, self.svc_read, self.svc_note = _sv["services"], _sv["read_on"], _sv["note"]
         self.counts["services"] = len(self.services)
+        self.stats = json.loads((DATA / "stats.json").read_text(encoding="utf-8"))
+        self.counts["data"] = len(self.stats["sets"])
         self.index = []
         self.map = load("map.json")
         self.map_names = {x["name"] for x in self.map["districts"]}
@@ -235,6 +238,20 @@ class Site:
 
     def num(self, n):
         return str(n) if self.lang == "en" else str(n).translate(NE_DIG)
+
+    def big(self, n):
+        """A large figure with separators: 29,822,497 in English, २,९८,२२,४९७ in Nepali (lakh and crore grouping)."""
+        if self.lang == "en":
+            return f"{n:,}"
+        d = str(n)
+        head, tail = d[:-3], d[-3:]
+        parts = []
+        while len(head) > 2:
+            parts.insert(0, head[-2:])
+            head = head[:-2]
+        if head:
+            parts.insert(0, head)
+        return ",".join(parts + [tail]).translate(NE_DIG)
 
     def date(self, iso):
         y, m, d = iso.split("-")
@@ -726,7 +743,7 @@ class Site:
         s = self.s
         top = [("home", "", s("nav_home"), "home"), ("services", "", s("nav_services"), "card"), ("websites", "", s("nav_dir"), "federal"),
                ("websites", "map", s("nav_map"), "province"), ("policies", "", s("nav_pol"), "policy"), ("open-source", "", s("nav_projects"), "code")]
-        g_dir, g_about = ["directory", "organisations", "initiatives", "highlighted", "budget"], ["about", "impact", "contact", "brand"]
+        g_dir, g_about = ["directory", "data", "organisations", "initiatives", "highlighted", "budget"], ["about", "impact", "contact", "brand"]
         s_dir = ["policies"] + g_dir + ["open-source"]
 
         def a(cls, p, frag, t, ic=""):
@@ -1083,6 +1100,59 @@ class Site:
 {self.more("brand")}</div>'''
         return self.view("brand", head + body)
 
+    def data_view(self):
+        """Public figures, each from the publishing body's own document, with its date and source (data/stats.json)."""
+        s, pk, d = self.s, self.pick, self.stats
+        ext = lambda u, t: f'<a href="{e(u)}" rel="noopener" target="_blank">{t}</a>'
+        host = lambda u: u.split("//", 1)[-1].split("/", 1)[0].replace("www.", "")
+        tr = (lambda v: v) if self.lang == "en" else (lambda v: v.translate(NE_DIG))
+        known = {o["id"] for o in self.d["offices"]}
+
+        def office(x):
+            if x.get("office_id") in known:
+                return f' <a class="pd-oc" href="{self.office_href({"id": x["office_id"]})}">{icon("federal")}{s("dt_office")}</a>'
+            return ""
+
+        cards = []
+        for x in d["sets"]:
+            tiles = "".join(f'<li><b>{self.big(t["v"])}</b><span>{e(pk(t["t"]))}</span></li>' for t in x["tiles"])
+            th = f'<p class="pd-th">{e(pk(x["tiles_h"]))}</p>' if x.get("tiles_h") else ""
+            groups = []
+            for g in x["bars"]:
+                top = max(r["v"] for r in g["rows"])
+                rows = "".join(
+                    f'<li><span class="pd-l">{e(pk(r["t"]))}</span><span class="pd-v">{self.big(r["v"])}'
+                    + (f'<small>{tr(r["pct"])}%</small>' if r.get("pct") else "")
+                    + f'</span><span class="pd-bar" aria-hidden="true"><i style="width:{max(0.6, 100 * r["v"] / top):.1f}%"></i></span></li>' for r in g["rows"])
+                tab = g.get("tab")
+                tab = pk(tab) if isinstance(tab, dict) else s("dt_tab").format(n=tr(tab)) if tab else ""
+                groups.append(f'<section class="pd-g{" wide" if g.get("wide") else ""}"><h3>{e(pk(g["t"]))}{f" <small>{e(tab)}</small>" if tab else ""}</h3><ul class="pd-rows">{rows}</ul></section>')
+            notes = "".join(f'<p class="pd-note">{e(pk(n))}</p>' for n in x.get("notes", []))
+            meta = [ext(x["src"], e(pk(x["doc"])) + icon("ext"))]
+            if x.get("published"):
+                meta.append(s("dt_pub").format(date=self.date(x["published"])))
+            meta.append(s("dt_read").format(date=self.date(d["read_on"])))
+            more = "".join(f'<span>{ext(k["u"], e(pk(k["t"])) + icon("ext"))}</span>' for k in x.get("links", []))
+            cards.append(f'''<article class="pd" id="pd-{x["id"]}">
+<header class="pd-h"><span class="ico">{icon(x["icon"])}</span><div class="pd-ht"><h2>{e(pk(x["title"]))}</h2><p class="pd-of">{e(pk(x["office"]))}{office(x)}</p></div><span class="pd-when">{icon("clock")}{e(pk(x["when"]))}</span></header>
+{th}<ul class="pd-tiles">{tiles}</ul>
+<div class="pd-groups">{"".join(groups)}</div>
+{notes}
+<p class="pd-src"><b>{s("dt_src")}:</b> <span>{" · ".join(meta)}</span>{more}</p>
+</article>''')
+            self.index.append(["data", pk(x["title"]), pk(x["office"]), "", x["kw"] + " " + x["title"]["en"] + " " + x["office"]["en"]])
+        gaps = "".join(f'<li><b>{e(pk(g["title"]))}</b><span>{e(pk(g["office"]))}{office(g)}</span><p>{e(pk(g["why"]))}</p></li>' for g in d["gaps"])
+        head = self.page_head("data", s("dt_title"), s("dt_other"), s("dt_blurb"), with_filter=False)
+        body = f'''<div class="wrap pb">
+<p class="pd-lead">{icon("info")}<span>{s("dt_lead")}</span></p>
+<div class="pd-list">{"".join(cards)}</div>
+<h2 class="sec-h" id="pd-gaps">{icon("clock")}{s("dt_gap_h")}</h2><p class="sec-lead wide">{s("dt_gap_p")}</p>
+<ul class="pd-gaps">{gaps}</ul>
+<p class="cta"><a class="btn line" data-nav="contact" href="{self.link("contact", cur="data")}">{icon("chat")}{s("dt_tell")}</a></p>
+<p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
+{self.more("data")}</div>'''
+        return self.view("data", head + body)
+
     def impact_view(self):
         s = self.s
         head = self.page_head("impact", s("imp_title"), s("imp_other"), s("imp_blurb"), with_filter=False)
@@ -1165,7 +1235,7 @@ class Site:
         tries = "".join(f'<button type="button">{e(x)}</button>' for x in self.entries["try"][self.lang])
         hero_stats = "".join(f'<li><a href="{self.link(c, cur="home")}"><b data-count="{self.counts[c]}">{num(self.counts[c])}</b><span>{s("hs_" + c)}</span>{icon("arrow", "i hs-go")}</a></li>'
                              for c in ("websites", "organisations", "initiatives", "policies", "budget", "open-source") if self.counts[c])
-        more = "".join(f'<a data-nav="{p}" href="{self.link(p, cur="home")}">{icon(MEN[p][1])}{e(MEN[p][3][self.L])}</a>' for p in ("about", "impact", "get-involved", "contact"))
+        more = "".join(f'<a data-nav="{p}" href="{self.link(p, cur="home")}">{icon(MEN[p][1])}{e(MEN[p][3][self.L])}</a>' for p in ("data", "about", "impact", "get-involved", "contact"))
         return self.view("home", f'''<section class="hero"><div class="wrap hero-in">
   <div class="hero-text">
     {self.facts()}
@@ -1290,6 +1360,7 @@ class Site:
         views["about"], views["impact"], views["contact"] = self.about_view(), self.impact_view(), self.contact_view()
         views["brand"] = self.brand_view()
         views["services"] = self.services_view()
+        views["data"] = self.data_view()
         views["directory"] = self.directory_view()
         views["home"] = self.home_view()  # last: it carries the search index of everything above
         outdir = OUT if self.lang == "en" else OUT / "ne"
@@ -1431,6 +1502,7 @@ def build_data(en, ne):
             assert "o" not in to or to["o"] in ids, ("need points to an office that is not in the directory", n["id"])
             assert "svc" not in to or to["svc"] in svc, ("need points to a missing service card", n["id"])
             assert "direct" not in to or to["direct"] in {c["id"] for c in en.direct_data()["cards"]}, ("need points to a missing direct card", n["id"])
+            assert "data" not in to or to["data"] in {""} | {x["id"] for x in en.stats["sets"]}, ("need points to a missing data set", n["id"])
             assert "\u2014" not in n["t"][0] + n["t"][1], n["id"]
             needs.append({"id": n["id"], "t": n["t"], "k": n["k"], "to": to, "al": [a for a in n.get("also", []) if a in ids], **({"sub": n["sub"]} if n.get("sub") else {})})
     size = OF.write_data(OUT, comp, places, groups, en.meta["read_on"] + "-" + str(len(comp)), needs)

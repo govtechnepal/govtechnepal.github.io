@@ -73,6 +73,70 @@
    "k": "passport status, passport track, passport tracking, passport ready, rahadani sthiti, राहदानी स्थिति, पासपोर्ट स्थिति"
   },
   {
+   "id": "data-telecom",
+   "t": [
+    "4G, fibre and mobile subscriber figures",
+    "फोरजी, फाइबर र मोबाइल ग्राहकको तथ्याङ्क"
+   ],
+   "to": {
+    "data": "telecom"
+   },
+   "basis": "read",
+   "sub": [
+    "Figures from the telecom authority's monthly report",
+    "दूरसञ्चार प्राधिकरणको मासिक प्रतिवेदनका तथ्याङ्क"
+   ],
+   "k": "4g, 4g users, lte, ftth, ftth users, fiber users, fibre users, internet users, mobile users, mobile subscribers, sim users, broadband users, broadband subscribers, mis report, mis data, telecom data, telecom statistics, forji, फोरजी, एफटीटीएच, इन्टरनेट प्रयोगकर्ता, मोबाइल ग्राहक, मोबाइल प्रयोगकर्ता, ब्रोडब्यान्ड ग्राहक, दूरसञ्चार तथ्याङ्क"
+  },
+  {
+   "id": "data-voters",
+   "t": [
+    "Voter figures",
+    "मतदाताको तथ्याङ्क"
+   ],
+   "to": {
+    "data": "voters"
+   },
+   "basis": "read",
+   "sub": [
+    "Figures from the Election Commission's final voter roll",
+    "निर्वाचन आयोगको अन्तिम मतदाता नामावलीका तथ्याङ्क"
+   ],
+   "k": "voter count, voters count, total voters, voters number, voter number, voter data, voter statistics, voters data, matdata sankhya, matdata kati, मतदाता संख्या, मतदाता कति, कुल मतदाता, मतदाता तथ्याङ्क"
+  },
+  {
+   "id": "data-payments",
+   "t": [
+    "Digital payment figures",
+    "डिजिटल भुक्तानीको तथ्याङ्क"
+   ],
+   "to": {
+    "data": "payments"
+   },
+   "basis": "read",
+   "sub": [
+    "Figures from Nepal Rastra Bank's monthly indicators",
+    "नेपाल राष्ट्र बैंकको मासिक सूचकका तथ्याङ्क"
+   ],
+   "k": "digital payment, digital payments, qr transactions, qr payments, wallet users, mobile banking users, payment statistics, payment indicators, payment data, डिजिटल भुक्तानी, क्यूआर कारोबार, क्यूआर भुक्तानी, वालेट प्रयोगकर्ता, मोबाइल बैंकिङ प्रयोगकर्ता, भुक्तानी तथ्याङ्क"
+  },
+  {
+   "id": "data",
+   "t": [
+    "Public data and figures",
+    "सार्वजनिक तथ्याङ्क"
+   ],
+   "to": {
+    "data": ""
+   },
+   "basis": "read",
+   "sub": [
+    "Telecom, voters and digital payments, each with its source",
+    "दूरसञ्चार, मतदाता र डिजिटल भुक्तानी, स्रोतसहित"
+   ],
+   "k": "statistics, tathyanka, tathyank, तथ्याङ्क, तथ्यांक, dashboard, data dashboard, public data"
+  },
+  {
    "id": "electricity",
    "t": [
     "Electricity bill and connection",
