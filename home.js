@@ -1402,7 +1402,7 @@
     function dial(v) { var d = ascii(short(v)).replace(/[^0-9+]/g, ''); return d.length >= 3 && d.length <= 14 ? 'tel:' + d : ''; }
     /* an office: its name opens the full card; under it the phone and the website */
     function officeCard(b, x, brief) {
-      var c = el('div', 'ask-oc'), n = el('button', 'ask-on'); n.type = 'button'; n.appendChild(el('b', '', nm(x)));
+      var c = el('div', 'ask-oc'), n = el('button', 'ask-ob'); n.type = 'button'; n.appendChild(el('b', '', nm(x)));
       var sub = [P(DATA.groups[x.g]), where(x)].filter(Boolean).join(' \u00B7 '); if (sub) n.appendChild(el('small', '', sub)); n.appendChild(icon('arrow'));
       n.addEventListener('click', function () { openDlg(viewCard(x.i)); }); c.appendChild(n);
       if (!brief) {
@@ -1565,7 +1565,7 @@
       ctx.t = null; ctx.o = null; ctx.a = '';
       var top = got[0].e; got = got.filter(function (g) { return g.sc >= got[0].sc - 0.35; });
       eyebrow(b, top[1 + lang]); lead(b, got.length === 1 && top[6 + lang] ? top[6 + lang] : got.length === 1 ? P(U.docs_1) : say('docs_f', { n: dg(got.length) }));
-      got.slice(0, 3).forEach(function (g) { var a = el('a', 'ask-oc ask-on'); a.href = g.e[5]; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(el('b', '', g.e[1 + lang])); if (g.e[3 + lang]) a.appendChild(el('small', '', g.e[3 + lang])); a.appendChild(icon('ext')); b.appendChild(a); });
+      got.slice(0, 3).forEach(function (g) { var a = el('a', 'ask-oc ask-ob'); a.href = g.e[5]; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(el('b', '', g.e[1 + lang])); if (g.e[3 + lang]) a.appendChild(el('small', '', g.e[3 + lang])); a.appendChild(icon('ext')); b.appendChild(a); });
       var pg = { policies: 1, initiatives: 1, 'open-source': 1, organisations: 1, highlighted: 1 }[top[0]] && PAGES[top[0]] ? top[0] : null;
       if (pg && got.length > 3) acts(b).appendChild(pageLink('btn sm line', 'policy', P(U.distgo), pg, ''));
     }
