@@ -751,7 +751,7 @@ class Site:
 
         def a(cls, p, frag, t, ic=""):
             at = f' data-frag="{frag}" data-nav-of="{p}"' if frag else f' data-nav="{p}"'
-            body = f'<span class="tb-i">{icon(ic)}</span><span>{e(t)}</span>' if ic else e(t)
+            body = f'<span class="{"nl-i" if cls == "nl" else "tb-i"}">{icon(ic)}</span><span>{e(t)}</span>' if ic else e(t)
             return f'<a class="{cls}"{at} href="{self.link(p, frag, cur)}"{"" if frag else self.cur(p, cur)}>{body}</a>'
 
         def on(ids):
@@ -763,11 +763,11 @@ class Site:
         small = '<ul class="menu-small"><li><a href="https://github.com/nirajbhusal/GovTech" rel="noopener" target="_blank">GitHub</a></li></ul>'
         install = f'<button type="button" class="menu-install" data-install hidden>{icon("plus")}<span>{s("install")}</span></button>'
         items = lambda ids: "".join(self.menu_item(p, cur) for p in ids)
-        mega = (f'<details class="mega{on(g_dir + g_about)}" data-menu data-nav-group="{" ".join(g_dir + g_about)}"><summary class="nl">{s("nav_more")}{icon("chev", "i chev")}</summary>'
+        mega = (f'<details class="mega{on(g_dir + g_about)}" data-menu data-nav-group="{" ".join(g_dir + g_about)}"><summary class="nl"><span class="nl-i">{icon("grid")}</span><span>{s("nav_more")}</span>{icon("chev", "i chev")}</summary>'
                 f'<div class="mega-panel"><div class="mega-col"><p class="mega-h">{s("grp_dir")}</p>{items(g_dir)}</div>'
                 f'<div class="mega-col"><p class="mega-h">{s("grp_about")}</p>{items(g_about)}</div>'
                 f'<div class="mega-side"><p class="mega-h">{s("grp_set")}</p>{seg}{install}{small}</div></div></details>')
-        links = "".join(a("nl", p, frag, t) for p, frag, t, _ in top) + mega
+        links = "".join(a("nl", p, frag, t, ic) for p, frag, t, ic in top) + mega
         cta = f'<a class="hcta" data-nav="get-involved" href="{self.link("get-involved", cur=cur)}"{self.cur("get-involved", cur)}>{icon("plus")}<span>{s("nav_cta")}</span></a>'
         tabs = "".join(a("tb", p, frag, t, ic) for p, frag, t, ic in top[:4])
         sheet = (f'<details class="sheet{on(s_dir + g_about + ["get-involved"])}" data-menu data-nav-group="{" ".join(s_dir + g_about + ["get-involved"])}">'
