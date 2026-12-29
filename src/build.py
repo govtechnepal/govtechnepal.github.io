@@ -389,6 +389,7 @@ subprocess.run([sys.executable,os.path.join(ROOT,'src','home','build.py'),'--mul
 for lang in ('','ne/'):
     for p in ('directory','websites','organisations','initiatives','policies','highlighted','budget','open-source','get-involved','about','impact','contact','brand','services','data','postal','forms','systems','holidays','notices','map'):
         urls.append(SITE+'/'+lang+p+'.html')
+    urls += [SITE+'/'+lang+'policies/'+f for f in sorted(os.listdir(os.path.join(ROOT,lang,'policies'))) if f.endswith('.html')]  # one page per subject and per document of the policies page
     urls += [SITE+'/'+lang+'systems/'+f for f in sorted(os.listdir(os.path.join(ROOT,lang,'systems')))]  # one page per government system
     # one page per office, written by src/home/build.py
     urls += [SITE+'/'+lang+'o/'+f for f in sorted(os.listdir(os.path.join(ROOT,lang,'o'))) if f.endswith('.html') and os.path.getsize(os.path.join(ROOT,lang,'o',f))>1500]  # pages that only forward are left out

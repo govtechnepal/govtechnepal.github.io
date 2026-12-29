@@ -1237,6 +1237,7 @@
     a.className += ' s-need'; if (g.ext) { a.target = '_blank'; a.rel = 'noopener'; }
     needClick(a, g, text); return a;
   }
+  window.GTN_find = { tokens: tokens, hit: hit, hitz: hitz };        /* policies.js searches with the same ear */
   window.GTN_needs = function (text) { return needsFor(text).map(function (r) { return [r.n.id, r.o ? r.o.i : '', r.cov, r.score, r.op ? r.op[0] : '']; }); };
   /* the nearest results: when nothing holds every word typed, what holds the words that tell most. A word found in many entries counts
      little, one found in few counts much; a word in a name counts more than one in a description. */
@@ -1278,7 +1279,7 @@
   }
   function resultHref(pid, p, r) {
     if (r[5] && MULTI) return cardUrl(p.u, r[5]);   /* a service or a set of figures: its own card */
-    return pid === 'systems' ? p.u.replace(/systems(\.html)?$/, 'systems/') + r[3] + EXT : pid === 'forms' ? formUrl(p, r[3]) : p.u;
+    return pid === 'systems' || pid === 'policies' ? p.u.replace(/(systems|policies)(\.html)?$/, '$1/') + r[3] + EXT : pid === 'forms' ? formUrl(p, r[3]) : p.u;
   }
   function nearRows(list, text, max) {
     var rows = nearest(list, max, text); if (!rows.length) return 0;
@@ -1292,7 +1293,7 @@
       } else {
         var p = PAGES[r[0]]; if (!p) return;
         b = item(p.i, r[1], r[2], p.tone, resultHref(r[0], p, r));
-        if (r[0] !== 'systems' && r[0] !== 'forms' && !(r[5] && MULTI)) b.addEventListener('click', function (ev) { goFiltered(r[0], r[1], ev); });
+        if (r[0] !== 'systems' && r[0] !== 'policies' && r[0] !== 'forms' && !(r[5] && MULTI)) b.addEventListener('click', function (ev) { goFiltered(r[0], r[1], ev); });
       }
       pop.appendChild(b);
     });
@@ -1355,7 +1356,7 @@
       pop.appendChild(group(p.t, rws.length));
       rws.slice(0, 3).forEach(function (r) {
         var a = item(p.i, r[1], r[2], p.tone, p.u);
-        if (pid === 'systems' || pid === 'forms' || (r[5] && MULTI)) a.href = resultHref(pid, p, r);  /* every system, form, service and set of figures has an address of its own */
+        if (pid === 'systems' || pid === 'policies' || pid === 'forms' || (r[5] && MULTI)) a.href = resultHref(pid, p, r);  /* every system, form, service and set of figures has an address of its own */
         else a.addEventListener('click', function (ev) { goFiltered(pid, r[1], ev); });
         pop.appendChild(a);
       });
@@ -1405,7 +1406,7 @@
   if (MULTI) {
     try {
       var saved = JSON.parse(sessionStorage.getItem('gtn-q') || 'null');
-      if (!saved || (saved.p !== 'systems' && saved.p !== 'holidays' && saved.p !== 'notices')) sessionStorage.removeItem('gtn-q');   /* those two pages have a script of their own that takes it */
+      if (!saved || (saved.p !== 'systems' && saved.p !== 'policies' && saved.p !== 'holidays' && saved.p !== 'notices')) sessionStorage.removeItem('gtn-q');   /* those two pages have a script of their own that takes it */
       handed = saved;
       var cur = byId[body.getAttribute('data-page')], pq = param('q');
       if (saved && cur && saved.p === body.getAttribute('data-page') && cur._input) { cur._input.value = saved.q; cur._apply(); }

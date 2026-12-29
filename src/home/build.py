@@ -28,6 +28,7 @@ from strings import SVC_GROUPS, SVC_TILE  # noqa: E402
 import app as APP  # noqa: E402
 import ask_kb  # noqa: E402
 import systems as SY  # noqa: E402
+import policy_map as PM  # noqa: E402
 import holidays as HL  # noqa: E402
 import notices as NT  # noqa: E402
 import offices as OF  # noqa: E402
@@ -519,6 +520,15 @@ class Site:
                        f'<span class="n">{self.num(len(rows))}</span>{icon("chev", "i chev")}</summary>'
                        f'<div class="grid pg-grid">{"".join(self.policy_card(x) for x in rows)}</div></details>')
         return (f'<div class="pol-reg"><h2 class="pol-h">{s("pol_reg_h")}</h2><p class="pol-p">{s("pol_reg_p")}</p>{"".join(out)}</div>')
+
+    def policies_view(self):
+        """The policies page with its subjects and families (policy_map.py). The one-file preview keeps the plain list above."""
+        s = self.s
+        self.index = [r for r in self.index if r[0] != "policies"]
+        _, titles, *_, blurbs = COL["policies"]
+        head = self.page_head("policies", titles[self.L], "", s("pol_blurb"), self.counts["policies"], with_filter=False).replace('</div><div class="art">', '{BAR}</div><div class="art">', 1)
+        t, lines = SUGGEST["policies"]
+        return PM.view(self, icon, asset_v, STAGES, TAGS, head, self.faq_html("policies", "faq-in", only="money"), issue(t, lines))
 
     def add_card(self, cid, label):
         t, lines = SUGGEST[cid]
@@ -1980,6 +1990,8 @@ class Site:
                 tpl = tpl.replace(self.base + name + '"', f'{self.base}{name}?v={asset_v(name)}"')
         if cur in ("systems", "home"):
             tpl = tpl.replace("</head>", f'<link rel="stylesheet" href="{self.base}systems.css?v={asset_v("systems.css")}">\n</head>', 1)
+        if cur == "policies":
+            tpl = tpl.replace("</head>", f'<link rel="stylesheet" href="{self.base}policies.css?v={asset_v("policies.css")}">\n</head>', 1)
         if cur in ("holidays", "home"):
             tpl = tpl.replace("</head>", f'<link rel="stylesheet" href="{self.base}holidays.css?v={asset_v("holidays.css")}">\n</head>', 1)
         if cur in ("notices", "home"):
@@ -2003,6 +2015,7 @@ class Site:
         if MULTI:
             views["forms"] = self.forms_view()
             views["systems"] = SY.view(self, icon, asset_v)
+            views["policies"] = self.policies_view()
             views["holidays"] = HL.view(self, icon, asset_v, dslug, PROVINCES, PROVINCE_NE)
             views["notices"] = NT.view(self, icon, asset_v)
         views["directory"] = self.directory_view()
@@ -2023,6 +2036,7 @@ class Site:
         if MULTI:
             sizes["office pages"] = self.office_pages(outdir)
             sizes["system pages"] = SY.pages(self, outdir, icon, asset_v, CANON, LIVE)
+            sizes["policy pages"] = PM.pages(self, outdir, icon, asset_v, CANON, LIVE, STAGES, TAGS, APP, ART)
             sizes["holiday calendar files"] = HL.files(self, outdir)
         return self.counts, sizes
 
@@ -2258,7 +2272,7 @@ def write_pwa(out):
     hub = [p + ".html" for p in PAGE_IDS if p != "home"]
     css = (out / "home.css").read_text(encoding="utf-8")
     fonts = sorted(set(re.findall(r"url\((assets/fonts/[^)]+?\.woff2)\)", css)))
-    core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "app.css?v=" + asset_v("app.css"), "app.js?v=" + asset_v("app.js"), "offices.js?v=" + asset_v("offices.js"), "forms.css?v=" + asset_v("forms.css"), "forms.js?v=" + asset_v("forms.js"), "systems.css?v=" + asset_v("systems.css"), "systems.js?v=" + asset_v("systems.js"), "assets/forms/forms-data.js?v=" + asset_v("assets/forms/forms-data.js"), "site.webmanifest?v=p1", "assets/favicon.svg?v=p1", "assets/logo-wide-colour.svg?v=p1", "assets/logo-wide-reversed.svg?v=p1", "assets/logo-live-colour.svg?v=p1", "assets/logo-live-reversed.svg?v=p1",
+    core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "app.css?v=" + asset_v("app.css"), "app.js?v=" + asset_v("app.js"), "offices.js?v=" + asset_v("offices.js"), "forms.css?v=" + asset_v("forms.css"), "forms.js?v=" + asset_v("forms.js"), "systems.css?v=" + asset_v("systems.css"), "policies.css?v=" + asset_v("policies.css"), "policies.js?v=" + asset_v("policies.js"), "systems.js?v=" + asset_v("systems.js"), "assets/forms/forms-data.js?v=" + asset_v("assets/forms/forms-data.js"), "site.webmanifest?v=p1", "assets/favicon.svg?v=p1", "assets/logo-wide-colour.svg?v=p1", "assets/logo-wide-reversed.svg?v=p1", "assets/logo-live-colour.svg?v=p1", "assets/logo-live-reversed.svg?v=p1",
             "assets/icon-192.png?v=p1", "assets/icon-512.png?v=p1"] + fonts + sorted("assets/logos/" + f.name for f in (out / "assets/logos").iterdir())
     core += [f + "?v=" + asset_v(f) for f in ("holidays.css", "holidays.js", "notices.css", "notices.js")]
     for f in core + hub + ["ne/" + p for p in hub] + ["assets/icon-maskable-192.png", "assets/icon-maskable-512.png"]:

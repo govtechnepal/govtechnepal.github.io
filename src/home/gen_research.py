@@ -44,8 +44,8 @@ SUMMARY = {"laws-022"}
 RELATED = {"governance-agenda-018": "laws-022", "governance-agenda-019": "laws-022", "governance-agenda-021": "laws-022", "governance-agenda-027": "laws-022"}
 # published reports: what each card says. Report 001: its file did not load, so nothing is said of its contents. Report 002: figures read on printed pages 28 and 29.
 REPORT = {
-    "report-001": {"en": "Published on 15 Chaitra 2082 (29 March 2026). Its file did not load for us, so its contents are not described here.",
-                   "ne": "२०८२ चैत १५ मा प्रकाशित। यसको फाइल हामीकहाँ खुलेन, त्यसैले विवरण यहाँ राखिएको छैन।", "year": "2082 (2026)", "src": "opmcm.gov.np"},
+    "report-001": {"en": "A committee's proposals to the government, not decisions. The 13 member committee was set up by a Prime Minister level decision of 14 Poush 2082 and handed in its report on 3 Chaitra 2082. The full report has 1,049 pages.",
+                   "ne": "यी सरकारलाई समितिले दिएका सुझाव हुन्, निर्णय होइनन्। २०८२ पुस १४ को प्रधानमन्त्रीस्तरीय निर्णयले बनेको १३ सदस्यीय समितिले २०८२ चैत ३ मा प्रतिवेदन बुझाएको हो। पूरा प्रतिवेदन १,०४९ पृष्ठको छ।", "year": "2082 (2026)", "src": "opmcm.gov.np"},
     "report-002": {"en": "By mid-July 2025, 65.1 percent of the 1,900 milestones in the plans of 28 bodies were completed, up from 48.5 percent a year before and 41.8 percent the year before that. Of 996 activities, 448 were completed.",
                    "ne": "२०८२ असारसम्म २८ निकायका कार्ययोजनाका १,९०० माइलस्टोनमध्ये ६५.१ प्रतिशत सम्पन्न भए। त्यसअघिका दुई वर्षमा यो ४८.५ र ४१.८ प्रतिशत थियो।", "year": "2081/82 (2024/25)", "src": "giwmscdnone.gov.np"}}
 

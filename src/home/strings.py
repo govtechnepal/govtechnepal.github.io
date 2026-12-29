@@ -471,6 +471,7 @@ STR = {
     # status of a policy or law
     "stage_h": ("Status", "अवस्था"),
     "i_amount": ("Amount", "रकम"), "i_wb": ("World Bank", "विश्व बैंक"), "i_adb": ("Asian Development Bank", "एसियाली विकास बैंक"),
+    "pol_blurb": ("Pick a subject to see its laws, what was made under them and what is coming.", "विषय छान्नुहोस्: कानून, त्यसबाट बनेका दस्तावेज र आउँदै गरेका परिवर्तन एकै ठाउँमा।"),
     "pol_reg_h": ("All documents, by where they come from", "सबै दस्तावेज, स्रोतअनुसार"),
     "pol_reg_p": ("Open a group, or use the search box and the status buttons above. Each line links to the official page it was read on.",
                   "समूह खोल्नुहोस्, वा माथिको खोज बाकस र अवस्थाका बटन प्रयोग गर्नुहोस्। हरेक प्रविष्टि आफू पढिएको आधिकारिक पृष्ठमा जोडिएको छ।"),
