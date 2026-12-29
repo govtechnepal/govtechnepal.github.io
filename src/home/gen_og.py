@@ -6,12 +6,10 @@
 The figures on the pictures are read from the same data as the pages, so run this after the data changes.
 Needs WeasyPrint and pdftoppm. The site itself builds without them: the pictures are plain files in assets/og/.
 """
-import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from urllib.parse import unquote
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -60,15 +58,6 @@ html[lang=ne] .p{{font-size:28px;line-height:1.5}}
 """
 
 
-def marks():
-    """The Dialogue G of GovTech Nepal, pale, four in a row between the two lines at the bottom."""
-    css = (ROOT / "home.css").read_text(encoding="utf-8")
-    svg = unquote(re.search(r':root\{--mark:url\("data:image/svg\+xml,([^"]+)"', css).group(1))
-    inner = svg[svg.index(">") + 1:svg.rindex("</svg>")]
-    return '<svg class="bg" viewBox="0 0 1200 630">' + "".join(
-        f'<g transform="translate({x} 559) scale(.354) translate(-2 -2)">{inner}</g>' for x in (560, 640, 720, 800)) + "</svg>"
-
-
 def map_svg(site, cat=None):
     m = site.map
     pi = {p: i for i, p in enumerate(B.PROVINCES)}
@@ -88,7 +77,7 @@ def chip(n, label):
 def page(site, kicker, title, para, chips, art, full=False):
     long = len(title) > (26 if site.lang == "en" else 30)
     return f"""<!DOCTYPE html><html lang="{site.lang}"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
-{marks()}<img class="logo" src="{ROOT}/assets/logo-wide-colour.svg" alt=""><div class="site">govtechnepal.com</div>
+<img class="logo" src="{ROOT}/assets/logo-wide-colour.svg" alt=""><div class="site">govtechnepal.com</div>
 <div class="t{' full' if full else ''}"><div class="k">{e(kicker)}</div><h1 class="{'long' if long else ''}">{e(title)}</h1><div class="p">{e(para)}</div></div>
 {art}<div class="chips">{"".join(chips)}</div>
 <div class="foot">{e(site.s("foot_tag"))}</div><div class="foot r">GovTech Nepal · Gati</div>
