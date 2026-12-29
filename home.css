@@ -1761,3 +1761,7 @@ u.c1{background:var(--c1)}u.c2{background:var(--c2)}u.c3{background:var(--c3)}
 .pd-news{border-left-color:var(--c1)}
 .pvm text.top{fill:#fff}
 @media (min-width:620px){.dlg .pd-map{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:1.4rem}.dlg .pd-map .pd-rows{gap:.42rem}.dlg .pd-map .pd-rows li{gap:.1rem .6rem;line-height:1.3;font-size:1rem}.dlg .pd-map .pd-bar{height:.38rem}}
+/* the large numbers of a card: two to a row, the odd one the full width; they never run out of their box */
+.dlg .pd-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.dlg .pd-tiles li:last-child:nth-child(odd){grid-column:1/-1}
+.dlg .pd-tiles b{font-size:clamp(1.2rem,5.4vw,1.75rem)}
+.dlg .cc-p i{max-width:4.2rem}
