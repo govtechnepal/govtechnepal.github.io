@@ -3,7 +3,7 @@
 Run:  python3 src/build.py   -> writes HTML, sitemap.xml and robots.txt into the site root."""
 import json, os, html, re
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE='https://govtechnepal.github.io'  # where the site is served; govtechnepal.org forwards here, so search engines and link previews get this address
+SITE='https://govtechnepal.com'  # the site's address: the custom domain on GitHub Pages (file CNAME); govtechnepal.github.io forwards to it
 GITHUB='https://github.com/nirajbhusal/GovTech'
 LIPI_WIN='https://drive.google.com/file/d/1DGU8rzzZxqs1QX37jr98SKRLUNS8aqdH/view?usp=drivesdk'
 LIPI_MAC='/downloads/lipi/Lipi-macOS-0.1.6.dmg'

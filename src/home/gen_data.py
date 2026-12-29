@@ -15,7 +15,7 @@ NTA_BYL = "https://www.nta.gov.np/page/nta-bylaws"
 U = "https://www.nta.gov.np/uploads/contents/"
 GH = "GitHub"
 SITE = "govtechnepal.org"
-SITE_URL = "https://govtechnepal.github.io/"
+SITE_URL = "https://govtechnepal.com/"
 SPEECH = "https://giwmscdnone.gov.np/media/pdf_upload/budget%20speech%202083_nz9wmgt.pdf"
 
 E = []

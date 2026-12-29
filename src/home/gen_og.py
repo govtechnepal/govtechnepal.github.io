@@ -87,7 +87,7 @@ def chip(n, label):
 def page(site, kicker, title, para, chips, art, full=False):
     long = len(title) > (26 if site.lang == "en" else 30)
     return f"""<!DOCTYPE html><html lang="{site.lang}"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
-{peaks()}<img class="logo" src="{ROOT}/assets/logo-wide-colour.svg" alt=""><div class="site">govtechnepal.github.io</div>
+{peaks()}<img class="logo" src="{ROOT}/assets/logo-wide-colour.svg" alt=""><div class="site">govtechnepal.com</div>
 <div class="t{' full' if full else ''}"><div class="k">{e(kicker)}</div><h1 class="{'long' if long else ''}">{e(title)}</h1><div class="p">{e(para)}</div></div>
 {art}<div class="chips">{"".join(chips)}</div>
 <div class="foot">{e(site.s("foot_tag"))}</div><div class="foot r">GovTech Nepal · Gati</div>

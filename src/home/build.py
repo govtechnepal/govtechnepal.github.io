@@ -34,7 +34,7 @@ MULTI = "--multi" in sys.argv
 DIRECTORY_URL = "https://nirajbhusal.github.io/GovTech/directory/"
 ISSUES = "https://github.com/nirajbhusal/GovTech/issues/new"
 REPO = "https://github.com/nirajbhusal/GovTech"
-CANON = "https://govtechnepal.github.io/"  # where the site is served; govtechnepal.org forwards here
+CANON = "https://govtechnepal.com/"  # the site's address: the custom domain on GitHub Pages; govtechnepal.github.io forwards to it
 LOCAL_LEVELS = 753
 
 
@@ -52,7 +52,7 @@ def asset_v(name):
     return hashlib.sha1(f.read_bytes()).hexdigest()[:8]
 
 
-SITE_ARG = arg("--site", "https://govtechnepal.github.io/")
+SITE_ARG = arg("--site", "https://govtechnepal.com/")
 ST_ICON = {"live": "check", "listed": "list", "unconfirmed": "alert"}
 _dj = DATA / "directory.json"
 DIR_JSON = Path(arg("--directory-json", str(_dj) if _dj.exists() else "/mnt/project-files/designs/nepal-government-directory/data/directory.json"))

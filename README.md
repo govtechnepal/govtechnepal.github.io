@@ -1,4 +1,4 @@
-# govtechnepal.org
+# govtechnepal.com
 
 The static site for **GovTech Nepal**, an independent, open-source community project. It is not affiliated with the Government of Nepal.
 Projects: NepalOS (Powered by GovTechNepal), Lipi, Rasuwa Flood Bulletin, and the Mountain fonts.
@@ -14,7 +14,7 @@ Projects: NepalOS (Powered by GovTechNepal), Lipi, Rasuwa Flood Bulletin, and th
 ## Deploy to GitHub Pages
 1. Push the contents of this folder to `main` of `govtechnepal/govtechnepal.github.io`.
 2. Settings → Pages → Source: *Deploy from a branch*, `main` / root.
-3. The `CNAME` file sets `govtechnepal.org`. At your DNS provider, add A records for the apex pointing to 185.199.108.153, .109.153, .110.153 and .111.153, and a CNAME from `www` to `govtechnepal.github.io`.
+3. The `CNAME` file sets `govtechnepal.com`. At your DNS provider, add A records for the apex pointing to 185.199.108.153, .109.153, .110.153 and .111.153, and a CNAME from `www` to `govtechnepal.github.io`.
 4. Once the certificate is issued, enable *Enforce HTTPS*.
 5. To preview locally, run `python3 -m http.server 8000`.
 
