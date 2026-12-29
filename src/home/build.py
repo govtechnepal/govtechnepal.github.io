@@ -24,6 +24,7 @@ from urllib.parse import urlparse, quote
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from strings import STR, LEVELS, TAGS, COLS, WAYS, PROVINCES, PROVINCE_NE, GROUPS, GROUP_ORDER, CAT_BLURB, MENU, BIG, PLAIN, STAGES, PDESC, FAQ, PGROUPS, ASK_TRY  # noqa: E402
+from strings import SVC_GROUPS, SVC_TILE  # noqa: E402
 import offices as OF  # noqa: E402
 from art import ART, HERO  # noqa: E402
 
@@ -967,38 +968,38 @@ class Site:
                         f'<b>{e(self.pick(x["title"]))}</b><small>{e(self.pick(x["short"]))}</small></a>' for x in self.services)
         return (f'<section class="sec s-svc" id="services-home"><div class="wrap"><div class="sv-head"><h2 class="sv-h">{s("sv_home_h")}</h2><p>{s("sv_home_p")}</p></div>'
                 f'<div class="sv-row">{cards}</div>'
-                f'<p class="sv-more"><a class="btn line" data-nav="services" href="{self.link("services", cur="home")}">{icon("card")}{s("sv_all")}{icon("arrow")}</a> <a class="btn line" href="{self.link("services", "direct", "home")}">{icon("globe")}{e(self.pick(self.direct_data()["home"]))}</a></p></div></section>')
+                f'<p class="sv-more"><a class="btn line" data-nav="services" href="{self.link("services", cur="home")}">{icon("card")}{s("sv_all")}{icon("arrow")}</a> <a class="btn line" href="{self.link("services", "dx-rates", "home")}">{icon("budget")}{e(self.pick(self.direct_data()["home"]))}</a></p></div></section>')
 
     def direct_data(self):
         if not hasattr(self, "_direct"):
             self._direct = json.loads((DATA / "direct.json").read_text(encoding="utf-8"))
         return self._direct
 
-    def direct_html(self):
-        """Six government services used straight from this page: two live feeds, two complaint forms, two lookups."""
+    def direct_cards(self):
+        """Government services used straight from the Services page: a live feed, two complaint forms, two lookups. One pop-up card each."""
         s, pk, d = self.s, self.pick, self.direct_data()
         host = lambda u: u.split("//", 1)[-1].split("/", 1)[0].replace("www.", "")
         ext = lambda u, t, cls="": f'<a{cls} href="{e(u)}" rel="noopener" target="_blank">{t}</a>'
-        cards = []
+        out = []
         for x in d["cards"]:
             go_u = pk(x["go"]["u"])
             parts = [f'<p class="dx-sum">{e(pk(x["sum"]))}</p>']
+            btns = ext(go_u, icon("ext") + e(pk(x["go"]["t"])), ' class="btn primary dx-go"')
+            act = f'<p class="dx-act">{btns}<span class="svc-host">{e(host(go_u))}</span></p>'
             if x.get("live") == "rates":
                 parts.append(f'<div class="dx-live" data-live="rates" data-src="{e(go_u)}" aria-live="polite"><p class="dx-wait">{s("s_dx_loading")}</p></div>')
-            elif x.get("live") == "alerts":
-                hz = {k: v[self.L] for k, v in d["hazards"].items()}
-                parts.append(f'<div class="dx-live" data-live="alerts" data-src="{e(go_u)}" data-hz="{e(json.dumps(hz, ensure_ascii=False, separators=(",", ":")))}" aria-live="polite">'
-                             f'<p class="dx-wait">{s("s_dx_loading")}</p></div>')
             if x.get("tool") == "imei":
                 tt = x["tool_t"]
                 parts.append(f'<form class="dx-imei" data-tool="imei" novalidate><label for="dx-imei-in">{e(pk(tt["label"]))}</label>'
                              f'<div class="dx-row"><input id="dx-imei-in" type="text" inputmode="numeric" autocomplete="off" maxlength="24" spellcheck="false">'
                              f'<button class="btn line" type="submit">{icon("check")}{e(pk(tt["btn"]))}</button></div>'
                              f'<p class="dx-out" aria-live="polite"></p><p class="dx-priv">{e(pk(tt["priv"]))}</p></form>')
+            if not x.get("live"):
+                parts.append(act)  # the official link comes first on a card that hands over to the official page
             if x.get("facts"):
                 parts.append('<ul class="svc-list dx-facts">' + "".join(f"<li>{e(pk(f))}</li>" for f in x["facts"]) + "</ul>")
-            btns = ext(go_u, icon("ext") + e(pk(x["go"]["t"])), ' class="btn primary dx-go"')
-            parts.append(f'<p class="dx-act">{btns}<span class="svc-host">{e(host(go_u))}</span></p>')
+            if x.get("live"):
+                parts.append(act)
             if x.get("links"):
                 parts.append('<p class="svc-links">' + "".join(ext(pk(l["u"]), e(pk(l["t"])), ' class="btn line sm"') for l in x["links"]) + "</p>")
             if x.get("contacts"):
@@ -1006,20 +1007,22 @@ class Site:
                 parts.append(f'<h4 class="dx-ch">{e(pk(d["contact_h"]))}</h4><ul class="dx-contacts">{rows}</ul>')
             src = ", ".join(ext(u, e(host(u) + ("/" + u.split("//", 1)[-1].split("/", 1)[1].strip("/") if u.split("//", 1)[-1].count("/") and u.split("//", 1)[-1].split("/", 1)[1].strip("/") else ""))) for u in x["src"])
             parts.append(f'<p class="svc-src">{e(pk(d["src_t"]).format(date=self.date(d["read_on"])))} {src}</p>')
-            cards.append(f'<article class="dx dx-{x["kind"]}" id="dx-{x["id"]}"><header class="dx-hd"><span class="ico sm">{icon(x.get("icon") or "globe")}</span>'
-                         f'<span class="dx-t"><h3>{e(pk(x["title"]))}</h3><small>{e(pk(x["office"]))}</small></span>'
-                         f'<span class="dx-k k-{x["kind"]}">{e(pk(d["kinds"][x["kind"]]))}</span></header>{"".join(parts)}</article>')
+            html = (f'<article class="sp dx dx-{x["kind"]}" id="dx-{x["id"]}" data-sp-t="{e(pk(x["title"]))}"><header class="dx-hd"><span class="ico sm">{icon(x.get("icon") or "globe")}</span>'
+                    f'<span class="dx-t"><h3>{e(pk(x["title"]))}</h3><small>{e(pk(x["office"]))}</small></span>'
+                    f'<span class="dx-k k-{x["kind"]}">{e(pk(d["kinds"][x["kind"]]))}</span></header>{"".join(parts)}</article>')
             self.index.append(["services", pk(x["title"]), pk(x["office"]), go_u, x.get("kw", "") + " " + x["title"]["en"]])  # the Nepali key words are in kw
-        return (f'<section class="dx-sec" id="direct"><h2 class="sec-h">{icon("globe")}{e(pk(d["h"]))}</h2><p class="sec-lead wide">{e(pk(d["lead"]))}</p>'
-                f'<div class="dx-grid">{"".join(cards)}</div></section>'
-                f'<h2 class="sec-h" id="guides">{icon("card")}{e(pk(d["guides"]))}</h2>')
+            out.append({"id": x["id"], "pid": "dx-" + x["id"], "art": f'<span class="ico lg">{icon(x.get("icon") or "globe")}</span>',
+                        "q": x.get("kw", "") + " " + x["title"]["en"] + " " + x["title"]["ne"] + " " + x["office"]["en"] + " " + x["office"]["ne"], "html": html})
+        return out
 
     def services_view(self):
+        """The Services page: tiles in a few groups with a box to find one. A tile opens the service's card in the pop-up (home.js);
+        without scripts the cards show below the tiles."""
         s = self.s
         host = lambda u: u.split("//", 1)[-1].split("/", 1)[0].replace("www.", "")
         money = lambda n: ("NPR " + f"{n:,}") if self.lang == "en" else ("रु. " + f"{n:,}".translate(NE_DIG))
         ext = lambda u, t, cls="": f'<a{cls} href="{e(u)}" rel="noopener" target="_blank">{e(t)}</a>'
-        cards = []
+        cards, guides = {}, []
         for x in self.services:
             pk = self.pick
             parts = [f'<p class="svc-sum">{e(pk(x["sum"]))}</p>']
@@ -1047,18 +1050,41 @@ class Site:
                 parts.append(f'<p class="svc-gap">{icon("clock")}<span><b>{s("sv_gap")}:</b> {e(pk(x["gap"]))}</span></p>')
             parts.append(f'<p class="svc-src">{e(s("sv_src").format(date=self.date(self.svc_read)))} {ext(x["src"], host(x["src"]))}</p>')
             ok = x.get("confirmed") == "yes"
-            cards.append(f'<details class="svc" id="svc-{x["id"]}"><summary><span class="sv-art">{self.svc_art(x)}</span><span class="svc-t"><b>{e(pk(x["title"]))}</b>'
-                         f'<small>{e(pk(x["office"]))}</small><span class="svc-st {"ok" if ok else "part"}">{icon("check" if ok else "list")}{s("sv_ok" if ok else "sv_part")}</span></span>'
-                         f'{icon("chev", "i chev")}</summary><div class="svc-b">{"".join(parts)}</div></details>')
+            html = (f'<article class="sp" id="svc-{x["id"]}" data-sp-t="{e(pk(x["title"]))}"><header class="sp-h"><span class="sv-art">{self.svc_art(x)}</span><div class="sp-ht">'
+                    f'<h2 class="dlg-h">{e(pk(x["title"]))}</h2><p class="dlg-sub">{e(pk(x["office"]))}</p>'
+                    f'<span class="svc-st {"ok" if ok else "part"}">{icon("check" if ok else "list")}{s("sv_ok" if ok else "sv_part")}</span></div></header>'
+                    f'<div class="svc-b">{"".join(parts)}</div></article>')
+            guides.append(html)
+            cards[x["id"]] = {"pid": "svc-" + x["id"], "art": self.svc_art(x),
+                              "q": x.get("kw", "") + " " + x["title"]["en"] + " " + x["title"]["ne"] + " " + x["office"]["en"] + " " + x["office"]["ne"]}
             self.index.append(["services", pk(x["title"]), pk(x["office"]), x.get("start") or x["src"], x.get("kw", "") + " " + x["title"]["en"] + " " + x["title"]["ne"]])
+        direct = self.direct_cards()
+        for c in direct:
+            cards[c["id"]] = c
+        assert set(cards) == set(SVC_TILE), ("every service needs a tile title, hint and group in strings.SVC_TILE", set(cards) ^ set(SVC_TILE))
+        groups = []
+        for gid in SVC_GROUPS:
+            tiles = ""
+            for sid, (grp, title, hint) in SVC_TILE.items():
+                if grp != gid:
+                    continue
+                c = cards[sid]
+                q = " ".join((title[0], title[1], hint[0], hint[1], c["q"]))
+                tiles += (f'<a class="sgt" href="#{c["pid"]}" data-sp="{c["pid"]}" data-q="{e(q)}"><span class="sg-art">{c["art"]}</span>'
+                          f'<span class="sg-t"><b>{e(title[self.L])}</b><small>{e(hint[self.L])}</small></span>{icon("arrow", "i sg-go")}</a>')
+            groups.append(f'<section class="sg-grp"><h2 class="sg-h">{s("sg_" + gid)}</h2><div class="sg">{tiles}</div></section>')
+        faq = self.faq_html("services", "faq-in", only="services")
+        n_faq = faq.count('<details class="fq">')
+        faq = (f'<details class="sg-faq"><summary>{icon("chat")}<span>{s("faq_services_h")}</span><i class="n">{self.num(n_faq)}</i>{icon("chev", "i chev")}</summary>{faq}</details>') if faq else ""
         head = self.page_head("services", s("sv_title"), s("sv_other"), s("sv_blurb"), with_filter=False)
         body = f'''<div class="wrap pb">
-<p class="svc-safe">{icon("alert")}<span>{s("sv_safe")}</span></p>
-{self.direct_html()}
-<p class="sec-lead wide">{e(self.pick(self.svc_note))}</p>
-<div class="svc-list-all">{"".join(cards)}</div>
-<p class="svc-note">{icon("info")}<span>{s("sv_sample_note")}</span></p>
-{self.faq_html("services", "faq-in", only="services")}
+<div class="sg-find"><label class="sr" for="sg-q">{s("sg_find")}</label>{icon("search")}<input id="sg-q" type="search" data-sp-filter autocomplete="off" spellcheck="false" placeholder="{s("sg_ph")}"></div>
+<p class="sg-none" hidden>{s("sg_none")} <a href="{self.link("home", cur="services")}">{s("sg_none_a")}</a></p>
+{"".join(groups)}
+<div class="sp-store" data-sp-store><section id="direct">{"".join(c["html"] for c in direct)}</section><section id="guides">{"".join(guides)}</section></div><script>document.currentScript.previousElementSibling.hidden=true</script>
+{faq}
+<p class="sg-note">{icon("alert")}<span>{s("sv_safe")}</span></p>
+<p class="sg-note">{icon("info")}<span>{s("sv_sample_note")}</span></p>
 <p class="cta"><a class="btn line" data-nav="contact" href="{self.link("contact", cur="services")}">{icon("chat")}{s("suggest")}</a></p>
 {self.more("services")}</div>'''
         return self.view("services", head + body)

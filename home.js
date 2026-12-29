@@ -627,6 +627,7 @@
     var id = '';
     try { id = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
     var target = id ? document.getElementById(id) : null;
+    if (id && window.GTN_sp && window.GTN_sp(id)) return;   /* a service's card opens in the pop-up */
     if (MULTI) { if (target && target.tagName === 'DETAILS') { openCat(target); try { target.scrollIntoView(); } catch (e) {} } return; }
     if (!target || id === 'home') { show('home'); return; }
     if (byId[id]) { show(id); return; }
@@ -1052,10 +1053,12 @@
   }
 
   /* things handed over in the address: a filter from the home page search, ?q= a search, ?d= a district, ?o= an office */
+  var handed = null;   /* what a search on another page handed over, for the blocks further down */
   if (MULTI) {
     try {
       var saved = JSON.parse(sessionStorage.getItem('gtn-q') || 'null');
       sessionStorage.removeItem('gtn-q');
+      handed = saved;
       var cur = byId[body.getAttribute('data-page')], pq = param('q');
       if (saved && cur && saved.p === body.getAttribute('data-page') && cur._input) { cur._input.value = saved.q; cur._apply(); }
       else if (pq && cur && cur._input) { cur._input.value = pq; cur._apply(); }
@@ -1445,5 +1448,59 @@
       b.classList.remove('out'); b.classList.add('on');
       window.setTimeout(function () { a.classList.remove('out'); }, 600);
     }, 3200);
+  })();
+
+  /* ------------------------------------------------------------------ services page: tiles that open a service's card in the pop-up
+     The cards are written into the page, for readers without scripts and for search engines. Here they are taken out of the flow and
+     shown one at a time. An address that ends in #svc-<id> or #dx-<id>, on this page or from another, opens that card. */
+  (function () {
+    var store = $('[data-sp-store]');
+    if (!store) return;
+    var SV = {}, view = store.closest ? store.closest('.view') : null, last = null;
+    $$('.sp', store).forEach(function (n) { SV[n.id] = n; });
+    if (store.parentNode) store.parentNode.removeChild(store);
+    function openSvc(id) {
+      var n = SV[id];
+      if (!n) return false;
+      openDlg({ path: [{ t: C.s_sp_crumb }, { t: n.getAttribute('data-sp-t') }], render: function (b) {
+        if (last && last !== n && !last.parentNode) store.appendChild(last);
+        last = n; b.appendChild(n);
+      } });
+      return true;
+    }
+    var tiles = $$('[data-sp]'), fi = $('[data-sp-filter]'), none = $('.sg-none'), grps = $$('.sg-grp');
+    tiles.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        if (openSvc(a.getAttribute('data-sp'))) e.preventDefault();
+      });
+    });
+    window.GTN_sp = function (id) { if (!SV[id]) return false; if (!MULTI && view) show(view.getAttribute('data-view')); openSvc(id); return true; };
+    window.GTN_svc = { ids: Object.keys(SV), node: function (id) { return SV[id]; }, open: openSvc };
+    /* the box above the tiles: plain words first, then by sound for a typo or Roman spelling */
+    function applyF() {
+      var toks = tokens(fi.value), n = 0, M = hit;
+      function pass() { n = 0; tiles.forEach(function (a) { var on = !toks.length || M(a._q || (a._q = norm(a.getAttribute('data-q'))), toks); a.hidden = !on; if (on) n++; }); }
+      pass();
+      if (!n && toks.length) { M = hitz; pass(); }
+      grps.forEach(function (g) { g.hidden = !$$('[data-sp]', g).some(function (a) { return !a.hidden; }); });
+      if (none) none.hidden = n > 0;
+    }
+    if (fi) {
+      fi.addEventListener('input', applyF);
+      fi.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        var f = tiles.filter(function (a) { return !a.hidden; });
+        if (f.length === 1) { e.preventDefault(); openSvc(f[0].getAttribute('data-sp')); }
+      });
+    }
+    /* arriving with a card's address, or from a search result on another page */
+    var h = '';
+    try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
+    if (SV[h]) window.GTN_sp(h);
+    else if (handed && handed.p === 'services') {
+      var one = Object.keys(SV).filter(function (k) { return SV[k].getAttribute('data-sp-t') === handed.q; })[0];
+      if (one) openSvc(one); else if (fi) { fi.value = handed.q; applyF(); }
+    }
   })();
 })();

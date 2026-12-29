@@ -175,8 +175,8 @@ STR = {
     "dt_tell": ("Know the official page? Tell us", "आधिकारिक पृष्ठ थाहा छ? हामीलाई भन्नुहोस्"),
     "nav_services": ("Services", "सेवा"),
     "sv_title": ("Most-asked services", "धेरै सोधिने सेवा"), "sv_other": ("धेरै सोधिने सेवा", "Most-asked services"),
-    "sv_blurb": ("Ten services people ask about most, with the official link and the steps as the official page gives them.",
-                 "मानिसले सबैभन्दा धेरै सोध्ने दश सेवा, आधिकारिक लिङ्क र आधिकारिक पृष्ठले दिएका चरणसहित।"),
+    "sv_blurb": ("Pick a service. Its card opens with the official link first, then the steps.",
+                 "सेवा छान्नुहोस्। कार्ड आधिकारिक लिङ्कबाट सुरु हुन्छ, त्यसपछि चरण।"),
     "sv_home_h": ("Most-asked services", "धेरै सोधिने सेवा"),
     "sv_home_p": ("Official links and steps, read at the source.", "आधिकारिक लिङ्क र चरण, स्रोतमै पढिएका।"),
     "sv_all": ("All services and steps", "सबै सेवा र चरण"),
@@ -191,8 +191,13 @@ STR = {
     "sv_sample": ("SAMPLE", "नमुना"),
     "sv_sample_note": ("The card pictures here are our own drawings with made-up details, marked Sample. They are not real documents.",
                        "यहाँका कार्डका चित्र हाम्रै रेखाचित्र हुन्, बनावटी विवरणसहित र नमुना भनी चिन्ह लगाइएका। ती वास्तविक कागजात होइनन्।"),
-    "sv_safe": ("GovTech Nepal is not a government site. Government services run on addresses that end in .gov.np, and Nepal Telecom's on ntc.net.np. Check the address bar before you sign in or pay.",
-                "गभटेक नेपाल सरकारी साइट होइन। सरकारी सेवा .gov.np मा टुङ्गिने ठेगानामा चल्छन्, नेपाल टेलिकमको सेवा ntc.net.np मा। लगइन गर्नु वा पैसा तिर्नुअघि ठेगाना पट्टी हेर्नुहोस्।"),
+    "sv_safe": ("GovTech Nepal is not a government site. Before you sign in or pay, check that the address is the official one shown on the card.",
+                "गभटेक नेपाल सरकारी साइट होइन। लगइन गर्नु वा पैसा तिर्नुअघि ठेगाना कार्डमा देखाइएको आधिकारिक ठेगाना नै हो भनी हेर्नुहोस्।"),
+    "sg_find": ("Find a service", "सेवा खोज्नुहोस्"), "sg_ph": ("Find a service: passport, PAN, eSIM", "सेवा खोज्नुहोस्: राहदानी, PAN, eSIM"),
+    "sg_none": ("No service here matches.", "यहाँ कुनै सेवा मिलेन।"), "sg_none_a": ("Search the whole site", "पूरै साइटमा खोज्नुहोस्"),
+    "sg_docs": ("Identity and documents", "परिचय र कागजात"), "sg_money": ("Money and tax", "पैसा र कर"), "sg_phone": ("Phone and SIM", "मोबाइल र सिम"),
+    "sg_voice": ("Complaints", "गुनासो र उजुरी"), "sg_work": ("Jobs and study", "रोजगारी र अध्ययन"),
+    "s_sp_crumb": ("Services", "सेवा"),
     "br_title": ("Brand", "ब्रान्ड"), "br_other": ("ब्रान्ड", "Brand"),
     "br_blurb": ("Logos, colours and type of GovTech Nepal. Free to use when you refer to the project.",
                  "गभटेक नेपालका लोगो, रङ र अक्षर। परियोजनाको सन्दर्भमा निःशुल्क प्रयोग गर्न सकिन्छ।"),
@@ -581,6 +586,26 @@ MENU = [
 
 # pages that are plain text pages, not lists: id -> (title key, other-language title key, blurb key)
 PLAIN = {"about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb"), "brand": ("br_title", "br_other", "br_blurb"), "services": ("sv_title", "sv_other", "sv_blurb"), "data": ("dt_title", "dt_other", "dt_blurb")}
+
+# the Services page: its groups in order, and for every service its group, the short name on its tile and a few words under it
+SVC_GROUPS = ["docs", "money", "phone", "voice", "work"]
+SVC_TILE = {
+    "passport": ("docs", ("Passport application", "राहदानी आवेदन"), ("Form and appointment", "फाराम र अपोइन्टमेन्ट")),
+    "passport-status": ("docs", ("Passport status", "राहदानीको स्थिति"), ("Track your application", "आवेदनको स्थिति हेर्नुहोस्")),
+    "enid": ("docs", ("National ID (eNID)", "राष्ट्रिय परिचयपत्र (eNID)"), ("Download the electronic ID", "विद्युतीय परिचयपत्र डाउनलोड")),
+    "driving-licence": ("docs", ("Driving licence", "सवारी चालक अनुमतिपत्र"), ("Apply or renew", "आवेदन वा नवीकरण")),
+    "police-report": ("docs", ("Police clearance", "प्रहरी चारित्रिक प्रमाणपत्र"), ("Apply and download online", "अनलाइन आवेदन र डाउनलोड")),
+    "nagarik-app": ("docs", ("Nagarik App", "नागरिक एप"), ("Government services in one app", "सरकारी सेवा एउटै एपमा")),
+    "rates": ("money", ("Exchange rates today", "आजको विनिमय दर"), ("Live from Nepal Rastra Bank", "नेपाल राष्ट्र बैंकबाट प्रत्यक्ष")),
+    "pan": ("money", ("Personal PAN", "व्यक्तिगत PAN"), ("Register online", "अनलाइन दर्ता")),
+    "traffic-fine": ("money", ("Traffic fine", "ट्राफिक जरिवाना"), ("Pay online", "अनलाइन भुक्तानी")),
+    "ntc-esim": ("phone", ("Nepal Telecom eSIM", "नेपाल टेलिकम eSIM"), ("New eSIM or SIM to eSIM", "नयाँ eSIM वा SIM बाट eSIM")),
+    "imei": ("phone", ("IMEI check", "IMEI जाँच"), ("Is this phone registered?", "यो मोबाइल दर्ता छ?")),
+    "hello-sarkar": ("voice", ("Hello Sarkar complaint", "हेलो सरकारमा गुनासो"), ("Official form, no sign-in", "आधिकारिक फारम, साइन इन बिना")),
+    "ciaa": ("voice", ("Report corruption", "भ्रष्टाचारको उजुरी"), ("Official form, no sign-in", "आधिकारिक फारम, साइन इन बिना")),
+    "loksewa": ("work", ("Lok Sewa application", "लोक सेवा दरखास्त"), ("Public Service Commission", "लोक सेवा आयोग")),
+    "noc": ("work", ("NOC to study abroad", "विदेश अध्ययनका लागि NOC"), ("No Objection Certificate", "अनापत्ति प्रमाणपत्र")),
+}
 
 # where a policy or law stands; an entry may carry "stage": one of these keys
 STAGES = {"in_force": ("In force", "लागू"), "approved": ("Approved", "स्वीकृत"), "passed": ("Passed by Parliament", "संसद्बाट पारित"),
