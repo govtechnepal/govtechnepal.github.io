@@ -4,8 +4,8 @@
 "use strict";
 var G=root.GTNForms;
 function build(PDFDocument,fonts,form,values,done){
-  var P=G.prepare(form),fs=form.size||12,LH=form.lh||1.62,W=595.28,H=841.89,MX=62,MT=48,MB=42;
-  var doc=new PDFDocument({size:"A4",margin:0,autoFirstPage:true,info:{Title:form.title.ne,Creator:"GovTech Nepal"},lang:"ne"}),parts=[];
+  var P=G.prepare(form),fs=form.size||12,LH=form.lh||1.62,LAND=!!form.land,W=LAND?841.89:595.28,H=LAND?595.28:841.89,MX=LAND?56:62,MT=48,MB=LAND?34:42,PG={size:"A4",layout:LAND?"landscape":"portrait",margin:0};
+  var doc=new PDFDocument({size:"A4",layout:PG.layout,margin:0,autoFirstPage:true,info:{Title:form.title.ne,Creator:"GovTech Nepal"},lang:"ne"}),parts=[];
   doc.on("data",function(c){parts.push(c)});doc.on("end",function(){done(parts)});
   doc.registerFont("r",fonts.regular);doc.registerFont("b",fonts.bold);
   var y=MT,pages=1;
@@ -31,10 +31,11 @@ function build(PDFDocument,fonts,form,values,done){
         var v=a.hand||a.dead?"":G.val(values,a);v=String(v).trim();
         if(v){var vw=wid(v,l.b,s),need=a.w*s*.52;
           if(!a.fill)cur.push({gap:Math.max((need-vw)/2,s*.22),open:a.open||need<=vw});
-          text(v,{b:l.b,val:!a.open&&v!==a.def});
+          if(a.fill)cur.push({gap:s*.22,open:true});
+          text(v,{b:l.b,val:!a.open});
           if(!a.fill)cur.push({gap:Math.max((need-vw)/2,s*.12),open:a.open||need<=vw})}
         else if(a.fill){if(!a.open)cur.push({gap:0,fill:1})}
-        else if(!a.def||a.key)cur.push({gap:a.w*s*.52,open:a.open});
+        else cur.push({gap:a.w*s*.52,open:a.open});
         return}
       text(a.t,{b:l.b||a.b,u:l.u||a.u})});
     end();return words}
@@ -87,7 +88,9 @@ function build(PDFDocument,fonts,form,values,done){
     if(b.box){var c=stack(b.box,width-2*PAD-4,s);return{h:Math.max(c.h+2*PAD,(b.h||0)*s),c:c}}
     if(b.cols){var tot=b.cols.reduce(function(n,c){return n+c[0]},0),cs=b.cols.map(function(c){var w=width*c[0]/tot;return{w:w,c:stack(c[1],w-6,s)}});return{h:Math.max.apply(null,cs.map(function(c){return c.c.h})),cs:cs}}
     if(b.table){var T=b.table,sum=T.w.reduce(function(n,v){return n+v},0),ws=T.w.map(function(v){return T.abs||sum<40?v*s*.78:width*v/sum});
-      var rows=T.rows.map(function(r,i){var cs=r.map(function(c,j){return stack(c,ws[j]-2*PAD,s)});return{cs:cs,h:Math.max((T.h&&T.h[i]||0)*s,s*1.5,Math.max.apply(null,cs.map(function(c){return c.h}))+6)}});
+      var g=G.grid(T.rows),rows=T.rows.map(function(r,i){var cs=r.map(function(c,k){var j=g[i].at[k],w=0,n;for(n=0;n<c.cs;n++)w+=ws[j+n];var q=stack(c,w-2*PAD,s);q.w=w;q.j=j;q.rs=c.rs;return q});
+        return{cs:cs,h:Math.max.apply(null,[(T.h&&T.h[i]||0)*s,s*1.5].concat(cs.map(function(c){return c.rs>1?0:c.h+6})))}});
+      rows.forEach(function(r,i){r.cs.forEach(function(c){if(c.rs>1){var have=0,n;for(n=0;n<c.rs;n++)have+=rows[i+n].h;if(have<c.h+6)rows[i+c.rs-1].h+=c.h+6-have}})});
       return{ws:ws,rows:rows,h:rows.reduce(function(n,r){return n+r.h},0)}}
     return{h:0}}
   function stack(list,width,s){var it=list.map(function(b){return{b:b,z:size(b,width,s)}});return{it:it,h:it.reduce(function(n,i){return n+i.z.h},0)}}
@@ -97,9 +100,9 @@ function build(PDFDocument,fonts,form,values,done){
     if(b.office)return pstack(z,x,yy,width,s);
     if(b.box){doc.lineWidth(.9).strokeColor("#000").rect(x,yy,width,z.h).stroke();return pstack(z.c,x+PAD+2,yy+PAD-1,width-2*PAD-4,s)}
     if(b.cols){var cx=x;z.cs.forEach(function(c){pstack(c.c,cx,yy,c.w-6,s);cx+=c.w});return}
-    if(b.table){var ty=yy;z.rows.forEach(function(r){var tx=x;r.cs.forEach(function(c,j){doc.lineWidth(.8).strokeColor("#000").rect(tx,ty,z.ws[j],r.h).stroke();pstack(c,tx+PAD,ty+2,z.ws[j]-2*PAD,s);tx+=z.ws[j]});ty+=r.h})}}
+    if(b.table){var ty=yy;z.rows.forEach(function(r,i){r.cs.forEach(function(c){var tx=x,hh=0,n;for(n=0;n<c.j;n++)tx+=z.ws[n];for(n=0;n<c.rs;n++)hh+=z.rows[i+n].h;doc.lineWidth(.8).strokeColor("#000").rect(tx,ty,c.w,hh).stroke();pstack(c,tx+PAD,ty+2,c.w-2*PAD,s)});ty+=r.h})}}
   function pstack(c,x,yy,width,s){c.it.forEach(function(i){paint(i.b,i.z,x,yy,width,s);yy+=i.z.h})}
-  function brk(){doc.addPage({size:"A4",margin:0});pages++;y=MT}
+  function brk(){doc.addPage(PG);pages++;y=MT}
   function flow(list){list.forEach(function(b){
     if(b.page){if(y>MT)brk();return}
     if(b.office)return flow(b.office);

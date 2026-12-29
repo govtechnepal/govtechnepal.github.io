@@ -3,6 +3,10 @@
 .fm .sg-find{margin-top:0}
 .fm-n{margin-top:1.1rem;color:var(--muted);font-weight:600}
 .fm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5rem),1fr));gap:.7rem;margin-top:.7rem}
+.fm-h{margin-top:1.6rem;font-size:1.2rem;font-weight:700;line-height:1.3}
+.fm-sec:first-of-type .fm-h{margin-top:1rem}
+.fm-sec[hidden]{display:none}
+.fm-tile[hidden]{display:none}
 .fm-tile{display:flex;gap:.8rem;align-items:flex-start;padding:1rem;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--text);text-decoration:none;transition:border-color .15s,box-shadow .15s}
 .fm-tile:hover{border-color:var(--primary);box-shadow:var(--shadow)}
 .fm-tile .ico{width:2.5rem;height:2.5rem;border-radius:12px}
@@ -41,17 +45,20 @@
 .ff-disc{color:var(--muted);font-size:.88rem;line-height:1.45;margin-top:.7rem}
 /* the sheet is always white paper with black ink, in light and dark */
 .ff-page{--ink:#000;background:#fff;color:#000;color-scheme:light;width:100%;min-height:1123px;padding:64px 82px 56px;font-family:Mukta,Inter,sans-serif;font-size:var(--fs);line-height:var(--lh);box-shadow:0 1px 2px rgba(11,21,48,.08),0 14px 34px -22px rgba(11,21,48,.4);border-radius:4px;margin-bottom:1rem}
+.ff-page.land{min-height:794px;padding:64px 75px 45px}
+.ff-main.land{grid-template-columns:minmax(0,1123px) 18rem}
 .ff-l{white-space:pre-wrap;overflow-wrap:break-word;min-height:calc(var(--lh)*1em)}
 .ff-l.al-c{text-align:center}.ff-l.al-r{text-align:right}.ff-l.al-j{text-align:justify}
 .ff-l.b{font-weight:700}.ff-l.u{text-decoration:underline;text-underline-offset:.22em}.ff-l.sm{font-size:.86em}
-.ff-l.row{display:flex;align-items:baseline}.ff-s{flex:none;max-width:75%}
+.ff-l.row{display:flex;flex-wrap:wrap;align-items:baseline}.ff-s{flex:none;max-width:100%}.ff-l.row>.ff-b:not(.fill),.ff-l.row>.ff-h:not(.fill){flex:none}
 .ff-n{display:inline-block;text-indent:0}
 .ff-b,.ff-h{display:inline-block;vertical-align:baseline;text-indent:0;line-height:1.28;border-bottom:1px dotted #333;text-align:center;text-decoration:none}
 .ff-b{background:#E9F0FD;border-radius:3px 3px 0 0;cursor:text;outline:none;padding:0 .12em;max-width:100%;min-height:1.28em}
 .ff-b.open{border-bottom-color:#9DB4DE;text-align:left}
 .ff-b:empty::before,.ff-h::before{content:"\200b"}
+@media screen{.ff-b[data-hint]:empty::before{content:attr(data-hint);color:#5A6A8A;font-weight:400;font-size:.88em}}
 .ff-b.long{display:inline;text-align:inherit}
-.ff-b.fill,.ff-h.fill{flex:1 1 auto;min-width:6em;text-align:left}
+.ff-b.fill,.ff-h.fill{flex:1 1 6em;min-width:6em;text-align:left}
 .ff-b:hover{background:#DCE7FB}
 .ff-b:focus{background:#FFF6D9;box-shadow:0 0 0 2px #003893}
 .ff-h.open{border-bottom:0}
@@ -84,6 +91,10 @@
 .ff-off{position:relative;color:#4B4B4B}
 .ff-off::before{content:attr(data-t);display:block;width:max-content;max-width:100%;margin:.4em 0;padding:.05em .7em;border-radius:99px;background:#EDEDED;color:#444;font-size:12.5px;font-weight:600;line-height:1.7}
 .ff-x>.ff-off::before,.ff-tb .ff-off::before{margin:0 0 .3em}
+@media screen and (max-width:1470px){
+  .ff-main.land{grid-template-columns:minmax(0,1123px)}
+  .ff-main.land .ff-info{position:static}
+}
 @media screen and (max-width:1120px){
   .ff-main{grid-template-columns:minmax(0,794px)}
   .ff-info{position:static}
@@ -113,6 +124,7 @@
   .ff-tb.two>tbody>tr>td:empty{display:none}
   .ff-tw{overflow-x:auto}
   .ff-tb:not(.two):not(.abs){min-width:32rem}
+  .ff-tb.wide:not(.abs){min-width:52rem}
   .ff-b,.ff-h{max-width:100%}
   .ff-cells i{width:1.5em;height:1.7em;line-height:1.75em}
 }
@@ -124,9 +136,10 @@
   .ff-bar,.ff-safe,.ff-msg,.ff-how,.ff-info{display:none!important}
   .ff-main{display:block;padding:0}
   .ff-page{width:210mm;min-height:0;padding:48pt 62pt 0;margin:0;box-shadow:none;border-radius:0;break-after:page}
+  .ff-page.land{width:297mm;padding:48pt 56pt 0}
   .ff-page:last-child{break-after:auto}
   .ff-b,.ff-o,.ff-t,.ff-cells,.ff-o[aria-pressed=true],.ff-t[aria-checked],.ff-cells i.at{background:none!important;box-shadow:none!important}
-  .ff-b.open,.ff-b.def{border-bottom:0}
+  .ff-b.open{border-bottom:0}
   .ff-off{color:#000}.ff-off::before{display:none}
   .ff-x,.ff-tb tr{break-inside:avoid}
 }
