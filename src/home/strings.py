@@ -8,7 +8,7 @@ STR = {
     "preview": ("Design preview, {date}. Not public yet.", "डिजाइन नमुना, {date}। अझै सार्वजनिक छैन।"),
     "nav_dir": ("Websites", "वेबसाइट"),
     "nav_projects": ("Projects", "परियोजना"),
-    "nav_systems": ("Systems", "प्रणाली"),
+    "nav_systems": ("Systems", "सरकारी प्रणाली"),
     "nav_budget": ("Budget", "बजेट"),
     "nav_next": ("Coming next", "आउँदै"),
     "nav_about": ("About us", "हाम्रो बारेमा"),
