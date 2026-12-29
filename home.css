@@ -1215,7 +1215,8 @@ html{scroll-padding-bottom:5rem}
 .sv-art .sv-card{height:4.2rem;width:auto;display:block;border-radius:8px}
 .sv-art .ico.lg{width:3.4rem;height:3.4rem}
 .sv-more{margin-top:.6rem}
-@media (min-width:900px){.sv-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:1rem 0 0;padding:0;overflow:visible}.sv{flex:none}}
+@media (min-width:900px){.sv-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:1rem 0 0;padding:0;overflow:visible}.sv{flex:none}}
+@media (min-width:1100px){.sv-row{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .svc-safe,.svc-note,.svc-gap{display:flex;gap:.6rem;align-items:flex-start;border-radius:var(--r);padding:.7rem .85rem;line-height:1.5}
 .svc-safe{background:var(--warn-bg);color:var(--warn);font-weight:600;margin-bottom:1rem}
 .svc-note{background:var(--bg-alt);color:var(--muted);margin-top:1.2rem}
@@ -1468,22 +1469,18 @@ html{scroll-padding-bottom:5rem}
 .sg-note .i{flex:none;width:1.1rem;height:1.1rem;margin-top:.17rem}
 @media (max-width:520px){.sgt{min-height:7.6rem;padding:.7rem .7rem .8rem}.sg-t small{font-size:.9rem}.sp-h{gap:.7rem}.sp-h .sv-art{width:4.2rem}.sp-h .sv-art .sv-card{height:2.8rem}.sp-h .sv-art img{height:2.8rem}}
 /* Postal code search on the home page */
-.s-pch{padding:1.3rem 0 1.4rem;border-bottom:1px solid var(--line)}
-.pch{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.1rem}
-.pch-h{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1.25;color:var(--blue)}
-:root[data-gtn-theme=dark] .pch-h{color:var(--primary)}
-.pch-h .i{width:1.35rem;height:1.35rem;color:var(--accent)}
-.pch-box{display:flex;flex:1 1 20rem;max-width:32rem;min-width:0;background:var(--surface);border:1.5px solid var(--primary);border-radius:14px;padding:.25rem .25rem .25rem .95rem}
+.pch{display:flex;flex-direction:column;align-items:stretch;gap:.8rem;margin-top:1rem}
+.pch-box{display:flex;min-width:0;background:var(--surface);border:1.5px solid var(--primary);border-radius:14px;padding:.25rem .25rem .25rem .95rem}
 .pch-box:focus-within{box-shadow:0 0 0 3px var(--tint)}
 .pch-box input{flex:1 1 auto;min-width:0;border:0;background:transparent;font:inherit;color:var(--text);outline:none}
 .pch-box input::placeholder{color:var(--muted)}
 .pch-box button{flex:none;min-height:44px;padding:0 1.1rem;border:0;border-radius:11px;background:var(--primary);color:var(--on-primary);font:inherit;font-weight:700;cursor:pointer}
 .pch-box button:hover{filter:brightness(1.12)}
-.pch-all{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;font-weight:600}
+.pch-all{align-self:flex-start;display:inline-flex;align-items:center;gap:.35rem;min-height:44px;font-weight:600}
 .pch-all .i{width:1rem;height:1rem;transition:transform .18s}
 .pch-all:hover .i{transform:translateX(3px)}
-.pch .pc-line{flex:1 0 100%;margin-top:0}
-.pch .pc-grid{flex:1 0 100%;margin-top:0}
+.pch .pc-line{margin-top:0}
+.pch .pc-grid{margin-top:0}
 @media (prefers-reduced-motion:reduce){.pch-all .i{transition:none}.pch-all:hover .i{transform:none}}
 /* Postal codes page */
 .pc-browse{margin-top:1.4rem}

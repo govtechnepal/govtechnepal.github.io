@@ -1470,6 +1470,8 @@
         if (last && last !== n && !last.parentNode) store.appendChild(last);
         last = n; b.appendChild(n);
       } });
+      var first = $('[data-first]', n);   /* a card that is a search: ready to type in, except where that would raise a phone's keyboard */
+      if (first && window.matchMedia && window.matchMedia('(hover:hover)').matches) { try { first.focus({ preventScroll: true }); } catch (e) {} }
       return true;
     }
     var tiles = $$('[data-sp]'), fi = $('[data-sp-filter]'), none = $('.sg-none'), grps = $$('.sg-grp');
@@ -1522,9 +1524,9 @@
       }
     };
   })();
-  /* the box on the home page: the codes come with the first use of the box, and the first three answers show in place */
+  /* the postal code card (home page and Services page): the codes come with the first use of the box, and the first three answers show in place */
   (function () {
-    var f = $('[data-pch]'); if (!f || !T.postal) return;
+    var pn = window.GTN_svc && window.GTN_svc.node('dx-postal'), f = pn && $('[data-pch]', pn); if (!f || !T.postal) return;
     var fi = $('input', f), out = $('[data-pch-out]', f), line = $('[data-pch-line]', f), all = $('.pch-all', f), SHOW = 3;
     var cards = null, wait = [], loading = false, seq = 0;
     var L = function (k) { return f.getAttribute('data-l-' + k) || ''; };

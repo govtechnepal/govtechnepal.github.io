@@ -971,23 +971,29 @@ class Site:
                 f'{chip}<text x="10" y="88" font-size="6.5" fill="#4A5468" font-family="Inter,sans-serif">{num}</text>{mark}</svg>')
 
     def postal_box(self):
-        """The postal code search on the home page: answers in place, with a way to the full list."""
+        """The postal code search as a service card: a tile opens it in the pop-up, on the home page and on the Services page.
+        It answers in place, with a way to the full list."""
         s = self.s
-        act = self.link("postal", cur="home")
-        return (f'<section class="sec s-pch" id="postal-home"><div class="wrap"><form class="pch" action="{act}" data-pch data-l-n="{s("pc_l_n")}" data-l-none="{s("pc_l_none")}" data-l-near="{s("pc_l_near")}" data-l-all="{s("pch_all")}" data-l-every="{s("pch_every")}">'
-                f'<label class="pch-h" for="pch-q">{icon("mail")}<span>{s("pc_find")}</span></label>'
-                f'<div class="pch-box"><input id="pch-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="{s("pch_ph")}"><button type="submit">{s("search_btn")}</button></div>'
-                f'<a class="pch-all" data-nav="postal" href="{act}">{s("pch_every")}{icon("arrow")}</a>'
-                f'<p class="pc-line" data-pch-line role="status" hidden></p><div class="pc-grid" data-pch-out hidden></div></form></div></section>')
+        act = self.link("postal", cur="services")
+        return (f'<article class="sp dx dx-postal" id="dx-postal" data-sp-t="{s("pc_find")}"><header class="dx-hd"><span class="ico sm">{icon("mail")}</span><span class="dx-t"><h3>{s("pc_find")}</h3></span></header>'
+                f'<form class="pch" action="{act}" data-pch data-l-n="{s("pc_l_n")}" data-l-none="{s("pc_l_none")}" data-l-near="{s("pc_l_near")}" data-l-all="{s("pch_all")}" data-l-every="{s("pch_every")}">'
+                f'<div class="pch-box"><input id="pch-q" name="q" type="search" aria-label="{s("pc_find")}" autocomplete="off" spellcheck="false" placeholder="{s("pch_ph")}" data-first><button type="submit">{s("search_btn")}</button></div>'
+                f'<p class="pc-line" data-pch-line role="status" hidden></p><div class="pc-grid" data-pch-out hidden></div>'
+                f'<a class="pch-all" data-nav="postal" href="{act}">{s("pch_every")}{icon("arrow")}</a></form></article>')
 
     def svc_row(self):
-        """The ten services as small cards on the home page; each opens its card on the Services page."""
+        """The services box of the home page: the ten service guides, the postal code search and the exchange rates, all as the same small card.
+        The postal code tile opens its search here on the home page; the others open their card on the Services page."""
         s = self.s
-        cards = "".join(f'<a class="sv" href="{self.link("services", "svc-" + x["id"], "home")}"><span class="sv-art">{self.svc_art(x)}</span>'
-                        f'<b>{e(self.pick(x["title"]))}</b><small>{e(self.pick(x["short"]))}</small></a>' for x in self.services)
+        tile = lambda href, art, t, sub, more="": f'<a class="sv" href="{href}"{more}><span class="sv-art">{art}</span><b>{e(t)}</b><small>{e(sub)}</small></a>'
+        cards = [tile(self.link("services", "svc-" + x["id"], "home"), self.svc_art(x), self.pick(x["title"]), self.pick(x["short"])) for x in self.services]
+        own = lambda sid: (SVC_TILE[sid][1][self.L], SVC_TILE[sid][2][self.L])
+        cards.insert(5, tile(self.link("postal", cur="home"), f'<span class="ico lg">{icon("mail")}</span>', *own("postal"), ' data-sp="dx-postal"'))
+        cards.append(tile(self.link("services", "dx-rates", "home"), f'<span class="ico lg">{icon("budget")}</span>', *own("rates")))
+        store = f'<div class="sp-store" data-sp-store hidden>{self.postal_box()}</div>' if MULTI else ""  # the one-file preview has the card on its Services page
         return (f'<section class="sec s-svc" id="services-home"><div class="wrap"><div class="sv-head"><h2 class="sv-h">{s("sv_home_h")}</h2><p>{s("sv_home_p")}</p></div>'
-                f'<div class="sv-row">{cards}</div>'
-                f'<p class="sv-more"><a class="btn line" data-nav="services" href="{self.link("services", cur="home")}">{icon("card")}{s("sv_all")}{icon("arrow")}</a> <a class="btn line" href="{self.link("services", "dx-rates", "home")}">{icon("budget")}{e(self.pick(self.direct_data()["home"]))}</a></p></div></section>')
+                f'<div class="sv-row">{"".join(cards)}</div>'
+                f'<p class="sv-more"><a class="btn line" data-nav="services" href="{self.link("services", cur="home")}">{icon("card")}{s("sv_all")}{icon("arrow")}</a></p>{store}</div></section>')
 
     def direct_data(self):
         if not hasattr(self, "_direct"):
@@ -1078,6 +1084,8 @@ class Site:
                               "q": x.get("kw", "") + " " + x["title"]["en"] + " " + x["title"]["ne"] + " " + x["office"]["en"] + " " + x["office"]["ne"]}
             self.index.append(["services", pk(x["title"]), pk(x["office"]), x.get("start") or x["src"], x.get("kw", "") + " " + x["title"]["en"] + " " + x["title"]["ne"]])
         direct = self.direct_cards()
+        direct.append({"id": "postal", "pid": "dx-postal", "art": f'<span class="ico lg">{icon("mail")}</span>', "html": self.postal_box(),
+                       "q": "postal code post code postcode zip pin code hulak kod हुलाक कोड पोस्टल कोड जिप कोड ठेगाना"})
         for c in direct:
             cards[c["id"]] = c
         assert set(cards) == set(SVC_TILE), ("every service needs a tile title, hint and group in strings.SVC_TILE", set(cards) ^ set(SVC_TILE))
@@ -1394,7 +1402,6 @@ class Site:
   </div>
   {self.hero_map()}
 </div></section>
-{self.postal_box()}
 {self.svc_row()}
 <section class="sec s-stats"><div class="wrap"><ul class="h-stats">{hero_stats}</ul>
   <p class="home-go"><a class="btn line" data-nav="directory" href="{self.link("directory", cur="home")}">{icon("grid")}{s("explore_h")}{icon("arrow")}</a></p>
