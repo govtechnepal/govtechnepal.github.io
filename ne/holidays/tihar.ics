@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GovTech Nepal//Public holidays//NE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:सार्वजनिक बिदा २०८३
+BEGIN:VEVENT
+UID:2083-tihar@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261108
+DTEND;VALUE=DATE:20261113
+SUMMARY:तिहार (लक्ष्मीपूजादेखि 
+ भाइटीकाको भोलिपल्टसम्म)
+DESCRIPTION:कात्तिक २२\, आइतबारदेखि
+  कात्तिक २६\, बिहीबारसम्म\nद
+ ेशभर\nनेपाल राजपत्र\, खण्ड ७
+ ५\, संख्या ६७\, भाग ५\, २०८२ फाग
+ ुन १८
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

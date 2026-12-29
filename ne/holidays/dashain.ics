@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GovTech Nepal//Public holidays//NE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:सार्वजनिक बिदा २०८३
+BEGIN:VEVENT
+UID:2083-dashain@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261024
+SUMMARY:दशैँ (फूलपातीदेखि द्वाद
+ शीसम्म)
+DESCRIPTION:असोज ३१\, शनिबारदेखि का
+ त्तिक ६\, शुक्रबारसम्म\nदेशभ
+ र\nनेपाल राजपत्र\, खण्ड ७५\, स
+ ंख्या ६७\, भाग ५\, २०८२ फागुन 
+ १८
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

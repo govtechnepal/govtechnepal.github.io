@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GovTech Nepal//Public holidays//NE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:सार्वजनिक बिदा २०८३
+BEGIN:VEVENT
+UID:2083-holi-terai@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:फागुपूर्णिमा (होली) (तराई
+ का २१ जिल्ला)
+DESCRIPTION:चैत ८\, सोमबार\nतराईका २१
+  जिल्ला\nनेपाल राजपत्र\, खण्
+ ड ७५\, संख्या ६७\, भाग ५\, २०८२ 
+ फागुन १८
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GovTech Nepal//Public holidays//NE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:सार्वजनिक बिदा २०८३
+BEGIN:VEVENT
+UID:2083-christmas@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:क्रिसमस डे
+DESCRIPTION:पुस १०\, शुक्रबार\nदेशभर\
+ nनेपाल राजपत्र\, खण्ड ७५\, संख
+ ्या ६७\, भाग ५\, २०८२ फागुन १८
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GovTech Nepal//Public holidays//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Public holidays 2083
+BEGIN:VEVENT
+UID:2083-gaura@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20260904
+DTEND;VALUE=DATE:20260905
+SUMMARY:Gaura (Only the communities and places concerned)
+DESCRIPTION:19 Bhadra\, Friday\nOnly the communities and places concerned
+ \nNepal Gazette\, vol. 75\, no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

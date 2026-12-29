@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GovTech Nepal//Public holidays//NE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:सार्वजनिक बिदा २०८३
+BEGIN:VEVENT
+UID:2083-siruwa-madhesh@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20260415
+DTEND;VALUE=DATE:20260416
+SUMMARY:सिरुवा पावनी (मधेश प्रदे
+ श)
+DESCRIPTION:वैशाख २\, बुधबार\nमधेश प्
+ रदेश\nमधेश प्रदेश राजपत्र\, 
+ खण्ड ९\, संख्या १३\, २०८२ चैत 
+ २७
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GovTech Nepal//Public holidays//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Public holidays 2083
+BEGIN:VEVENT
+UID:2083-udhauli@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Udhauli\, Yomari Punhi\, Jyapu Day (Dhanya Purnima)
+DESCRIPTION:9 Poush\, Thursday\nWhole country\nNepal Gazette\, vol. 75\, 
+ no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

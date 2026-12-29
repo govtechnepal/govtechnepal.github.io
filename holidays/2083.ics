@@ -1,0 +1,267 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GovTech Nepal//Public holidays//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Public holidays 2083
+BEGIN:VEVENT
+UID:2083-new-year@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20260414
+DTEND;VALUE=DATE:20260415
+SUMMARY:New Year 2083
+DESCRIPTION:1 Baisakh\, Tuesday\nWhole country\nNepal Gazette\, vol. 75\,
+  no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-buddha-jayanti@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:Buddha Jayanti\, Ubhauli (Chandi Purnima)
+DESCRIPTION:18 Baisakh\, Friday\nWhole country\nNepal Gazette\, vol. 75\,
+  no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-labour-day@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:International Labour Day
+DESCRIPTION:18 Baisakh\, Friday\nWhole country\nNepal Gazette\, vol. 75\,
+  no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-bakr-eid@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20260528
+DTEND;VALUE=DATE:20260529
+SUMMARY:Bakr Eid (Eid al-Adha)
+DESCRIPTION:14 Jestha\, Thursday\nWhole country\nHome Ministry notice\, 8
+  Jestha 2083
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-republic-day@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20260529
+DTEND;VALUE=DATE:20260530
+SUMMARY:Republic Day
+DESCRIPTION:15 Jestha\, Friday\nWhole country\nNepal Gazette\, vol. 75\, 
+ no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-raksha-bandhan@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20260828
+DTEND;VALUE=DATE:20260829
+SUMMARY:Raksha Bandhan
+DESCRIPTION:12 Bhadra\, Friday\nWhole country\nNepal Gazette\, vol. 75\, 
+ no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-krishna-janmashtami@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20260904
+DTEND;VALUE=DATE:20260905
+SUMMARY:Shri Krishna Janmashtami
+DESCRIPTION:19 Bhadra\, Friday\nWhole country\nNepal Gazette\, vol. 75\, 
+ no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-constitution-day@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20260919
+DTEND;VALUE=DATE:20260920
+SUMMARY:Constitution Day (National Day)
+DESCRIPTION:3 Asoj\, Saturday\nWhole country\nNepal Gazette\, vol. 75\, n
+ o. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-ghatasthapana@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261011
+DTEND;VALUE=DATE:20261012
+SUMMARY:Ghatasthapana
+DESCRIPTION:25 Asoj\, Sunday\nWhole country\nNepal Gazette\, vol. 75\, no
+ . 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-dashain@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261024
+SUMMARY:Dashain (Fulpati to Dwadashi)
+DESCRIPTION:31 Asoj\, Saturday to 6 Kartik\, Friday\nWhole country\nNepal
+  Gazette\, vol. 75\, no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-tihar@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261108
+DTEND;VALUE=DATE:20261113
+SUMMARY:Tihar (Laxmi Puja to the day after Bhai Tika)
+DESCRIPTION:22 Kartik\, Sunday to 26 Kartik\, Thursday\nWhole country\nNe
+ pal Gazette\, vol. 75\, no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-chhath@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261116
+SUMMARY:Chhath
+DESCRIPTION:29 Kartik\, Sunday\nWhole country\nNepal Gazette\, vol. 75\, 
+ no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-chhath-second-day@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261117
+SUMMARY:Chhath\, second day
+DESCRIPTION:30 Kartik\, Monday\nWhole country\nHome Ministry notice\, 27 
+ Kartik 2083
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-udhauli@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Udhauli\, Yomari Punhi\, Jyapu Day (Dhanya Purnima)
+DESCRIPTION:9 Poush\, Thursday\nWhole country\nNepal Gazette\, vol. 75\, 
+ no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-christmas@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Christmas Day
+DESCRIPTION:10 Poush\, Friday\nWhole country\nNepal Gazette\, vol. 75\, n
+ o. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-tamu-lhochhar@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Tamu Lhochhar
+DESCRIPTION:15 Poush\, Wednesday\nWhole country\nNepal Gazette\, vol. 75\
+ , no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-prithvi-jayanti@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Prithvi Jayanti (National Unity Day)
+DESCRIPTION:27 Poush\, Monday\nWhole country\nNepal Gazette\, vol. 75\, n
+ o. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-maghe-sankranti@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Maghi\, Maghe Sankranti
+DESCRIPTION:1 Magh\, Friday\nWhole country\nNepal Gazette\, vol. 75\, no.
+  67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-martyrs-day@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Martyrs' Day
+DESCRIPTION:16 Magh\, Saturday\nWhole country\nNepal Gazette\, vol. 75\, 
+ no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-sonam-lhochhar@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Sonam Lhochhar
+DESCRIPTION:24 Magh\, Sunday\nWhole country\nNepal Gazette\, vol. 75\, no
+ . 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-democracy-day@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:National Democracy Day
+DESCRIPTION:7 Falgun\, Friday\nWhole country\nNepal Gazette\, vol. 75\, n
+ o. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-maha-shivaratri@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Maha Shivaratri
+DESCRIPTION:22 Falgun\, Saturday\nWhole country\nNepal Gazette\, vol. 75\
+ , no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-womens-day@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:International Women's Day
+DESCRIPTION:24 Falgun\, Monday\nWhole country\nNepal Gazette\, vol. 75\, 
+ no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-gyalpo-lhosar@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:Gyalpo Lhosar
+DESCRIPTION:25 Falgun\, Tuesday\nWhole country\nNepal Gazette\, vol. 75\,
+  no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-holi-hills@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Fagu Purnima (Holi) (56 hill and mountain districts)
+DESCRIPTION:7 Chaitra\, Sunday\n56 hill and mountain districts\nNepal Gaz
+ ette\, vol. 75\, no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-holi-terai@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:Fagu Purnima (Holi) (21 Terai districts)
+DESCRIPTION:8 Chaitra\, Monday\n21 Terai districts\nNepal Gazette\, vol. 
+ 75\, no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

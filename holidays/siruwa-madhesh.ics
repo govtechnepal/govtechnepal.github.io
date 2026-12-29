@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GovTech Nepal//Public holidays//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Public holidays 2083
+BEGIN:VEVENT
+UID:2083-siruwa-madhesh@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20260415
+DTEND;VALUE=DATE:20260416
+SUMMARY:Siruwa Pawani (Madhesh Province)
+DESCRIPTION:2 Baisakh\, Wednesday\nMadhesh Province\nMadhesh Province Gaz
+ ette\, vol. 9\, no. 13\, 27 Chaitra 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

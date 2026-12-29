@@ -42,6 +42,31 @@
   "read_on": "2026-12-29"
  },
  {
+  "id": "office-hours",
+  "group": "office",
+  "home": true,
+  "status": "confirmed",
+  "q": {
+   "en": "Which days and hours are government offices open?",
+   "ne": "सरकारी कार्यालय कुन दिन र कति बजे खुल्छ?"
+  },
+  "a": {
+   "en": "Monday to Friday, 9 am to 5 pm. From 16 Kartik to 15 Magh they close at 4 pm. Saturday and Sunday are weekly holidays at government offices, public bodies and educational institutions. This has been the rule since 6 April 2026 (23 Chaitra 2082). The hours do not apply to schools and colleges.",
+   "ne": "सोमबारदेखि शुक्रबारसम्म, बिहान ९ देखि अपरान्ह ५ बजेसम्म। कात्तिक १६ देखि माघ १५ सम्म अपरान्ह ४ बजेसम्म मात्र। सरकारी कार्यालय, सार्वजनिक निकाय र शैक्षिक संस्थामा शनिबार र आइतबार साप्ताहिक बिदा हुन्छ। यो नियम २०८२ चैत २३ (सन् २०२६ अप्रिल ६) देखि लागू छ। यो समय शैक्षिक संस्थामा लागू हुँदैन।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Nepal Gazette, vol. 75, supplement 47, 22 Chaitra 2082, on the Home Ministry's site",
+     "ne": "नेपाल राजपत्र, खण्ड ७५, अतिरिक्ताङ्क ४७, २०८२ चैत २२, गृह मन्त्रालयको साइटमा"
+    },
+    "url": "https://www.moha.gov.np/post/ka-ra-ya-lya-samaya-para-vara-tana-sama-bna-thha-sa-cana-4"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "office hours, office time, weekend, saturday sunday, karyalaya samaya, कार्यालय समय, साप्ताहिक बिदा, आइतबार"
+ },
+ {
   "id": "dollar-card-how",
   "group": "money",
   "home": true,

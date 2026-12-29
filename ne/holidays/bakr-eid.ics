@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GovTech Nepal//Public holidays//NE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:सार्वजनिक बिदा २०८३
+BEGIN:VEVENT
+UID:2083-bakr-eid@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20260528
+DTEND;VALUE=DATE:20260529
+SUMMARY:बकर ईद (ईद उल अजहा)
+DESCRIPTION:जेठ १४\, बिहीबार\nदेशभर\n
+ गृह मन्त्रालयको विज्ञप्ति\
+ , २०८३ जेठ ८
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

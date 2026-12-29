@@ -356,6 +356,8 @@ STR = {
     "fm_blurb": ("Choose a form, fill it in here, then print it or save it as PDF or Word.", "फाराम छान्नुहोस्, यहीँ भर्नुहोस्, अनि छाप्नुहोस् वा PDF वा Word मा राख्नुहोस्।"),
     "fm_idx": ("Official application forms to fill in and print", "भरेर छाप्न मिल्ने आधिकारिक निवेदन फाराम"),
     "fh_p": ("Fill in the official form here, then print it or save it.", "आधिकारिक फाराम यहीँ भर्नुहोस्, अनि छाप्नुहोस् वा सेभ गर्नुहोस्।"), "fh_all": ("All {n} forms", "सबै {n} फाराम"),
+    "hl_title": ("Public holidays", "सार्वजनिक बिदा"), "hl_other": ("सार्वजनिक बिदा", "Public holidays"),
+    "hl_blurb": ("The government's public holidays for 2083, with who each one is for, and office hours.", "सरकारले तोकेका २०८३ का सार्वजनिक बिदा, कुन बिदा कसका लागि हो भन्नेसहित, र कार्यालय समय।"),
     "sy_title": ("Government systems", "सरकारी प्रणाली"), "sy_other": ("सरकारी प्रणाली", "Government systems"),
     "sy_all": ("All {n} systems", "सबै {n} प्रणाली"),
     "ab_photo_sys": ("The logos beside the government systems were taken on {d} from the pages named here, trimmed and made smaller. They belong to their owners and are shown only to tell the systems apart. Where a system has no logo of its own, its office's is shown.",
@@ -659,6 +661,7 @@ MENU = [
     ("home", "home", "", ("Home", "गृहपृष्ठ"), ("Search everything in one place", "सबै कुरा एकै ठाउँमा खोज्नुहोस्")),
     ("services", "card", "red", ("Services", "सेवा"), ("Most-asked services, step by step", "धेरै सोधिने सेवा, चरण चरणमा")),
     ("forms", "doc", "red", ("Application forms", "निवेदन फाराम"), ("Fill in, then print or download", "यहीँ भर्नुहोस्, छाप्नुहोस्")),
+    ("holidays", "cal", "red", ("Public holidays", "सार्वजनिक बिदा"), ("The next holiday and office hours", "अर्को बिदा र कार्यालय समय")),
     ("systems", "server", "", ("Government systems", "सरकारी प्रणाली"), ("Official systems registered by SDOC", "SDOC को अभिलेखका आधिकारिक प्रणाली")),
     ("directory", "grid", "", ("Directory", "निर्देशिका"), ("All sections in one place", "सबै खण्ड एकै ठाउँमा")),
     ("websites", "federal", "", ("Websites", "वेबसाइट"), ("Government offices by category", "वर्गअनुसार सरकारी कार्यालय")),
@@ -680,7 +683,7 @@ MENU = [
 ]
 
 # pages that are plain text pages, not lists: id -> (title key, other-language title key, blurb key)
-PLAIN = {"how-search-works": ("hs_title", "hs_other", "hs_blurb"), "about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb"), "brand": ("br_title", "br_other", "br_blurb"), "services": ("sv_title", "sv_other", "sv_blurb"), "data": ("dt_title", "dt_other", "dt_blurb"), "postal": ("pc_title", "pc_other", "pc_blurb"), "forms": ("fm_title", "fm_other", "fm_blurb"), "systems": ("sy_title", "sy_other", "sy_blurb"), "map": ("mp_title", "mp_other", "mp_blurb")}
+PLAIN = {"how-search-works": ("hs_title", "hs_other", "hs_blurb"), "about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb"), "brand": ("br_title", "br_other", "br_blurb"), "services": ("sv_title", "sv_other", "sv_blurb"), "data": ("dt_title", "dt_other", "dt_blurb"), "postal": ("pc_title", "pc_other", "pc_blurb"), "forms": ("fm_title", "fm_other", "fm_blurb"), "systems": ("sy_title", "sy_other", "sy_blurb"), "holidays": ("hl_title", "hl_other", "hl_blurb"), "map": ("mp_title", "mp_other", "mp_blurb")}
 
 # the Services page: its groups in order, and for every service its group, the short name on its tile and a few words under it
 SVC_GROUPS = ["docs", "money", "phone", "voice", "work"]
@@ -731,6 +734,8 @@ PGROUPS = {
 
 # what a search engine and a link preview say about each page; {total}, {cats}, {all_local} come from the data
 PDESC = {
+    "holidays": ("Public holidays of Nepal for 2083 BS (2026/27) from the Nepal Gazette: the next holiday, every date in both calendars, who each holiday is for, weekly holidays and government office hours. Add them to your calendar.",
+                 "नेपाल राजपत्रअनुसार २०८३ सालका सार्वजनिक बिदा: अर्को बिदा कहिले, दुवै क्यालेन्डरको मिति, कुन बिदा कसका लागि, साप्ताहिक बिदा र सरकारी कार्यालय समय। आफ्नो क्यालेन्डरमा राख्नुहोस्।"),
     "map": ("Map of Nepal with all 77 districts. Tap a district or pick a province to see its government offices and local levels, with phone, email and website.",
             "७७ जिल्लासहितको नेपालको नक्सा। जिल्ला थिच्नुहोस् वा प्रदेश छान्नुहोस्, र त्यहाँका सरकारी कार्यालय र स्थानीय तहको फोन, इमेल र वेबसाइट हेर्नुहोस्।"),
     "systems": ("The Government of Nepal's own online systems in one list: company registration, tax, tenders, police clearance, jobs, right to information and more, with the office, the address and the SDOC registry record of each.",

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GovTech Nepal//Public holidays//NE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:सार्वजनिक बिदा २०८३
+BEGIN:VEVENT
+UID:2083-basanta-panchami@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:वसन्त पञ्चमी (शिक्षण संस
+ ्था)
+DESCRIPTION:माघ २८\, बिहीबार\nशिक्षण 
+ संस्था\nनेपाल राजपत्र\, खण्ड
+  ७५\, संख्या ६७\, भाग ५\, २०८२ फ
+ ागुन १८
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

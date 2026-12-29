@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GovTech Nepal//Public holidays//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Public holidays 2083
+BEGIN:VEVENT
+UID:2083-disability-day@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:International Day of Persons with Disabilities (Employees with di
+ sabilities)
+DESCRIPTION:17 Mangsir\, Thursday\nEmployees with disabilities\nNepal Gaz
+ ette\, vol. 75\, no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

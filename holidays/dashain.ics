@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GovTech Nepal//Public holidays//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Public holidays 2083
+BEGIN:VEVENT
+UID:2083-dashain@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261024
+SUMMARY:Dashain (Fulpati to Dwadashi)
+DESCRIPTION:31 Asoj\, Saturday to 6 Kartik\, Friday\nWhole country\nNepal
+  Gazette\, vol. 75\, no. 67\, part 5\, 18 Falgun 2082
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

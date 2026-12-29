@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GovTech Nepal//Public holidays//NE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:सार्वजनिक बिदा २०८३
+BEGIN:VEVENT
+UID:2083-mohammad-jayanti@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20260826
+DTEND;VALUE=DATE:20260827
+SUMMARY:मोहम्मद जयन्ती (नेपाली म
+ ुस्लिम)
+DESCRIPTION:भदौ १०\, बुधबार\nनेपाली म
+ ुस्लिम\nगृह मन्त्रालयको सू
+ चना\, २०८३ भदौ ९
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

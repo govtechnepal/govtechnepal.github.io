@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GovTech Nepal//Public holidays//NE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:सार्वजनिक बिदा २०८३
+BEGIN:VEVENT
+UID:2083-chhath-second-day@govtechnepal.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261117
+SUMMARY:छठ पर्वको भोलिपल्ट
+DESCRIPTION:कात्तिक ३०\, सोमबार\nदेश
+ भर\nगृह मन्त्रालयको सूचना\, 
+ २०८३ कात्तिक २७
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

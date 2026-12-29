@@ -28,6 +28,7 @@ from strings import SVC_GROUPS, SVC_TILE  # noqa: E402
 import app as APP  # noqa: E402
 import ask_kb  # noqa: E402
 import systems as SY  # noqa: E402
+import holidays as HL  # noqa: E402
 import offices as OF  # noqa: E402
 from art import ART, HERO  # noqa: E402
 
@@ -66,7 +67,7 @@ MON_EN = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 MON_NE = "जनवरी फेब्रुअरी मार्च अप्रिल मे जुन जुलाई अगस्ट सेप्टेम्बर अक्टोबर नोभेम्बर डिसेम्बर".split()
 # the numbers of the home page and About us, in order: eight, so that four or two in a row leave no empty place; each is counted from the data
 GLANCE = ("websites", "services", "forms", "systems", "policies", "initiatives", "budget", "open-source")
-PAGE_IDS = [m[0] for m in MENU if MULTI or m[0] not in ("forms", "systems")]  # the one-file preview leaves the forms to the site itself: they need their own files
+PAGE_IDS = [m[0] for m in MENU if MULTI or m[0] not in ("forms", "systems", "holidays")]  # the one-file preview leaves the forms to the site itself: they need their own files
 ART.setdefault("directory", ART["websites"])
 ART.setdefault("map", ART["websites"])
 for _p in PLAIN:
@@ -142,6 +143,7 @@ SYM = {
     "wrench": '<path d="M14.5 6.5a4 4 0 0 0 5 5l-8 8a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5 17 4"/>',
     "phone": '<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>',
     "chev": '<path d="M6 9.5l6 6 6-6"/>',
+    "cal": '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',
     "list": '<path d="M9 7h10M9 12h10M9 17h10"/><path d="M5 7v.01M5 12v.01M5 17v.01"/>',
     "alert": '<path d="M12 4 3.5 19h17z"/><path d="M12 10v4.5M12 16.8v.2"/>',
     "user": '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
@@ -294,14 +296,14 @@ class Site:
     def link(self, pid, frag="", cur=None):
         """Address of a page (or of an element on it) from the page `cur`."""
         if not MULTI:
-            if pid in ("forms", "systems"):
+            if pid in ("forms", "systems", "holidays"):
                 return CANON + ("" if self.lang == "en" else "ne/") + pid + ".html" + ("#" + frag if frag else "")
             return "#" + (frag or pid)
         if cur == pid and frag:
             return "#" + frag
         return self.file(pid) + ("#" + frag if frag else "")
 
-    FOOT = (("f_svc", ("services", "forms", "systems", "postal")), ("f_dir", ("directory", "websites", "map", "organisations")),
+    FOOT = (("f_svc", ("services", "forms", "holidays", "systems", "postal")), ("f_dir", ("directory", "websites", "map", "organisations")),
             ("f_pol", ("policies", "budget", "data", "initiatives", "highlighted")),
             ("f_gtn", ("about", "get-involved", "contact", "open-source", "impact", "brand", "how-search-works")))
 
@@ -798,7 +800,7 @@ class Site:
         top = [("home", "", s("nav_home"), "home"), ("services", "", s("nav_services"), "card"), ("systems", "", s("nav_systems"), "server"), ("websites", "", s("nav_dir"), "federal"),
                ("map", "", s("nav_map"), "province"), ("policies", "", s("nav_pol"), "policy")]
         tab = [x for x in top if x[0] != "policies"]  # the phone's bottom bar, with the Menu sheet as its last button
-        g_dir, g_about = (["forms"] if MULTI else []) + ["directory", "data", "postal", "organisations", "initiatives", "highlighted", "budget", "open-source"], ["about", "impact", "contact", "brand"]
+        g_dir, g_about = (["forms", "holidays"] if MULTI else []) + ["directory", "data", "postal", "organisations", "initiatives", "highlighted", "budget", "open-source"], ["about", "impact", "contact", "brand"]
         s_dir = ["systems", "policies"] + g_dir
 
         def a(cls, p, frag, t, ic=""):
@@ -1696,6 +1698,7 @@ class Site:
   </div>
   {self.hero_map()}
 </div></section>
+{HL.home_box(self, icon, asset_v) if MULTI else ""}
 <section class="sec s-stats"><div class="wrap"><h2 class="sv-h hs-h">{s("hs_h")}</h2><ul class="h-stats">{hero_stats}</ul>{self.home_data()}</div></section>
 {self.forms_box()}
 {self.svc_row()}
@@ -1815,6 +1818,8 @@ class Site:
                 tpl = tpl.replace(self.base + name + '"', f'{self.base}{name}?v={asset_v(name)}"')
         if cur in ("systems", "home"):
             tpl = tpl.replace("</head>", f'<link rel="stylesheet" href="{self.base}systems.css?v={asset_v("systems.css")}">\n</head>', 1)
+        if cur in ("holidays", "home"):
+            tpl = tpl.replace("</head>", f'<link rel="stylesheet" href="{self.base}holidays.css?v={asset_v("holidays.css")}">\n</head>', 1)
         if cur == "forms":  # after home.css, which it builds on
             tpl = tpl.replace("</head>", f'<link rel="stylesheet" href="{self.base}forms.css?v={asset_v("forms.css")}">\n</head>', 1)
         return tpl
@@ -1834,6 +1839,7 @@ class Site:
         if MULTI:
             views["forms"] = self.forms_view()
             views["systems"] = SY.view(self, icon, asset_v)
+            views["holidays"] = HL.view(self, icon, asset_v, dslug, PROVINCES, PROVINCE_NE)
         views["directory"] = self.directory_view()
         views["home"] = self.home_view()  # last: it carries the search index of everything above
         outdir = OUT if self.lang == "en" else OUT / "ne"
@@ -1852,6 +1858,7 @@ class Site:
         if MULTI:
             sizes["office pages"] = self.office_pages(outdir)
             sizes["system pages"] = SY.pages(self, outdir, icon, asset_v, CANON, LIVE)
+            sizes["holiday calendar files"] = HL.files(self, outdir)
         return self.counts, sizes
 
     def office_pages(self, outdir):
@@ -1970,6 +1977,8 @@ def all_needs():
     if not (DATA / "needs_more.json").exists():
         return base
     more = raw("needs_more.json")
+    if not MULTI:  # the one-file preview has no page of its own for the holidays
+        more["needs"] = [n for n in more["needs"] if n["to"].get("page", "home") in PAGE_IDS]
     ids = [n["id"] for n in base + more["needs"]]
     assert len(ids) == len(set(ids)), "a need is written twice"
     assert set(more["more"]) <= {n["id"] for n in base}, "extra words for a need that does not exist"
@@ -2071,6 +2080,7 @@ def write_pwa(out):
     fonts = sorted(set(re.findall(r"url\((assets/fonts/[^)]+?\.woff2)\)", css)))
     core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "app.css?v=" + asset_v("app.css"), "app.js?v=" + asset_v("app.js"), "offices.js?v=" + asset_v("offices.js"), "forms.css?v=" + asset_v("forms.css"), "forms.js?v=" + asset_v("forms.js"), "systems.css?v=" + asset_v("systems.css"), "systems.js?v=" + asset_v("systems.js"), "assets/forms/forms-data.js?v=" + asset_v("assets/forms/forms-data.js"), "site.webmanifest?v=p1", "assets/favicon.svg?v=p1", "assets/logo-wide-colour.svg?v=p1", "assets/logo-wide-reversed.svg?v=p1", "assets/logo-live-colour.svg?v=p1", "assets/logo-live-reversed.svg?v=p1",
             "assets/icon-192.png?v=p1", "assets/icon-512.png?v=p1"] + fonts + sorted("assets/logos/" + f.name for f in (out / "assets/logos").iterdir())
+    core += [f + "?v=" + asset_v(f) for f in ("holidays.css", "holidays.js")]
     for f in core + hub + ["ne/" + p for p in hub] + ["assets/icon-maskable-192.png", "assets/icon-maskable-512.png"]:
         assert (out / (f.split("?")[0] + "index.html" if f.endswith("/") else f.split("?")[0])).exists() or f.startswith("site.webmanifest"), "missing for the app: " + f
     manifest = {
