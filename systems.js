@@ -88,6 +88,7 @@
   });
   if (history.state && history.state.sy) history.replaceState(null, '', home);
   if (!q) return;
-  try { q.value = new URLSearchParams(location.search).get('q') || ''; } catch (e) {}
+  /* words searched on another page come in the browser's own memory, never in the address */
+  try { var g = JSON.parse(sessionStorage.getItem('gtn-q') || 'null'); if (g && g.p === 'systems') { sessionStorage.removeItem('gtn-q'); q.value = g.q || ''; } } catch (e) {}
   list();
 })();

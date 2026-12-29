@@ -399,3 +399,6 @@ open(os.path.join(ROOT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\n\nSit
 print('built',len(urls),'urls')
 # last step: the data feed of the browser extension, feed/*.json, read from the pages above (see src/home/README.md)
 subprocess.run([sys.executable,os.path.join(ROOT,'src','make_feed.py'),ROOT],check=True)
+# clean addresses: no '#' and no '.html' in any address of the live pages (see src/clean_urls.py). GTN_PLAIN=1 leaves the plain pages, for the checks
+if not os.environ.get('GTN_PLAIN'):
+    subprocess.run([sys.executable,os.path.join(ROOT,'src','clean_urls.py'),ROOT],check=True)

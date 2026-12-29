@@ -10,6 +10,12 @@
   var T = window.GTN || {}, C = T.c || {};
   var root = document.documentElement, body = document.body;
   var MULTI = body.getAttribute('data-mode') === 'multi';
+  /* Clean addresses, on the live site only: GTN.cl = {b: '/' or '/ne/', p: the address of the page itself, t: its title}. There every card,
+     office and form has an address without '#' or '.html'; an old address is turned into the new one when it is opened. */
+  var CL = T.cl || null, EXT = CL ? '' : '.html', BASE_T = CL && CL.t ? CL.t : document.title;
+  function addrOf(id) { var m = /^(svc|dx|pd)-(.+)$/.exec(id || ''); return CL && m ? CL.b + (m[1] === 'pd' ? 'data/' : 'services/') + m[2] : ''; }
+  function cardUrl(u, id) { return addrOf(id) || u + '#' + id; }
+  function setUrl(u, st) { try { if (location.pathname + location.search + location.hash !== u || st !== undefined) history.replaceState(st === undefined ? history.state : st, '', u); } catch (e) {} }
   /* the map had an address on the Websites page before it got a page of its own */
   if (MULTI && location.hash === '#map' && document.querySelector('[data-view="websites"]') && T.pages && T.pages.map) { location.replace(T.pages.map.u + location.search); return; }
   var L = T.ne ? 1 : 0;
@@ -151,10 +157,11 @@
     var lv = T.levels ? T.levels[x.c] : '';
     return [lv, (x.c === 'local' || x.c === 'district' || x.c === 'province' || x.c === 'office') ? gl : ''].filter(Boolean).join(' \u00B7 ');
   }
-  function pageUrl(x) { return (T.share || '') + 'o/' + x.i + '.html'; }
+  function pageUrl(x) { return (T.share || '') + 'o/' + x.i + EXT; }
 
   /* ------------------------------------------------------------------ the pop-up */
   var dlg = null, dBody, dCrumbs, dBack, stack = [], pushed = false, lastFocus = null;
+  var under = '', SEEN = {};   /* clean addresses: the address under the pop-up, and the cards already shown, by address */
   function ensureDlg() {
     if (dlg) return;
     dlg = el('dialog', 'dlg'); dlg.setAttribute('aria-modal', 'true');
@@ -169,10 +176,20 @@
     x.addEventListener('click', function () { closeDlg(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
     dlg.addEventListener('cancel', function (e) { e.preventDefault(); closeDlg(); });
-    window.addEventListener('popstate', function () { if (dlg.hasAttribute('open')) { pushed = false; closeDlg(true); } });
+    if (!CL) window.addEventListener('popstate', function () { if (dlg.hasAttribute('open')) { pushed = false; closeDlg(true); } });
   }
+  if (CL) window.addEventListener('popstate', function (e) {
+    var s = e.state;
+    if (s && s.gtnDlg && s.u) { if (SEEN[s.u]) openDlg(SEEN[s.u], 'again'); else location.reload(); return; }   /* forward again to a card */
+    if (dlg && dlg.hasAttribute('open')) { pushed = false; closeDlg(true); }
+  });
   function paintDlg() {
     var v = stack[stack.length - 1];
+    if (CL) {
+      if (v.u) SEEN[v.u] = v;
+      setUrl(v.u || under, { gtnDlg: 1, u: v.u || '' });
+      document.title = v.u && v.path && v.path.length ? v.path[v.path.length - 1].t + ' \u00B7 ' + (T.ne ? 'गभटेक नेपाल' : 'GovTech Nepal') : BASE_T;
+    }
     dBody.textContent = ''; dCrumbs.textContent = '';
     (v.path || []).forEach(function (c, i) {
       if (i) dCrumbs.appendChild(el('span', 'sep', '/'));
@@ -187,14 +204,18 @@
     up(); if (window.requestAnimationFrame) window.requestAnimationFrame(up);
   }
   function pushView(v) { stack.push(v); paintDlg(); }
-  function openDlg(v) {
+  function openDlg(v, how) {   /* how: 'again' by the Forward button, or the page's own address when the page was opened at the card's address */
     ensureDlg();
     if (!dlg.hasAttribute('open')) {
       lastFocus = document.activeElement; stack = [];
       try { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); } catch (e) { dlg.setAttribute('open', ''); }
       body.classList.add('dlg-on');
-      try { history.pushState({ gtnDlg: 1 }, ''); pushed = true; } catch (e) { pushed = false; }
-    }
+      if (CL && how) { pushed = how === 'again'; under = pushed ? CL.p || location.pathname : how; }
+      else {
+        under = CL ? location.pathname + location.search : '';
+        try { history.pushState({ gtnDlg: 1 }, ''); pushed = true; } catch (e) { pushed = false; }
+      }
+    } else if (how) stack = [];
     pushView(v);
   }
   function backDlg() { if (stack.length > 1) { stack.pop(); paintDlg(); } else closeDlg(); }
@@ -203,7 +224,9 @@
     try { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); } catch (e) { dlg.removeAttribute('open'); }
     body.classList.remove('dlg-on'); stack = [];
     var was = pushed; pushed = false;
+    if (CL) document.title = BASE_T;
     if (was && !fromPop) { try { history.back(); } catch (e) {} }
+    else if (CL && !fromPop) setUrl(under, null);
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
 
@@ -297,7 +320,7 @@
     if (firstTel) acts.appendChild(link('btn primary', 'phone', C.c_call, firstTel.href));
     if (x.w) acts.appendChild(link('btn line', 'globe', C.c_site, x.w, true));
     if (x.em) acts.appendChild(link('btn line', 'mail', C.c_mail, 'mailto:' + x.em[0][1]));
-    var fp = (T.pages || {}).forms; if (fp && /^District Administration Office/.test(x.n[0] || '')) acts.appendChild(link('btn line', 'doc', C.c_forms, fp.u + '#o=dao'));
+    var fp = (T.pages || {}).forms; if (fp && /^District Administration Office/.test(x.n[0] || '')) acts.appendChild(link('btn line', 'doc', C.c_forms, fp.u + (CL ? '?office=dao' : '#o=dao')));
     if (acts.firstChild) box.appendChild(acts);
     /* the fixed fields */
     var dl = el('dl', 'oc-dl');
@@ -373,7 +396,7 @@
     var foot = el('p', 'oc-foot');
     var fixBody = 'Office: ' + (x.n[0] || x.n[1]) + '\nCard: ' + url + '\nWhat should change (with the official page that shows it):';
     foot.appendChild(link('', 'plus', C.c_fix, (T.issues || '#') + '?title=' + enc('Directory: correction for ' + (x.n[0] || x.n[1])) + '&body=' + enc(fixBody), true));
-    if (!page) foot.appendChild(link('', 'ext', C.c_page, (T.o || '') + x.i + '.html', !MULTI));
+    if (!page) foot.appendChild(link('', 'ext', C.c_page, (T.o || '') + x.i + EXT, !MULTI));
     box.appendChild(foot);
     box.appendChild(el('p', 'oc-format', C.c_format));
     return box;
@@ -425,6 +448,7 @@
     var s = el('section', 'ps ' + (cls || '')), h = el('h3'); h.appendChild(document.createTextNode(title + ' ')); h.appendChild(el('span', 'n', num(items.length)));
     s.appendChild(h); var list = el('div', 'pr-list'); items.forEach(function (x) { list.appendChild(rowBtn(x)); }); s.appendChild(list); parent.appendChild(s); return s;
   }
+  function pvSlug(i) { return DATA.pv[i][1].toLowerCase().replace(/ province$/, '').replace(/[^a-z]+/g, '-'); }
   function viewNepal() {
     return { path: [{ t: C.pl_nepal }], render: function (b) {
       b.appendChild(el('h2', 'dlg-h', C.pl_pick)); b.appendChild(el('p', 'dlg-sub', C.pl_step));
@@ -441,7 +465,7 @@
     } };
   }
   function viewProvince(i) {
-    return { path: [{ t: C.pl_nepal, go: viewNepal }, { t: pvName(i) }], render: function (b) {
+    return { u: CL ? CL.b + 'map?p=' + pvSlug(i) : '', path: [{ t: C.pl_nepal, go: viewNepal }, { t: pvName(i) }], render: function (b) {
       var offs = DATA.offices.filter(function (x) { return x.c === 'province' && x.pi === i; });
       var ds = DATA.dist.filter(function (d) { return d[3] === i; }).slice().sort(function (a, c) { return a[1 + L] < c[1 + L] ? -1 : 1; });
       landHead(b, i, pvName(i), fill(ds.length === 1 ? C.pl_d1 : C.pl_dN, ds.length) + ' \u00B7 ' + nOffices(offs.length));
@@ -458,7 +482,7 @@
   }
   function viewDistrict(slug) {
     var d = DATA.dBySlug[slug];
-    return { path: [{ t: C.pl_nepal, go: viewNepal }, { t: pvName(d[3]), go: function () { return viewProvince(d[3]); } }, { t: d[1 + L] }], render: function (b) {
+    return { u: CL ? CL.b + 'map?d=' + slug : '', path: [{ t: C.pl_nepal, go: viewNepal }, { t: pvName(d[3]), go: function () { return viewProvince(d[3]); } }, { t: d[1 + L] }], render: function (b) {
       var all = DATA.offices.filter(function (x) { return x.d === slug; });
       var fed = all.filter(function (x) { return x.c === 'district' && DATA.groups[x.g][2] !== 'District Coordination Committee'; });
       var dcc = all.filter(function (x) { return x.c === 'district' && DATA.groups[x.g][2] === 'District Coordination Committee'; });
@@ -467,7 +491,7 @@
       landHead(b, d[3], d[1 + L], pvName(d[3]) + ' \u00B7 ' + nOffices(all.length));
       var tools = el('div', 'pt');
       var f = el('input', 'pf'); f.type = 'search'; f.placeholder = C.pl_find; f.setAttribute('aria-label', C.pl_find); f.autocomplete = 'off'; tools.appendChild(f);
-      var shareUrl = (T.share || '') + 'websites.html?d=' + slug;
+      var shareUrl = (T.share || '') + (CL ? 'map?d=' : 'websites.html?d=') + slug;
       var sb = btn('mini', 'link', C.sh_link); sb.addEventListener('click', function () { copyText(shareUrl, sb); }); tools.appendChild(sb);
       b.appendChild(tools);
       var chips = el('div', 'pchips'), type = '', types = [];
@@ -509,10 +533,10 @@
     if (x.pi >= 0) path.push({ t: pvName(x.pi), go: function () { return viewProvince(x.pi); } });
     if (x.d) path.push({ t: dName(x.d), go: function () { return viewDistrict(x.d); } });
     path.push({ t: names(x)[0] });
-    return { path: path, render: function (b) { var c = el('article', 'oc'); c.appendChild(cardNode(x, ctxOf(x), false)); b.appendChild(c); } };
+    return { u: CL ? CL.b + 'o/' + x.i : '', path: path, render: function (b) { var c = el('article', 'oc'); c.appendChild(cardNode(x, ctxOf(x), false)); b.appendChild(c); } };
   }
-  function openCard(id) { withData(function () { if (DATA.byId[id]) openDlg(viewCard(id)); }); }
-  function openDistrict(slug) { withData(function () { if (DATA.dBySlug[slug]) openDlg(viewDistrict(slug)); }); }
+  function openCard(id, how) { withData(function () { if (DATA.byId[id]) openDlg(viewCard(id), how); }); }
+  function openDistrict(slug, how) { withData(function () { if (DATA.dBySlug[slug]) openDlg(viewDistrict(slug), how); }); }
   function openProvince(i) { withData(function () { if (DATA.pv[i]) openDlg(viewProvince(i)); }); }
 
   /* a card opens from any office in a list, and from any link marked data-card */
@@ -630,12 +654,35 @@
     paintFrag();
   }
   function openCat(c) { if (c && c.tagName === 'DETAILS') c.open = true; }
+  /* a place on a page has an address too: websites?type=local, about/method. Going there from the page itself moves the page, nothing loads again. */
+  function spotUrl(id) {
+    var c = /^cat-(.+)$/.exec(id); if (c) return CL.p + '?type=' + c[1];
+    return (CL.s || []).indexOf(id) >= 0 ? CL.p + '/' + id : CL.p;
+  }
+  function toSpot(id) {
+    var t = id && document.getElementById(id); if (!t) return false;
+    openCat(t); try { t.scrollIntoView(); } catch (e) {}
+    if (!t.hasAttribute('tabindex')) t.tabIndex = -1; try { t.focus({ preventScroll: true }); } catch (e) {}
+    return true;
+  }
+  if (CL) document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null, h = a && a.getAttribute('href'); if (!h || !CL.p) return;
+    if (h.charAt(0) === '#') { if (h.length > 1) { if (toSpot(h.slice(1))) e.preventDefault(); } return; }
+    if (h.indexOf(CL.p + '?type=') === 0 && toSpot('cat-' + h.split('type=')[1])) { e.preventDefault(); setUrl(h); }
+    else if (h.indexOf(CL.p + '/') === 0 && (CL.s || []).indexOf(h.slice(CL.p.length + 1)) >= 0 && toSpot(h.slice(CL.p.length + 1))) { e.preventDefault(); setUrl(h); }
+  });
   function route() {
     var id = '';
     try { id = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
     var target = id ? document.getElementById(id) : null;
     if (id && window.GTN_sp && window.GTN_sp(id)) return;   /* a service's card opens in the pop-up */
-    if (MULTI) { if (target && target.tagName === 'DETAILS') { openCat(target); try { target.scrollIntoView(); } catch (e) {} } return; }
+    if (id && addrOf(id)) { if (!target) { if (body.getAttribute('data-page') === 'home') location.replace(addrOf(id)); else setUrl(CL.p); } return; }   /* the cards' own block, further down, opens it */
+    if (MULTI) {
+      if (target && target.tagName === 'DETAILS') { openCat(target); try { target.scrollIntoView(); } catch (e) {} }
+      if (CL && CL.p && location.hash) { if (target && (CL.s || []).indexOf(id) >= 0) toSpot(id); setUrl(target ? spotUrl(id) : location.pathname + location.search); }   /* an old address with '#' */
+      return;
+    }
     if (!target || id === 'home') { show('home'); return; }
     if (byId[id]) { show(id); return; }
     var v = target.closest ? target.closest('.view') : null;
@@ -837,7 +884,7 @@
   }
   function closePop() { if (!pop || pop.hidden) return; pop.hidden = true; if (q) q.setAttribute('aria-expanded', 'false'); }
   function openPop() { if (!pop) return; pop.hidden = false; q.setAttribute('aria-expanded', 'true'); }
-  function goFiltered(pid, text, ev) {
+  function goFiltered(pid, text, ev) {   /* the words go to the next page in the browser's own memory, never in an address */
     remember(text);
     if (MULTI) { try { sessionStorage.setItem('gtn-q', JSON.stringify({ p: pid, q: text })); } catch (e) {} return; }
     if (ev) ev.preventDefault();
@@ -951,11 +998,11 @@
   }
   function needGo(r) {
     var to = r.n.to;
-    if (r.o) return { sub: names(r.o)[0] + (r.o.w ? ' \u00B7 ' + host(r.o.w) : ''), href: (T.o || '') + r.o.i + '.html', ic: r.o.c, card: r.o.i };
-    if (to.direct) { var dp = PAGES.services; return { sub: r.n.sub ? r.n.sub[T.ne ? 1 : 0] : C.s_need_svc, href: dp ? dp.u + (MULTI ? '#dx-' + to.direct : '') : '#', ic: 'globe' }; }
-    if (to.data !== undefined) { var xp = PAGES.data; return { sub: r.n.sub ? r.n.sub[T.ne ? 1 : 0] : C.s_need_data, href: xp ? xp.u + (MULTI && to.data ? '#pd-' + to.data : '') : '#', ic: 'chart' }; }
+    if (r.o) return { sub: names(r.o)[0] + (r.o.w ? ' \u00B7 ' + host(r.o.w) : ''), href: (T.o || '') + r.o.i + EXT, ic: r.o.c, card: r.o.i };
+    if (to.direct) { var dp = PAGES.services; return { sub: r.n.sub ? r.n.sub[T.ne ? 1 : 0] : C.s_need_svc, href: dp ? (MULTI ? cardUrl(dp.u, 'dx-' + to.direct) : dp.u) : '#', ic: 'globe' }; }
+    if (to.data !== undefined) { var xp = PAGES.data; return { sub: r.n.sub ? r.n.sub[T.ne ? 1 : 0] : C.s_need_data, href: xp ? (MULTI && to.data ? cardUrl(xp.u, 'pd-' + to.data) : xp.u) : '#', ic: 'chart' }; }
     if (to.postal) { var zp = PAGES.postal; return { sub: C.s_need_postal, href: zp ? zp.u : '#', ic: 'mail', pc: 1 }; }
-    if (to.svc) { var sp = PAGES.services; return { sub: C.s_need_svc, href: sp ? sp.u + (MULTI ? '#svc-' + to.svc : '') : '#', ic: 'card' }; }
+    if (to.svc) { var sp = PAGES.services; return { sub: C.s_need_svc, href: sp ? (MULTI ? cardUrl(sp.u, 'svc-' + to.svc) : sp.u) : '#', ic: 'card' }; }
     if (to.dao || to.find) { var wp = PAGES.websites || { u: '#' }; return { sub: to.dao ? C.s_need_dao : C.s_need_find, href: wp.u, ic: 'district', find: to.find || 'District Administration Office' }; }
     var mp = PAGES.map || PAGES.websites || { u: '#' }; return { sub: C.s_need_local, href: mp.u, ic: 'district' };
   }
@@ -990,7 +1037,7 @@
       DATA.dist.forEach(function (d) {
         if (M(norm(d[1] + ' ' + d[2] + ' ' + d[0]), toks)) {
           var n = DATA.offices.filter(function (x) { return x.d === d[0]; }).length;
-          places.push({ t: d[1 + L], s: C.s_dist + ', ' + DATA.pv[d[3]][1 + L] + ' \u00B7 ' + nOffices(n), h: MULTI && PAGES.websites ? PAGES.websites.u + '?d=' + d[0] : '#', go: function () { openDistrict(d[0]); } });
+          places.push({ t: d[1 + L], s: C.s_dist + ', ' + DATA.pv[d[3]][1 + L] + ' \u00B7 ' + nOffices(n), h: CL ? CL.b + 'map?d=' + d[0] : MULTI && PAGES.websites ? PAGES.websites.u + '?d=' + d[0] : '#', go: function () { openDistrict(d[0]); } });
         }
       });
       if (places.length) {
@@ -1007,7 +1054,7 @@
         pop.appendChild(group(p.t, offs.length));
         offs.slice(0, 6).forEach(function (x) {
           var sub = [kindOf(x, gLabel(x)), placeOf(x)].filter(Boolean).join(' \u00B7 ');
-          var b = item(x.c, names(x)[0], sub, '', (T.o || '') + x.i + '.html'); b.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); remember(text); openDlg(viewCard(x.i)); }); pop.appendChild(b);
+          var b = item(x.c, names(x)[0], sub, '', (T.o || '') + x.i + EXT); b.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); remember(text); openDlg(viewCard(x.i)); }); pop.appendChild(b);
         });
         if (offs.length > 6) { var more = link('s-more', null, fill(T.seeAll || 'See all {n}', offs.length), p.u); more.appendChild(icon('arrow')); more.addEventListener('click', function (ev) { goFiltered('websites', text, ev); }); pop.appendChild(more); }
       }
@@ -1024,12 +1071,12 @@
       pop.appendChild(group(p.t, rws.length));
       rws.slice(0, 3).forEach(function (r) {
         var a = item(p.i, r[1], r[2], p.tone, p.u);
-        if (pid === 'systems') a.href = p.u.replace(/systems\.html$/, 'systems/') + r[3] + '.html';  /* every system has a page of its own */
-        else if (pid === 'forms') a.href = p.u + (r[3] ? '#f=' + r[3] : '');  /* a form opens by its own address */
+        if (pid === 'systems') a.href = p.u.replace(/systems(\.html)?$/, 'systems/') + r[3] + EXT;  /* every system has a page of its own */
+        else if (pid === 'forms') a.href = p.u + (r[3] ? (CL ? '/' : '#f=') + r[3] : '');  /* a form opens by its own address */
         else a.addEventListener('click', function (ev) { goFiltered(pid, r[1], ev); });
         pop.appendChild(a);
       });
-      if (rws.length > 3) { var more = link('s-more', null, fill(T.seeAll || 'See all {n}', rws.length), p.u); more.appendChild(icon('arrow')); if (pid === 'systems') more.href = p.u + '?q=' + encodeURIComponent(text); else if (pid !== 'forms') more.addEventListener('click', function (ev) { goFiltered(pid, text, ev); }); pop.appendChild(more); }
+      if (rws.length > 3) { var more = link('s-more', null, fill(T.seeAll || 'See all {n}', rws.length), p.u); more.appendChild(icon('arrow')); if (pid !== 'forms') more.addEventListener('click', function (ev) { goFiltered(pid, text, ev); }); pop.appendChild(more); }
     });
     if (!total && DATA && M === hit) return searchRun(keep, hitz);
     var plainN = total - (ndTop ? nd.length : 0);
@@ -1076,8 +1123,11 @@
       else if (pq && cur && cur._input) { cur._input.value = pq; cur._apply(); }
       else if (pq && q) { q.value = pq; withData(function () { search(true); }); }
     } catch (e) {}
-    if (param('d')) openDistrict(param('d'));
-    if (param('o')) openCard(param('o'));
+    if (param('d')) openDistrict(param('d'), CL && CL.p);
+    if (param('o')) openCard(param('o'), CL && CL.p);
+    if (CL && param('p')) withData(function () { DATA.pv.forEach(function (x, i) { if (pvSlug(i) === param('p')) openDlg(viewProvince(i), CL.p); }); });
+    if (CL && CL.p && param('type')) toSpot('cat-' + param('type'));
+    if (CL && CL.p && location.pathname.indexOf(CL.p + '/') === 0 && (CL.s || []).indexOf(location.pathname.slice(CL.p.length + 1)) >= 0) toSpot(location.pathname.slice(CL.p.length + 1));
   }
   route();
   /* the office list is fetched once the page is idle, so the first card opens at once */
@@ -1384,8 +1434,14 @@
       if (note) s.appendChild(document.createTextNode((lang ? '\u0964 ' : '. ') + P(note)));
       b.appendChild(s);
     }
+    function hashUrl(u, h) {
+      if (!h) return u;
+      if (!CL) return u + '#' + h;
+      var f = /^([fo])=(.+)$/.exec(h), c = /^cat-(.+)$/.exec(h);
+      return addrOf(h) || u + (f ? (f[1] === 'f' ? '/' : '?office=') + f[2] : c ? '?type=' + c[1] : '/' + h);
+    }
     function pageLink(cls2, ic, label, id, hash) {
-      var p = PAGES[id], fm2 = id === 'forms', a = link(cls2, ic, label, (p ? p.u : fm2 ? 'https://govtechnepal.com/' + (L ? 'ne/' : '') + 'forms.html' : '#') + (hash && (MULTI || fm2) ? '#' + hash : ''), fm2 && !p);
+      var p = PAGES[id], fm2 = id === 'forms', a = link(cls2, ic, label, hashUrl(p ? p.u : fm2 ? 'https://govtechnepal.com/' + (L ? 'ne/' : '') + 'forms.html' : '#', hash && (MULTI || fm2) ? hash : ''), fm2 && !p);
       if (fm2) { a.addEventListener('click', function () { if (body.getAttribute('data-page') === 'forms') setOpen(false); }); return a; }
       a.addEventListener('click', function (e) {
         if (e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -1860,16 +1916,16 @@
       $$('.sp', st).forEach(function (n) { SV[n.id] = n; AT[n.id] = { store: st, view: v, crumb: st.getAttribute('data-sp-store') || C.s_sp_crumb }; });
       if (st.parentNode) st.parentNode.removeChild(st);
     });
-    function openSvc(id) {
+    function openSvc(id, how) {
       var n = SV[id];
       if (!n) return false;
       if (dlg && dlg.hasAttribute('open')) stack = [];   /* from one card to the next: in its place, not on top of it */
-      openDlg({ path: [{ t: AT[id].crumb }, { t: n.getAttribute('data-sp-t') }], render: function (b) {
+      openDlg({ u: addrOf(id), path: [{ t: AT[id].crumb }, { t: n.getAttribute('data-sp-t') }], render: function (b) {
         if (last && last !== n && !last.parentNode) AT[last.id].store.appendChild(last);
         last = n; b.appendChild(n);
         var cur = $('.pd-pick [aria-current]', n), row = cur && cur.parentNode;
         if (row) row.scrollLeft = Math.max(0, cur.offsetLeft - row.offsetLeft - 40);
-      } });
+      } }, how);
       var first = $('[data-first]', n);   /* a card that is a search: ready to type in, except where that would raise a phone's keyboard */
       if (first && window.matchMedia && window.matchMedia('(hover:hover)').matches) { try { first.focus({ preventScroll: true }); } catch (e) {} }
       return true;
@@ -1905,7 +1961,10 @@
     /* arriving with a card's address, or from a search result on another page */
     var h = '';
     try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
-    if (SV[h]) window.GTN_sp(h);
+    var here = CL && Object.keys(SV).filter(function (k) { return addrOf(k) === location.pathname; })[0];
+    if (here) openSvc(here, CL.p);   /* the page was opened at the card's own address */
+    else if (CL && SV[h]) openSvc(h, CL.p);
+    else if (SV[h]) window.GTN_sp(h);
     else if (handed && (handed.p === 'services' || handed.p === 'data')) {
       var one = Object.keys(SV).filter(function (k) { return SV[k].getAttribute('data-sp-t') === handed.q; })[0];
       if (one) openSvc(one); else if (fi) { fi.value = handed.q; applyF(); }

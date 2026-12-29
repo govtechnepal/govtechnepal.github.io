@@ -11,6 +11,45 @@ PAGES = ["index", "services", "directory", "websites", "data", "postal", "organi
          "budget", "open-source", "get-involved", "about", "impact", "contact"]   # the Brand page and one page per office stay on the site
 
 
+def clean(url):
+    """A full address of the site in its clean form: no '.html', and an old '#' address as the address that replaced it."""
+    m = re.match(re.escape(LIVE) + r"((?:ne/)?)([^?#]*)(\?[^#]*)?(?:#(.*))?$", url, re.S)
+    if not m:
+        return url
+    ne, path, q, h = m.group(1), m.group(2), m.group(3) or "", m.group(4) or ""
+    if re.match(r"(assets|feed|downloads|demo|src)/", path):
+        return url
+    path = re.sub(r"(^|/)index\.html$", r"\1", path)
+    path = re.sub(r"\.html$", "", path)
+    out = LIVE + ne
+    if path == "websites" and q.startswith("?d="):
+        path = "map"
+    if not h:
+        return out + path + q
+    c = re.fullmatch(r"(svc|dx|pd|cat)-([a-z0-9-]+)", h)
+    if c and c.group(1) in ("svc", "dx"):
+        return out + "services/" + c.group(2) + q
+    if c and c.group(1) == "pd":
+        return out + "data/" + c.group(2) + q
+    if c:
+        return out + "websites?type=" + c.group(2)
+    f = re.fullmatch(r"([fo])=([a-z0-9-]+)", h)
+    if f and path == "forms":
+        return out + ("forms/" + f.group(2) + q if f.group(1) == "f" else "forms?office=" + f.group(2))
+    if path == "websites" and h == "map":
+        return out + "map"
+    if (path, h) in (("about", "method"), ("about", "photos"), ("get-involved", "next")):
+        return out + path + "/" + h + q
+    if path == "contribute/":
+        return out + path + q
+    return out + path + q + "#" + h
+
+
+def clean_text(s):
+    """Every full address of the site inside a text."""
+    return re.sub(re.escape(LIVE) + r"[^\"'<>\\\s)]*", lambda m: clean(m.group(0)), s)
+
+
 def address(url, ne):
     """One address of a page in the site root (ne=False) or in ne/ (ne=True), as the packed page needs it."""
     m = re.match(r"([^?#]*)(.*)$", url, re.S)
@@ -48,8 +87,9 @@ def parts(h, ne):
     if "previousElementSibling.hidden=true" in main:
         main = hide_before(main, "<script>document.currentScript.previousElementSibling.hidden=true</script>")
     main = re.sub(r"<script\b(?![^>]*application/json).*?</script>", "", main, flags=re.S)
-    return {"main": addresses(main, ne), "nav": addresses(re.search(r'<nav class="pn"[^>]*>(.*?)</nav>', h, re.S).group(1), ne),
-            "tabbar": addresses(re.search(r'<nav class="tabbar"[^>]*>(.*?)</nav>', h, re.S).group(1), ne),
+    main = clean_text(addresses(main, ne))
+    return {"main": main, "nav": clean_text(addresses(re.search(r'<nav class="pn"[^>]*>(.*?)</nav>', h, re.S).group(1), ne)),
+            "tabbar": clean_text(addresses(re.search(r'<nav class="tabbar"[^>]*>(.*?)</nav>', h, re.S).group(1), ne)),
             "read": html.unescape(re.search(r'<footer class="foot">.*?<p class="muted">([^<]*)</p>', h, re.S).group(1))}
 
 
