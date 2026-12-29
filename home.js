@@ -10,6 +10,8 @@
   var T = window.GTN || {}, C = T.c || {};
   var root = document.documentElement, body = document.body;
   var MULTI = body.getAttribute('data-mode') === 'multi';
+  /* the map had an address on the Websites page before it got a page of its own */
+  if (MULTI && location.hash === '#map' && document.querySelector('[data-view="websites"]') && T.pages && T.pages.map) { location.replace(T.pages.map.u + location.search); return; }
   var L = T.ne ? 1 : 0;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -597,8 +599,6 @@
   });
 
   /* ------------------------------------------------------------------ pages */
-  /* the map had an address on the Websites page before it got a page of its own */
-  if (MULTI && location.hash === '#map' && $('[data-view="websites"]') && PAGES.map) { location.replace(PAGES.map.u + location.search); return; }
   var views = $$('.view');
   var byId = {};
   views.forEach(function (v) { byId[v.getAttribute('data-view')] = v; });
