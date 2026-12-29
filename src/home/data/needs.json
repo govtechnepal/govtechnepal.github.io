@@ -561,14 +561,17 @@
   {
    "id": "visa",
    "t": [
-    "Visa for Nepal and visa extension",
-    "नेपालको भिसा र भिसा थप"
+    "Immigration and visa",
+    "अध्यागमन र भिसा"
    ],
    "to": {
-    "o": "immigration"
+    "svc": "arrival-visa"
    },
-   "basis": "name",
-   "k": "visa, भिसा, immigration, adhyagaman, अध्यागमन, on arrival, tourist visa, visa extension"
+   "basis": "svc",
+   "k": "visa, भिसा, bhisa, immigration, adhyagaman, अध्यागमन",
+   "also": [
+    "immigration"
+   ]
   },
   {
    "id": "telecom",

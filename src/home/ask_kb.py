@@ -483,6 +483,50 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
     t["lb"] = {"how": ["How do I pay?", "कसरी तिर्ने?"], "status": ["How do I see my fines?", "आफ्नो जरिवाना कसरी हेर्ने?"]}
     t["sp"] = [{"k": "helmet, हेलमेट, speed, drink, मापसे, मादक", "no": 1, "p": t["no"]["fee"]}]
 
+    # ------------------------------------------------------------ travel, immigration and customs
+    USD = lambda s: [[None, [[T(r[0]), [[f"USD {r[1]}", f"{ne_n(r[1])} अमेरिकी डलर"]]] for r in s["fees"]["rows"]]]][0]
+    TIME = ["How long it takes is not on the site yet. Ask the Department of Immigration: 01-4529660.", "कति समय लाग्छ भन्ने यस साइटमा अझै छैन। अध्यागमन विभागमा सोध्नुहोस्: ०१-४५२९६६०।"]
+    for sid, need, n, off, nx, rel in (
+            ("arrival-visa", "arrival-card", ["Arrival form and visa on arrival", "आगमन फाराम र अन अराइभल भिसा"], "immigration", ["how", "docs", "fee"], ["e-visa", "visa-extension", "customs-visitor"]),
+            ("e-visa", "e-visa", ["E-visa before travel", "यात्राअघि ई-भिसा"], "immigration", ["how", "docs", "fee"], ["arrival-card"]),
+            ("visa-extension", "visa-extension", ["Visa extension and overstay", "भिसा थप र ओभरस्टे"], "immigration", ["how", "fee", "limit"], ["arrival-card"]),
+            ("nepali-departure", "go-abroad", ["Papers for flying abroad", "विदेश जाँदा चाहिने कागजात"], "immigration", ["docs", "how"], ["customs-home"]),
+            ("customs-nepali", "customs-home", ["Customs when coming home", "विदेशबाट फर्कँदा भन्सार"], "customs", ["limit", "how"], ["customs-visitor"]),
+            ("customs-visitor", "customs-visitor", ["Customs for foreign visitors", "विदेशी आगन्तुकका लागि भन्सार"], "customs", ["limit", "how"], ["customs-home", "arrival-card"])):
+        t = from_service(sid, need, n[0].lower() + ", " + n[1], n)
+        t["o"], t["nx"], t["rel"] = off, nx, rel
+        s = S[sid]
+        if s.get("fees"):
+            t["A"]["fee"] = {"p": ["The same fee on arrival and online. It allows more than one entry.", "आइपुग्दा वा अनलाइन, शुल्क उही हो। एकभन्दा बढी पटक प्रवेश गर्न मिल्छ।"], "tb": USD(s)}
+        elif s.get("fee"):
+            t["A"]["fee"] = {"p": T(s["fee"])}
+        if s.get("lists"):
+            t["A"]["limit"] = {"p": [s["lists"][0]["h"]["en"] + ":", s["lists"][0]["h"]["ne"] + ":"], "li": [T(x) for x in s["lists"][0]["li"]], "more": [T(s["lists"][1]["h"]), {"li": [T(x) for x in s["lists"][1]["li"]]}]}
+            t["no"] = {"fee": ["Duty rates are not on the site yet. Ask the airport customs office: 01-4470382.", "भन्सार दर यस साइटमा अझै छैन। विमानस्थल भन्सार कार्यालयमा सोध्नुहोस्: ०१-४४७०३८२।"]}
+        else:
+            t["no"] = {"time": TIME}
+    # one thing asked about (gold, a phone, cash) is answered with that line of the card, not with the whole list
+    for sid, top, want in (("customs-nepali", "customs-home", (("gold, sun, suna, sunko, gahana, jewellery, jewelry, silver, chandi, सुन, सुनको, गहना, चाँदी", ((0, 2), (1, 1), (1, 2))),
+                                          ("phone, mobile, laptop, tablet, camera, watch, मोबाइल, फोन, ल्यापटप, ट्याब्लेट, क्यामेरा, घडी", ((0, 0), (0, 3), (1, 0))),
+                                          ("tv, television, fridge, washing machine, टिभी, टेलिभिजन, फ्रिज", ((0, 3), (1, 0))),
+                                          ("liquor, alcohol, whisky, raksi, madira, food, clothes, मदिरा, रक्सी, खानेकुरा, लुगा", ((0, 1), (1, 3))),
+                                          ("cigarette, cigarettes, churot, चुरोट", ((1, 3),)))),
+                      ("customs-visitor", "customs-visitor", (("cash, dollar, dollars, money, currency, नगद, डलर", ((1, 0),)), ("gold, silver, jewellery, jewelry, सुन, गहना, चाँदी", ((1, 1),)),
+                                           ("drone, ड्रोन", ((1, 2),)), ("phone, mobile, laptop, camera, मोबाइल, ल्यापटप, क्यामेरा", ((0, 0),)),
+                                           ("liquor, alcohol, whisky, beer, मदिरा, बियर", ((0, 1),)), ("cigarette, cigarettes, cigar, tobacco, चुरोट, सुर्ती", ((0, 2),)),
+                                           ("medicine, medicines, औषधि", ((0, 3),)), ("antique, antiques, statue, मूर्ति, कलाकृति", ((2, 2),)), ("souvenir, souvenirs, gift, gifts, उपहार", ((2, 0), (2, 1)))))):
+        LS = S[sid]["lists"]
+        def line(a, b): h, x = LS[a]["h"], LS[a]["li"][b]; return [f'{x["en"]} ({h["en"].lower()}).', f'{x["ne"]} ({h["ne"]})।']
+        out[top]["sp"] = [{"k": k, "p": line(*at[0])} if len(at) == 1 else {"k": k, "p": ["The customs rules for this:", "यसबारे भन्सारको नियम:"], "li": [line(*x) for x in at]} for k, at in want]
+        out[top]["sp"].insert(0, {"k": "price, bhau, mulya, rate, भाउ, मूल्य", "no": 1, "nc": 1, "p": ["Prices are not on this site, only the customs limits.", "मूल्य यस साइटमा छैन, भन्सारको सीमा मात्र छ।"]})
+        out[top]["sp"].append({"k": "bring, lyauna, lyaune, lyaudai, allowed, allowance, ल्याउन, ल्याउने", "p": out[top]["A"]["limit"]["p"], "li": out[top]["A"]["limit"]["li"], "more": out[top]["A"]["limit"]["more"]})
+    # a visa for another country is not on this site; who gets a visa of Nepal is asked with the word citizen
+    out["arrival-card"]["sp"] = [
+        {"k": "citizen, citizens, national, nationals, नागरिक, नागरिकले, नागरिकलाई", "p": ["Indian citizens need no visa. Most others can take a tourist visa on arrival; some apply at a Nepali mission before they travel.", "भारतीय नागरिकलाई भिसा चाहिँदैन। अरू धेरैले नेपाल आएर पर्यटक भिसा लिन सक्छन्, केहीले यात्राअघि नेपाली नियोगमा आवेदन दिनुपर्छ।"],
+         "li": [["At a mission first: Nigeria, Ghana, Zimbabwe, Eswatini, Cameroon, Somalia, Liberia, Ethiopia, Iraq, Palestine, Afghanistan, Syria and ordinary passports of Iran", "पहिले नियोगमा: नाइजेरिया, घाना, जिम्बाब्वे, इस्वाटिनी, क्यामरुन, सोमालिया, लाइबेरिया, इथियोपिया, इराक, प्यालेस्टाइन, अफगानिस्तान, सिरिया र इरानको साधारण राहदानी"]]},
+        {"k": "usa, america, us, uk, canada, australia, japan, korea, dubai, uae, qatar, europe, schengen, india, china, अमेरिका, जापान, अष्ट्रेलिया, क्यानडा, कोरिया, दुबई", "no": 1, "nc": 1, "p": ["The site covers visas for Nepal only. For another country, ask that country's embassy.", "यस साइटमा नेपालको भिसाबारे मात्र छ। अर्को देशको भिसाका लागि त्यही देशको दूतावासमा सोध्नुहोस्।"]}]
+    out["visa-extension"]["A"]["limit"] = {"p": ["A tourist may stay 150 days from January to December.", "पर्यटकले जनवरीदेखि डिसेम्बरसम्म बढीमा १५० दिन बस्न पाउँछन्।"]}
+
     # ------------------------------------------------------------ used straight from the site
     def from_direct(did, need, k, n):
         c = D[did]
@@ -672,8 +716,7 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
         t["A"][z] = t["A"]["about"]
 
     # ------------------------------------------------------------ the other needs: which office it is, and nothing more than that
-    extra = {"visa": {"sp": [{"k": "usa, america, us, uk, canada, australia, japan, korea, dubai, uae, qatar, europe, schengen, india, china, अमेरिका, जापान, अष्ट्रेलिया, क्यानडा, कोरिया, दुबई", "no": 1, "nc": 1, "p": ["The site covers visas for Nepal only. For another country, ask that country's embassy.", "यस साइटमा नेपालको भिसाबारे मात्र छ। अर्को देशको भिसाका लागि त्यही देशको दूतावासमा सोध्नुहोस्।"]}]},
-             "police": {"k": ", police number, police phone, cyber crime, cyber, साइबर अपराध, chori, चोरी"},
+    extra = {"police": {"k": ", police number, police phone, cyber crime, cyber, साइबर अपराध, chori, चोरी"},
              "electricity": {"k": ", power cut, batti gayo, bijuli gayo, बिजुली गयो, no light"},
              "bank": {"k": ", loan, bank loan, ऋण"},
              "local": {}}

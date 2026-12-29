@@ -1893,3 +1893,12 @@ html:lang(ne) .mp-h{font-weight:700;letter-spacing:0}
 @media (min-width:1024px){.foot{padding-top:2.4rem}.f-top{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:3.5rem;align-items:start}.f-cols{margin-top:.35rem}}
 @media (min-width:1024px) and (max-width:1439.98px){.f-end{padding-right:8.6rem}}  /* beside the Ask button */
 @media (max-width:1023.98px){:root.nv-on .foot{padding-bottom:calc(13.2rem + env(safe-area-inset-bottom))}}
+/* the Forms page: the offices with fewer forms open from one button */
+.fm-more{flex:0 0 auto}
+.fm-more[open]{flex:1 1 100%}
+.fm-more summary{list-style:none;cursor:pointer;width:max-content;max-width:100%}
+.fm-more summary::-webkit-details-marker{display:none}
+.fm-more summary .chev{width:1.05em;height:1.05em;transition:transform .2s}
+.fm-more[open] summary .chev{transform:rotate(180deg)}
+.fm-more:not([open]):has([aria-pressed=true]) summary{background:var(--primary);border-color:var(--primary);color:#fff}
+.fm-more:not([open]):has([aria-pressed=true]) summary small{color:#fff}

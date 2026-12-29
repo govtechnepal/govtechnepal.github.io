@@ -1,8 +1,8 @@
 {
  "read_on": "2026-12-28",
  "note": {
-  "en": "Eleven services people ask about most, each read on its official page on 28 or 29 Dec 2026. A card shows only what that page states; what could not be read there is listed as not in yet.",
-  "ne": "मानिसले सबैभन्दा धेरै सोध्ने एघार सेवा, प्रत्येक २०२६ डिसेम्बर २८ वा २९ मा आफ्नै आधिकारिक पृष्ठमा पढिएको। कार्डमा त्यही पृष्ठले भनेको कुरा मात्र छ; त्यहाँ पढ्न नसकिएको कुरा \"अझै राखिएको छैन\" भनी देखाइएको छ।"
+  "en": "Services people ask about most, each read on its official page on 28 or 29 Dec 2026. A card shows only what that page states; what could not be read there is listed as not in yet.",
+  "ne": "मानिसले सबैभन्दा धेरै सोध्ने सेवा, प्रत्येक २०२६ डिसेम्बर २८ वा २९ मा आफ्नै आधिकारिक पृष्ठमा पढिएको। कार्डमा त्यही पृष्ठले भनेको कुरा मात्र छ; त्यहाँ पढ्न नसकिएको कुरा \"अझै राखिएको छैन\" भनी देखाइएको छ।"
  },
  "services": [
   {
@@ -1002,6 +1002,715 @@
     "ne": "कति समय लाग्छ, र कुन पालिकाले परिचयपत्र दिन थालिसके।"
    },
    "kw": "farmer listing registration classification card kisan suchikaran bargikaran vargikaran krishak किसान सूचीकरण वर्गीकरण परिचयपत्र कृषक दर्ता"
+  },
+  {
+   "id": "arrival-visa",
+   "confirmed": "yes",
+   "home": false,
+   "read_on": "2026-12-29",
+   "title": {
+    "en": "Arrival form and visa on arrival",
+    "ne": "आगमन फाराम र अन अराइभल भिसा"
+   },
+   "short": {
+    "en": "For foreign visitors",
+    "ne": "विदेशी आगन्तुकका लागि"
+   },
+   "office": {
+    "en": "Department of Immigration",
+    "ne": "अध्यागमन विभाग"
+   },
+   "sum": {
+    "en": "The arrival form is online. Foreigners who take a tourist visa on arrival fill it before they land, or at a kiosk at Tribhuvan airport.",
+    "ne": "आगमन फाराम अनलाइन छ। नेपाल आएर पर्यटक भिसा लिने विदेशीले यो फाराम आउनुअघि, वा त्रिभुवन विमानस्थलको किओस्कमा भर्छन्।"
+   },
+   "start": "https://nepaliport-new.immigration.gov.np/on-arrival/IO01",
+   "start_t": {
+    "en": "Fill the arrival form",
+    "ne": "आगमन फाराम भर्नुहोस्"
+   },
+   "src": "https://immigration.gov.np/visa-information",
+   "links": [
+    {
+     "t": {
+      "en": "Pay the visa fee by card",
+      "ne": "भिसा शुल्क कार्डबाट तिर्नुहोस्"
+     },
+     "u": "https://nepaliport-new.immigration.gov.np/card-payment"
+    },
+    {
+     "t": {
+      "en": "Guide to paying online",
+      "ne": "अनलाइन भुक्तानीको निर्देशिका"
+     },
+     "u": "https://immigration.gov.np/user-manual-for-visa-fee-payment"
+    }
+   ],
+   "steps": [
+    {
+     "en": "Fill the online form and print the receipt with its barcode. The receipt is valid for 15 days, so do it within 15 days of landing.",
+     "ne": "अनलाइन फाराम भर्नुहोस् र बारकोड भएको रसिद छाप्नुहोस्। रसिद १५ दिन मान्य हुन्छ, त्यसैले नेपाल आउने १५ दिनभित्र भर्नुहोस्।"
+    },
+    {
+     "en": "Pay for 15, 30 or 90 days: by card online before you fly, or at the bank counter at the airport.",
+     "ne": "१५, ३० वा ९० दिनको शुल्क तिर्नुहोस्: उड्नुअघि कार्डबाट अनलाइन, वा विमानस्थलको बैंक काउन्टरमा।"
+    },
+    {
+     "en": "Show the form, the payment receipt and your passport at the immigration desk.",
+     "ne": "अध्यागमन काउन्टरमा फाराम, भुक्तानी रसिद र राहदानी देखाउनुहोस्।"
+    },
+    {
+     "en": "Collect your bags and go through customs.",
+     "ne": "झोला लिएर भन्सार जाँचबाट निस्कनुहोस्।"
+    }
+   ],
+   "needs": [
+    {
+     "en": "A machine-readable passport. A handwritten one is not accepted.",
+     "ne": "मेसिनले पढ्ने राहदानी (MRP)। हातले लेखेको राहदानी मान्य हुँदैन।"
+    },
+    {
+     "en": "The printed form with its barcode",
+     "ne": "बारकोड भएको छापिएको फाराम"
+    },
+    {
+     "en": "Some cash, as the department advises",
+     "ne": "केही नगद, विभागको सुझावअनुसार"
+    }
+   ],
+   "fees": {
+    "src": "https://immigration.gov.np/detail/133",
+    "cur": "USD",
+    "cols": [
+     {
+      "en": "Tourist visa, multiple entry",
+      "ne": "पर्यटक भिसा, बहुप्रवेश"
+     }
+    ],
+    "rows": [
+     [
+      {
+       "en": "15 days",
+       "ne": "१५ दिन"
+      },
+      30
+     ],
+     [
+      {
+       "en": "30 days",
+       "ne": "३० दिन"
+      },
+      50
+     ],
+     [
+      {
+       "en": "90 days",
+       "ne": "९० दिन"
+      },
+      125
+     ]
+    ]
+   },
+   "notes": [
+    {
+     "en": "Citizens of Nigeria, Ghana, Zimbabwe, Eswatini, Cameroon, Somalia, Liberia, Ethiopia, Iraq, Palestine, Afghanistan and Syria cannot get a visa on arrival. Since a notice of 15 March 2026 this also covers ordinary passports of Iran. Apply at a Nepali mission first.",
+     "ne": "नाइजेरिया, घाना, जिम्बाब्वे, इस्वाटिनी, क्यामरुन, सोमालिया, लाइबेरिया, इथियोपिया, इराक, प्यालेस्टाइन, अफगानिस्तान र सिरियाका नागरिकले अन अराइभल भिसा पाउँदैनन्। सन् २०२६ मार्च १५ को सूचनादेखि इरानको साधारण राहदानीमा पनि यही नियम छ। पहिले नेपाली नियोगमा आवेदन दिनुहोस्।"
+    },
+    {
+     "en": "Free of charge, but the form is still filled: children under 10 except US citizens, SAARC citizens for 30 days once a calendar year, Chinese citizens, and NRN card holders.",
+     "ne": "शुल्क नलाग्ने, तर फाराम भर्नुपर्ने: १० वर्षमुनिका बालबालिका (अमेरिकी नागरिकबाहेक), सार्क देशका नागरिक वर्षको एक पटक ३० दिनसम्म, चिनियाँ नागरिक, र एनआरएन कार्डवाला।"
+    },
+    {
+     "en": "Indian citizens need no visa.",
+     "ne": "भारतीय नागरिकलाई भिसा चाहिँदैन।"
+    },
+    {
+     "en": "Paying by card adds 3.5% or about USD 1, whichever is more. It is not refunded.",
+     "ne": "कार्डबाट तिर्दा ३.५% वा करिब १ अमेरिकी डलरमध्ये बढी हुने रकम थपिन्छ। यो फिर्ता हुँदैन।"
+    },
+    {
+     "en": "Use only addresses that end in .gov.np. Immigration at the airport: 01-4113045, 01-4113057.",
+     "ne": "ठेगानाको अन्त्यमा .gov.np भएको साइट मात्र प्रयोग गर्नुहोस्। विमानस्थल अध्यागमन: ०१-४११३०४५, ०१-४११३०५७।"
+    }
+   ],
+   "gap": {
+    "en": "Kiosks at the land borders and at the Pokhara and Bhairahawa airports.",
+    "ne": "स्थल नाका र पोखरा तथा भैरहवा विमानस्थलमा किओस्क छ कि छैन।"
+   },
+   "kw": "arrival card, arrival form, aagaman card, agaman faram, visa on arrival, on arrival visa, tourist visa, immigration form, disembarkation card, kiosk, tribhuvan airport, tia, आगमन कार्ड, अराइभल कार्ड, आगमन फाराम, अन अराइभल, भिसा, पर्यटक भिसा, अध्यागमन"
+  },
+  {
+   "id": "e-visa",
+   "confirmed": "yes",
+   "home": false,
+   "read_on": "2026-12-29",
+   "title": {
+    "en": "E-visa before you travel",
+    "ne": "यात्राअघि नै ई-भिसा"
+   },
+   "short": {
+    "en": "Online tourist visa (ETA)",
+    "ne": "अनलाइन पर्यटक भिसा (ETA)"
+   },
+   "office": {
+    "en": "Department of Immigration",
+    "ne": "अध्यागमन विभाग"
+   },
+   "sum": {
+    "en": "Apply and pay online, get the visa by email, and land with it already in hand.",
+    "ne": "अनलाइन आवेदन र भुक्तानी गर्नुहोस्, इमेलमा भिसा पाउनुहोस्, र भिसा लिएरै नेपाल आउनुहोस्।"
+   },
+   "start": "https://nepaliport-new.immigration.gov.np/eta-visa-processing/application",
+   "start_t": {
+    "en": "Apply for the e-visa",
+    "ne": "ई-भिसाका लागि आवेदन दिनुहोस्"
+   },
+   "src": "https://immigration.gov.np/eta-visa-nepal",
+   "links": [
+    {
+     "t": {
+      "en": "Apply through a Nepali mission",
+      "ne": "नेपाली नियोगमार्फत आवेदन"
+     },
+     "u": "https://nepaliport-new.immigration.gov.np/online-visa-missionManage/application"
+    }
+   ],
+   "steps": [
+    {
+     "en": "Start a new application on the immigration portal and fill in your details.",
+     "ne": "अध्यागमन पोर्टलमा नयाँ आवेदन सुरु गरी विवरण भर्नुहोस्।"
+    },
+    {
+     "en": "Upload a scan of your passport and a photo on a white background.",
+     "ne": "राहदानीको स्क्यान र सेतो पृष्ठभूमिको फोटो अपलोड गर्नुहोस्।"
+    },
+    {
+     "en": "Pay by card.",
+     "ne": "कार्डबाट शुल्क तिर्नुहोस्।"
+    },
+    {
+     "en": "Print the visa that comes by email and carry it with you.",
+     "ne": "इमेलमा आएको भिसा छापेर साथमा बोक्नुहोस्।"
+    }
+   ],
+   "needs": [
+    {
+     "en": "A passport valid for at least 6 months",
+     "ne": "कम्तीमा ६ महिना म्याद भएको राहदानी"
+    },
+    {
+     "en": "A photo on a white background",
+     "ne": "सेतो पृष्ठभूमिको फोटो"
+    },
+    {
+     "en": "An email address and a payment card",
+     "ne": "इमेल ठेगाना र भुक्तानी कार्ड"
+    }
+   ],
+   "fees": {
+    "src": "https://immigration.gov.np/detail/133",
+    "cur": "USD",
+    "cols": [
+     {
+      "en": "Tourist visa, multiple entry",
+      "ne": "पर्यटक भिसा, बहुप्रवेश"
+     }
+    ],
+    "rows": [
+     [
+      {
+       "en": "15 days",
+       "ne": "१५ दिन"
+      },
+      30
+     ],
+     [
+      {
+       "en": "30 days",
+       "ne": "३० दिन"
+      },
+      50
+     ],
+     [
+      {
+       "en": "90 days",
+       "ne": "९० दिन"
+      },
+      125
+     ]
+    ]
+   },
+   "notes": [
+    {
+     "en": "Enter Nepal within 6 months of the date of issue. The fee is not refunded.",
+     "ne": "भिसा जारी भएको ६ महिनाभित्र नेपाल आउनुहोस्। शुल्क फिर्ता हुँदैन।"
+    },
+    {
+     "en": "Visa-free entry is only for diplomatic and official passports of 16 countries.",
+     "ne": "भिसा छुट १६ देशका कूटनीतिक र सरकारी राहदानीलाई मात्र छ।"
+    }
+   ],
+   "gap": {
+    "en": "How many days the approval takes.",
+    "ne": "स्वीकृति आउन कति दिन लाग्छ।"
+   },
+   "kw": "e-visa, evisa, e visa, eta, electronic travel authorization, online visa, visa before travel, nepal visa apply, embassy visa, mission visa, ई भिसा, ई-भिसा, अनलाइन भिसा, इटिए, नियोगबाट भिसा"
+  },
+  {
+   "id": "visa-extension",
+   "confirmed": "yes",
+   "home": false,
+   "read_on": "2026-12-29",
+   "title": {
+    "en": "Extend a tourist visa",
+    "ne": "पर्यटक भिसाको म्याद थप"
+   },
+   "short": {
+    "en": "Longer stay, late stay",
+    "ne": "म्याद थप र ढिलाइ"
+   },
+   "office": {
+    "en": "Department of Immigration",
+    "ne": "अध्यागमन विभाग"
+   },
+   "sum": {
+    "en": "Apply on the immigration portal, book an hour, then go to the office. A tourist may stay 150 days in a calendar year.",
+    "ne": "अध्यागमन पोर्टलमा आवेदन दिनुहोस्, समय लिनुहोस्, अनि कार्यालय जानुहोस्। पर्यटक एक क्यालेन्डर वर्षमा १५० दिन बस्न पाउँछन्।"
+   },
+   "start": "https://nepaliport-new.immigration.gov.np/",
+   "start_t": {
+    "en": "Open the immigration portal",
+    "ne": "अध्यागमन पोर्टल खोल्नुहोस्"
+   },
+   "src": "https://immigration.gov.np/eta-visa-nepal",
+   "links": [
+    {
+     "t": {
+      "en": "Notice on booking a time",
+      "ne": "समय लिने व्यवस्थाको सूचना"
+     },
+     "u": "https://immigration.gov.np/detail/463"
+    },
+    {
+     "t": {
+      "en": "Follow your application",
+      "ne": "आवेदनको अवस्था हेर्ने व्यवस्था"
+     },
+     "u": "https://immigration.gov.np/detail/454"
+    }
+   ],
+   "steps": [
+    {
+     "en": "Choose Visa Extension on the portal and fill in the application.",
+     "ne": "पोर्टलमा Visa Extension छानेर आवेदन भर्नुहोस्।"
+    },
+    {
+     "en": "Book an hour for your visit in the same application. This has been required since 1 Shrawan 2083.",
+     "ne": "सोही आवेदनमा कार्यालय जाने समय लिनुहोस्। २०८३ साउन १ देखि समय लिनु अनिवार्य छ।"
+    },
+    {
+     "en": "Go at that hour to the department at Kalikasthan, Kathmandu, or to the office in Pokhara.",
+     "ne": "तोकिएको समयमा काठमाडौंको कालिकास्थानस्थित विभाग वा पोखराको कार्यालय जानुहोस्।"
+    }
+   ],
+   "fee": {
+    "en": "USD 3 a day, counted as at least 15 days. Re-entry adds USD 25. After the visa has run out, USD 5 more for each late day.",
+    "ne": "दिनको ३ अमेरिकी डलर, कम्तीमा १५ दिनको। पुनः प्रवेश चाहिए २५ डलर थप। म्याद नाघे प्रत्येक दिन ५ डलर थप।"
+   },
+   "notes": [
+    {
+     "en": "Staying beyond 150 days can also bring a fine under the Immigration Act.",
+     "ne": "१५० दिनभन्दा बढी बसे अध्यागमन ऐनअनुसार जरिवाना पनि हुन सक्छ।"
+    },
+    {
+     "en": "Questions: 01-4529660, info@immigration.gov.np.",
+     "ne": "सोधपुछ: ०१-४५२९६६०, info@immigration.gov.np।"
+    }
+   ],
+   "gap": {
+    "en": "The papers for an extension, and the fees of study, work, business and family visas: two pages of the department give different figures.",
+    "ne": "म्याद थप्न चाहिने कागजात, र अध्ययन, काम, व्यवसाय र नाता भिसाको शुल्क: विभागकै दुई पृष्ठमा फरक अङ्क छ।"
+   },
+   "kw": "visa extension, extend visa, overstay, over stay, visa expired, late fee visa, stay longer, 150 days, भिसा थप, म्याद थप, भिसा नवीकरण, ओभरस्टे, भिसा सकियो, bhisa thap"
+  },
+  {
+   "id": "nepali-departure",
+   "confirmed": "yes",
+   "home": false,
+   "read_on": "2026-12-29",
+   "title": {
+    "en": "Nepalis going abroad: airport papers",
+    "ne": "विदेश जाने नेपाली: विमानस्थलका कागजात"
+   },
+   "short": {
+    "en": "Visit visa or job",
+    "ne": "भिजिट भिसा वा रोजगारी"
+   },
+   "office": {
+    "en": "Department of Immigration",
+    "ne": "अध्यागमन विभाग"
+   },
+   "sum": {
+    "en": "On a visit visa, four papers are enough. For a job, the labour permit and the passport.",
+    "ne": "भिजिट भिसामा चार कागजात भए पुग्छ। रोजगारीमा जानेलाई श्रम स्वीकृति र राहदानी।"
+   },
+   "start": "https://nepaliport-new.immigration.gov.np/self-declaration",
+   "start_t": {
+    "en": "Fill the self-declaration online",
+    "ne": "स्वघोषणा अनलाइन भर्नुहोस्"
+   },
+   "src": "https://immigration.gov.np/detail/439",
+   "links": [
+    {
+     "t": {
+      "en": "Self-declaration on paper",
+      "ne": "स्वघोषणाको कागजी फाराम"
+     },
+     "u": "https://immigration.gov.np/get-file/downloads/Downloads-202605081620562536.pdf"
+    },
+    {
+     "t": {
+      "en": "Check a labour permit",
+      "ne": "श्रम स्वीकृति जाँच्नुहोस्"
+     },
+     "u": "https://foreignjob.dofe.gov.np/"
+    },
+    {
+     "t": {
+      "en": "Labour permit system (FEIMS)",
+      "ne": "श्रम स्वीकृति प्रणाली (FEIMS)"
+     },
+     "u": "https://feims.dofe.gov.np/"
+    }
+   ],
+   "steps": [
+    {
+     "en": "Visit visa: fill the self-declaration, online or on paper.",
+     "ne": "भिजिट भिसा: स्वघोषणा भर्नुहोस्, अनलाइन वा कागजमा।"
+    },
+    {
+     "en": "Job: get the labour permit from the Department of Foreign Employment first.",
+     "ne": "रोजगारी: पहिले वैदेशिक रोजगार विभागबाट श्रम स्वीकृति लिनुहोस्।"
+    },
+    {
+     "en": "Be in the immigration area at least 1 hour before the flight.",
+     "ne": "उडानको कम्तीमा १ घण्टाअघि अध्यागमन कक्षमा पुग्नुहोस्।"
+    },
+    {
+     "en": "Show your passport and papers at the counter.",
+     "ne": "काउन्टरमा राहदानी र कागजात देखाउनुहोस्।"
+    }
+   ],
+   "needs": [
+    {
+     "en": "Visit visa: a passport valid for at least 6 months, an air ticket to the destination, its visa, and the self-declaration",
+     "ne": "भिजिट भिसा: कम्तीमा ६ महिना म्याद भएको राहदानी, गन्तव्यसम्मको हवाई टिकट, त्यहाँको भिसा र स्वघोषणा"
+    },
+    {
+     "en": "Job: labour permit and passport",
+     "ne": "रोजगारी: श्रम स्वीकृति र राहदानी"
+    }
+   ],
+   "notes": [
+    {
+     "en": "Workers do not have to show bills, receipts or any other extra paper. The department also says it has no policy of adding conditions beyond the law.",
+     "ne": "रोजगारीमा जानेले बिल, रसिद वा अरू थप कागजात देखाउनु पर्दैन। कानुनबाहिर सर्त राख्ने कुनै नीति नभएको पनि विभागले भनेको छ।"
+    },
+    {
+     "en": "The rule for visit visas is a government decision of 13 Kartik 2082.",
+     "ne": "भिजिट भिसाको यो व्यवस्था २०८२ कात्तिक १३ को सरकारी निर्णयअनुसार हो।"
+    },
+    {
+     "en": "Labour permit questions: Department of Foreign Employment, toll free 1140.",
+     "ne": "श्रम स्वीकृतिबारे: वैदेशिक रोजगार विभाग, टोल फ्री ११४०।"
+    },
+    {
+     "en": "Trouble at the counter: 01-4113045, tia@immigration.gov.np.",
+     "ne": "काउन्टरमा समस्या परे: ०१-४११३०४५, tia@immigration.gov.np।"
+    }
+   ],
+   "gap": {
+    "en": "Papers for students and for official visits: the airport office's page on them is older than these notices.",
+    "ne": "विद्यार्थी र संस्थागत भ्रमणका कागजात: विमानस्थल कार्यालयको पृष्ठ यी सूचनाभन्दा पुरानो छ।"
+   },
+   "kw": "departure, going abroad, visit visa, self declaration, swaghosana, airport papers, tia immigration, bidesh jane, visit visa kagajat, प्रस्थान, विदेश जाने, भिजिट भिसा, स्वघोषणा, विमानस्थल कागजात, सेटिङ"
+  },
+  {
+   "id": "customs-nepali",
+   "confirmed": "yes",
+   "home": false,
+   "read_on": "2026-12-29",
+   "title": {
+    "en": "Customs for Nepalis coming home",
+    "ne": "स्वदेश फर्कने नेपालीका लागि भन्सार"
+   },
+   "short": {
+    "en": "Phone, gold, TV, liquor",
+    "ne": "मोबाइल, सुन, टिभी, मदिरा"
+   },
+   "office": {
+    "en": "Department of Customs",
+    "ne": "भन्सार विभाग"
+   },
+   "sum": {
+    "en": "What you may bring by air without duty, and what you may bring by paying it.",
+    "ne": "हवाई मार्गबाट भन्सार नतिरी के ल्याउन पाइन्छ, र तिरेर के ल्याउन पाइन्छ।"
+   },
+   "start": "https://www.customs.gov.np/content/140/information-of-private-use-goods-that-passengers/",
+   "start_t": {
+    "en": "Open the customs notice",
+    "ne": "भन्सारको सूचना खोल्नुहोस्"
+   },
+   "src": "https://www.customs.gov.np/content/140/information-of-private-use-goods-that-passengers/",
+   "links": [
+    {
+     "t": {
+      "en": "Gold and silver limits, page 563",
+      "ne": "सुनचाँदीको सीमा, पृष्ठ ५६३"
+     },
+     "u": "https://giwmscdnone.gov.np/media/files/%E0%A4%8F%E0%A4%95%E0%A5%80%E0%A4%95%E0%A5%83%E0%A4%A4%20%E0%A4%AD%E0%A4%A8%E0%A5%8D%E0%A4%B8%E0%A4%BE%E0%A4%B0%20%E0%A4%AE%E0%A4%B9%E0%A4%B8%E0%A5%81%E0%A4%B2%20%E0%A4%A6%E0%A4%B0%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A9%E0%A5%A4%E0%A5%A6%E0%A5%AE%E0%A5%AA_qv4xx54.pdf"
+    },
+    {
+     "t": {
+      "en": "Cash limits, central bank",
+      "ne": "नगदको सीमा, राष्ट्र बैंक"
+     },
+     "u": "https://www.nrb.org.np/contents/uploads/2026/07/208384-notice-1.pdf"
+    }
+   ],
+   "steps": [
+    {
+     "en": "With goods over the limit or that need duty, take the red channel and declare them.",
+     "ne": "सीमाभन्दा बढी वा भन्सार लाग्ने सामान भए रातो च्यानलमा गई घोषणा गर्नुहोस्।"
+    },
+    {
+     "en": "With nothing to declare, take the green channel. Bags may still be checked.",
+     "ne": "घोषणा गर्नुपर्ने केही नभए हरियो च्यानलबाट जानुहोस्। त्यहाँ पनि जाँच हुन सक्छ।"
+    },
+    {
+     "en": "Goods sent ahead or after you must reach customs within 3 months of your arrival.",
+     "ne": "अघि वा पछि पठाएको सामान आफू आएको ३ महिनाभित्र भन्सार पुग्नुपर्छ।"
+    }
+   ],
+   "lists": [
+    {
+     "h": {
+      "en": "Without duty",
+      "ne": "भन्सार नलाग्ने"
+     },
+     "li": [
+      {
+       "en": "One each, used: phone, watch, camera, video camera, and a tablet, laptop or desktop",
+       "ne": "प्रयोग गरेको एक-एक थान: मोबाइल, घडी, क्यामेरा, भिडियो क्यामेरा, र ट्याब्लेट, ल्यापटप वा डेस्कटपमध्ये एक"
+      },
+      {
+       "en": "Used clothes and bedding, 7 kg of food, one bottle of liquor up to 1 litre",
+       "ne": "प्रयोग गरेका लुगा र ओढ्ने ओछ्याउने, ७ किलो खानेकुरा, १ लिटरसम्मको एक बोतल मदिरा"
+      },
+      {
+       "en": "Gold jewellery: 50 g for women, 25 g for men. Silver jewellery: 500 g",
+       "ne": "सुनका गहना: महिला ५० ग्राम, पुरुष २५ ग्राम। चाँदीका गहना: ५०० ग्राम"
+      },
+      {
+       "en": "With a labour permit: one new phone after 6 months abroad, and one TV up to 65 inches after 12 months, once",
+       "ne": "श्रम स्वीकृति लिएर गएका: ६ महिनापछि एक नयाँ मोबाइल, १२ महिनापछि ६५ इन्चसम्मको एक टिभी, एक पटक"
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "With duty",
+      "ne": "भन्सार तिरेर"
+     },
+     "li": [
+      {
+       "en": "One each: TV, music system, fridge, washing machine, fan, radio, watch, phone",
+       "ne": "एक-एक थान: टिभी, म्युजिक सिस्टम, फ्रिज, वासिङ मेसिन, पङ्खा, रेडियो, घडी, मोबाइल"
+      },
+      {
+       "en": "Raw gold up to 100 g, raw silver up to 500 g. The duty is higher on the second 50 g of gold",
+       "ne": "कच्चा सुन १०० ग्रामसम्म, कच्चा चाँदी ५०० ग्रामसम्म। सुनको दोस्रो ५० ग्राममा भन्सार दर बढी लाग्छ"
+      },
+      {
+       "en": "Gold jewellery up to 100 g and silver jewellery up to 500 g above the free limit",
+       "ne": "छुटको सीमाभन्दा माथि सुनका गहना १०० ग्राम र चाँदीका गहना ५०० ग्रामसम्म"
+      },
+      {
+       "en": "200 cigarettes or 50 cigars, 10 kg of food",
+       "ne": "२०० खिल्ली चुरोट वा ५० खिल्ली चुरुट, १० किलो खानेकुरा"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "en": "Gold or silver above these limits, and goods hidden or not declared, are seized.",
+     "ne": "यो सीमाभन्दा बढी सुनचाँदी, र लुकाएको वा घोषणा नगरेको सामान जफत हुन्छ।"
+    },
+    {
+     "en": "After more than 6 months abroad, dutiable goods worth NPR 15,000 are free, and after more than 1 year NPR 25,000. Under 16, half.",
+     "ne": "६ महिनाभन्दा बढी विदेश बसेकालाई भन्सार लाग्ने सामानमा रु. १५,००० सम्म र १ वर्षभन्दा बढीलाई रु. २५,००० सम्म छुट। १६ वर्षमुनिकालाई आधा।"
+    },
+    {
+     "en": "By land these limits do not apply: only personal goods up to NPR 500, if the customs chief allows.",
+     "ne": "स्थलमार्गबाट आउँदा यो सुविधा छैन: भन्सार प्रमुखले दिए रु. ५०० सम्मको निजी सामान मात्र।"
+    },
+    {
+     "en": "In force since 15 Jestha 2083. Airport customs: 01-4470382.",
+     "ne": "२०८३ जेठ १५ देखि लागू। विमानस्थल भन्सार: ०१-४४७०३८२।"
+    }
+   ],
+   "gap": {
+    "en": "The duty rate of each item.",
+    "ne": "प्रत्येक सामानको भन्सार दर।"
+   },
+   "kw": "customs, bhansar, bhansaar, customs allowance, duty free, gold limit, sun kati lyauna, sunko gahana, how much gold, phone from abroad, mobile lyauna, tv lyauna, laptop, liquor limit, returning home, bidesh bata farkada, green channel, red channel, भन्सार, भन्सार छुट, सुन कति ल्याउन पाइन्छ, सुनको गहना, मोबाइल ल्याउने, टिभी ल्याउने, विदेशबाट फर्कँदा, रातो च्यानल, हरियो च्यानल, झिटीगुन्टा, गुन्टा"
+  },
+  {
+   "id": "customs-visitor",
+   "confirmed": "yes",
+   "home": false,
+   "read_on": "2026-12-29",
+   "title": {
+    "en": "Customs for foreign visitors",
+    "ne": "विदेशी आगन्तुकका लागि भन्सार"
+   },
+   "short": {
+    "en": "Allowances, cash, drones",
+    "ne": "छुट, नगद, ड्रोन"
+   },
+   "office": {
+    "en": "Department of Customs",
+    "ne": "भन्सार विभाग"
+   },
+   "sum": {
+    "en": "What a visitor arriving by air may bring in, what must be declared, and what may be taken out.",
+    "ne": "हवाई मार्गबाट आउने विदेशीले के ल्याउन पाउँछन्, के घोषणा गर्नुपर्छ, र के लैजान पाउँछन्।"
+   },
+   "start": "https://www.customs.gov.np/content/140/information-of-private-use-goods-that-passengers/",
+   "start_t": {
+    "en": "Open the customs notice",
+    "ne": "भन्सारको सूचना खोल्नुहोस्"
+   },
+   "src": "https://www.customs.gov.np/content/140/information-of-private-use-goods-that-passengers/",
+   "links": [
+    {
+     "t": {
+      "en": "Cash limits, central bank",
+      "ne": "नगदको सीमा, राष्ट्र बैंक"
+     },
+     "u": "https://www.nrb.org.np/contents/uploads/2026/07/208384-notice-1.pdf"
+    },
+    {
+     "t": {
+      "en": "Drone papers, civil aviation authority",
+      "ne": "ड्रोनका कागजात, नागरिक उड्डयन प्राधिकरण"
+     },
+     "u": "https://caanepal.gov.np/storage/app/media/drone/update/required-documents-for-uav-drone-registrationfor-foreigner-with-link.pdf"
+    },
+    {
+     "t": {
+      "en": "Gold and silver limits, page 563",
+      "ne": "सुनचाँदीको सीमा, पृष्ठ ५६३"
+     },
+     "u": "https://giwmscdnone.gov.np/media/files/%E0%A4%8F%E0%A4%95%E0%A5%80%E0%A4%95%E0%A5%83%E0%A4%A4%20%E0%A4%AD%E0%A4%A8%E0%A5%8D%E0%A4%B8%E0%A4%BE%E0%A4%B0%20%E0%A4%AE%E0%A4%B9%E0%A4%B8%E0%A5%81%E0%A4%B2%20%E0%A4%A6%E0%A4%B0%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A9%E0%A5%A4%E0%A5%A6%E0%A5%AE%E0%A5%AA_qv4xx54.pdf"
+    }
+   ],
+   "steps": [
+    {
+     "en": "Take the red channel if you carry more than the limits, or anything that must be declared.",
+     "ne": "सीमाभन्दा बढी वा घोषणा गर्नुपर्ने सामान भए रातो च्यानलमा जानुहोस्।"
+    },
+    {
+     "en": "Otherwise take the green channel. Bags may still be checked.",
+     "ne": "नत्र हरियो च्यानलबाट जानुहोस्। त्यहाँ पनि जाँच हुन सक्छ।"
+    },
+    {
+     "en": "If you left a deposit for jewellery, keep the receipt. The money comes back when you leave.",
+     "ne": "गहनाको धरौटी राखेको भए रसिद जोगाउनुहोस्। फर्कँदा रकम फिर्ता हुन्छ।"
+    }
+   ],
+   "lists": [
+    {
+     "h": {
+      "en": "Without duty",
+      "ne": "भन्सार नलाग्ने"
+     },
+     "li": [
+      {
+       "en": "One each, used: phone, watch, camera, video camera, tablet or laptop, binoculars, music player, power bank, bicycle",
+       "ne": "प्रयोग गरेको एक-एक थान: मोबाइल, घडी, क्यामेरा, भिडियो क्यामेरा, ट्याब्लेट वा ल्यापटप, दूरबिन, म्युजिक प्लेयर, पावर बैंक, साइकल"
+      },
+      {
+       "en": "One bottle of liquor up to 1 litre, or 12 cans of beer",
+       "ne": "१ लिटरसम्मको एक बोतल मदिरा वा १२ क्यान बियर"
+      },
+      {
+       "en": "200 cigarettes, 50 cigars, 250 g of tobacco",
+       "ne": "२०० खिल्ली चुरोट, ५० खिल्ली चुरुट, २५० ग्राम सुर्ती"
+      },
+      {
+       "en": "Medicine worth NPR 10,000, food NPR 5,000, fresh fruit NPR 2,000",
+       "ne": "रु. १०,००० को औषधि, रु. ५,००० को खानेकुरा, रु. २,००० को ताजा फलफूल"
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "Declare at customs",
+      "ne": "भन्सारमा घोषणा गर्ने"
+     },
+     "li": [
+      {
+       "en": "Cash above USD 5,000 or its equal",
+       "ne": "५,००० अमेरिकी डलर वा सोबराबरभन्दा बढी नगद"
+      },
+      {
+       "en": "Gold jewellery above 50 g for women or 25 g for men, silver jewellery above 100 g. A 20% deposit is returned when you leave",
+       "ne": "महिलाको ५० ग्राम, पुरुषको २५ ग्रामभन्दा बढी सुनका गहना, र १०० ग्रामभन्दा बढी चाँदीका गहना। २०% धरौटी फर्कँदा फिर्ता हुन्छ"
+      },
+      {
+       "en": "A drone. Registration at the civil aviation authority asks for this customs paper",
+       "ne": "ड्रोन। नागरिक उड्डयन प्राधिकरणमा दर्ता गर्दा भन्सारको यही कागज चाहिन्छ"
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "Taking out",
+      "ne": "लैजान पाइने"
+     },
+     "li": [
+      {
+       "en": "Gifts up to the amount you exchanged at a bank or licensed dealer",
+       "ne": "बैंक वा अनुमतिप्राप्त सटहीमा साटेको रकमसम्मका उपहार"
+      },
+      {
+       "en": "Other goods up to NPR 500,000. No limit with a VAT or PAN bill",
+       "ne": "अन्य सामान रु. ५ लाखसम्म। VAT वा PAN बिल भए सीमा छैन"
+      },
+      {
+       "en": "Antiques only with a clearance from the Department of Archaeology",
+       "ne": "पुराना कलाकृति पुरातत्त्व विभागको स्वीकृतिसहित मात्र"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "en": "Goods hidden or not declared are seized.",
+     "ne": "लुकाएको वा घोषणा नगरेको सामान जफत हुन्छ।"
+    },
+    {
+     "en": "In force since 15 Jestha 2083 (29 May 2026). Airport customs: 01-4470382.",
+     "ne": "२०८३ जेठ १५ देखि लागू। विमानस्थल भन्सार: ०१-४४७०३८२।"
+    }
+   ],
+   "gap": {
+    "en": "The VAT refund for tourists, and arriving by land.",
+    "ne": "पर्यटकलाई VAT फिर्ता, र स्थलमार्गबाट आउँदाको नियम।"
+   },
+   "kw": "customs for tourists, foreigner customs, declare cash, cash limit, how much cash, usd 5000, drone customs, drone nepal, alcohol allowance, cigarettes limit, medicine, antiques, export souvenir, विदेशी भन्सार, नगद घोषणा, नगद सीमा, डलर ल्याउने, ड्रोन, मूर्ति लैजाने, पुरातत्त्व"
   }
  ]
 }

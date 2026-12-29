@@ -353,6 +353,7 @@ STR = {
     "s_dx_copied": ("Copied, ready to paste.", "कपी भयो, पेस्ट गर्न तयार।"),
     "s_need_svc": ("Service card: steps, fee and official link", "सेवा कार्ड: चरण, शुल्क र आधिकारिक लिङ्क"),
     "fm_title": ("Application forms", "निवेदन फाराम"), "fm_other": ("निवेदन फाराम", "Application forms"),
+    "fm_more": ("More offices", "अरू कार्यालय"),
     "fm_blurb": ("Choose a form, fill it in here, then print it or save it as PDF or Word.", "फाराम छान्नुहोस्, यहीँ भर्नुहोस्, अनि छाप्नुहोस् वा PDF वा Word मा राख्नुहोस्।"),
     "fm_idx": ("Official application forms to fill in and print", "भरेर छाप्न मिल्ने आधिकारिक निवेदन फाराम"),
     "fh_p": ("Fill in the official form here, then print it or save it.", "आधिकारिक फाराम यहीँ भर्नुहोस्, अनि छाप्नुहोस् वा सेभ गर्नुहोस्।"), "fh_all": ("All {n} forms", "सबै {n} फाराम"),
@@ -469,6 +470,9 @@ STR = {
     "faq_g_site": ("About this directory", "यो निर्देशिकाबारे"),
     "faq_g_services": ("Government services", "सरकारी सेवा"),
     "faq_site_h": ("Questions about this directory", "यो निर्देशिकाबारे प्रश्न"),
+    "sg_border": ("Travel, immigration and customs", "यात्रा, अध्यागमन र भन्सार"),
+    "faq_border_h": ("Questions about immigration and customs", "अध्यागमन र भन्सारबारे प्रश्न"),
+    "faq_g_foreign": ("Foreigners coming to Nepal", "नेपाल आउने विदेशी"), "faq_g_nepali": ("Nepalis leaving and coming home", "विदेश जाने र फर्कने नेपाली"), "faq_g_customs": ("Customs, for everyone", "भन्सार, सबैका लागि"), "faq_g_border": ("Immigration and customs", "अध्यागमन र भन्सार"),
     "faq_services_h": ("Common questions about these services", "यी सेवाबारे धेरैले सोध्ने प्रश्न"),
     "faq_svc_go": ("Steps and official link", "चरण र आधिकारिक लिङ्क"),
     "faq_g_office": ("Government offices", "सरकारी कार्यालय"),
@@ -689,7 +693,7 @@ MENU = [
 PLAIN = {"how-search-works": ("hs_title", "hs_other", "hs_blurb"), "about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb"), "brand": ("br_title", "br_other", "br_blurb"), "services": ("sv_title", "sv_other", "sv_blurb"), "data": ("dt_title", "dt_other", "dt_blurb"), "postal": ("pc_title", "pc_other", "pc_blurb"), "forms": ("fm_title", "fm_other", "fm_blurb"), "systems": ("sy_title", "sy_other", "sy_blurb"), "holidays": ("hl_title", "hl_other", "hl_blurb"), "notices": ("nt_title", "nt_other", "nt_blurb"), "map": ("mp_title", "mp_other", "mp_blurb")}
 
 # the Services page: its groups in order, and for every service its group, the short name on its tile and a few words under it
-SVC_GROUPS = ["docs", "money", "phone", "voice", "work"]
+SVC_GROUPS = ["docs", "border", "money", "phone", "voice", "work"]
 SVC_TILE = {
     "passport": ("docs", ("Passport application", "राहदानी आवेदन"), ("Form and appointment", "फाराम र अपोइन्टमेन्ट")),
     "passport-status": ("docs", ("Passport status", "राहदानीको स्थिति"), ("Track your application", "आवेदनको स्थिति हेर्नुहोस्")),
@@ -697,6 +701,12 @@ SVC_TILE = {
     "driving-licence": ("docs", ("Driving licence", "सवारी चालक अनुमतिपत्र"), ("Search, apply or renew", "खोजी, आवेदन वा नवीकरण")),
     "police-report": ("docs", ("Police clearance", "प्रहरी चारित्रिक प्रमाणपत्र"), ("Apply and download online", "अनलाइन आवेदन र डाउनलोड")),
     "voter": ("docs", ("Voter card", "मतदाता परिचयपत्र"), ("Register as a voter", "मतदातामा नाम दर्ता")),
+    "arrival-visa": ("border", ("Arrival form and visa", "आगमन फाराम र भिसा"), ("For foreigners, on arrival", "विदेशीका लागि, आइपुग्दा")),
+    "e-visa": ("border", ("E-visa", "ई-भिसा"), ("Before you travel", "यात्राअघि नै")),
+    "visa-extension": ("border", ("Extend a tourist visa", "पर्यटक भिसा थप"), ("Longer or late stay", "म्याद थप र ढिलाइ")),
+    "nepali-departure": ("border", ("Nepalis going abroad", "विदेश जाने नेपाली"), ("Papers at the airport", "विमानस्थलमा चाहिने कागजात")),
+    "customs-nepali": ("border", ("Customs: coming home", "भन्सार: स्वदेश फर्कँदा"), ("Phone, gold, TV, liquor", "मोबाइल, सुन, टिभी, मदिरा")),
+    "customs-visitor": ("border", ("Customs: foreign visitors", "भन्सार: विदेशी आगन्तुक"), ("Allowances, cash, drones", "छुट, नगद, ड्रोन")),
     "nagarik-app": ("phone", ("Nagarik App", "नागरिक एप"), ("Government services in one app", "सरकारी सेवा एउटै एपमा")),
     "rates": ("money", ("Exchange rates today", "आजको विनिमय दर"), ("Live from Nepal Rastra Bank", "नेपाल राष्ट्र बैंकबाट प्रत्यक्ष")),
     "pan": ("money", ("Personal PAN", "व्यक्तिगत PAN"), ("Register online", "अनलाइन दर्ता")),

@@ -249,5 +249,603 @@
    }
   ],
   "read_on": "2026-12-28"
+ },
+ {
+  "id": "border-arrival-card",
+  "svc": "arrival-visa",
+  "group": "border",
+  "sub": "foreign",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "Do I have to fill an arrival card for Nepal?",
+   "ne": "नेपाल आउँदा आगमन कार्ड भर्नुपर्छ?"
+  },
+  "a": {
+   "en": "Yes, if you take a tourist visa on arrival. The form is online. Fill it within 15 days before you land, print the receipt with the barcode, and show it at the immigration desk. You can also fill it at a kiosk at Tribhuvan airport.",
+   "ne": "नेपाल आएर पर्यटक भिसा लिने भए पर्छ। फाराम अनलाइन छ। आउनुअघिको १५ दिनभित्र भर्नुहोस्, बारकोड भएको रसिद छाप्नुहोस् र अध्यागमन काउन्टरमा देखाउनुहोस्। त्रिभुवन विमानस्थलको किओस्कमा पनि भर्न सकिन्छ।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Department of Immigration: visa information",
+     "ne": "अध्यागमन विभाग: भिसा जानकारी"
+    },
+    "url": "https://immigration.gov.np/visa-information"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "arrival card, arrival form, disembarkation, आगमन कार्ड, अराइभल कार्ड"
+ },
+ {
+  "id": "border-no-on-arrival",
+  "svc": "e-visa",
+  "group": "border",
+  "sub": "foreign",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "Who cannot get a visa on arrival?",
+   "ne": "अन अराइभल भिसा कसले पाउँदैनन्?"
+  },
+  "a": {
+   "en": "Citizens of Nigeria, Ghana, Zimbabwe, Eswatini, Cameroon, Somalia, Liberia, Ethiopia, Iraq, Palestine, Afghanistan and Syria. The department added ordinary passports of Iran on 15 March 2026. They apply at a Nepali mission before travelling.",
+   "ne": "नाइजेरिया, घाना, जिम्बाब्वे, इस्वाटिनी, क्यामरुन, सोमालिया, लाइबेरिया, इथियोपिया, इराक, प्यालेस्टाइन, अफगानिस्तान र सिरियाका नागरिकले। विभागले सन् २०२६ मार्च १५ मा इरानको साधारण राहदानी पनि थप्यो। उनीहरूले यात्राअघि नेपाली नियोगमा आवेदन दिनुपर्छ।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Department of Immigration: visa and ETA",
+     "ne": "अध्यागमन विभाग: भिसा र ETA"
+    },
+    "url": "https://immigration.gov.np/eta-visa-nepal"
+   },
+   {
+    "label": {
+     "en": "Department of Immigration, notice of 15 March 2026",
+     "ne": "अध्यागमन विभाग, सन् २०२६ मार्च १५ को सूचना"
+    },
+    "url": "https://immigration.gov.np/detail/430"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "visa on arrival countries, not eligible, iran, afghanistan"
+ },
+ {
+  "id": "border-free-visa",
+  "svc": "arrival-visa",
+  "group": "border",
+  "sub": "foreign",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "Who gets the visa free of charge?",
+   "ne": "भिसा कसले निःशुल्क पाउँछन्?"
+  },
+  "a": {
+   "en": "Children under 10, except US citizens, for up to 30 days. SAARC citizens for 30 days once a calendar year; Afghan citizens need the department's recommendation. Chinese citizens for up to 150 days, and holders of an NRN card. They fill the online form too. Indian citizens need no visa.",
+   "ne": "अमेरिकी नागरिकबाहेक १० वर्षमुनिका बालबालिका, ३० दिनसम्म। सार्क देशका नागरिक क्यालेन्डर वर्षको एक पटक ३० दिन; अफगान नागरिकलाई विभागको सिफारिस चाहिन्छ। चिनियाँ नागरिक १५० दिनसम्म, र एनआरएन कार्डवाला। उनीहरूले पनि अनलाइन फाराम भर्छन्। भारतीय नागरिकलाई भिसा चाहिँदैन।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Department of Immigration: visa and ETA",
+     "ne": "अध्यागमन विभाग: भिसा र ETA"
+    },
+    "url": "https://immigration.gov.np/eta-visa-nepal"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "gratis visa, free visa, saarc, chinese, nrn, निःशुल्क भिसा"
+ },
+ {
+  "id": "border-indian",
+  "svc": "arrival-visa",
+  "group": "border",
+  "sub": "foreign",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "I am an Indian citizen. Which papers do I need to fly in?",
+   "ne": "म भारतीय नागरिक हुँ। हवाईजहाजबाट आउँदा कुन कागजात चाहिन्छ?"
+  },
+  "a": {
+   "en": "A passport or a voter card. For a child, a birth certificate. A person under 18 travelling with parents can use a school ID. The airport immigration office accepts no other paper. To fly on from Nepal to a third country you need a No Objection Certificate from the Indian Embassy.",
+   "ne": "राहदानी वा मतदाता परिचयपत्र। बालबालिकाको जन्मदर्ता प्रमाणपत्र। अभिभावकसँग आउने १८ वर्षमुनिकाको विद्यालय परिचयपत्र पनि चल्छ। विमानस्थल अध्यागमनले अरू कागजात मान्दैन। नेपालबाट तेस्रो देश जान भारतीय दूतावासको अनापत्ति पत्र (NOC) चाहिन्छ।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Immigration Office, Tribhuvan airport: questions",
+     "ne": "त्रिभुवन विमानस्थल अध्यागमन कार्यालय: प्रश्नोत्तर"
+    },
+    "url": "https://tia.immigration.gov.np/faq"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "indian citizen, india, aadhaar, voter card, भारतीय, आधार कार्ड"
+ },
+ {
+  "id": "border-stay",
+  "svc": "visa-extension",
+  "group": "border",
+  "sub": "foreign",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "How long can a tourist stay, and what if the visa runs out?",
+   "ne": "पर्यटक कति दिन बस्न पाउँछन्, र भिसा सकिए के हुन्छ?"
+  },
+  "a": {
+   "en": "At most 150 days from January to December. Extending costs USD 3 a day, counted as at least 15 days. If the visa has run out you also pay USD 5 for each late day, and beyond 150 days a fine may follow.",
+   "ne": "जनवरीदेखि डिसेम्बरसम्म बढीमा १५० दिन। म्याद थप्न दिनको ३ अमेरिकी डलर लाग्छ, कम्तीमा १५ दिनको। भिसा सकिएपछि प्रत्येक दिन थप ५ डलर, र १५० दिन नाघे जरिवाना पनि हुन सक्छ।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Department of Immigration: visa and ETA",
+     "ne": "अध्यागमन विभाग: भिसा र ETA"
+    },
+    "url": "https://immigration.gov.np/eta-visa-nepal"
+   },
+   {
+    "label": {
+     "en": "Visa fees, Nepal Gazette, 30 Asar 2076",
+     "ne": "भिसा शुल्क, नेपाल राजपत्र, २०७६ असार ३०"
+    },
+    "url": "https://immigration.gov.np/detail/133"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "overstay, visa expired, maximum stay, ओभरस्टे"
+ },
+ {
+  "id": "border-trek",
+  "group": "border",
+  "sub": "foreign",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "Do I need a trekking permit from immigration?",
+   "ne": "पदयात्राका लागि अध्यागमनको अनुमति चाहिन्छ?"
+  },
+  "a": {
+   "en": "For the restricted areas in 13 districts, yes. The department issues it online, also for a person trekking alone.",
+   "ne": "१३ जिल्लाका तोकिएका निषेधित क्षेत्रमा जान चाहिन्छ। विभागले अनलाइन दिन्छ, एक्लै जाने पदयात्रीलाई पनि।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Department of Immigration, notice of 23 Baishakh 2083",
+     "ne": "अध्यागमन विभाग, २०८३ वैशाख २३ को सूचना"
+    },
+    "url": "https://immigration.gov.np/detail/448"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "trekking permit, restricted area, mustang, manaslu, पदयात्रा अनुमति"
+ },
+ {
+  "id": "border-visit-visa",
+  "svc": "nepali-departure",
+  "group": "border",
+  "sub": "nepali",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "I am going on a visit visa. What will they ask for at the airport?",
+   "ne": "भिजिट भिसामा जाँदा विमानस्थलमा के के चाहिन्छ?"
+  },
+  "a": {
+   "en": "Four things: a passport valid for at least 6 months, an air ticket to the destination, its visa, and your self-declaration, which you can fill online.",
+   "ne": "चार कुरा: कम्तीमा ६ महिना म्याद भएको राहदानी, गन्तव्यसम्मको हवाई टिकट, त्यहाँको भिसा, र स्वघोषणा, जुन अनलाइन भर्न सकिन्छ।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Department of Immigration, notice of 27 Chaitra 2082",
+     "ne": "अध्यागमन विभाग, २०८२ चैत २७ को सूचना"
+    },
+    "url": "https://immigration.gov.np/detail/439"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "visit visa, visit visa kagajat, भिजिट भिसा"
+ },
+ {
+  "id": "border-extra-papers",
+  "svc": "nepali-departure",
+  "group": "border",
+  "sub": "nepali",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "Can an officer ask for more papers than the notice names?",
+   "ne": "सूचनामा भनेभन्दा बढी कागजात माग्न पाइन्छ?"
+  },
+  "a": {
+   "en": "The department says it has no policy of adding conditions beyond the law, and that staff who do so are investigated. A worker with a labour permit does not have to show bills, receipts or any other extra paper. If it happens, call the airport immigration office: 01-4113045.",
+   "ne": "कानुनबाहिर सर्त राख्ने कुनै नीति नभएको, र त्यसो गर्ने कर्मचारीमाथि छानबिन हुने विभागले भनेको छ। श्रम स्वीकृति लिएका कामदारले बिल, रसिद वा अन्य थप कागजात देखाउनु पर्दैन। मागे विमानस्थल अध्यागमन कार्यालयमा फोन गर्नुहोस्: ०१-४११३०४५।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Department of Immigration, notice of 27 Chaitra 2082",
+     "ne": "अध्यागमन विभाग, २०८२ चैत २७ को सूचना"
+    },
+    "url": "https://immigration.gov.np/detail/439"
+   },
+   {
+    "label": {
+     "en": "Department of Immigration, press release of 3 Baishakh 2083",
+     "ne": "अध्यागमन विभाग, २०८३ वैशाख ३ को विज्ञप्ति"
+    },
+    "url": "https://immigration.gov.np/detail/442"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "extra documents, setting, harassment, hotel booking, bank statement, दुःख दिने, सेटिङ"
+ },
+ {
+  "id": "border-job",
+  "svc": "nepali-departure",
+  "group": "border",
+  "sub": "nepali",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "I am going abroad to work. What do I need?",
+   "ne": "वैदेशिक रोजगारीमा जाँदा के चाहिन्छ?"
+  },
+  "a": {
+   "en": "Your labour permit and passport. You can check a permit on the website of the Department of Foreign Employment, or call it toll free on 1140. The department warns against agents who send workers on an individual permit.",
+   "ne": "श्रम स्वीकृति र राहदानी। श्रम स्वीकृति वैदेशिक रोजगार विभागको वेबसाइटमा जाँच्न, वा टोल फ्री ११४० मा सोध्न सकिन्छ। व्यक्तिगत श्रम स्वीकृतिमा कामदार पठाउने एजेन्टबाट सतर्क रहन विभागले भनेको छ।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Department of Immigration, notice of 27 Chaitra 2082",
+     "ne": "अध्यागमन विभाग, २०८२ चैत २७ को सूचना"
+    },
+    "url": "https://immigration.gov.np/detail/439"
+   },
+   {
+    "label": {
+     "en": "Department of Foreign Employment, notice of 11 Mangsir 2083",
+     "ne": "वैदेशिक रोजगार विभाग, २०८३ मंसिर ११ को सूचना"
+    },
+    "url": "https://dofe.gov.np/content/365/"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "labour permit, shram swikriti, foreign employment, श्रम स्वीकृति"
+ },
+ {
+  "id": "border-re-entry",
+  "svc": "nepali-departure",
+  "group": "border",
+  "sub": "nepali",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "I am going back to the same employer. Do I need a new labour permit?",
+   "ne": "उही कम्पनीमा फर्कँदै छु। नयाँ श्रम स्वीकृति चाहिन्छ?"
+  },
+  "a": {
+   "en": "You need a re-entry permit, and for the same country and company it is approved automatically online. Keep ready a passport valid for at least 3 months, the visa, the contract, the social security and welfare fund payments, and the term life insurance.",
+   "ne": "पुनः श्रम स्वीकृति चाहिन्छ, र उही देश र कम्पनीका लागि यो अनलाइनमै स्वतः स्वीकृत हुन्छ। कम्तीमा ३ महिना म्याद भएको राहदानी, भिसा, करार, सामाजिक सुरक्षा र कल्याणकारी कोषको रकम, र म्यादी जीवन बीमा तयार राख्नुहोस्।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Department of Foreign Employment, notice of 18 Jestha 2083",
+     "ne": "वैदेशिक रोजगार विभाग, २०८३ जेठ १८ को सूचना"
+    },
+    "url": "https://dofe.gov.np/content/243/automatic-approval-system-for-customers-returning-to/"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "re-entry permit, reentry, renew labour permit, पुनः श्रम स्वीकृति"
+ },
+ {
+  "id": "border-record",
+  "svc": "nagarik-app",
+  "group": "border",
+  "sub": "nepali",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "How do I get my travel record?",
+   "ne": "आफ्नो आगमन र प्रस्थानको विवरण कसरी पाउने?"
+  },
+  "a": {
+   "en": "In the Nagarik App, open Immigration, then the travel record. You can see and download your arrivals and departures without going to the department.",
+   "ne": "नागरिक एपमा अध्यागमन, अनि भ्रमण विवरण खोल्नुहोस्। विभाग नगई आफ्नो आगमन र प्रस्थान हेर्न र डाउनलोड गर्न सकिन्छ।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Department of Immigration, press release of 26 Bhadra 2083",
+     "ne": "अध्यागमन विभाग, २०८३ भदौ २६ को विज्ञप्ति"
+    },
+    "url": "https://immigration.gov.np/detail/476"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "travel history, travel record, arrival departure record, bhraman bibaran, भ्रमण विवरण, यात्रा विवरण"
+ },
+ {
+  "id": "border-from-india",
+  "group": "border",
+  "sub": "nepali",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "I am flying home from India without a passport. Is that allowed?",
+   "ne": "भारतबाट राहदानीबिना हवाईजहाजमा फर्कन मिल्छ?"
+  },
+  "a": {
+   "en": "Yes. A Nepali coming from India can show the citizenship certificate at the airport. From any other country you need a machine-readable passport.",
+   "ne": "मिल्छ। भारतबाट आउने नेपालीले विमानस्थलमा नागरिकताको प्रमाणपत्र देखाउन सक्छन्। अरू देशबाट आउन मेसिनले पढ्ने राहदानी चाहिन्छ।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Immigration Office, Tribhuvan airport: arrival",
+     "ne": "त्रिभुवन विमानस्थल अध्यागमन कार्यालय: आगमन"
+    },
+    "url": "https://tia.immigration.gov.np/arrival-information"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "india without passport, citizenship at airport, भारतबाट"
+ },
+ {
+  "id": "border-phone",
+  "svc": "customs-nepali",
+  "group": "border",
+  "sub": "customs",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "How many phones and laptops can I bring home?",
+   "ne": "विदेशबाट मोबाइल र ल्यापटप कति ल्याउन पाइन्छ?"
+  },
+  "a": {
+   "en": "Without duty: one used phone, and one used tablet, laptop or desktop. A worker with a labour permit who stayed abroad 6 months or more can bring one new phone as well. One more phone is allowed with duty.",
+   "ne": "भन्सार नतिरी: प्रयोग गरेको एक मोबाइल, र ट्याब्लेट, ल्यापटप वा डेस्कटपमध्ये प्रयोग गरेको एक। श्रम स्वीकृति लिएर ६ महिना वा बढी बसेकाले एक नयाँ मोबाइल पनि ल्याउन पाउँछन्। भन्सार तिरेर अर्को एक मोबाइल ल्याउन सकिन्छ।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Department of Customs, notice of 15 Jestha 2083",
+     "ne": "भन्सार विभाग, २०८३ जेठ १५ को सूचना"
+    },
+    "url": "https://www.customs.gov.np/content/140/information-of-private-use-goods-that-passengers/"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "mobile, phone, laptop, iphone, मोबाइल, ल्यापटप"
+ },
+ {
+  "id": "border-gold",
+  "svc": "customs-nepali",
+  "group": "border",
+  "sub": "customs",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "How much gold can I bring to Nepal?",
+   "ne": "नेपालमा सुन कति ल्याउन पाइन्छ?"
+  },
+  "a": {
+   "en": "Gold jewellery without duty: 50 g for women and 25 g for men, and up to 100 g more with duty. Raw gold: up to 100 g, always with duty. Anything above is seized.",
+   "ne": "भन्सार नतिरी सुनका गहना: महिला ५० ग्राम, पुरुष २५ ग्राम, र भन्सार तिरेर थप १०० ग्रामसम्म। कच्चा सुन: १०० ग्रामसम्म, सधैँ भन्सार लाग्छ। त्यसभन्दा बढी भए जफत हुन्छ।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Customs tariff 2083/84, page 563",
+     "ne": "भन्सार महसुल दर २०८३/८४, पृष्ठ ५६३"
+    },
+    "url": "https://giwmscdnone.gov.np/media/files/%E0%A4%8F%E0%A4%95%E0%A5%80%E0%A4%95%E0%A5%83%E0%A4%A4%20%E0%A4%AD%E0%A4%A8%E0%A5%8D%E0%A4%B8%E0%A4%BE%E0%A4%B0%20%E0%A4%AE%E0%A4%B9%E0%A4%B8%E0%A5%81%E0%A4%B2%20%E0%A4%A6%E0%A4%B0%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A9%E0%A5%A4%E0%A5%A6%E0%A5%AE%E0%A5%AA_qv4xx54.pdf"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "gold, sun, sunko gahana, gold biscuit, silver, सुन, सुनको बिस्कुट, चाँदी, गहना"
+ },
+ {
+  "id": "border-cash",
+  "svc": "customs-visitor",
+  "group": "border",
+  "sub": "customs",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "How much cash can I bring?",
+   "ne": "नगद कति ल्याउन पाइन्छ?"
+  },
+  "a": {
+   "en": "Up to USD 5,000, or the same in another currency, without declaring it. Declare more than that at customs and have it certified. Indian notes of 200 and 500: up to INR 25,000 a person, for Nepali and Indian citizens. Indian 500 and 1,000 notes from before 9 November 2016 are not allowed.",
+   "ne": "५,००० अमेरिकी डलर वा सोबराबर अन्य मुद्रा घोषणा नगरी ल्याउन पाइन्छ। त्यसभन्दा बढी भए भन्सारमा घोषणा गरी प्रमाणित गराउनुहोस्। भारतीय २०० र ५०० का नोट नेपाली र भारतीय नागरिकले प्रतिव्यक्ति भारु २५,००० सम्म। सन् २०१६ नोभेम्बर ९ अघिका भारतीय ५०० र १,००० का नोट ल्याउन पाइँदैन।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Nepal Rastra Bank, notice of 7 Shrawan 2083",
+     "ne": "नेपाल राष्ट्र बैंक, २०८३ साउन ७ को सूचना"
+    },
+    "url": "https://www.nrb.org.np/contents/uploads/2026/07/208384-notice-1.pdf"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "cash, currency, dollar limit, indian rupee, bharu, नगद, डलर, भारु"
+ },
+ {
+  "id": "border-liquor",
+  "svc": "customs-visitor",
+  "group": "border",
+  "sub": "customs",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "How much liquor and how many cigarettes can I bring?",
+   "ne": "मदिरा र चुरोट कति ल्याउन पाइन्छ?"
+  },
+  "a": {
+   "en": "A visitor: one bottle of liquor up to 1 litre or 12 cans of beer, and 200 cigarettes, without duty. A returning Nepali: one bottle up to 1 litre without duty, and 200 cigarettes or 50 cigars with duty.",
+   "ne": "विदेशी आगन्तुक: भन्सार नतिरी १ लिटरसम्मको एक बोतल मदिरा वा १२ क्यान बियर, र २०० खिल्ली चुरोट। फर्कने नेपाली: १ लिटरसम्मको एक बोतल भन्सार नतिरी, र २०० खिल्ली चुरोट वा ५० खिल्ली चुरुट भन्सार तिरेर।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Department of Customs, notice of 15 Jestha 2083",
+     "ne": "भन्सार विभाग, २०८३ जेठ १५ को सूचना"
+    },
+    "url": "https://www.customs.gov.np/content/140/information-of-private-use-goods-that-passengers/"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "liquor, alcohol, whisky, raksi, cigarette, churot, रक्सी, मदिरा, चुरोट"
+ },
+ {
+  "id": "border-land",
+  "svc": "customs-nepali",
+  "group": "border",
+  "sub": "customs",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "Are the limits the same when I cross by land?",
+   "ne": "स्थलमार्गबाट आउँदा पनि यही सुविधा छ?"
+  },
+  "a": {
+   "en": "No. By land a Nepali may bring only personal goods up to NPR 500 without duty, if the customs chief allows it. A Nepali student in India can bring one tablet, laptop or computer free.",
+   "ne": "छैन। स्थलमार्गबाट भन्सार प्रमुखले दिए रु. ५०० सम्मको निजी सामान मात्र भन्सार नतिरी ल्याउन पाइन्छ। भारतमा पढ्ने नेपाली विद्यार्थीले एक ट्याब्लेट, ल्यापटप वा कम्प्युटर निःशुल्क ल्याउन पाउँछन्।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Department of Customs, notice of 15 Jestha 2083",
+     "ne": "भन्सार विभाग, २०८३ जेठ १५ को सूचना"
+    },
+    "url": "https://www.customs.gov.np/content/140/information-of-private-use-goods-that-passengers/"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "land border, naka, india border, नाका, सीमा, स्थलमार्ग"
+ },
+ {
+  "id": "border-channel",
+  "svc": "customs-visitor",
+  "group": "border",
+  "sub": "customs",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "Red channel or green channel?",
+   "ne": "रातो च्यानल कि हरियो?"
+  },
+  "a": {
+   "en": "Red if you carry more than the limits, or goods that are controlled or need duty. Green if you have nothing to declare. Officers may still check bags in the green channel.",
+   "ne": "सीमाभन्दा बढी, नियन्त्रित वा भन्सार लाग्ने सामान भए रातो। घोषणा गर्नुपर्ने केही नभए हरियो। हरियोमा पनि झोला जाँच हुन सक्छ।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Civil Aviation Authority of Nepal: AIP, GEN 1.3",
+     "ne": "नेपाल नागरिक उड्डयन प्राधिकरण: AIP, GEN १.३"
+    },
+    "url": "https://e-aip.caanepal.gov.np/_uploads/_pdf/781312de50dea9a38fba9585f5d3e1d1.pdf"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "red channel, green channel, declare"
+ },
+ {
+  "id": "border-drone",
+  "svc": "customs-visitor",
+  "group": "border",
+  "sub": "customs",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "Can I bring a drone?",
+   "ne": "ड्रोन ल्याउन मिल्छ?"
+  },
+  "a": {
+   "en": "Declare it at airport customs and keep the paper. Then register it with the Civil Aviation Authority, which asks foreigners for that paper, a passport and visa copy, a photo with the serial number and USD 50 plus 13% VAT. Registering is not yet permission to fly.",
+   "ne": "विमानस्थल भन्सारमा घोषणा गरी कागज राख्नुहोस्। अनि नागरिक उड्डयन प्राधिकरणमा दर्ता गर्नुहोस्। विदेशीले त्यही कागज, राहदानी र भिसाको प्रतिलिपि, सिरियल नम्बर देखिने फोटो र ५० अमेरिकी डलर तथा १३% VAT बुझाउनुपर्छ। दर्ता मात्रले उडाउने अनुमति पाइँदैन।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Civil Aviation Authority of Nepal: drone papers for foreigners",
+     "ne": "नेपाल नागरिक उड्डयन प्राधिकरण: विदेशीका लागि ड्रोन कागजात"
+    },
+    "url": "https://caanepal.gov.np/storage/app/media/drone/update/required-documents-for-uav-drone-registrationfor-foreigner-with-link.pdf"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "drone, uav, ड्रोन"
+ },
+ {
+  "id": "border-health",
+  "group": "border",
+  "sub": "customs",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "Do I need a vaccination certificate?",
+   "ne": "खोपको प्रमाणपत्र चाहिन्छ?"
+  },
+  "a": {
+   "en": "Yellow fever: yes, from the age of 9 months, if you come from a country with risk or waited more than 12 hours at an airport in one. Polio: travellers from listed countries must show proof.",
+   "ne": "पहेँलो ज्वरो: जोखिम भएको देशबाट आए वा त्यहाँको विमानस्थलमा १२ घण्टाभन्दा बढी बसे, ९ महिनामाथि सबैलाई चाहिन्छ। पोलियो: तोकिएका देशबाट आउनेले खोपको प्रमाण देखाउनुपर्छ।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Civil Aviation Authority of Nepal: AIP, GEN 1.3",
+     "ne": "नेपाल नागरिक उड्डयन प्राधिकरण: AIP, GEN १.३"
+    },
+    "url": "https://e-aip.caanepal.gov.np/_uploads/_pdf/781312de50dea9a38fba9585f5d3e1d1.pdf"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "yellow fever, vaccine, polio, खोप, पहेँलो ज्वरो"
+ },
+ {
+  "id": "border-complain",
+  "group": "border",
+  "sub": "customs",
+  "home": false,
+  "status": "confirmed",
+  "q": {
+   "en": "Where do I complain about customs or immigration at the airport?",
+   "ne": "विमानस्थलको भन्सार वा अध्यागमनबारे गुनासो कहाँ गर्ने?"
+  },
+  "a": {
+   "en": "Airport customs: 01-4470382 or tia@customs.gov.np. Airport immigration: 01-4113045 or tia@immigration.gov.np. Any government office: Hello Sarkar, 1111.",
+   "ne": "विमानस्थल भन्सार: ०१-४४७०३८२ वा tia@customs.gov.np। विमानस्थल अध्यागमन: ०१-४११३०४५ वा tia@immigration.gov.np। जुनसुकै सरकारी कार्यालय: हेलो सरकार, ११११।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "Tribhuvan International Airport Customs Office",
+     "ne": "त्रिभुवन अन्तर्राष्ट्रिय विमानस्थल भन्सार कार्यालय"
+    },
+    "url": "https://tia.customs.gov.np/"
+   },
+   {
+    "label": {
+     "en": "Immigration Office, Tribhuvan airport",
+     "ne": "त्रिभुवन विमानस्थल अध्यागमन कार्यालय"
+    },
+    "url": "https://tia.immigration.gov.np/"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "kw": "complaint airport, गुनासो, विमानस्थल गुनासो"
  }
 ]

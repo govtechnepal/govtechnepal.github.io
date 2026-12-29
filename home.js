@@ -994,7 +994,7 @@
   }
   function nWord(w) { return word(w); }
   function nTokens(text) {
-    return norm(String(text || '').replace(/[?!.,;:"'()\/\-+\u0964\u2019\u2018]/g, ' ')).split(' ')
+    return norm(String(text || '').replace(/\be[\s-]visa\b/gi, 'evisa').replace(/\u0908[\s-]?(?=\u092D\u093F\u0938\u093E)/g, '\u0908').replace(/[?!.,;:"'()\/\-+\u0964\u2019\u2018]/g, ' ')).split(' ')
       .map(nStem).filter(function (w) { return w.length > 1 && !N_STOP[w]; }).map(nWord);
   }
   /* 1 = the same word, 0.8 = the start of it, a plural or the same sound, 0 = no */

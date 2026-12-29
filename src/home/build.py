@@ -906,7 +906,7 @@ class Site:
                 srcs = [{"label": self.pick(y.get("label", "")), "url": y["url"]} for y in srcs]
                 if x.get("status") == "confirmed" and srcs:
                     out.append({"q": self.pick(x["q"]), "a": self.pick(x["a"]), "links": [("svc", x["svc"], "faq_svc_go")] if x.get("svc") else [],
-                                "sources": srcs, "read_on": x.get("read_on", ""), "group": x.get("group", "money"), "home": x.get("home", True), "kw": x.get("kw", "")})
+                                "sources": srcs, "read_on": x.get("read_on", ""), "group": x.get("group", "money"), "sub": x.get("sub", ""), "home": x.get("home", True), "kw": x.get("kw", "")})
         # the questions about the website itself live on the About page
         out += [{"q": q[self.L], "a": a[self.L].format(**self.f), "links": links, "group": "site", "home": False} for _, q, a, links in FAQ]
         return out
@@ -919,11 +919,12 @@ class Site:
         if not items:
             return ""
         rows, last = [], None
-        many = len({x["group"] for x in items}) > 1
+        head_of = lambda x: x.get("sub") or x["group"] if only else x["group"]  # a page with one group shows its smaller groups
+        many = len({head_of(x) for x in items}) > 1
         for x in items:
-            if many and x["group"] != last:
-                rows.append(f'<h3 class="faq-g">{s("faq_g_" + x["group"])}</h3>')
-                last = x["group"]
+            if many and head_of(x) != last:
+                last = head_of(x)
+                rows.append(f'<h3 class="faq-g">{s("faq_g_" + last)}</h3>')
             links = ""
             for pid, oid, key in x["links"]:
                 if pid == "svc":
@@ -1011,6 +1012,12 @@ class Site:
     # (file name on Commons, author, licence label, licence path, what the picture shows in English, in Nepali).
     # The Nagarik App has its own logo instead. To change a picture, put the new file in assets/svc/ and its source here.
     SVC_PHOTOS = {
+        "arrival-visa": ("Tribhuvan International Airport, International arrival, Nepal 1.jpg", "Los viajeros 77", "CC BY-SA 4.0", "by-sa/4.0", "Passengers walking to the arrival building, Tribhuvan airport", "त्रिभुवन विमानस्थलको आगमन भवनतर्फ जाँदै यात्रु"),
+        "e-visa": ("Nepal entry visa.png", "Czerwonypaladyn99", "", "", "A 15 day tourist visa of Nepal in a passport, numbers covered", "राहदानीमा टाँसिएको नेपालको १५ दिने पर्यटक भिसा, नम्बर छोपिएको"),
+        "visa-extension": ("Nepal entry visa.png", "Czerwonypaladyn99", "", "", "Arrival stamp of Nepal Immigration, Tribhuvan airport", "नेपाल अध्यागमनको आगमन छाप, त्रिभुवन विमानस्थल"),
+        "nepali-departure": ("INTERNATIONAL TERMINAL AT TRIBHUVAN AIRPORT KATHMANDU NEPAL FEB 2013 (8562535120).jpg", "calflier001", "CC BY-SA 2.0", "by-sa/2.0", "International terminal, Tribhuvan airport", "त्रिभुवन विमानस्थलको अन्तर्राष्ट्रिय टर्मिनल"),
+        "customs-nepali": ("Birgunj Customs Office, ICD.jpg", "Saddam19", "CC BY-SA 4.0", "by-sa/4.0", "Birgunj Customs Office", "वीरगञ्ज भन्सार कार्यालय"),
+        "customs-visitor": ("Arrival at Kathmandu Tribhuvan Airport (01-2023) - img 10.jpg", "Chainwit.", "CC BY 4.0", "by/4.0", "Sign at the way out of Tribhuvan airport", "त्रिभुवन विमानस्थलबाट निस्कने ठाउँको बोर्ड"),
         "enid": ("National Identity Card (Nepal).png", "Government of Nepal", "", "", "Blank format of the national identity card", "राष्ट्रिय परिचयपत्रको खाली ढाँचा"),
         "farmer-listing": ("Paddy plantation during rain.jpg", "Mithunkunwar9", "CC BY-SA 4.0", "by-sa/4.0", "Farmers planting rice in the rain, Nepal", "पानीमा धान रोप्दै गरेका किसान, नेपाल"),
         "rates": ("Various Two-Rupee coins from Nepal.jpg", "Billjones94", "CC BY-SA 4.0", "by-sa/4.0", "Nepali two-rupee coins", "नेपाली दुई रुपैयाँका सिक्का"),
@@ -1139,7 +1146,10 @@ class Site:
         without scripts the cards show below the tiles."""
         s = self.s
         host = lambda u: u.split("//", 1)[-1].split("/", 1)[0].replace("www.", "")
-        money = lambda n: ("NPR " + f"{n:,}") if self.lang == "en" else ("रु. " + f"{n:,}".translate(NE_DIG))
+        def money(n, cur="NPR"):
+            if cur == "USD":
+                return f"USD {n:,}" if self.lang == "en" else f"{n:,}".translate(NE_DIG) + " अमेरिकी डलर"
+            return ("NPR " + f"{n:,}") if self.lang == "en" else ("रु. " + f"{n:,}".translate(NE_DIG))
         ext = lambda u, t, cls="": f'<a{cls} href="{e(u)}" rel="noopener" target="_blank">{e(t)}</a>'
         cards, guides = {}, []
         for x in self.services:
@@ -1160,11 +1170,13 @@ class Site:
                 parts.append(f'<h3>{s("sv_steps")}</h3><ol class="svc-steps">' + "".join(f"<li>{e(pk(t))}</li>" for t in x["steps"]) + "</ol>")
             else:
                 parts.append(f'<h3>{s("sv_steps")}</h3><p class="muted">{s("sv_nosteps")}</p>')
+            for y in x.get("lists", []):
+                parts.append(f'<h3>{e(pk(y["h"]))}</h3><ul class="svc-list">' + "".join(f"<li>{e(pk(t))}</li>" for t in y["li"]) + "</ul>")
             if x.get("needs"):
                 parts.append(f'<h3>{s("sv_needs")}</h3><ul class="svc-list">' + "".join(f"<li>{e(pk(t))}</li>" for t in x["needs"]) + "</ul>")
             if x.get("fees"):
                 f = x["fees"]
-                rows = "".join(f'<tr><th scope="row">{e(pk(r[0]))}</th>' + "".join(f"<td>{money(v)}</td>" for v in r[1:]) + "</tr>" for r in f["rows"])
+                rows = "".join(f'<tr><th scope="row">{e(pk(r[0]))}</th>' + "".join(f"<td>{money(v, f.get('cur', 'NPR'))}</td>" for v in r[1:]) + "</tr>" for r in f["rows"])
                 parts.append(f'<h3>{s("sv_fee")}</h3><div class="svc-tw"><table class="svc-fee"><thead><tr><td></td>' + "".join(f'<th scope="col">{e(pk(c))}</th>' for c in f["cols"])
                              + f'</tr></thead><tbody>{rows}</tbody></table></div><p class="svc-src">{s("sv_fee_src")} {ext(f["src"], host(f["src"]))}</p>')
             elif x.get("fee"):
@@ -1200,9 +1212,10 @@ class Site:
                 tiles += (f'<a class="sgt" href="#{c["pid"]}" data-sp="{c["pid"]}" data-q="{e(q)}">{c["art"]}'
                           f'<span class="sg-t"><b>{e(title[self.L])}</b><small>{e(hint[self.L])}</small></span>{icon("arrow", "i sg-go")}</a>')
             groups.append(f'<section class="sg-grp"><h2 class="sg-h">{s("sg_" + gid)}</h2><div class="sg n{tiles.count('class="sgt"')}">{tiles}</div></section>')
-        faq = self.faq_html("services", "faq-in", only="services")
-        n_faq = faq.count('<details class="fq">')
-        faq = (f'<details class="sg-faq"><summary>{icon("chat")}<span>{s("faq_services_h")}</span><i class="n">{self.num(n_faq)}</i>{icon("chev", "i chev")}</summary>{faq}</details>') if faq else ""
+        def faq_box(g):
+            f = self.faq_html("services", "faq-in", only=g)
+            return (f'<details class="sg-faq"><summary>{icon("chat")}<span>{s("faq_" + g + "_h")}</span><i class="n">{self.num(f.count('<details class="fq">'))}</i>{icon("chev", "i chev")}</summary>{f}</details>') if f else ""
+        faq = faq_box("services") + faq_box("border")
         head = self.page_head("services", s("sv_title"), s("sv_other"), s("sv_blurb"), with_filter=False)
         body = f'''<div class="wrap pb">
 <div class="sg-find"><label class="sr" for="sg-q">{s("sg_find")}</label>{icon("search")}<input id="sg-q" type="search" data-sp-filter autocomplete="off" spellcheck="false" placeholder="{s("sg_ph")}"></div>
@@ -1511,6 +1524,12 @@ class Site:
         tail = tail.split("</main>")[0].rstrip()  # a whole page was handed over: its foot is not ours to repeat
         assert tail.count("<script") == 2 and "<footer" not in tail
         body = re.sub(r'<button type="button" class="pc-chip" data-office="[a-z]+"[^>]*>[^<]*<small>[0०]</small></button>', "", body)  # an office with no form yet
+        # the offices with the most forms first; the rest open from one button, so the list of forms starts near the top
+        chips = re.findall(r'<button type="button" class="pc-chip" data-office="[a-z]*"[^>]*>[^<]*<small>[^<]*</small></button>', body)
+        n_of = lambda c: int(re.search(r"<small>([^<]*)</small>", c).group(1).translate({ord(d): str(i) for i, d in enumerate("०१२३४५६७८९")}))
+        order = [chips[0]] + sorted(chips[1:], key=n_of, reverse=True)
+        assert len(chips) > 10 and "".join(chips) in body and 'data-office=""' in chips[0]
+        body = body.replace("".join(chips), "".join(order[:6]) + f'<details class="fm-more"><summary class="pc-chip">{s("fm_more")} <small>{self.num(len(order) - 6)}</small>{icon("chev", "i chev")}</summary><div class="pc-chips">{"".join(order[6:])}</div></details>')
         assert body.count('data-form="') == len(self.forms) + body.count('data-form="online"')  # and the online registration of births and the like
         body = re.sub(r' data-v="[0-9a-f]+"', f' data-v="{asset_v("forms.js")}"', body)
         tail = re.sub(r'((?:\.\./)?)(forms\.js|assets/forms/forms-data\.js)\?v=[0-9a-f]+', lambda m: f"{m[1]}{m[2]}?v={asset_v(m[2])}", tail)
