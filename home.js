@@ -1335,7 +1335,7 @@
       if (on) {
         if (small.matches) pan.setAttribute('aria-modal', 'true'); else pan.removeAttribute('aria-modal');
         if (!log.firstChild) welcome();
-        withAsk(function () {}); fit();
+        withAsk(function () {}); withData(function () {}); fit();
         try { (fine.matches ? inp : pan).focus({ preventScroll: true }); } catch (e) {}
       } else { fit(); try { fab.focus({ preventScroll: true }); } catch (e) {} }
     }
@@ -1430,7 +1430,7 @@
       if (a === 'who') {
         role = /spokes|pravakta|prabakta|\u092A\u094D\u0930\u0935\u0915\u094D\u0924\u093E/.test(ctx.q) ? ['spokesperson', 'sp'] : /information|suchana|\u0938\u0942\u091A\u0928\u093E/.test(ctx.q) ? ['information_officer', 'io'] : /griev|gunaso|\u0917\u0941\u0928\u093E\u0938\u094B/.test(ctx.q) ? ['grievance_officer', 'gr'] : ['office_head', 'head'];
         var pp = ps.filter(function (p) { return (p.r || []).indexOf(role[0]) >= 0 && p.n; })[0];
-        if (pp) { lead(b, P(U[role[1]]) + ': ' + pp.n); if (pp.p) b.appendChild(el('p', '', P(U.phone) + ': ' + pp.p)); if (pp.e) b.appendChild(el('p', '', P(U.mail) + ': ' + pp.e)); }
+        if (pp) { lead(b, P(U[role[1]]) + ': ' + pp.n); if (pp.p) b.appendChild(el('p', '', P(U.phone) + ': ' + (lang ? pp.p : ascii(pp.p)).replace(/,(?=\S)/g, ', '))); if (pp.e) b.appendChild(el('p', '', P(U.mail) + ': ' + pp.e)); }
         else lead(b, P(U.noperson));
       } else if (a === 'where') { lead(b, x.a || where(x) || P(U.no_a)); }
       else if (a === 'website') { lead(b, x.w ? host(x.w) : P(U.no_a)); }
