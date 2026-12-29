@@ -45,7 +45,83 @@ LABEL = {"passport": ["Open the online form", "अनलाइन फारा�
          "pan": ["Open the Taxpayer Portal", "Taxpayer Portal खोल्नुहोस्"], "noc": ["Open the NOC portal", "NOC पोर्टल खोल्नुहोस्"], "loksewa": ["Open the application system", "दरखास्त प्रणाली खोल्नुहोस्"]}
 
 
-def build(services, direct, stats, budget, needs, faq, offices_n):
+# the words people use for each official form (the form's own title and use come from data/forms/forms.json)
+FORM_K = {
+    "nagarikta-bansaj": "citizenship by descent, first citizenship, bansaj, bansaj nagarikta, new citizenship certificate, वंशज, वंशजको नागरिकता, पहिलो नागरिकता, pahilo nagarikta",
+    "nabalak-parichayapatra": "minor identity card, minor id card, identity card for a minor, child identity card, nabalak parichayapatra, nabalak parichaya patra, nabalak, नाबालक, नाबालक परिचयपत्र",
+    "nid-sachyaune": "correct national id, national id correction, wrong national id, national id mistake, national id wrong name, change national id name, nid correction, nid sachyaune, parichayapatra sachyaune, राष्ट्रिय परिचयपत्र सच्याउने, परिचयपत्र सच्याउने, परिचयपत्र गल्ती",
+    "nid-adyawadhik": "update national id, national id update, nid update, parichayapatra adyawadhik, राष्ट्रिय परिचयपत्र अद्यावधिक, परिचयपत्र अद्यावधिक",
+    "nid-pratilipi": "copy national id, national id copy, national id replacement, nid copy, parichayapatra pratilipi, राष्ट्रिय परिचयपत्र प्रतिलिपि, परिचयपत्र प्रतिलिपि, damaged national id",
+    "ghatana-darta-nakkal": "birth certificate copy, copy birth certificate, lost birth certificate, birth certificate lost, marriage certificate copy, lost marriage certificate, death certificate copy, janma darta nakkal, janmadarta nakkal, janma darta harayo, bibaha darta nakkal, जन्मदर्ता नक्कल, जन्म दर्ता नक्कल, जन्मदर्ता हरायो, विवाह दर्ता नक्कल, जन्मदर्ता प्रतिलिपि",
+    "ghatana-darta-sachyaune": "birth certificate correction, correct birth certificate, birth certificate wrong name, birth certificate mistake, birth certificate name change, marriage certificate correction, janma darta sachyaune, janmadarta sachyaune, janma darta galti, bibaha darta sachyaune, जन्मदर्ता सच्याउने, जन्म दर्ता सच्याउने, जन्मदर्ता गल्ती, जन्मदर्ता नाम गल्ती, विवाह दर्ता सच्याउने",
+    "samajik-suraksha": "social security allowance, old age allowance, elderly allowance, senior citizen allowance, widow allowance, single woman allowance, disability allowance, child allowance, allowance, bhatta, vatta, briddha bhatta, bridha bhatta, samajik suraksha, samajik surakshya bhatta, भत्ता, वृद्ध भत्ता, वृद्धभत्ता, सामाजिक सुरक्षा भत्ता, एकल महिला भत्ता, अपाङ्गता भत्ता, ज्येष्ठ नागरिक भत्ता",
+    "suchana-mag": "request information, ask for information, get information office, get information government office, suchana mag, suchana magne, सूचना माग, सूचना माग्ने",
+    "nagarikta-abhilekh": "certified citizenship record, citizenship record, nagarikta abhilekh, नागरिकता अभिलेख",
+    "shaikshik-sansodhan": "school certificate correction, correct school certificate, slc certificate name, see certificate name, academic certificate correction, shaikshik praman patra sachyaune, शैक्षिक प्रमाणपत्र, शैक्षिक प्रमाणपत्र सच्याउने",
+    "shanti-suraksha": "request for protection, police protection, someone threatens me, threat, threatened, threatening, dhamki, shanti suraksha, धम्की, शान्ति सुरक्षा, सुरक्षा माग्ने",
+    "rahadani-hulak": "passport by post, passport home delivery, passport delivery, passport hulak, rahadani hulak, राहदानी हुलाक, पासपोर्ट हुलाक",
+    "nagarikta-maiti": "citizenship after divorce, remove husband name, husband name remove citizenship, maiti nagarikta, maiti bata nagarikta, माइती नागरिकता, पतिको नाम हटाउने",
+    "nagarikta-pati": "citizenship after marriage, add husband name, husband name citizenship, pati ko naam nagarikta, bibaha pachi nagarikta, पतिको नाम नागरिकता, विवाहपछि नागरिकता",
+    "eutai-byakti": "same person certificate, same person, two names same person, eutai byakti, eutai byakti pramanit, एउटै व्यक्ति, नाम फरक",
+    "samabeshi-pramanit": "inclusion certificate, inclusion group, janajati certificate, dalit certificate, madhesi certificate, khas arya certificate, janajati pramanit, dalit pramanit, madhesi pramanit, samabeshi, samabeshi pramanit, जनजाति प्रमाणित, दलित प्रमाणित, मधेशी प्रमाणित, समावेशी, समावेशी प्रमाणित",
+    "nagarikta-hal-pati": "citizenship after remarriage, remarriage citizenship, पुनः विवाह नागरिकता",
+}
+FORM_GO = {"dao": ["It goes to the District Administration Office.", "बुझाउने ठाउँ जिल्ला प्रशासन कार्यालय हो।"], "ward": ["It goes to the ward office.", "बुझाउने ठाउँ वडा कार्यालय हो।"],
+           "any": ["It goes to the information officer of the office you ask.", "जुन कार्यालयको सूचना चाहिएको हो, त्यसैको सूचना अधिकारीलाई दिने।"], "aao": ["It goes to the Area or District Administration Office.", "बुझाउने ठाउँ इलाका वा जिल्ला प्रशासन कार्यालय हो।"]}
+
+
+def add_forms(out, topic, forms):
+    """each official form as a topic, the groups a bare word like "citizenship form" needs, and the forms the older topics lead to"""
+    F = {f["id"]: f for f in forms if f["status"] == "ready"}
+    assert set(F) == set(FORM_K), ("give each form its words in FORM_K", set(F) ^ set(FORM_K))
+    fill = ["Fill in the form", "फाराम भर्नुहोस्"]
+    go = lambda i: ["page", "forms", fill, "f=" + i]
+    for i, f in F.items():
+        t = topic("f-" + i, T(f["title"]), FORM_K[i], on=f["read"], src=[[f["official"]["host"]["en"], f["official"]["host"]["ne"], f["official"]["url"].replace(" ", "%20")]])
+        o = FORM_GO[f["offices"][0]]
+        p = ["Fill in this official form here, then print or save it. " + o[0], "यो आधिकारिक फाराम यहीँ भरेर छाप्न वा सेभ गर्न मिल्छ। " + o[1]]
+        if f.get("office_name"):
+            p = [p[0] + f" This is {f['office_name']['en']}'s own format. Ask if your office takes it.", p[1] + f" यो {f['office_name']['ne']}को आफ्नै ढाँचा हो, तपाईंको कार्यालयले मान्छ कि सोध्नुहोस्।"]
+        t["A"]["about"] = t["A"]["how"] = t["A"]["where"] = {"p": p, "go": go(i)}
+    card = lambda i: [i, T(F[i]["title"]), T(F[i]["use"])]
+
+    def grp(id, n, k, p, ids, hash):
+        t = topic(id, n, k)
+        t["A"]["about"] = t["A"]["how"] = {"p": p, "fl": [card(i) for i in ids], "go": ["page", "forms", ["All forms", "सबै फाराम"], hash]}
+        return t
+    of = lambda *g: [i for i, f in F.items() if f["group"] in g]
+    q = lambda n, e, x: [f"{en_n(n)} {e} can be filled in here. Which one?", f"{x} {ne_n(n)} फाराम यहीँ भर्न मिल्छ। कुन हो?"]
+    c, d, v = of("citizenship"), of("nid"), of("vital")
+    grp("forms", ["Application forms", "निवेदन फाराम"], "application form, application forms, official forms, forms list, nibedan faram, निवेदन फाराम", [f"{en_n(len(F))} official forms can be filled in here, then printed or saved. These are asked for most often by subject.", f"{ne_n(len(F))} आधिकारिक फाराम यहीँ भरेर छाप्न वा सेभ गर्न मिल्छ। केही यहाँ छन्।"], [c[0], v[0], "samajik-suraksha", "suchana-mag"], "")
+    out["forms"]["A"]["about"]["p"] = [f"{en_n(len(F))} official forms can be filled in here, then printed or saved. Say what it is for, or pick one.", f"{ne_n(len(F))} आधिकारिक फाराम यहीँ भरेर छाप्न वा सेभ गर्न मिल्छ। केका लागि हो भन्नुहोस्, वा एउटा छान्नुहोस्।"]
+    grp("f-citizenship", ["Citizenship forms", "नागरिकताका फाराम"], "citizenship forms, citizenship application, nagarikta faram, nagarikta nibedan, नागरिकता फाराम, नागरिकता निवेदन, nagarikta pratilipi, citizenship copy, नागरिकता प्रतिलिपि", q(len(c), "citizenship forms", "नागरिकताका"), c, "o=dao")
+    grp("f-nid", ["National ID forms", "राष्ट्रिय परिचयपत्रका फाराम"], "national id forms, national id form, nid form, परिचयपत्र फाराम", q(len(d), "national ID forms", "राष्ट्रिय परिचयपत्रका"), d, "o=dao")
+    out["f-shanti-suraksha"]["A"]["about"]["p"] = ["If you are in danger now, call the police on 100. To ask in writing, fill in this form for the District Administration Office. It is Myagdi's own format.", "अहिले नै खतरा छ भने प्रहरीलाई १०० मा फोन गर्नुहोस्। लिखित रूपमा माग्न यो फाराम भरेर जिल्ला प्रशासन कार्यालयमा दिनुहोस्। यो म्याग्दीको आफ्नै ढाँचा हो।"]
+    out["f-shanti-suraksha"]["A"]["about"]["tel"] = ["100", "100"]
+    # the older topics lead to their forms
+    t = out["citizenship"]
+    t["fg"], t["rel"] = "f-citizenship", ["f-citizenship"]
+    t["A"]["child"] = {"p": ["A child under 16 gets an identity card for minors. Its form can be filled in here.", "१६ वर्ष नपुगेका बालबालिकाले नाबालक परिचयपत्र पाउँछन्। त्यसको फाराम यहीँ भर्न मिल्छ।"], "fl": [card("nabalak-parichayapatra")], "ct": 1, "nc": 1}
+    t = out["national-id"]
+    t["fg"] = "f-nid"
+    t["no"].pop("lost")
+    s = F["nid-pratilipi"]
+    t["A"]["lost"] = {"p": ["Fill in the form for a replacement copy and take it to the District Administration Office. If you were enrolled, you can still download the eNID.", "प्रतिलिपि लिने फाराम भरेर जिल्ला प्रशासन कार्यालयमा दिनुहोस्। विवरण दर्ता भएको भए eNID डाउनलोड गर्न अझै मिल्छ।"], "go": go("nid-pratilipi"), "src": [[s["official"]["host"]["en"], s["official"]["host"]["ne"], s["official"]["url"].replace(" ", "%20")]], "on": s["read"]}
+    t["rel"] = (t.get("rel") or []) + ["f-nid"]
+    out["f-nid"]["A"]["lost"], out["f-citizenship"]["A"]["child"] = t["A"]["lost"], out["citizenship"]["A"]["child"]
+    t = out["civil-registration"]
+    t.pop("of")
+    t["fg"] = "civil-registration"
+    t["A"]["about"] = t["A"]["how"] = t["A"]["where"] = {"p": ["A birth, death, marriage, divorce or migration is registered online, there is no paper form. For a copy or a correction, use one of these forms.", "जन्म, मृत्यु, विवाह, सम्बन्ध विच्छेद र बसाइँ सराइ अनलाइन दर्ता हुन्छ, कागजको फाराम छैन। नक्कल वा सच्याउनका लागि यी फाराम छन्।"],
+                                       "fl": [card(i) for i in v], "go": ["u", "https://public.donidcr.gov.np/", ["Register online", "अनलाइन दर्ता"]], "of": "donidcr"}
+    t["A"]["lost"] = {"p": ["Fill in the form for a copy and take it to the ward office.", "नक्कल लिने फाराम भरेर वडा कार्यालयमा दिनुहोस्।"], "fl": [card("ghatana-darta-nakkal")], "ct": 1, "nc": 1}
+    t = out["rti"]
+    t["fg"], t["rel"] = "f-suchana-mag", ["f-suchana-mag"]
+    if "local" in out:
+        out["local"]["rel"] = ["f-samajik-suraksha"]
+
+
+def build(services, direct, stats, budget, needs, faq, offices_n, forms):
     S = {s["id"]: s for s in services}
     D = {c["id"]: c for c in direct}
     X = {s["id"]: s for s in stats}
@@ -394,6 +470,7 @@ def build(services, direct, stats, budget, needs, faq, offices_n):
     ne_b = banks["a"]["ne"].split("पढियो: ")[1].split("। अरू")[0].replace(" र ज्योति", ", ज्योति").split(", ")
     assert len(en_b) == len(ne_b) == 13, (en_b, ne_b)
     out["dollar-card"]["A"]["banks"]["li"] = [[a, b] for a, b in zip(en_b, ne_b)]
+    add_forms(out, topic, forms)
     rows = list(out.values())
     for t in rows:
         assert all(len(x) == 2 and x[0] and x[1] for x in [t["n"]]), t["id"]
@@ -429,7 +506,7 @@ AMBIG = [
     {"k": "bill बिल", "q": ["Which bill?", "कुन बिल?"], "o": ["electricity", "water"]},
     {"k": "certificate pramanpatra प्रमाणपत्र", "q": ["Which certificate?", "कुन प्रमाणपत्र?"], "o": ["citizenship", "police-report", "civil-registration", "noc"]},
     {"k": "complaint complain gunaso ujuri गुनासो उजुरी", "q": ["What is it about?", "केको बारेमा?"], "o": ["gunaso", "corruption", "telecom", "consumer", "police"]},
-    {"k": "form फाराम फारम apply application आवेदन darta दर्ता register registration", "q": ["What would you like to apply for?", "केका लागि आवेदन दिने?"], "o": ["passport:how", "driving-licence:how", "voter:how", "pan:how", "loksewa:how"]},
+    {"k": "apply application आवेदन darta दर्ता register registration", "q": ["What would you like to apply for?", "केका लागि आवेदन दिने?"], "o": ["passport:how", "driving-licence:how", "voter:how", "pan:how", "loksewa:how"]},
     {"k": "fee fees cost shulka शुल्क price kati कति paisa पैसा", "q": ["The fee for what?", "केको शुल्क?"], "o": ["passport:fee", "esim:fee", "traffic-fine"]},
     {"k": "status स्थिति sthiti", "q": ["The status of what?", "केको स्थिति?"], "o": ["passport:status", "gunaso:status", "voter:check", "traffic-fine:status"]},
     {"k": "lost harayo हरायो हराएको stolen chori", "q": ["What did you lose?", "के हरायो?"], "o": ["passport:lost", "imei:lost", "driving-licence:lost", "national-id:lost"]},

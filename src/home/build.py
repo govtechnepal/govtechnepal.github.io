@@ -1695,8 +1695,6 @@ class Site:
                     + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
                     + f'<link rel="manifest" href="{self.base}site.webmanifest"><meta name="mobile-web-app-capable" content="yes">'
                     f'<meta name="apple-mobile-web-app-title" content="GovTech Nepal">')
-        if cur == "forms":
-            meta += f'<link rel="stylesheet" href="{self.base}forms.css?v={asset_v("forms.css")}">'
         js = self.js_strings(cur)
         if LIVE and MULTI:
             js["sw"] = self.base + "sw.js"  # offline copy, see write_pwa()
@@ -1723,6 +1721,8 @@ class Site:
             for name in ("home.css", "home.js"):
                 assert tpl.count(self.base + name + '"') == 1, name
                 tpl = tpl.replace(self.base + name + '"', f'{self.base}{name}?v={asset_v(name)}"')
+        if cur == "forms":  # after home.css, which it builds on
+            tpl = tpl.replace("</head>", f'<link rel="stylesheet" href="{self.base}forms.css?v={asset_v("forms.css")}">\n</head>', 1)
         return tpl
 
     def build(self):
@@ -1900,7 +1900,7 @@ def build_ask(en, ne):
                     "src": [[x["label"], y["label"], x["url"]] for x, y in zip(a.get("sources") or [], b.get("sources") or [])]})
     sv = [{"id": x["id"], "t": [x["title"]["en"], x["title"]["ne"]], "s": [x["sum"]["en"], x["sum"]["ne"]], "kw": x["kw"]} for x in en.services]
     raw = lambda name: json.loads((DATA / name).read_text(encoding="utf-8"))
-    top = ask_kb.build(raw("services.json")["services"], raw("direct.json")["cards"], raw("stats.json")["sets"], raw("budget.json"), raw("needs.json")["needs"], raw("faq.json"), len(en.comp))
+    top = ask_kb.build(raw("services.json")["services"], raw("direct.json")["cards"], raw("stats.json")["sets"], raw("budget.json"), raw("needs.json")["needs"], raw("faq.json"), len(en.comp), json.loads((DATA / "forms" / "forms.json").read_text(encoding="utf-8"))["forms"])
     ids = set(en.comp)
     for t in top:
         for o in [t.get("o")] + t.get("al", []) + [a.get("of") for a in t.get("A", {}).values()]:

@@ -1187,8 +1187,9 @@
       ['contact', 'phone|telephone|contact|number|helpline|hotline|call|email|sampark|\u092B\u094B\u0928|\u0938\u092E\u094D\u092A\u0930\u094D\u0915|\u0928\u092E\u094D\u092C\u0930|\u0907\u092E\u0947\u0932'],
       ['website', 'website|web site|link|\u0935\u0947\u092C\u0938\u093E\u0907\u091F|\u0932\u093F\u0919\u094D\u0915'],
       ['where', 'where|kaha|address|thegana|location|\u0915\u0939\u093E\u0901|\u0915\u0939\u093E\u0902|\u0920\u0947\u0917\u093E\u0928\u093E'],
-      ['how', 'how to|how do|how can|how|kasari|\u0915\u0938\u0930\u0940|apply|process|prakriya|\u092A\u094D\u0930\u0915\u094D\u0930\u093F\u092F\u093E|steps|register|registration|form|\u092B\u093E\u0930\u093E\u092E|\u0926\u0930\u094D\u0924\u093E|darta']
+      ['how', 'how to|how do|how can|how|kasari|\u0915\u0938\u0930\u0940|apply|process|prakriya|\u092A\u094D\u0930\u0915\u094D\u0930\u093F\u092F\u093E|steps|register|registration|form|forms|pharam|faram|fharam|nibedan|nivedan|niwedan|anusuchi|\u092B\u093E\u0930\u093E\u092E|\u092B\u093E\u0930\u092E|\u0928\u093F\u0935\u0947\u0926\u0928|\u0922\u093E\u0901\u091A\u093E|\u0905\u0928\u0941\u0938\u0942\u091A\u0940|\u0926\u0930\u094D\u0924\u093E|darta']
     ].map(function (a) { return [a[0], a[1].split('|')]; });
+    var FM = /(^| )(form|forms|pharam|faram|fharam|nibedan|nivedan|niwedan|anusuchi|dhacha|dhancha|\u092B\u093E\u0930\u093E\u092E|\u092B\u093E\u0930\u092E|\u0928\u093F\u0935\u0947\u0926\u0928|\u0922\u093E\u0901\u091A\u093E|\u0905\u0928\u0941\u0938\u0942\u091A\u0940)/;   /* the paper form itself is asked for */
     var LIKE_OFFICE = { contact: 1, website: 1, where: 1, who: 1, hours: 1 };
     var RO = set('kasari kati kaha kahile kun ko ke lai garne garna banaune banauna banaunu tirne tirna lagcha lagchha cha chha chaina ho hoina haru mero hamro harayo chahincha chahinchha paincha parcha huncha bhayo aaja aaucha herne kina ani pani gareko malai jane nagarikta rahadani bhau payo payeko line lina ma bharne darta gunaso ujuri jana ghus nabikaran samma');
     var EN = set('how what where when which who why is are do does can the an i my of for to in and need much many did get tell with on from cost renew tomorrow today want');
@@ -1381,7 +1382,8 @@
       b.appendChild(s);
     }
     function pageLink(cls2, ic, label, id, hash) {
-      var p = PAGES[id], a = link(cls2, ic, label, (p ? p.u : '#') + (hash && MULTI ? '#' + hash : ''));
+      var p = PAGES[id], fm2 = id === 'forms', a = link(cls2, ic, label, (p ? p.u : fm2 ? 'https://govtechnepal.com/' + (L ? 'ne/' : '') + 'forms.html' : '#') + (hash && (MULTI || fm2) ? '#' + hash : ''), fm2 && !p);
+      if (fm2) { a.addEventListener('click', function () { if (body.getAttribute('data-page') === 'forms') setOpen(false); }); return a; }
       a.addEventListener('click', function (e) {
         if (e.ctrlKey || e.metaKey || e.shiftKey) return;
         if (hash && window.GTN_svc && window.GTN_svc.node(hash)) { e.preventDefault(); window.GTN_svc.open(hash); return; }
@@ -1403,6 +1405,8 @@
     /* a number as the card prints it, without the words around it */
     function short(v) { var m = /^[^(,;]*[0-9\u0966-\u096F]{2,}[^(,;]*/.exec(v.replace(/^\s*(\([^)]*\))/, function (z) { return z.replace(/[()]/g, ''); })); m = (m ? m[0] : v).trim(); return lang ? m : ascii(m); }
     function dial(v) { var d = ascii(short(v)).replace(/[^0-9+]/g, ''); return d.length >= 3 && d.length <= 14 ? 'tel:' + d : ''; }
+    /* an official form: a tap opens it, ready to fill in */
+    function formCard(b, f) { var a = pageLink('ask-oc ask-ob', null, '', 'forms', 'f=' + f[0]); a.textContent = ''; a.appendChild(el('b', '', P(f[1]))); a.appendChild(el('small', '', P(f[2]))); a.appendChild(icon('arrow')); b.appendChild(a); }
     /* an office: its name opens the full card; under it the phone and the website */
     function officeCard(b, x, brief) {
       var c = el('div', 'ask-oc'), n = el('button', 'ask-ob'); n.type = 'button'; n.appendChild(el('b', '', nm(x)));
@@ -1488,6 +1492,7 @@
     }
     function saySubject(b, t, as, r, pl, done) {
       done = done || function () {}; as = as.slice(); pl = pl || {};
+      if (t.fg && r && FM.test(ctx.q)) t = TOP[t.fg];
       var toks = r ? r.toks : [], keys = r ? r.key.filter(function (k) { return !(r.used || []).some(function (u) { return u === k; }); }) : [];
       /* after "if it is lost", "how much?" is the price of a new one */
       if ((ctx.a === 'lost' || ctx.a === 'child') && ctx.t === t && as[0] !== ctx.a && t.A[ctx.a + '_' + as[0]]) as.unshift(ctx.a + '_' + as[0]);
@@ -1528,6 +1533,7 @@
       lead(b, (ans.t || P(ans.p)) + (ans.q ? ' ' + P(ans.q) : ''));
       if (ans.tb) table(b, ans.tb);
       if (ans.li) { var ul = el('ul'); ans.li.forEach(function (x2) { ul.appendChild(el('li', '', P(x2))); }); b.appendChild(ul); }
+      if (ans.fl) ans.fl.forEach(function (f) { formCard(b, f); });
       if (ans.ol) fold(b, say('steps', { n: dg(ans.ol.length) }), function (i) { var o = el('ol'); ans.ol.forEach(function (x2) { o.appendChild(el('li', '', P(x2))); }); i.appendChild(o); if (t.nt) i.appendChild(el('p', 'ask-src', P(t.nt))); });
       if (ans.more) fold(b, P(ans.more[0]), function (i) { part(i, ans.more[1]); });
       if (ans.pv && t.pv) {
@@ -1595,7 +1601,8 @@
     function answer(text, b, done) {
       if (talk(b, text)) { done(); return; }
       text = clean(text).replace(/ (ai|a i|\u090F\u0906\u0908|\u090F\u0906\u0907|\u0915\u0943\u0924\u094D\u0930\u093F\u092E \u092C\u0941\u0926\u094D\u0927\u093F\u092E\u0924\u094D\u0924\u093E) /, ' artificial intelligence ').trim(); ctx.q = text;
-      var r = read(text), cand = subjects(r), as = r.asp.map(function (x) { return x.a; }), conj = /^(and|ani|\u0905\u0928\u093F|what about|how about|or)( |$)/.test(text);
+      var r = read(text); if (FM.test(text)) { r.toks.forEach(function (t) { if (/^(format|paper|chaiyo|template)$/.test(t.w)) t.k = false; }); r.key = r.toks.filter(function (t) { return t.k; }); }
+      var cand = subjects(r), as = r.asp.map(function (x) { return x.a; }), conj = /^(and|ani|\u0905\u0928\u093F|what about|how about|or)( |$)/.test(text);
       if (cand[0] && cand[0].t.id === 'levels') { var p0 = places(r.key.filter(function (k) { return cand[0].used.indexOf(k) < 0; })); if (p0.used.length) { cand[0].used.forEach(function (u) { u.k = false; }); r.key = r.toks.filter(function (t) { return t.k; }); cand = cand.slice(1); } }
       var top = cand[0], pl = places(r.key.filter(function (k) { return !top || top.used.indexOf(k) < 0 || /[\u0900-\u097F]/.test(k.w) === false && !top.key; }));
       var rest = r.key.filter(function (k) { return pl.used.indexOf(k) < 0; });
@@ -1614,6 +1621,7 @@
       var nOff = offs.length ? keys.length : 0, nLst = lst.length ? keys.length : 0, nTop = top ? top.key + (top.t.slot || top.t.pv || top.t.id === 'voter' ? pl.used.length : 0) : 0;
       /* nothing new named: a question about what we were talking of */
       var byPv = ctx.t && pl.p != null && !rest.length && !(top && top.key) && (ctx.t.pv || (ctx.t.A.count && ctx.t.A.count.pvn));
+      if (!keys.length && FM.test(text) && !(ctx.t && (ctx.t.fg || ctx.t.A.how))) { saySubject(b, TOP.forms, ['about'], r, pl, done); return; }
       if (!keys.length || byPv) {
         var amb = A.amb.filter(function (m) { var ks = m.k.split(' '); return r.toks.some(function (t) { return ks.some(function (k) { return nMatch(t, nWord(k)) === 1 || t.w === nStem(k); }); }); })[0];
         var has = ctx.t && as.some(function (x) { return ctx.t.A[x] || (ctx.t.no && ctx.t.no[x]) || LIKE_OFFICE[x]; });

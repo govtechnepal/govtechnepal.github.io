@@ -145,6 +145,7 @@ function norm(s){return s.toLowerCase().normalize("NFC").replace(/[\u200c\u200d]
 function list(){var w=q?norm(q.value).split(/\s+/).filter(Boolean):[],n=0;
   tiles.forEach(function(t){if(!t._s)t._s=norm(t.getAttribute("data-s")||"");
     var ok=(!office||(" "+t.getAttribute("data-offices")+" ").indexOf(" "+office+" ")>-1)&&w.every(function(x){return t._s.indexOf(x)>-1});t.hidden=!ok;if(ok&&t.getAttribute("data-form")!=="online")n++});
+  if(office&&w.length&&!tiles.some(function(t){return!t.hidden})){office="";chips.forEach(function(d){d.setAttribute("aria-pressed",String(!d.getAttribute("data-office")))});return list()}
   if(line)line.textContent=tiles.some(function(t){return!t.hidden})?num(n)+" "+S.one:S.none}
 if(q)q.addEventListener("input",list);
 chips.forEach(function(c){c.addEventListener("click",function(){office=c.getAttribute("data-office");chips.forEach(function(d){d.setAttribute("aria-pressed",String(d===c))});list()})});

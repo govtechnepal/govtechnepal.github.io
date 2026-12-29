@@ -1,5 +1,5 @@
 /* GovTech Nepal forms: list and fill view. Uses the site's own tokens (home.css). */
-.fm{padding:1.4rem 0 2.6rem}
+.wrap.fm{padding-top:1.4rem;padding-bottom:2.6rem}
 .fm .sg-find{margin-top:0}
 .fm-n{margin-top:1.1rem;color:var(--muted);font-weight:600}
 .fm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5rem),1fr));gap:.7rem;margin-top:.7rem}
