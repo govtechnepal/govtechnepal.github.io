@@ -921,6 +921,19 @@ class Site:
                        f'<a href="https://creativecommons.org/licenses/{path}/" target="_blank" rel="noopener">{lic}</a></li>')
         return "".join(out)
 
+    def svc_credits(self):
+        """The same for the photos on the service cards, each with what it shows."""
+        from urllib.parse import quote
+        out = []
+        for sid, (grp, title, hint) in SVC_TILE.items():
+            if sid not in self.SVC_PHOTOS:
+                continue
+            f, who, lic, path, en, ne = self.SVC_PHOTOS[sid]
+            page = "https://commons.wikimedia.org/wiki/File:" + quote(f.replace(" ", "_"), safe="(),-_.")
+            lic = (f'<a href="https://creativecommons.org/{"publicdomain" if path.startswith("zero") else "licenses"}/{path}/" target="_blank" rel="noopener">{lic}</a>') if path else self.s("ab_photo_pd")
+            out.append(f'<li><b>{e(title[self.L])}</b>: {e((en, ne)[self.L])}. <a href="{page}" target="_blank" rel="noopener">{e(f)}</a>, {self.s("ab_photo_by")} {e(who)}, {lic}</li>')
+        return "".join(out)
+
     def about_view(self):
         s = self.s
         head = self.page_head("about", s("ab_title"), s("ab_other"), s("ab_blurb"), with_filter=False)
@@ -937,45 +950,47 @@ class Site:
 <h2 class="sec-h">{icon("alert")}{s("ab_not_h")}</h2><p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
 {self.faq_html("about", "faq-in", only="site")}
 <div class="people"><h2 class="sec-h">{icon("users")}{s("ab_who_h")}</h2><ul>{self.people_list()}</ul></div>
-<h2 class="sec-h" id="photos">{icon("info")}{s("ab_photo_h")}</h2><p class="sec-lead wide">{s("ab_photo_p")}</p><ul class="credits">{self.photo_credits()}</ul>
+<h2 class="sec-h" id="photos">{icon("info")}{s("ab_photo_h")}</h2><p class="sec-lead wide">{s("ab_photo_p")}</p><ul class="credits">{self.photo_credits()}</ul><p class="sec-lead wide">{s("ab_photo_svc")}</p><ul class="credits">{self.svc_credits()}</ul>
 <p class="cta"><a class="btn primary" data-nav="get-involved" href="{self.link("get-involved", cur="about")}">{icon("plus")}{s("ab_join")}</a>
 <a class="btn line" href="{self.site}about/">{s("ab_more")}{icon("arrow")}</a></p>
 {self.more("about")}</div>'''
         return self.view("about", head + body)
 
     # ---------------------------------------------------------------- most-asked services
-    def svc_art(self, x, big=False):
-        """The picture of a service card: a real logo from assets/logos, a line icon, or one of our own sample drawings."""
-        art = x.get("art", "icon:card")
-        if art.startswith("logo:"):
-            return f'<img src="{self.base}assets/logos/{art[5:]}" alt="" loading="lazy" width="64" height="64">'
-        if art.startswith("icon:"):
-            return f'<span class="ico lg">{icon(art[5:])}</span>'
-        sm = e(self.s("sv_sample"))
-        mark = (f'<text x="80" y="60" text-anchor="middle" transform="rotate(-16 80 54)" font-size="{22 if self.lang == "en" else 26}" font-weight="800" '
-                f'fill="#DC143C" fill-opacity=".85" letter-spacing="{2 if self.lang == "en" else 0}">{sm}</text>')
-        if art == "passport":
-            return (f'<svg class="sv-card" viewBox="0 0 160 100" role="img" aria-label="{sm}"><rect x="42" y="3" width="76" height="94" rx="7" fill="#0B1F4D"/>'
-                    '<rect x="47" y="8" width="66" height="84" rx="4" fill="none" stroke="#fff" stroke-opacity=".35"/>'
-                    '<circle cx="80" cy="42" r="13" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.6"/><path d="M67 42h26M80 29c-6 4-6 22 0 26M80 29c6 4 6 22 0 26" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.3"/>'
-                    '<text x="80" y="72" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" letter-spacing="1">PASSPORT</text>'
-                    f'<rect x="96" y="80" width="{34 if self.lang == "en" else 30}" height="13" rx="6.5" fill="#DC143C"/><text x="{113 if self.lang == "en" else 111}" y="89.300" text-anchor="middle" font-size="7" font-weight="800" fill="#fff">{sm}</text></svg>')
-        head = "DRIVING LICENCE" if art == "licence" else "NATIONAL ID"
-        num = "D.L. No. 00-00-00000000" if art == "licence" else "NIN 000-000-000-0"
-        chip = '' if art == "licence" else '<rect x="118" y="30" width="24" height="18" rx="3.5" fill="#E8D9A8" stroke="#B89B43" stroke-width=".8"/><path d="M118 39h24M130 30v18" stroke="#B89B43" stroke-width=".8"/>'
-        return (f'<svg class="sv-card" viewBox="0 0 160 100" role="img" aria-label="{sm}"><rect x="1" y="1" width="158" height="98" rx="9" fill="#F4F7FD" stroke="#003893" stroke-opacity=".4"/>'
-                '<path d="M1 10a9 9 0 0 1 9-9h140a9 9 0 0 1 9 9v12H1z" fill="#003893"/>'
-                f'<text x="10" y="15" font-size="7.5" font-weight="700" fill="#fff" letter-spacing=".6">{head}</text>'
-                '<rect x="10" y="30" width="34" height="42" rx="4" fill="#DCE5F7"/><circle cx="27" cy="45" r="7" fill="#9FB3DC"/><path d="M14 72c1-10 6-15 13-15s12 5 13 15z" fill="#9FB3DC"/>'
-                '<rect x="52" y="32" width="56" height="5" rx="2.5" fill="#9FB3DC"/><rect x="52" y="43" width="80" height="5" rx="2.5" fill="#C9D5EE"/><rect x="52" y="54" width="46" height="5" rx="2.5" fill="#C9D5EE"/>'
-                f'{chip}<text x="10" y="88" font-size="6.5" fill="#4A5468" font-family="Inter,sans-serif">{num}</text>{mark}</svg>')
+    # One picture per service, assets/svc/<service id>.webp, 480 by 300, cut from a photo on Wikimedia Commons by gen_svc_photos.py:
+    # (file name on Commons, author, licence label, licence path, what the picture shows in English, in Nepali).
+    # The Nagarik App has its own logo instead. To change a picture, put the new file in assets/svc/ and its source here.
+    SVC_PHOTOS = {
+        "passport": ("Nepal Passport.jpg", "Ram nam", "CC0 1.0", "zero/1.0", "Cover of a Nepali passport", "नेपाली राहदानीको आवरण"),
+        "enid": ("National Identity Card (Nepal).png", "Government of Nepal", "", "", "Blank format of the national identity card", "राष्ट्रिय परिचयपत्रको खाली ढाँचा"),
+        "driving-licence": ("Motorbike traffic on a street in Kathmandu (2026-11-23-1429).jpg", "Vysakh Premkumar", "CC BY-SA 4.0", "by-sa/4.0", "Motorcycles on a street in Kathmandu", "काठमाडौँको सडकमा मोटरसाइकल"),
+        "ntc-esim": ("Nepal Telecom Building Sundhara.jpg", "Ganesh Paudel", "CC BY-SA 4.0", "by-sa/4.0", "Nepal Telecom building, Sundhara", "नेपाल टेलिकमको भवन, सुन्धारा"),
+        "police-report": ("District police office Baitadi, Nepal.jpg", "Nirajan pant", "CC BY-SA 4.0", "by-sa/4.0", "District Police Office, Baitadi", "जिल्ला प्रहरी कार्यालय, बैतडी"),
+        "pan": ("Finance ministry of Nepal.jpeg", "Nirjal stha", "CC BY-SA 4.0", "by-sa/4.0", "Ministry of Finance", "अर्थ मन्त्रालय"),
+        "noc": ("Education Ministry 02.jpg", "Krish Dulal", "CC BY-SA 3.0", "by-sa/3.0", "Ministry of Education", "शिक्षा मन्त्रालय"),
+        "loksewa": ("पुस्तकालय मा अध्ययन गर्दै पाठकहरु.jpg", "लेखराज जोशी", "CC BY-SA 4.0", "by-sa/4.0", "A hand writing in a register", "रजिस्टरमा लेख्दै गरेको हात"),
+        "traffic-fine": ("Traffic Police officer during Maha Shivaratri Celebrations near Jaya Bageshwori Road, Kathmandu, Nepal-070A6986.jpg", "Bijay Chaurasia", "CC BY-SA 4.0", "by-sa/4.0", "A traffic police officer in Kathmandu", "काठमाडौँमा ट्राफिक प्रहरी"),
+        "rates": ("Various Two-Rupee coins from Nepal.jpg", "Billjones94", "CC BY-SA 4.0", "by-sa/4.0", "Nepali two-rupee coins", "नेपाली दुई रुपैयाँका सिक्का"),
+        "imei": ("Mobile phone IMEI.jpg", "Echtner", "CC BY 3.0", "by/3.0", "The IMEI label of a phone", "फोनको IMEI लेबल"),
+        "passport-status": ("Nepal Passport Office.jpg", "Sandeep Raut", "CC BY-SA 4.0", "by-sa/4.0", "Gate of the Department of Passports", "राहदानी विभागको गेट"),
+        "hello-sarkar": ("The Singha Durbar Western Gate (Main Gate), Nepal.jpg", "Sufe", "CC BY-SA 4.0", "by-sa/4.0", "Main gate of Singha Durbar", "सिंहदरबारको मुख्य गेट"),
+        "ciaa": ("500 kW solar system at Commission for the Investigation of Abuse of Authority, Tangal headquarters.jpg", "Prabuddha Raj", "CC BY-SA 4.0", "by-sa/4.0", "Office of the CIAA, Tangal", "अख्तियार दुरुपयोग अनुसन्धान आयोग, टङ्गाल"),
+        "postal": ("Mailbox in General Post Office.jpg", "Gaurav Dhwaj Khadka", "CC BY-SA 4.0", "by-sa/4.0", "Letter box in the General Post Office, Kathmandu", "गोश्वारा हुलाक कार्यालयको पत्र मञ्जुषा, काठमाडौँ"),
+    }
+
+    def svc_photo(self, sid):
+        """The picture of a service: its photo under a light GovTech blue layer, or its real logo on the same ground."""
+        if sid in self.SVC_PHOTOS:
+            return f'<span class="svp"><img src="{self.base}assets/svc/{sid}.webp" alt="" loading="lazy" decoding="async" width="480" height="300"></span>'
+        logo = {"nagarik-app": "svc-nagarik-app.png"}[sid]
+        return f'<span class="svp logo"><img src="{self.base}assets/logos/{logo}" alt="" loading="lazy" decoding="async" width="64" height="64"></span>'
 
     def postal_box(self):
         """The postal code search as a service card: a tile opens it in the pop-up, on the home page and on the Services page.
         It answers in place, with a way to the full list."""
         s = self.s
         act = self.link("postal", cur="services")
-        return (f'<article class="sp dx dx-postal" id="dx-postal" data-sp-t="{s("pc_find")}"><header class="dx-hd"><span class="ico sm">{icon("mail")}</span><span class="dx-t"><h3>{s("pc_find")}</h3></span></header>'
+        return (f'<article class="sp dx dx-postal" id="dx-postal" data-sp-t="{s("pc_find")}"><header class="dx-hd">{self.svc_photo("postal")}<span class="dx-t"><h3>{s("pc_find")}</h3></span></header>'
                 f'<form class="pch" action="{act}" data-pch data-l-n="{s("pc_l_n")}" data-l-none="{s("pc_l_none")}" data-l-near="{s("pc_l_near")}" data-l-all="{s("pch_all")}" data-l-every="{s("pch_every")}">'
                 f'<div class="pch-box"><input id="pch-q" name="q" type="search" aria-label="{s("pc_find")}" autocomplete="off" spellcheck="false" placeholder="{s("pch_ph")}" data-first><button type="submit">{s("search_btn")}</button></div>'
                 f'<p class="pc-line" data-pch-line role="status" hidden></p><div class="pc-grid" data-pch-out hidden></div>'
@@ -985,11 +1000,11 @@ class Site:
         """The services box of the home page: the ten service guides, the postal code search and the exchange rates, all as the same small card.
         The postal code tile opens its search here on the home page; the others open their card on the Services page."""
         s = self.s
-        tile = lambda href, art, t, sub, more="": f'<a class="sv" href="{href}"{more}><span class="sv-art">{art}</span><b>{e(t)}</b><small>{e(sub)}</small></a>'
-        cards = [tile(self.link("services", "svc-" + x["id"], "home"), self.svc_art(x), self.pick(x["title"]), self.pick(x["short"])) for x in self.services]
+        tile = lambda href, art, t, sub, more="": f'<a class="sv" href="{href}"{more}>{art}<span class="sv-t"><b>{e(t)}</b><small>{e(sub)}</small></span></a>'
+        cards = [tile(self.link("services", "svc-" + x["id"], "home"), self.svc_photo(x["id"]), self.pick(x["title"]), self.pick(x["short"])) for x in self.services]
         own = lambda sid: (SVC_TILE[sid][1][self.L], SVC_TILE[sid][2][self.L])
-        cards.insert(5, tile(self.link("postal", cur="home"), f'<span class="ico lg">{icon("mail")}</span>', *own("postal"), ' data-sp="dx-postal"'))
-        cards.append(tile(self.link("services", "dx-rates", "home"), f'<span class="ico lg">{icon("budget")}</span>', *own("rates")))
+        cards.insert(5, tile(self.link("postal", cur="home"), self.svc_photo("postal"), *own("postal"), ' data-sp="dx-postal"'))
+        cards.append(tile(self.link("services", "dx-rates", "home"), self.svc_photo("rates"), *own("rates")))
         store = f'<div class="sp-store" data-sp-store hidden>{self.postal_box()}</div>' if MULTI else ""  # the one-file preview has the card on its Services page
         return (f'<section class="sec s-svc" id="services-home"><div class="wrap"><div class="sv-head"><h2 class="sv-h">{s("sv_home_h")}</h2><p>{s("sv_home_p")}</p></div>'
                 f'<div class="sv-row">{"".join(cards)}</div>'
@@ -1032,11 +1047,11 @@ class Site:
                 parts.append(f'<h4 class="dx-ch">{e(pk(d["contact_h"]))}</h4><ul class="dx-contacts">{rows}</ul>')
             src = ", ".join(ext(u, e(host(u) + ("/" + u.split("//", 1)[-1].split("/", 1)[1].strip("/") if u.split("//", 1)[-1].count("/") and u.split("//", 1)[-1].split("/", 1)[1].strip("/") else ""))) for u in x["src"])
             parts.append(f'<p class="svc-src">{e(pk(d["src_t"]).format(date=self.date(d["read_on"])))} {src}</p>')
-            html = (f'<article class="sp dx dx-{x["kind"]}" id="dx-{x["id"]}" data-sp-t="{e(pk(x["title"]))}"><header class="dx-hd"><span class="ico sm">{icon(x.get("icon") or "globe")}</span>'
+            html = (f'<article class="sp dx dx-{x["kind"]}" id="dx-{x["id"]}" data-sp-t="{e(pk(x["title"]))}"><header class="dx-hd">{self.svc_photo(x["id"])}'
                     f'<span class="dx-t"><h3>{e(pk(x["title"]))}</h3><small>{e(pk(x["office"]))}</small></span>'
                     f'<span class="dx-k k-{x["kind"]}">{e(pk(d["kinds"][x["kind"]]))}</span></header>{"".join(parts)}</article>')
             self.index.append(["services", pk(x["title"]), pk(x["office"]), go_u, x.get("kw", "") + " " + x["title"]["en"]])  # the Nepali key words are in kw
-            out.append({"id": x["id"], "pid": "dx-" + x["id"], "art": f'<span class="ico lg">{icon(x.get("icon") or "globe")}</span>',
+            out.append({"id": x["id"], "pid": "dx-" + x["id"], "art": self.svc_photo(x["id"]),
                         "q": x.get("kw", "") + " " + x["title"]["en"] + " " + x["title"]["ne"] + " " + x["office"]["en"] + " " + x["office"]["ne"], "html": html})
         return out
 
@@ -1075,16 +1090,16 @@ class Site:
                 parts.append(f'<p class="svc-gap">{icon("clock")}<span><b>{s("sv_gap")}:</b> {e(pk(x["gap"]))}</span></p>')
             parts.append(f'<p class="svc-src">{e(s("sv_src").format(date=self.date(self.svc_read)))} {ext(x["src"], host(x["src"]))}</p>')
             ok = x.get("confirmed") == "yes"
-            html = (f'<article class="sp" id="svc-{x["id"]}" data-sp-t="{e(pk(x["title"]))}"><header class="sp-h"><span class="sv-art">{self.svc_art(x)}</span><div class="sp-ht">'
+            html = (f'<article class="sp" id="svc-{x["id"]}" data-sp-t="{e(pk(x["title"]))}"><header class="sp-h">{self.svc_photo(x["id"])}<div class="sp-ht">'
                     f'<h2 class="dlg-h">{e(pk(x["title"]))}</h2><p class="dlg-sub">{e(pk(x["office"]))}</p>'
                     f'<span class="svc-st {"ok" if ok else "part"}">{icon("check" if ok else "list")}{s("sv_ok" if ok else "sv_part")}</span></div></header>'
                     f'<div class="svc-b">{"".join(parts)}</div></article>')
             guides.append(html)
-            cards[x["id"]] = {"pid": "svc-" + x["id"], "art": self.svc_art(x),
+            cards[x["id"]] = {"pid": "svc-" + x["id"], "art": self.svc_photo(x["id"]),
                               "q": x.get("kw", "") + " " + x["title"]["en"] + " " + x["title"]["ne"] + " " + x["office"]["en"] + " " + x["office"]["ne"]}
             self.index.append(["services", pk(x["title"]), pk(x["office"]), x.get("start") or x["src"], x.get("kw", "") + " " + x["title"]["en"] + " " + x["title"]["ne"]])
         direct = self.direct_cards()
-        direct.append({"id": "postal", "pid": "dx-postal", "art": f'<span class="ico lg">{icon("mail")}</span>', "html": self.postal_box(),
+        direct.append({"id": "postal", "pid": "dx-postal", "art": self.svc_photo("postal"), "html": self.postal_box(),
                        "q": "postal code post code postcode zip pin code hulak kod हुलाक कोड पोस्टल कोड जिप कोड ठेगाना"})
         for c in direct:
             cards[c["id"]] = c
@@ -1097,7 +1112,7 @@ class Site:
                     continue
                 c = cards[sid]
                 q = " ".join((title[0], title[1], hint[0], hint[1], c["q"]))
-                tiles += (f'<a class="sgt" href="#{c["pid"]}" data-sp="{c["pid"]}" data-q="{e(q)}"><span class="sg-art">{c["art"]}</span>'
+                tiles += (f'<a class="sgt" href="#{c["pid"]}" data-sp="{c["pid"]}" data-q="{e(q)}">{c["art"]}'
                           f'<span class="sg-t"><b>{e(title[self.L])}</b><small>{e(hint[self.L])}</small></span>{icon("arrow", "i sg-go")}</a>')
             groups.append(f'<section class="sg-grp"><h2 class="sg-h">{s("sg_" + gid)}</h2><div class="sg">{tiles}</div></section>')
         faq = self.faq_html("services", "faq-in", only="services")
@@ -1111,7 +1126,7 @@ class Site:
 <div class="sp-store" data-sp-store><section id="direct">{"".join(c["html"] for c in direct)}</section><section id="guides">{"".join(guides)}</section></div><script>document.currentScript.previousElementSibling.hidden=true</script>
 {faq}
 <p class="sg-note">{icon("alert")}<span>{s("sv_safe")}</span></p>
-<p class="sg-note">{icon("info")}<span>{s("sv_sample_note")}</span></p>
+<p class="sg-note">{icon("info")}<span>{s("sv_photo_note")} <a href="{self.link("about", "photos", "services")}">{s("ab_photo_h")}</a></span></p>
 <p class="cta"><a class="btn line" data-nav="contact" href="{self.link("contact", cur="services")}">{icon("chat")}{s("suggest")}</a></p>
 {self.more("services")}</div>'''
         return self.view("services", head + body)

@@ -44,7 +44,6 @@
    "id": "rates",
    "kind": "live",
    "live": "rates",
-   "icon": "budget",
    "title": {
     "en": "Exchange rates today",
     "ne": "आजको विनिमय दर"
@@ -73,7 +72,6 @@
   {
    "id": "hello-sarkar",
    "kind": "form",
-   "icon": "chat",
    "title": {
     "en": "Complain to the government: Hello Sarkar",
     "ne": "सरकारसँग गुनासो: हेलो सरकार"
@@ -169,7 +167,6 @@
   {
    "id": "ciaa",
    "kind": "form",
-   "icon": "commission",
    "title": {
     "en": "Report corruption to the CIAA",
     "ne": "अख्तियारमा भ्रष्टाचारको उजुरी"
@@ -239,7 +236,6 @@
    "id": "imei",
    "kind": "lookup",
    "tool": "imei",
-   "icon": "phone",
    "title": {
     "en": "Is this phone registered? IMEI check",
     "ne": "यो मोबाइल दर्ता छ? IMEI जाँच"
@@ -313,7 +309,6 @@
   {
    "id": "passport-status",
    "kind": "lookup",
-   "icon": "doc",
    "title": {
     "en": "Passport status",
     "ne": "राहदानीको स्थिति"

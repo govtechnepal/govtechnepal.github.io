@@ -6,271 +6,761 @@
  },
  "services": [
   {
-   "id": "passport", "art": "passport", "confirmed": "yes",
-   "title": {"en": "Passport: apply online", "ne": "राहदानी: अनलाइन आवेदन"},
-   "short": {"en": "Form and appointment", "ne": "फाराम र अपोइन्टमेन्ट"},
-   "office": {"en": "Department of Passports", "ne": "राहदानी विभाग"},
-   "sum": {"en": "Fill the e-passport form online and book the date and time of your appointment.", "ne": "ई-राहदानीको फाराम अनलाइन भर्नुहोस् र अपोइन्टमेन्टको मिति र समय लिनुहोस्।"},
+   "id": "passport",
+   "confirmed": "yes",
+   "title": {
+    "en": "Passport: apply online",
+    "ne": "राहदानी: अनलाइन आवेदन"
+   },
+   "short": {
+    "en": "Form and appointment",
+    "ne": "फाराम र अपोइन्टमेन्ट"
+   },
+   "office": {
+    "en": "Department of Passports",
+    "ne": "राहदानी विभाग"
+   },
+   "sum": {
+    "en": "Fill the e-passport form online and book the date and time of your appointment.",
+    "ne": "ई-राहदानीको फाराम अनलाइन भर्नुहोस् र अपोइन्टमेन्टको मिति र समय लिनुहोस्।"
+   },
    "start": "https://online.nepalpassport.gov.np/",
    "src": "https://nepalpassport.gov.np/en/process/process-23",
    "steps": [
-    {"en": "Fill out the online application form and book the date and time of an appointment.", "ne": "अनलाइन आवेदन फाराम भर्नुहोस् र अपोइन्टमेन्टको मिति र समय लिनुहोस्।"},
-    {"en": "Choose one of four options: first passport, renewal, replacement for a lost or stolen passport, or replacement for a damaged one.", "ne": "चारमध्ये एक विकल्प छान्नुहोस्: पहिलो राहदानी, नवीकरण, हराएको वा चोरी भएको राहदानीको सट्टा, वा बिग्रिएको राहदानीको सट्टा।"},
-    {"en": "Choose a 34-page or a 66-page passport and press Proceed.", "ne": "३४ पृष्ठ वा ६६ पृष्ठको राहदानी छानेर Proceed थिच्नुहोस्।"},
-    {"en": "Choose the place you apply from, fill in the details step by step and upload the documents (scans of the originals, 300 KB or less each).", "ne": "आवेदन दिने स्थान छान्नुहोस्, विवरण क्रमैसँग भर्नुहोस् र कागजात अपलोड गर्नुहोस् (सक्कलको स्क्यान, प्रत्येक ३०० KB वा कम)।"},
-    {"en": "Check every detail against your documents, then save and submit the form.", "ne": "सबै विवरण आफ्ना कागजातसँग भिडाएर हेर्नुहोस्, अनि फाराम सेभ गरी पेस गर्नुहोस्।"},
-    {"en": "Download the PDF of the form, print it or keep the original PDF on your phone, and go to the enrolment centre at the booked time.", "ne": "फारामको PDF डाउनलोड गर्नुहोस्, प्रिन्ट गर्नुहोस् वा सक्कल PDF फोनमा राख्नुहोस्, र तोकिएको समयमा दर्ता केन्द्र जानुहोस्।"}
+    {
+     "en": "Fill out the online application form and book the date and time of an appointment.",
+     "ne": "अनलाइन आवेदन फाराम भर्नुहोस् र अपोइन्टमेन्टको मिति र समय लिनुहोस्।"
+    },
+    {
+     "en": "Choose one of four options: first passport, renewal, replacement for a lost or stolen passport, or replacement for a damaged one.",
+     "ne": "चारमध्ये एक विकल्प छान्नुहोस्: पहिलो राहदानी, नवीकरण, हराएको वा चोरी भएको राहदानीको सट्टा, वा बिग्रिएको राहदानीको सट्टा।"
+    },
+    {
+     "en": "Choose a 34-page or a 66-page passport and press Proceed.",
+     "ne": "३४ पृष्ठ वा ६६ पृष्ठको राहदानी छानेर Proceed थिच्नुहोस्।"
+    },
+    {
+     "en": "Choose the place you apply from, fill in the details step by step and upload the documents (scans of the originals, 300 KB or less each).",
+     "ne": "आवेदन दिने स्थान छान्नुहोस्, विवरण क्रमैसँग भर्नुहोस् र कागजात अपलोड गर्नुहोस् (सक्कलको स्क्यान, प्रत्येक ३०० KB वा कम)।"
+    },
+    {
+     "en": "Check every detail against your documents, then save and submit the form.",
+     "ne": "सबै विवरण आफ्ना कागजातसँग भिडाएर हेर्नुहोस्, अनि फाराम सेभ गरी पेस गर्नुहोस्।"
+    },
+    {
+     "en": "Download the PDF of the form, print it or keep the original PDF on your phone, and go to the enrolment centre at the booked time.",
+     "ne": "फारामको PDF डाउनलोड गर्नुहोस्, प्रिन्ट गर्नुहोस् वा सक्कल PDF फोनमा राख्नुहोस्, र तोकिएको समयमा दर्ता केन्द्र जानुहोस्।"
+    }
    ],
    "needs": [
-    {"en": "The form with its barcode and QR code, printed or as the PDF", "ne": "बारकोड र QR कोड भएको फाराम, प्रिन्ट वा PDF"},
-    {"en": "Original citizenship certificate, or the original minor identity card", "ne": "नागरिकताको सक्कल प्रमाणपत्र, वा नाबालक परिचयपत्रको सक्कल"},
-    {"en": "Your current or expired passport, if you have one", "ne": "पहिलेको राहदानी भए, चालू वा म्याद सकिएको"},
-    {"en": "National ID card or its number", "ne": "राष्ट्रिय परिचयपत्र वा त्यसको नम्बर"},
-    {"en": "Bank voucher or cash receipt of the fee", "ne": "शुल्क तिरेको बैंक भौचर वा नगद रसिद"}
+    {
+     "en": "The form with its barcode and QR code, printed or as the PDF",
+     "ne": "बारकोड र QR कोड भएको फाराम, प्रिन्ट वा PDF"
+    },
+    {
+     "en": "Original citizenship certificate, or the original minor identity card",
+     "ne": "नागरिकताको सक्कल प्रमाणपत्र, वा नाबालक परिचयपत्रको सक्कल"
+    },
+    {
+     "en": "Your current or expired passport, if you have one",
+     "ne": "पहिलेको राहदानी भए, चालू वा म्याद सकिएको"
+    },
+    {
+     "en": "National ID card or its number",
+     "ne": "राष्ट्रिय परिचयपत्र वा त्यसको नम्बर"
+    },
+    {
+     "en": "Bank voucher or cash receipt of the fee",
+     "ne": "शुल्क तिरेको बैंक भौचर वा नगद रसिद"
+    }
    ],
    "fees": {
     "src": "https://nepalpassport.gov.np/en/process/process-25",
-    "cols": [{"en": "34 pages", "ne": "३४ पृष्ठ"}, {"en": "66 pages", "ne": "६६ पृष्ठ"}],
+    "cols": [
+     {
+      "en": "34 pages",
+      "ne": "३४ पृष्ठ"
+     },
+     {
+      "en": "66 pages",
+      "ne": "६६ पृष्ठ"
+     }
+    ],
     "rows": [
-     [{"en": "New or renewal", "ne": "नयाँ वा नवीकरण"}, 12000, 20000],
-     [{"en": "New or renewal, under 10 years", "ne": "नयाँ वा नवीकरण, १० वर्षमुनि"}, 9500, 14500],
-     [{"en": "Lost, damaged or unusable", "ne": "हराएको, बिग्रिएको वा प्रयोग गर्न नमिल्ने"}, 17000, 25000],
-     [{"en": "Lost or damaged, under 10 years", "ne": "हराएको वा बिग्रिएको, १० वर्षमुनि"}, 14500, 19500]
+     [
+      {
+       "en": "New or renewal",
+       "ne": "नयाँ वा नवीकरण"
+      },
+      12000,
+      20000
+     ],
+     [
+      {
+       "en": "New or renewal, under 10 years",
+       "ne": "नयाँ वा नवीकरण, १० वर्षमुनि"
+      },
+      9500,
+      14500
+     ],
+     [
+      {
+       "en": "Lost, damaged or unusable",
+       "ne": "हराएको, बिग्रिएको वा प्रयोग गर्न नमिल्ने"
+      },
+      17000,
+      25000
+     ],
+     [
+      {
+       "en": "Lost or damaged, under 10 years",
+       "ne": "हराएको वा बिग्रिएको, १० वर्षमुनि"
+      },
+      14500,
+      19500
+     ]
     ]
    },
    "notes": [
-    {"en": "If you held a machine-readable passport or an e-passport before, choose Renewal.", "ne": "पहिले मेसिन रिडेबल राहदानी वा ई-राहदानी लिएको भए Renewal छान्नुहोस्।"}
+    {
+     "en": "If you held a machine-readable passport or an e-passport before, choose Renewal.",
+     "ne": "पहिले मेसिन रिडेबल राहदानी वा ई-राहदानी लिएको भए Renewal छान्नुहोस्।"
+    }
    ],
-   "gap": {"en": "Fast-track fees and fees at missions abroad.", "ne": "द्रुत सेवाको शुल्क र विदेशस्थित नियोगमा लाग्ने शुल्क।"},
+   "gap": {
+    "en": "Fast-track fees and fees at missions abroad.",
+    "ne": "द्रुत सेवाको शुल्क र विदेशस्थित नियोगमा लाग्ने शुल्क।"
+   },
    "kw": "passport rahadani e-passport renew राहदानी पासपोर्ट"
   },
   {
-   "id": "enid", "art": "nid", "confirmed": "yes",
-   "title": {"en": "National ID: download your eNID", "ne": "राष्ट्रिय परिचयपत्र: eNID डाउनलोड"},
-   "short": {"en": "Electronic national ID", "ne": "विद्युतीय राष्ट्रिय परिचयपत्र"},
-   "office": {"en": "Department of National ID and Civil Registration", "ne": "राष्ट्रिय परिचयपत्र तथा पञ्जीकरण विभाग"},
-   "sum": {"en": "Download the electronic copy of your national ID as a PDF from the Citizen Portal.", "ne": "आफ्नो राष्ट्रिय परिचयपत्रको विद्युतीय प्रति Citizen Portal बाट PDF मा डाउनलोड गर्नुहोस्।"},
+   "id": "enid",
+   "confirmed": "yes",
+   "title": {
+    "en": "National ID: download your eNID",
+    "ne": "राष्ट्रिय परिचयपत्र: eNID डाउनलोड"
+   },
+   "short": {
+    "en": "Electronic national ID",
+    "ne": "विद्युतीय राष्ट्रिय परिचयपत्र"
+   },
+   "office": {
+    "en": "Department of National ID and Civil Registration",
+    "ne": "राष्ट्रिय परिचयपत्र तथा पञ्जीकरण विभाग"
+   },
+   "sum": {
+    "en": "Download the electronic copy of your national ID as a PDF from the Citizen Portal.",
+    "ne": "आफ्नो राष्ट्रिय परिचयपत्रको विद्युतीय प्रति Citizen Portal बाट PDF मा डाउनलोड गर्नुहोस्।"
+   },
    "start": "https://citizenportal.donidcr.gov.np/en/check-national-id-number",
    "src": "https://giwmscdnone.gov.np/media/pdf_upload/Manual-withOTP_q4p4emt.pdf",
    "steps": [
-    {"en": "Open the Citizen Portal and choose Download Your eNID.", "ne": "Citizen Portal खोलेर Download Your eNID छान्नुहोस्।"},
-    {"en": "Enter your full name in Nepali and in English as on the national ID, your date of birth in BS, the citizenship issue date and the captcha, then press Search.", "ne": "राष्ट्रिय परिचयपत्रमा भएअनुसार पूरा नाम नेपाली र अङ्ग्रेजीमा, जन्म मिति (वि.सं.), नागरिकता जारी मिति र क्याप्चा राखेर Search थिच्नुहोस्।"},
-    {"en": "A six-digit code comes by SMS to the mobile number linked to your national ID. Enter it and verify.", "ne": "राष्ट्रिय परिचयपत्रसँग जोडिएको मोबाइल नम्बरमा SMS बाट ६ अङ्कको कोड आउँछ। त्यो राखेर प्रमाणित गर्नुहोस्।"},
-    {"en": "A box with your national ID number, photo and details appears. Press the download button.", "ne": "तपाईंको राष्ट्रिय परिचयपत्र नम्बर, फोटो र विवरण देखिन्छ। डाउनलोड बटन थिच्नुहोस्।"},
-    {"en": "The PDF opens with a password: the first four letters of your English full name in capitals, then the first four digits of your date of birth in BS.", "ne": "PDF पासवर्डले खुल्छ: अङ्ग्रेजी पूरा नामका पहिला चार अक्षर ठूला अक्षरमा, त्यसपछि वि.सं. जन्म मितिका पहिला चार अङ्क।"},
-    {"en": "Save or print the PDF. The QR code on it can be checked with a phone.", "ne": "PDF सेभ वा प्रिन्ट गर्नुहोस्। त्यसमा भएको QR कोड फोनबाट जाँच्न सकिन्छ।"}
+    {
+     "en": "Open the Citizen Portal and choose Download Your eNID.",
+     "ne": "Citizen Portal खोलेर Download Your eNID छान्नुहोस्।"
+    },
+    {
+     "en": "Enter your full name in Nepali and in English as on the national ID, your date of birth in BS, the citizenship issue date and the captcha, then press Search.",
+     "ne": "राष्ट्रिय परिचयपत्रमा भएअनुसार पूरा नाम नेपाली र अङ्ग्रेजीमा, जन्म मिति (वि.सं.), नागरिकता जारी मिति र क्याप्चा राखेर Search थिच्नुहोस्।"
+    },
+    {
+     "en": "A six-digit code comes by SMS to the mobile number linked to your national ID. Enter it and verify.",
+     "ne": "राष्ट्रिय परिचयपत्रसँग जोडिएको मोबाइल नम्बरमा SMS बाट ६ अङ्कको कोड आउँछ। त्यो राखेर प्रमाणित गर्नुहोस्।"
+    },
+    {
+     "en": "A box with your national ID number, photo and details appears. Press the download button.",
+     "ne": "तपाईंको राष्ट्रिय परिचयपत्र नम्बर, फोटो र विवरण देखिन्छ। डाउनलोड बटन थिच्नुहोस्।"
+    },
+    {
+     "en": "The PDF opens with a password: the first four letters of your English full name in capitals, then the first four digits of your date of birth in BS.",
+     "ne": "PDF पासवर्डले खुल्छ: अङ्ग्रेजी पूरा नामका पहिला चार अक्षर ठूला अक्षरमा, त्यसपछि वि.सं. जन्म मितिका पहिला चार अङ्क।"
+    },
+    {
+     "en": "Save or print the PDF. The QR code on it can be checked with a phone.",
+     "ne": "PDF सेभ वा प्रिन्ट गर्नुहोस्। त्यसमा भएको QR कोड फोनबाट जाँच्न सकिन्छ।"
+    }
    ],
    "needs": [
-    {"en": "Full name in Nepali and English, as on the national ID", "ne": "राष्ट्रिय परिचयपत्रमा भएअनुसार पूरा नाम, नेपाली र अङ्ग्रेजीमा"},
-    {"en": "Date of birth in BS and the citizenship issue date", "ne": "जन्म मिति (वि.सं.) र नागरिकता जारी मिति"},
-    {"en": "The mobile number given when your national ID details were registered", "ne": "राष्ट्रिय परिचयपत्रको विवरण दर्ता गर्दा दिएको मोबाइल नम्बर"}
+    {
+     "en": "Full name in Nepali and English, as on the national ID",
+     "ne": "राष्ट्रिय परिचयपत्रमा भएअनुसार पूरा नाम, नेपाली र अङ्ग्रेजीमा"
+    },
+    {
+     "en": "Date of birth in BS and the citizenship issue date",
+     "ne": "जन्म मिति (वि.सं.) र नागरिकता जारी मिति"
+    },
+    {
+     "en": "The mobile number given when your national ID details were registered",
+     "ne": "राष्ट्रिय परिचयपत्रको विवरण दर्ता गर्दा दिएको मोबाइल नम्बर"
+    }
    ],
    "notes": [
-    {"en": "No mobile number on record: the manual says to update it at the nearest national ID registration unit.", "ne": "मोबाइल नम्बर दर्ता नभए: नजिकको राष्ट्रिय परिचयपत्र दर्ता इकाइमा अद्यावधिक गर्नुपर्ने कार्यविधिमा उल्लेख छ।"},
-    {"en": "No national ID yet: enrol your details online and book an appointment for biometric capture in the NID Pre-Enrollment System.", "ne": "राष्ट्रिय परिचयपत्र नलिएकाले: NID Pre-Enrollment System मा विवरण अनलाइन भरेर बायोमेट्रिकका लागि अपोइन्टमेन्ट लिनुहोस्।"}
+    {
+     "en": "No mobile number on record: the manual says to update it at the nearest national ID registration unit.",
+     "ne": "मोबाइल नम्बर दर्ता नभए: नजिकको राष्ट्रिय परिचयपत्र दर्ता इकाइमा अद्यावधिक गर्नुपर्ने कार्यविधिमा उल्लेख छ।"
+    },
+    {
+     "en": "No national ID yet: enrol your details online and book an appointment for biometric capture in the NID Pre-Enrollment System.",
+     "ne": "राष्ट्रिय परिचयपत्र नलिएकाले: NID Pre-Enrollment System मा विवरण अनलाइन भरेर बायोमेट्रिकका लागि अपोइन्टमेन्ट लिनुहोस्।"
+    }
    ],
-   "links": [{"t": {"en": "NID Pre-Enrollment System", "ne": "NID Pre-Enrollment System"}, "u": "https://enrollment.donidcr.gov.np/PreEnrollment/"}],
-   "gap": {"en": "The steps of pre-enrolment.", "ne": "पूर्व-दर्ताका चरण।"},
+   "links": [
+    {
+     "t": {
+      "en": "NID Pre-Enrollment System",
+      "ne": "NID Pre-Enrollment System"
+     },
+     "u": "https://enrollment.donidcr.gov.np/PreEnrollment/"
+    }
+   ],
+   "gap": {
+    "en": "The steps of pre-enrolment.",
+    "ne": "पूर्व-दर्ताका चरण।"
+   },
    "kw": "nid national id enid rastriya parichaya patra राष्ट्रिय परिचयपत्र nin"
   },
   {
-   "id": "driving-licence", "art": "licence", "confirmed": "partly",
-   "title": {"en": "Driving licence: apply or renew", "ne": "सवारी चालक अनुमतिपत्र: आवेदन वा नवीकरण"},
-   "short": {"en": "Province licence portals", "ne": "प्रदेशका अनुमतिपत्र पोर्टल"},
-   "office": {"en": "Province driving licence portals", "ne": "प्रदेश सवारी चालक अनुमतिपत्र पोर्टल"},
-   "sum": {"en": "Each province runs a driving licence portal for new licences, renewal and other licence services.", "ne": "नयाँ अनुमतिपत्र, नवीकरण र अन्य सेवाका लागि प्रत्येक प्रदेशको आफ्नै सवारी चालक अनुमतिपत्र पोर्टल छ।"},
+   "id": "driving-licence",
+   "confirmed": "partly",
+   "title": {
+    "en": "Driving licence: apply or renew",
+    "ne": "सवारी चालक अनुमतिपत्र: आवेदन वा नवीकरण"
+   },
+   "short": {
+    "en": "Province licence portals",
+    "ne": "प्रदेशका अनुमतिपत्र पोर्टल"
+   },
+   "office": {
+    "en": "Province driving licence portals",
+    "ne": "प्रदेश सवारी चालक अनुमतिपत्र पोर्टल"
+   },
+   "sum": {
+    "en": "Each province runs a driving licence portal for new licences, renewal and other licence services.",
+    "ne": "नयाँ अनुमतिपत्र, नवीकरण र अन्य सेवाका लागि प्रत्येक प्रदेशको आफ्नै सवारी चालक अनुमतिपत्र पोर्टल छ।"
+   },
    "start": "",
    "src": "https://edlvrs.bagamati.gov.np/edl",
    "links": [
-    {"t": {"en": "Koshi", "ne": "कोशी"}, "u": "https://edlvrs.koshi.gov.np/edl"},
-    {"t": {"en": "Madhesh", "ne": "मधेश"}, "u": "https://edlvrs.madhesh.gov.np/edl"},
-    {"t": {"en": "Bagmati", "ne": "बागमती"}, "u": "https://edlvrs.bagamati.gov.np/edl"},
-    {"t": {"en": "Gandaki", "ne": "गण्डकी"}, "u": "https://edlvrs.gandaki.gov.np/edl"},
-    {"t": {"en": "Lumbini", "ne": "लुम्बिनी"}, "u": "https://edlvrs.lumbini.gov.np/edl"},
-    {"t": {"en": "Karnali", "ne": "कर्णाली"}, "u": "https://edlvrs.karnali.gov.np/edl"},
-    {"t": {"en": "Sudurpashchim", "ne": "सुदूरपश्चिम"}, "u": "https://edlvrs.sudurpashchim.gov.np/edl"}
+    {
+     "t": {
+      "en": "Koshi",
+      "ne": "कोशी"
+     },
+     "u": "https://edlvrs.koshi.gov.np/edl"
+    },
+    {
+     "t": {
+      "en": "Madhesh",
+      "ne": "मधेश"
+     },
+     "u": "https://edlvrs.madhesh.gov.np/edl"
+    },
+    {
+     "t": {
+      "en": "Bagmati",
+      "ne": "बागमती"
+     },
+     "u": "https://edlvrs.bagamati.gov.np/edl"
+    },
+    {
+     "t": {
+      "en": "Gandaki",
+      "ne": "गण्डकी"
+     },
+     "u": "https://edlvrs.gandaki.gov.np/edl"
+    },
+    {
+     "t": {
+      "en": "Lumbini",
+      "ne": "लुम्बिनी"
+     },
+     "u": "https://edlvrs.lumbini.gov.np/edl"
+    },
+    {
+     "t": {
+      "en": "Karnali",
+      "ne": "कर्णाली"
+     },
+     "u": "https://edlvrs.karnali.gov.np/edl"
+    },
+    {
+     "t": {
+      "en": "Sudurpashchim",
+      "ne": "सुदूरपश्चिम"
+     },
+     "u": "https://edlvrs.sudurpashchim.gov.np/edl"
+    }
    ],
    "steps": [
-    {"en": "Open your province's portal and choose the service: new driving licence or licence renewal.", "ne": "आफ्नो प्रदेशको पोर्टल खोलेर सेवा छान्नुहोस्: नयाँ सवारी चालक अनुमतिपत्र वा अनुमतिपत्र नवीकरण।"},
-    {"en": "For a new licence, start the registration with your national ID number, or by scanning a QR code from the Nagarik App.", "ne": "नयाँ अनुमतिपत्रका लागि राष्ट्रिय परिचयपत्र नम्बरबाट, वा नागरिक एपको QR कोड स्क्यान गरेर दर्ता सुरु गर्नुहोस्।"},
-    {"en": "The portal shows a new licence in eight stages: application, medical, office approval, application fee, written exam, trial, licence fee and licence generation.", "ne": "पोर्टलले नयाँ अनुमतिपत्रलाई आठ चरणमा देखाउँछ: आवेदन, स्वास्थ्य परीक्षण, कार्यालयको स्वीकृति, आवेदन शुल्क, लिखित परीक्षा, ट्रायल, अनुमतिपत्र शुल्क र अनुमतिपत्र तयारी।"}
+    {
+     "en": "Open your province's portal and choose the service: new driving licence or licence renewal.",
+     "ne": "आफ्नो प्रदेशको पोर्टल खोलेर सेवा छान्नुहोस्: नयाँ सवारी चालक अनुमतिपत्र वा अनुमतिपत्र नवीकरण।"
+    },
+    {
+     "en": "For a new licence, start the registration with your national ID number, or by scanning a QR code from the Nagarik App.",
+     "ne": "नयाँ अनुमतिपत्रका लागि राष्ट्रिय परिचयपत्र नम्बरबाट, वा नागरिक एपको QR कोड स्क्यान गरेर दर्ता सुरु गर्नुहोस्।"
+    },
+    {
+     "en": "The portal shows a new licence in eight stages: application, medical, office approval, application fee, written exam, trial, licence fee and licence generation.",
+     "ne": "पोर्टलले नयाँ अनुमतिपत्रलाई आठ चरणमा देखाउँछ: आवेदन, स्वास्थ्य परीक्षण, कार्यालयको स्वीकृति, आवेदन शुल्क, लिखित परीक्षा, ट्रायल, अनुमतिपत्र शुल्क र अनुमतिपत्र तयारी।"
+    }
    ],
    "needs": [
-    {"en": "National ID: the portal says it is mandatory for all driving licence services", "ne": "राष्ट्रिय परिचयपत्र: सबै अनुमतिपत्र सेवाका लागि अनिवार्य भनी पोर्टलमा लेखिएको छ"},
-    {"en": "Or the Nagarik App, to start with a QR code", "ne": "वा QR कोडबाट सुरु गर्न नागरिक एप"}
+    {
+     "en": "National ID: the portal says it is mandatory for all driving licence services",
+     "ne": "राष्ट्रिय परिचयपत्र: सबै अनुमतिपत्र सेवाका लागि अनिवार्य भनी पोर्टलमा लेखिएको छ"
+    },
+    {
+     "en": "Or the Nagarik App, to start with a QR code",
+     "ne": "वा QR कोडबाट सुरु गर्न नागरिक एप"
+    }
    ],
    "notes": [
-    {"en": "The steps were read on Bagmati Province's portal. The other six portals opened under their province's name; their pages were not read.", "ne": "चरणहरू बागमती प्रदेशको पोर्टलमा पढिएका हुन्। अरू छ पोर्टल आफ्नो प्रदेशको नाममा खुले; तिनका पृष्ठ पढिएका छैनन्।"}
+    {
+     "en": "The steps were read on Bagmati Province's portal. The other six portals opened under their province's name; their pages were not read.",
+     "ne": "चरणहरू बागमती प्रदेशको पोर्टलमा पढिएका हुन्। अरू छ पोर्टल आफ्नो प्रदेशको नाममा खुले; तिनका पृष्ठ पढिएका छैनन्।"
+    }
    ],
-   "gap": {"en": "Fees, the renewal steps, and what the Department of Transport Management says: its site did not open.", "ne": "शुल्क, नवीकरणका चरण, र यातायात व्यवस्था विभागले के भन्छ: त्यसको साइट खुलेन।"},
+   "gap": {
+    "en": "Fees, the renewal steps, and what the Department of Transport Management says: its site did not open.",
+    "ne": "शुल्क, नवीकरणका चरण, र यातायात व्यवस्था विभागले के भन्छ: त्यसको साइट खुलेन।"
+   },
    "kw": "driving licence license lisence renew sawari chalak anumati patra लाइसेन्स नवीकरण edlvrs"
   },
   {
-   "id": "ntc-esim", "art": "logo:ntc.png", "confirmed": "yes",
-   "title": {"en": "Nepal Telecom eSIM", "ne": "नेपाल टेलिकम eSIM"},
-   "short": {"en": "New eSIM or SIM to eSIM", "ne": "नयाँ eSIM वा SIM बाट eSIM"},
-   "office": {"en": "Nepal Telecom", "ne": "नेपाल टेलिकम"},
-   "sum": {"en": "Get a new prepaid eSIM online, or convert the physical SIM you use to an eSIM.", "ne": "नयाँ प्रिपेड eSIM अनलाइन लिनुहोस्, वा चलाइरहेको SIM लाई eSIM मा बदल्नुहोस्।"},
+   "id": "ntc-esim",
+   "confirmed": "yes",
+   "title": {
+    "en": "Nepal Telecom eSIM",
+    "ne": "नेपाल टेलिकम eSIM"
+   },
+   "short": {
+    "en": "New eSIM or SIM to eSIM",
+    "ne": "नयाँ eSIM वा SIM बाट eSIM"
+   },
+   "office": {
+    "en": "Nepal Telecom",
+    "ne": "नेपाल टेलिकम"
+   },
+   "sum": {
+    "en": "Get a new prepaid eSIM online, or convert the physical SIM you use to an eSIM.",
+    "ne": "नयाँ प्रिपेड eSIM अनलाइन लिनुहोस्, वा चलाइरहेको SIM लाई eSIM मा बदल्नुहोस्।"
+   },
    "start": "https://esim.ntc.net.np/",
    "src": "https://esim.ntc.net.np/new/customer_esim_guide.php",
    "steps": [
-    {"en": "Open Nepal Telecom's eSIM portal and choose Get New Prepaid eSIM, or Physical SIM to eSIM.", "ne": "नेपाल टेलिकमको eSIM पोर्टल खोलेर Get New Prepaid eSIM, वा Physical SIM to eSIM छान्नुहोस्।"},
-    {"en": "For a new eSIM: create an account with your email, fill in the KYC details and upload a clear colour photo of your citizenship or passport.", "ne": "नयाँ eSIM का लागि: इमेलबाट खाता बनाउनुहोस्, KYC विवरण भर्नुहोस् र नागरिकता वा राहदानीको प्रस्ट रङ्गीन फोटो अपलोड गर्नुहोस्।"},
-    {"en": "Wait for Nepal Telecom to review the request. You are told on the dashboard or by email.", "ne": "नेपाल टेलिकमले अनुरोध हेरुन्जेल पर्खनुहोस्। जानकारी ड्यासबोर्ड वा इमेलमा आउँछ।"},
-    {"en": "After approval, pay the application fee from the dashboard.", "ne": "स्वीकृत भएपछि ड्यासबोर्डबाट आवेदन शुल्क तिर्नुहोस्।"},
-    {"en": "Press Confirm My Profile, then Activate My eSIM.", "ne": "Confirm My Profile थिच्नुहोस्, अनि Activate My eSIM।"},
-    {"en": "Download the eSIM QR code from the dashboard. It is also sent to your email.", "ne": "ड्यासबोर्डबाट eSIM को QR कोड डाउनलोड गर्नुहोस्। त्यो इमेलमा पनि आउँछ।"},
-    {"en": "On the phone, add an eSIM by scanning that QR code.", "ne": "फोनमा त्यो QR कोड स्क्यान गरेर eSIM थप्नुहोस्।"}
+    {
+     "en": "Open Nepal Telecom's eSIM portal and choose Get New Prepaid eSIM, or Physical SIM to eSIM.",
+     "ne": "नेपाल टेलिकमको eSIM पोर्टल खोलेर Get New Prepaid eSIM, वा Physical SIM to eSIM छान्नुहोस्।"
+    },
+    {
+     "en": "For a new eSIM: create an account with your email, fill in the KYC details and upload a clear colour photo of your citizenship or passport.",
+     "ne": "नयाँ eSIM का लागि: इमेलबाट खाता बनाउनुहोस्, KYC विवरण भर्नुहोस् र नागरिकता वा राहदानीको प्रस्ट रङ्गीन फोटो अपलोड गर्नुहोस्।"
+    },
+    {
+     "en": "Wait for Nepal Telecom to review the request. You are told on the dashboard or by email.",
+     "ne": "नेपाल टेलिकमले अनुरोध हेरुन्जेल पर्खनुहोस्। जानकारी ड्यासबोर्ड वा इमेलमा आउँछ।"
+    },
+    {
+     "en": "After approval, pay the application fee from the dashboard.",
+     "ne": "स्वीकृत भएपछि ड्यासबोर्डबाट आवेदन शुल्क तिर्नुहोस्।"
+    },
+    {
+     "en": "Press Confirm My Profile, then Activate My eSIM.",
+     "ne": "Confirm My Profile थिच्नुहोस्, अनि Activate My eSIM।"
+    },
+    {
+     "en": "Download the eSIM QR code from the dashboard. It is also sent to your email.",
+     "ne": "ड्यासबोर्डबाट eSIM को QR कोड डाउनलोड गर्नुहोस्। त्यो इमेलमा पनि आउँछ।"
+    },
+    {
+     "en": "On the phone, add an eSIM by scanning that QR code.",
+     "ne": "फोनमा त्यो QR कोड स्क्यान गरेर eSIM थप्नुहोस्।"
+    }
    ],
    "needs": [
-    {"en": "An email address and a clear colour photo of your citizenship or passport (new eSIM)", "ne": "इमेल ठेगाना र नागरिकता वा राहदानीको प्रस्ट रङ्गीन फोटो (नयाँ eSIM)"},
-    {"en": "To convert a SIM: an active number to receive the code, up-to-date details in Nepal Telecom's records, and a photo of yourself holding your citizenship certificate", "ne": "SIM बदल्न: कोड पाउन चालू नम्बर, नेपाल टेलिकमको अभिलेखमा अद्यावधिक विवरण, र नागरिकता समातेको आफ्नै फोटो"}
+    {
+     "en": "An email address and a clear colour photo of your citizenship or passport (new eSIM)",
+     "ne": "इमेल ठेगाना र नागरिकता वा राहदानीको प्रस्ट रङ्गीन फोटो (नयाँ eSIM)"
+    },
+    {
+     "en": "To convert a SIM: an active number to receive the code, up-to-date details in Nepal Telecom's records, and a photo of yourself holding your citizenship certificate",
+     "ne": "SIM बदल्न: कोड पाउन चालू नम्बर, नेपाल टेलिकमको अभिलेखमा अद्यावधिक विवरण, र नागरिकता समातेको आफ्नै फोटो"
+    }
    ],
-   "fee": {"en": "New prepaid eSIM: application fee NPR 90.", "ne": "नयाँ प्रिपेड eSIM: आवेदन शुल्क रु. ९०।"},
+   "fee": {
+    "en": "New prepaid eSIM: application fee NPR 90.",
+    "ne": "नयाँ प्रिपेड eSIM: आवेदन शुल्क रु. ९०।"
+   },
    "notes": [
-    {"en": "When converting, use WiFi: the physical SIM stops working once the eSIM is activated.", "ne": "SIM बदल्दा WiFi प्रयोग गर्नुहोस्: eSIM सक्रिय भएपछि पुरानो SIM बन्द हुन्छ।"},
-    {"en": "Mobile support on the portal: 1498, toll free.", "ne": "पोर्टलमा दिइएको मोबाइल सहायता: १४९८, निःशुल्क।"}
+    {
+     "en": "When converting, use WiFi: the physical SIM stops working once the eSIM is activated.",
+     "ne": "SIM बदल्दा WiFi प्रयोग गर्नुहोस्: eSIM सक्रिय भएपछि पुरानो SIM बन्द हुन्छ।"
+    },
+    {
+     "en": "Mobile support on the portal: 1498, toll free.",
+     "ne": "पोर्टलमा दिइएको मोबाइल सहायता: १४९८, निःशुल्क।"
+    }
    ],
-   "gap": {"en": "The charge for converting a physical SIM, and which phones are supported.", "ne": "SIM बाट eSIM बदल्दा लाग्ने शुल्क, र कुन फोनमा चल्छ।"},
+   "gap": {
+    "en": "The charge for converting a physical SIM, and which phones are supported.",
+    "ne": "SIM बाट eSIM बदल्दा लाग्ने शुल्क, र कुन फोनमा चल्छ।"
+   },
    "kw": "ntc esim nepal telecom namaste sim नेपाल टेलिकम इसिम"
   },
   {
-   "id": "nagarik-app", "art": "logo:svc-nagarik-app.png", "confirmed": "partly",
-   "title": {"en": "Nagarik App", "ne": "नागरिक एप"},
-   "short": {"en": "Government services in one app", "ne": "सरकारी सेवा एउटै एपमा"},
-   "office": {"en": "Government of Nepal", "ne": "नेपाल सरकार"},
-   "sum": {"en": "The government's app for services on a phone. Its store page says 25 services are in the app, from the police clearance report to the voter card.", "ne": "फोनबाट सेवा लिन नेपाल सरकारको एप। यसको स्टोर पृष्ठअनुसार एपमा प्रहरी चारित्रिक प्रमाणपत्रदेखि मतदाता परिचयपत्रसम्म २५ सेवा छन्।"},
+   "id": "nagarik-app",
+   "confirmed": "partly",
+   "title": {
+    "en": "Nagarik App",
+    "ne": "नागरिक एप"
+   },
+   "short": {
+    "en": "Government services in one app",
+    "ne": "सरकारी सेवा एउटै एपमा"
+   },
+   "office": {
+    "en": "Government of Nepal",
+    "ne": "नेपाल सरकार"
+   },
+   "sum": {
+    "en": "The government's app for services on a phone. Its store page says 25 services are in the app, from the police clearance report to the voter card.",
+    "ne": "फोनबाट सेवा लिन नेपाल सरकारको एप। यसको स्टोर पृष्ठअनुसार एपमा प्रहरी चारित्रिक प्रमाणपत्रदेखि मतदाता परिचयपत्रसम्म २५ सेवा छन्।"
+   },
    "start": "https://nagarikapp.gov.np/",
    "src": "https://play.google.com/store/apps/details?id=com.yajtech.nagarikapp",
    "links": [
-    {"t": {"en": "Google Play", "ne": "Google Play"}, "u": "https://play.google.com/store/apps/details?id=com.yajtech.nagarikapp"},
-    {"t": {"en": "App Store", "ne": "App Store"}, "u": "https://apps.apple.com/us/app/nagarik-app/id1493013430"}
+    {
+     "t": {
+      "en": "Google Play",
+      "ne": "Google Play"
+     },
+     "u": "https://play.google.com/store/apps/details?id=com.yajtech.nagarikapp"
+    },
+    {
+     "t": {
+      "en": "App Store",
+      "ne": "App Store"
+     },
+     "u": "https://apps.apple.com/us/app/nagarik-app/id1493013430"
+    }
    ],
    "steps": [],
    "needs": [],
    "notes": [
-    {"en": "The pictures on its store page show a Documents list: national ID, driving licence, PAN, citizenship, passport and voter ID.", "ne": "स्टोर पृष्ठका तस्बिरमा Documents सूची देखिन्छ: राष्ट्रिय परिचयपत्र, सवारी चालक अनुमतिपत्र, PAN, नागरिकता, राहदानी र मतदाता परिचयपत्र।"},
-    {"en": "Support on the official site: call 1101, or write to helpdesk@nagarikapp.gov.np.", "ne": "आधिकारिक साइटमा दिइएको सहायता: ११०१ मा फोन, वा helpdesk@nagarikapp.gov.np मा इमेल।"}
+    {
+     "en": "The pictures on its store page show a Documents list: national ID, driving licence, PAN, citizenship, passport and voter ID.",
+     "ne": "स्टोर पृष्ठका तस्बिरमा Documents सूची देखिन्छ: राष्ट्रिय परिचयपत्र, सवारी चालक अनुमतिपत्र, PAN, नागरिकता, राहदानी र मतदाता परिचयपत्र।"
+    },
+    {
+     "en": "Support on the official site: call 1101, or write to helpdesk@nagarikapp.gov.np.",
+     "ne": "आधिकारिक साइटमा दिइएको सहायता: ११०१ मा फोन, वा helpdesk@nagarikapp.gov.np मा इमेल।"
+    }
    ],
-   "gap": {"en": "How to register in the app and the full list of its services: those parts of the official site did not load.", "ne": "एपमा दर्ता गर्ने तरिका र सेवाको पूरा सूची: आधिकारिक साइटका ती भाग खुलेनन्।"},
+   "gap": {
+    "en": "How to register in the app and the full list of its services: those parts of the official site did not load.",
+    "ne": "एपमा दर्ता गर्ने तरिका र सेवाको पूरा सूची: आधिकारिक साइटका ती भाग खुलेनन्।"
+   },
    "kw": "nagarik app citizenship nagarikta नागरिकता नागरिक एप citizen app"
   },
   {
-   "id": "police-report", "art": "icon:authority", "confirmed": "partly",
-   "title": {"en": "Police clearance report", "ne": "प्रहरी चारित्रिक प्रमाणपत्र"},
-   "short": {"en": "Apply and download online", "ne": "अनलाइन आवेदन र डाउनलोड"},
-   "office": {"en": "Nepal Police", "ne": "नेपाल प्रहरी"},
-   "sum": {"en": "Apply for the police character certificate online and download it when it is ready.", "ne": "प्रहरी चारित्रिक प्रमाणपत्रका लागि अनलाइन आवेदन दिनुहोस् र तयार भएपछि डाउनलोड गर्नुहोस्।"},
+   "id": "police-report",
+   "confirmed": "partly",
+   "title": {
+    "en": "Police clearance report",
+    "ne": "प्रहरी चारित्रिक प्रमाणपत्र"
+   },
+   "short": {
+    "en": "Apply and download online",
+    "ne": "अनलाइन आवेदन र डाउनलोड"
+   },
+   "office": {
+    "en": "Nepal Police",
+    "ne": "नेपाल प्रहरी"
+   },
+   "sum": {
+    "en": "Apply for the police character certificate online and download it when it is ready.",
+    "ne": "प्रहरी चारित्रिक प्रमाणपत्रका लागि अनलाइन आवेदन दिनुहोस् र तयार भएपछि डाउनलोड गर्नुहोस्।"
+   },
    "start": "https://opcr.nepalpolice.gov.np/",
    "src": "https://nepalpolice.gov.np/ne/faq/6/",
    "steps": [
-    {"en": "Open the Online Police Clearance Registration System and register an account, or log in with your email and password.", "ne": "Online Police Clearance Registration System खोलेर खाता दर्ता गर्नुहोस्, वा इमेल र पासवर्डले लगइन गर्नुहोस्।"},
-    {"en": "Submit your application in the system.", "ne": "प्रणालीमा आफ्नो आवेदन पेस गर्नुहोस्।"},
-    {"en": "If your details match no suspect, the certificate comes within 5 working days of the day you applied.", "ne": "तपाईंको विवरण कुनै अभियुक्तसँग नमिलेमा आवेदन दिएको दिनबाट ५ कार्य दिनभित्र प्रमाणपत्र आउँछ।"},
-    {"en": "Log in again and download the certificate. Print it in colour if you need paper.", "ne": "फेरि लगइन गरेर प्रमाणपत्र डाउनलोड गर्नुहोस्। कागजमा चाहिए रङ्गीन प्रिन्ट गर्नुहोस्।"}
+    {
+     "en": "Open the Online Police Clearance Registration System and register an account, or log in with your email and password.",
+     "ne": "Online Police Clearance Registration System खोलेर खाता दर्ता गर्नुहोस्, वा इमेल र पासवर्डले लगइन गर्नुहोस्।"
+    },
+    {
+     "en": "Submit your application in the system.",
+     "ne": "प्रणालीमा आफ्नो आवेदन पेस गर्नुहोस्।"
+    },
+    {
+     "en": "If your details match no suspect, the certificate comes within 5 working days of the day you applied.",
+     "ne": "तपाईंको विवरण कुनै अभियुक्तसँग नमिलेमा आवेदन दिएको दिनबाट ५ कार्य दिनभित्र प्रमाणपत्र आउँछ।"
+    },
+    {
+     "en": "Log in again and download the certificate. Print it in colour if you need paper.",
+     "ne": "फेरि लगइन गरेर प्रमाणपत्र डाउनलोड गर्नुहोस्। कागजमा चाहिए रङ्गीन प्रिन्ट गर्नुहोस्।"
+    }
    ],
    "needs": [
-    {"en": "An email address for the portal account", "ne": "पोर्टलको खाताका लागि इमेल ठेगाना"}
+    {
+     "en": "An email address for the portal account",
+     "ne": "पोर्टलको खाताका लागि इमेल ठेगाना"
+    }
    ],
    "notes": [
-    {"en": "Download only: Nepal Police's own answers say it gives no hard copy.", "ne": "डाउनलोड मात्र: नेपाल प्रहरीले छापिएको प्रति नदिने उसकै प्रश्नोत्तरमा उल्लेख छ।"}
+    {
+     "en": "Download only: Nepal Police's own answers say it gives no hard copy.",
+     "ne": "डाउनलोड मात्र: नेपाल प्रहरीले छापिएको प्रति नदिने उसकै प्रश्नोत्तरमा उल्लेख छ।"
+    }
    ],
-   "gap": {"en": "The form's steps and documents, which the official page gives only as a video, and any fee.", "ne": "फारामका चरण र कागजात, जुन आधिकारिक पृष्ठले भिडियोमा मात्र दिएको छ, र शुल्क।"},
+   "gap": {
+    "en": "The form's steps and documents, which the official page gives only as a video, and any fee.",
+    "ne": "फारामका चरण र कागजात, जुन आधिकारिक पृष्ठले भिडियोमा मात्र दिएको छ, र शुल्क।"
+   },
    "kw": "police report clearance character certificate prahari chalchalan प्रहरी रिपोर्ट चालचलन opcr"
   },
   {
-   "id": "pan", "art": "icon:card", "confirmed": "partly",
-   "title": {"en": "Personal PAN: register online", "ne": "व्यक्तिगत PAN: अनलाइन दर्ता"},
-   "short": {"en": "Permanent Account Number", "ne": "स्थायी लेखा नम्बर"},
-   "office": {"en": "Inland Revenue Department", "ne": "आन्तरिक राजस्व विभाग"},
-   "sum": {"en": "Start the registration of a personal Permanent Account Number on the Taxpayer Portal.", "ne": "व्यक्तिगत स्थायी लेखा नम्बरको दर्ता Taxpayer Portal बाट सुरु गर्नुहोस्।"},
+   "id": "pan",
+   "confirmed": "partly",
+   "title": {
+    "en": "Personal PAN: register online",
+    "ne": "व्यक्तिगत PAN: अनलाइन दर्ता"
+   },
+   "short": {
+    "en": "Permanent Account Number",
+    "ne": "स्थायी लेखा नम्बर"
+   },
+   "office": {
+    "en": "Inland Revenue Department",
+    "ne": "आन्तरिक राजस्व विभाग"
+   },
+   "sum": {
+    "en": "Start the registration of a personal Permanent Account Number on the Taxpayer Portal.",
+    "ne": "व्यक्तिगत स्थायी लेखा नम्बरको दर्ता Taxpayer Portal बाट सुरु गर्नुहोस्।"
+   },
    "start": "https://taxpayerportalb.ird.gov.np/",
    "src": "https://taxpayerportalb.ird.gov.np/",
    "steps": [
-    {"en": "Open the Taxpayer Portal and choose Registration, then PPAN Registration.", "ne": "Taxpayer Portal खोलेर Registration, अनि PPAN Registration छान्नुहोस्।"},
-    {"en": "If you have a national ID, enter the mobile number registered with it and the captcha, then press Continue.", "ne": "राष्ट्रिय परिचयपत्र भए त्यससँग दर्ता भएको मोबाइल नम्बर र क्याप्चा राखेर Continue थिच्नुहोस्।"}
+    {
+     "en": "Open the Taxpayer Portal and choose Registration, then PPAN Registration.",
+     "ne": "Taxpayer Portal खोलेर Registration, अनि PPAN Registration छान्नुहोस्।"
+    },
+    {
+     "en": "If you have a national ID, enter the mobile number registered with it and the captcha, then press Continue.",
+     "ne": "राष्ट्रिय परिचयपत्र भए त्यससँग दर्ता भएको मोबाइल नम्बर र क्याप्चा राखेर Continue थिच्नुहोस्।"
+    }
    ],
    "needs": [
-    {"en": "National ID and the mobile number registered with it", "ne": "राष्ट्रिय परिचयपत्र र त्यससँग दर्ता भएको मोबाइल नम्बर"}
+    {
+     "en": "National ID and the mobile number registered with it",
+     "ne": "राष्ट्रिय परिचयपत्र र त्यससँग दर्ता भएको मोबाइल नम्बर"
+    }
    ],
    "notes": [],
-   "gap": {"en": "The steps after the first screen, the documents, and what people without a national ID do. The department's main site did not open.", "ne": "पहिलो स्क्रिनपछिका चरण, कागजात, र राष्ट्रिय परिचयपत्र नहुनेले के गर्ने। विभागको मुख्य साइट खुलेन।"},
+   "gap": {
+    "en": "The steps after the first screen, the documents, and what people without a national ID do. The department's main site did not open.",
+    "ne": "पहिलो स्क्रिनपछिका चरण, कागजात, र राष्ट्रिय परिचयपत्र नहुनेले के गर्ने। विभागको मुख्य साइट खुलेन।"
+   },
    "kw": "pan ppan permanent account number tax ird स्थायी लेखा नम्बर प्यान कर"
   },
   {
-   "id": "noc", "art": "icon:doc", "confirmed": "partly",
-   "title": {"en": "NOC to study abroad", "ne": "विदेश अध्ययनका लागि NOC"},
-   "short": {"en": "No Objection Certificate", "ne": "अनापत्ति प्रमाणपत्र"},
-   "office": {"en": "Ministry of Education and Sports, as the portal names it", "ne": "शिक्षा तथा खेलकुद मन्त्रालय, पोर्टलमा लेखिएअनुसार"},
-   "sum": {"en": "Apply online for the No Objection Certificate that students need to study abroad.", "ne": "विदेशमा पढ्न चाहिने अनापत्ति प्रमाणपत्रका लागि अनलाइन आवेदन दिनुहोस्।"},
+   "id": "noc",
+   "confirmed": "partly",
+   "title": {
+    "en": "NOC to study abroad",
+    "ne": "विदेश अध्ययनका लागि NOC"
+   },
+   "short": {
+    "en": "No Objection Certificate",
+    "ne": "अनापत्ति प्रमाणपत्र"
+   },
+   "office": {
+    "en": "Ministry of Education and Sports, as the portal names it",
+    "ne": "शिक्षा तथा खेलकुद मन्त्रालय, पोर्टलमा लेखिएअनुसार"
+   },
+   "sum": {
+    "en": "Apply online for the No Objection Certificate that students need to study abroad.",
+    "ne": "विदेशमा पढ्न चाहिने अनापत्ति प्रमाणपत्रका लागि अनलाइन आवेदन दिनुहोस्।"
+   },
    "start": "https://noc.moest.gov.np/",
    "src": "https://noc.moest.gov.np/",
    "steps": [
-    {"en": "Open the NOC portal and, under Apply for NOC, enter your mobile number and press Proceed. The page asks for an NTC number.", "ne": "NOC पोर्टल खोलेर Apply for NOC मा मोबाइल नम्बर राखी Proceed थिच्नुहोस्। पृष्ठले NTC नम्बर माग्छ।"},
-    {"en": "Enter the code sent to the phone, then set a password.", "ne": "फोनमा आएको कोड राख्नुहोस्, अनि पासवर्ड बनाउनुहोस्।"},
-    {"en": "Verify your email with the token sent to it.", "ne": "इमेलमा आएको टोकनले इमेल प्रमाणित गर्नुहोस्।"},
-    {"en": "Complete your profile: citizenship details and documents, then your passport details.", "ne": "प्रोफाइल पूरा गर्नुहोस्: नागरिकताको विवरण र कागजात, अनि राहदानीको विवरण।"},
-    {"en": "In the application, select your earlier study, then the country, the college or university, the level and the subject you are going for.", "ne": "आवेदनमा पहिलेको अध्ययन, अनि जाने देश, कलेज वा विश्वविद्यालय, तह र विषय छान्नुहोस्।"},
-    {"en": "Choose whether you apply yourself or through a consultancy, then press Proceed.", "ne": "आफैँ वा कन्सल्टेन्सीमार्फत आवेदन दिने छानेर Proceed थिच्नुहोस्।"}
+    {
+     "en": "Open the NOC portal and, under Apply for NOC, enter your mobile number and press Proceed. The page asks for an NTC number.",
+     "ne": "NOC पोर्टल खोलेर Apply for NOC मा मोबाइल नम्बर राखी Proceed थिच्नुहोस्। पृष्ठले NTC नम्बर माग्छ।"
+    },
+    {
+     "en": "Enter the code sent to the phone, then set a password.",
+     "ne": "फोनमा आएको कोड राख्नुहोस्, अनि पासवर्ड बनाउनुहोस्।"
+    },
+    {
+     "en": "Verify your email with the token sent to it.",
+     "ne": "इमेलमा आएको टोकनले इमेल प्रमाणित गर्नुहोस्।"
+    },
+    {
+     "en": "Complete your profile: citizenship details and documents, then your passport details.",
+     "ne": "प्रोफाइल पूरा गर्नुहोस्: नागरिकताको विवरण र कागजात, अनि राहदानीको विवरण।"
+    },
+    {
+     "en": "In the application, select your earlier study, then the country, the college or university, the level and the subject you are going for.",
+     "ne": "आवेदनमा पहिलेको अध्ययन, अनि जाने देश, कलेज वा विश्वविद्यालय, तह र विषय छान्नुहोस्।"
+    },
+    {
+     "en": "Choose whether you apply yourself or through a consultancy, then press Proceed.",
+     "ne": "आफैँ वा कन्सल्टेन्सीमार्फत आवेदन दिने छानेर Proceed थिच्नुहोस्।"
+    }
    ],
    "needs": [
-    {"en": "A mobile number and an email address", "ne": "मोबाइल नम्बर र इमेल ठेगाना"},
-    {"en": "Citizenship certificate, passport and a current photo, scanned", "ne": "नागरिकता, राहदानी र हालको फोटो, स्क्यान गरिएको"},
-    {"en": "Academic transcript and the offer or acceptance letter. The portal's questions list the papers for each level.", "ne": "शैक्षिक ट्रान्सक्रिप्ट र अफर वा स्वीकृति पत्र। प्रत्येक तहका कागजात पोर्टलको प्रश्नोत्तरमा छन्।"}
+    {
+     "en": "A mobile number and an email address",
+     "ne": "मोबाइल नम्बर र इमेल ठेगाना"
+    },
+    {
+     "en": "Citizenship certificate, passport and a current photo, scanned",
+     "ne": "नागरिकता, राहदानी र हालको फोटो, स्क्यान गरिएको"
+    },
+    {
+     "en": "Academic transcript and the offer or acceptance letter. The portal's questions list the papers for each level.",
+     "ne": "शैक्षिक ट्रान्सक्रिप्ट र अफर वा स्वीकृति पत्र। प्रत्येक तहका कागजात पोर्टलको प्रश्नोत्तरमा छन्।"
+    }
    ],
    "notes": [
-    {"en": "Steps 2 to 6 come from the portal's own user manual, which dates from 2020. Today's screens may differ.", "ne": "चरण २ देखि ६ पोर्टलकै प्रयोगकर्ता पुस्तिकाबाट हुन्, जुन २०२० को हो। अहिलेका स्क्रिन फरक हुन सक्छन्।"}
+    {
+     "en": "Steps 2 to 6 come from the portal's own user manual, which dates from 2020. Today's screens may differ.",
+     "ne": "चरण २ देखि ६ पोर्टलकै प्रयोगकर्ता पुस्तिकाबाट हुन्, जुन २०२० को हो। अहिलेका स्क्रिन फरक हुन सक्छन्।"
+    }
    ],
-   "gap": {"en": "The fee, how it is paid and how the certificate is received.", "ne": "शुल्क, तिर्ने तरिका र प्रमाणपत्र कसरी पाइन्छ।"},
+   "gap": {
+    "en": "The fee, how it is paid and how the certificate is received.",
+    "ne": "शुल्क, तिर्ने तरिका र प्रमाणपत्र कसरी पाइन्छ।"
+   },
    "kw": "noc no objection certificate study abroad anapatti अनापत्ति नो अब्जेक्सन विदेश अध्ययन"
   },
   {
-   "id": "loksewa", "art": "icon:users", "confirmed": "partly",
-   "title": {"en": "Lok Sewa: apply online", "ne": "लोक सेवा: अनलाइन दरखास्त"},
-   "short": {"en": "Public Service Commission", "ne": "लोक सेवा आयोग"},
-   "office": {"en": "Public Service Commission", "ne": "लोक सेवा आयोग"},
-   "sum": {"en": "Apply for the vacancies the Public Service Commission advertises.", "ne": "लोक सेवा आयोगले प्रकाशन गरेका विज्ञापनमा दरखास्त दिनुहोस्।"},
+   "id": "loksewa",
+   "confirmed": "partly",
+   "title": {
+    "en": "Lok Sewa: apply online",
+    "ne": "लोक सेवा: अनलाइन दरखास्त"
+   },
+   "short": {
+    "en": "Public Service Commission",
+    "ne": "लोक सेवा आयोग"
+   },
+   "office": {
+    "en": "Public Service Commission",
+    "ne": "लोक सेवा आयोग"
+   },
+   "sum": {
+    "en": "Apply for the vacancies the Public Service Commission advertises.",
+    "ne": "लोक सेवा आयोगले प्रकाशन गरेका विज्ञापनमा दरखास्त दिनुहोस्।"
+   },
    "start": "https://psconline1.psc.gov.np/",
    "src": "https://psc.gov.np/site_uploads/files/2083-8-16--315648627.pdf",
    "steps": [
-    {"en": "Read the Commission's advertisement for the post.", "ne": "पदका लागि आयोगको विज्ञापन पढ्नुहोस्।"},
-    {"en": "Open the online application system, register if you are new, then log in and apply for the advertised post.", "ne": "अनलाइन दरखास्त प्रणाली खोल्नुहोस्, नयाँ भए दर्ता गर्नुहोस्, अनि लगइन गरी विज्ञापित पदमा दरखास्त दिनुहोस्।"},
-    {"en": "Download the syllabus for the post from the Commission's website.", "ne": "पदको पाठ्यक्रम आयोगको वेबसाइटबाट डाउनलोड गर्नुहोस्।"}
+    {
+     "en": "Read the Commission's advertisement for the post.",
+     "ne": "पदका लागि आयोगको विज्ञापन पढ्नुहोस्।"
+    },
+    {
+     "en": "Open the online application system, register if you are new, then log in and apply for the advertised post.",
+     "ne": "अनलाइन दरखास्त प्रणाली खोल्नुहोस्, नयाँ भए दर्ता गर्नुहोस्, अनि लगइन गरी विज्ञापित पदमा दरखास्त दिनुहोस्।"
+    },
+    {
+     "en": "Download the syllabus for the post from the Commission's website.",
+     "ne": "पदको पाठ्यक्रम आयोगको वेबसाइटबाट डाउनलोड गर्नुहोस्।"
+    }
    ],
    "needs": [
-    {"en": "An account on the online application system", "ne": "अनलाइन दरखास्त प्रणालीमा खाता"}
+    {
+     "en": "An account on the online application system",
+     "ne": "अनलाइन दरखास्त प्रणालीमा खाता"
+    }
    ],
    "notes": [
-    {"en": "The Commission's bulletin of 2083 Mangsir 16 gives psconline1.psc.gov.np as the place to apply.", "ne": "आयोगको २०८३ मंसिर १६ को सूचना-पत्रले दरखास्त दिने ठाउँ psconline1.psc.gov.np भनेको छ।"}
+    {
+     "en": "The Commission's bulletin of 2083 Mangsir 16 gives psconline1.psc.gov.np as the place to apply.",
+     "ne": "आयोगको २०८३ मंसिर १६ को सूचना-पत्रले दरखास्त दिने ठाउँ psconline1.psc.gov.np भनेको छ।"
+    }
    ],
-   "gap": {"en": "A step-by-step guide to the form, and the fees.", "ne": "फाराम भर्ने चरणबद्ध विधि र शुल्क।"},
+   "gap": {
+    "en": "A step-by-step guide to the form, and the fees.",
+    "ne": "फाराम भर्ने चरणबद्ध विधि र शुल्क।"
+   },
    "kw": "loksewa lok sewa psc public service commission vacancy लोकसेवा दरखास्त विज्ञापन"
   },
   {
-   "id": "traffic-fine", "art": "icon:alert", "confirmed": "yes",
-   "title": {"en": "Traffic fine: pay online", "ne": "ट्राफिक जरिवाना: अनलाइन भुक्तानी"},
-   "short": {"en": "Through the Nagarik App or a wallet", "ne": "नागरिक एप वा वालेटबाट"},
-   "office": {"en": "Kathmandu Valley Traffic Police Office", "ne": "काठमाडौं उपत्यका ट्राफिक प्रहरी कार्यालय"},
-   "sum": {"en": "Pay a traffic fine from the Nagarik App or a wallet app. There is no separate payment website.", "ne": "ट्राफिक जरिवाना नागरिक एप वा वालेट एपबाट तिर्नुहोस्। छुट्टै भुक्तानी वेबसाइट छैन।"},
+   "id": "traffic-fine",
+   "confirmed": "yes",
+   "title": {
+    "en": "Traffic fine: pay online",
+    "ne": "ट्राफिक जरिवाना: अनलाइन भुक्तानी"
+   },
+   "short": {
+    "en": "Through the Nagarik App or a wallet",
+    "ne": "नागरिक एप वा वालेटबाट"
+   },
+   "office": {
+    "en": "Kathmandu Valley Traffic Police Office",
+    "ne": "काठमाडौं उपत्यका ट्राफिक प्रहरी कार्यालय"
+   },
+   "sum": {
+    "en": "Pay a traffic fine from the Nagarik App or a wallet app. There is no separate payment website.",
+    "ne": "ट्राफिक जरिवाना नागरिक एप वा वालेट एपबाट तिर्नुहोस्। छुट्टै भुक्तानी वेबसाइट छैन।"
+   },
    "start": "https://traffic.nepalpolice.gov.np/notices/63/",
-   "start_t": {"en": "Read the official notice", "ne": "आधिकारिक सूचना पढ्नुहोस्"},
+   "start_t": {
+    "en": "Read the official notice",
+    "ne": "आधिकारिक सूचना पढ्नुहोस्"
+   },
    "src": "https://traffic.nepalpolice.gov.np/notices/63/",
    "steps": [
-    {"en": "In the Nagarik App, open the Driving License tab and go to Violation Records to see the fine.", "ne": "नागरिक एपमा Driving License ट्याब खोलेर Violation Records मा जरिवाना हेर्नुहोस्।"},
-    {"en": "Press Pay Now. The voucher number and the details of the fine appear.", "ne": "Pay Now थिच्नुहोस्। भौचर नम्बर र जरिवानाको विवरण देखिन्छ।"},
-    {"en": "Choose eSewa or Khalti in the app and log in to that wallet.", "ne": "एपमा eSewa वा Khalti छानेर त्यो वालेटमा लगइन गर्नुहोस्।"},
-    {"en": "Check the details and press Pay. The app shows the confirmation.", "ne": "विवरण हेरेर Pay थिच्नुहोस्। एपले पुष्टि देखाउँछ।"},
-    {"en": "Or pay from the wallet app itself: search Traffic Fine Payment (Digital Chit), then enter the voucher number and the amount.", "ne": "वा वालेट एपबाटै तिर्नुहोस्: Traffic Fine Payment (Digital Chit) खोजेर भौचर नम्बर र रकम राख्नुहोस्।"}
+    {
+     "en": "In the Nagarik App, open the Driving License tab and go to Violation Records to see the fine.",
+     "ne": "नागरिक एपमा Driving License ट्याब खोलेर Violation Records मा जरिवाना हेर्नुहोस्।"
+    },
+    {
+     "en": "Press Pay Now. The voucher number and the details of the fine appear.",
+     "ne": "Pay Now थिच्नुहोस्। भौचर नम्बर र जरिवानाको विवरण देखिन्छ।"
+    },
+    {
+     "en": "Choose eSewa or Khalti in the app and log in to that wallet.",
+     "ne": "एपमा eSewa वा Khalti छानेर त्यो वालेटमा लगइन गर्नुहोस्।"
+    },
+    {
+     "en": "Check the details and press Pay. The app shows the confirmation.",
+     "ne": "विवरण हेरेर Pay थिच्नुहोस्। एपले पुष्टि देखाउँछ।"
+    },
+    {
+     "en": "Or pay from the wallet app itself: search Traffic Fine Payment (Digital Chit), then enter the voucher number and the amount.",
+     "ne": "वा वालेट एपबाटै तिर्नुहोस्: Traffic Fine Payment (Digital Chit) खोजेर भौचर नम्बर र रकम राख्नुहोस्।"
+    }
    ],
    "needs": [
-    {"en": "The Nagarik App with your driving licence added", "ne": "सवारी चालक अनुमतिपत्र थपिएको नागरिक एप"},
-    {"en": "A wallet such as eSewa or Khalti", "ne": "eSewa वा Khalti जस्तो वालेट"}
+    {
+     "en": "The Nagarik App with your driving licence added",
+     "ne": "सवारी चालक अनुमतिपत्र थपिएको नागरिक एप"
+    },
+    {
+     "en": "A wallet such as eSewa or Khalti",
+     "ne": "eSewa वा Khalti जस्तो वालेट"
+    }
    ],
    "notes": [
-    {"en": "In the wallet, choose the option with (Digital Chit) in its name.", "ne": "वालेटमा नाममा (Digital Chit) भएको विकल्प छान्नुहोस्।"},
-    {"en": "Offline: the notice says you can pay at Rastriya Banijya Bank and keep the voucher.", "ne": "अफलाइन: राष्ट्रिय वाणिज्य बैंकमा तिरेर भौचर राख्न सकिने सूचनामा उल्लेख छ।"}
+    {
+     "en": "In the wallet, choose the option with (Digital Chit) in its name.",
+     "ne": "वालेटमा नाममा (Digital Chit) भएको विकल्प छान्नुहोस्।"
+    },
+    {
+     "en": "Offline: the notice says you can pay at Rastriya Banijya Bank and keep the voucher.",
+     "ne": "अफलाइन: राष्ट्रिय वाणिज्य बैंकमा तिरेर भौचर राख्न सकिने सूचनामा उल्लेख छ।"
+    }
    ],
-   "gap": {"en": "Whether the steps are still current: the notice is dated 2081-09-16 BS and comes from the Kathmandu Valley office.", "ne": "चरण अहिले पनि उही छन् कि छैनन्: सूचना २०८१-०९-१६ को हो र काठमाडौं उपत्यकाको कार्यालयको हो।"},
+   "gap": {
+    "en": "Whether the steps are still current: the notice is dated 2081-09-16 BS and comes from the Kathmandu Valley office.",
+    "ne": "चरण अहिले पनि उही छन् कि छैनन्: सूचना २०८१-०९-१६ को हो र काठमाडौं उपत्यकाको कार्यालयको हो।"
+   },
    "kw": "traffic fine chit challan jarimana ट्राफिक जरिवाना चिट digital chit"
   }
  ]
