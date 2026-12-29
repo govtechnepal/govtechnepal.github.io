@@ -1280,7 +1280,7 @@ class Site:
         def cols(rows, main):
             top = max(r["v"] for r in rows)
             return '<ul class="bt-cols" aria-hidden="true">' + "".join(
-                f'<li{" class=on" if i == main else ""} data-tip="{e(pk(r["t"]))}: {self.big(r["v"])}"><i style="height:{100 * r["v"] / top:.1f}%"></i><small>{e(pk(r["s"])) if i in (0, main) or len(rows) < 4 else ""}</small></li>' for i, r in enumerate(rows)) + "</ul>"
+                f'<li{" class=on" if i == main else " class=part" if r.get("part") else ""} data-tip="{e(pk(r["t"]))}: {self.big(r["v"])}"><i style="--h:{r["v"] / top:.3f}"></i><small>{e(pk(r["s"])) if i in (0, main) or len(rows) < 4 else ""}</small></li>' for i, r in enumerate(rows)) + "</ul>"
         nid, pas, lic, fib, four, vot = ch("nid", 0), ch("passport", 0), by["licence"]["tiles"], ch("telecom", 1), ch("telecom", 2), ch("voters", 1)
         main = max(i for i, r in enumerate(pas) if not r.get("part"))
         qr = next(r for r in by["payments"]["charts"][0]["rows"] if r["t"]["en"].startswith("QR"))
