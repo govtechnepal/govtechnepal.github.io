@@ -1481,6 +1481,9 @@ class Site:
         t = (DATA / "forms" / f"forms-{self.lang}.html").read_text(encoding="utf-8")
         a = t.index('<div class="wrap fm"')
         body, tail = t[a:].rsplit("</div></section>", 1)
+        tail = tail.split("</main>")[0].rstrip()  # a whole page was handed over: its foot is not ours to repeat
+        assert tail.count("<script") == 2 and "<footer" not in tail
+        body = re.sub(r'<button type="button" class="pc-chip" data-office="[a-z]+"[^>]*>[^<]*<small>[0०]</small></button>', "", body)  # an office with no form yet
         assert body.count('data-form="') == len(self.forms) + 1  # and the online registration of births and the like
         body = re.sub(r' data-v="[0-9a-f]+"', f' data-v="{asset_v("forms.js")}"', body)
         tail = re.sub(r'((?:\.\./)?)(forms\.js|assets/forms/forms-data\.js)\?v=[0-9a-f]+', lambda m: f"{m[1]}{m[2]}?v={asset_v(m[2])}", tail)
