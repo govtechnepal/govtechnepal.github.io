@@ -1902,3 +1902,13 @@ html:lang(ne) .mp-h{font-weight:700;letter-spacing:0}
 .fm-more[open] summary .chev{transform:rotate(180deg)}
 .fm-more:not([open]):has([aria-pressed=true]) summary{background:var(--primary);border-color:var(--primary);color:#fff}
 .fm-more:not([open]):has([aria-pressed=true]) summary small{color:#fff}
+/* the More panel on a computer: the long list in two columns, About us and the display settings beside it, so nothing in it stays empty */
+@media (min-width:1024px){
+  .mega-panel{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 1.4rem}
+  .mega-col:first-child{grid-row:1/3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .8rem;align-content:start}
+  .mega-col:first-child .mega-h{grid-column:1/-1}
+  .mega-col:nth-child(2),.mega-side{border-left:1px solid var(--line);padding-left:1.1rem}
+  .mega-side{flex-flow:row wrap;align-items:center;align-content:start;gap:.5rem .9rem;padding-top:.6rem}
+  .mega-side .mega-h{flex-basis:100%;margin:0 0 0 .6rem;padding-top:.6rem;border-top:1px solid var(--line)}
+  .mega-side .menu-install{white-space:nowrap}
+}
