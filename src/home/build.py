@@ -838,9 +838,9 @@ class Site:
         s = self.s
         top = [("home", "", s("nav_home"), "home"), ("services", "", s("nav_services"), "card"), *([("forms", "", s("nav_forms"), "doc")] if MULTI else []), ("systems", "", s("nav_systems"), "server"), ("websites", "", s("nav_dir"), "federal"),
                ("map", "", s("nav_map"), "province"), ("policies", "", s("nav_pol"), "policy")]
-        tab = [x for x in top if x[0] not in ("policies", "forms")]  # the phone's bottom bar, with the Menu sheet as its last button
+        tab = [x for x in top if x[0] not in (("policies", "map") if MULTI else ("policies",))]  # the phone's bottom bar, with the Menu sheet as its last button
         g_dir, g_about = (["notices", "holidays"] if MULTI else []) + ["directory", "data", "postal", "organisations", "initiatives", "highlighted", "budget", "open-source"], ["about", "impact", "contact", "brand"]
-        s_dir = (["forms"] if MULTI else []) + ["systems", "policies"] + g_dir
+        s_dir = (["map"] if MULTI else []) + ["systems", "policies"] + g_dir
 
         def a(cls, p, frag, t, ic=""):
             at = f' data-frag="{frag}" data-nav-of="{p}"' if frag else f' data-nav="{p}"'
