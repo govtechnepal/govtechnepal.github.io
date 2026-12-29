@@ -1003,7 +1003,7 @@
    "w": 360,
    "h": 104,
    "src": "https://khajuramun.gov.np/",
-   "en": "Rural municipality in Banke district",
+   "en": "Khajura Gaunpalika, Banke",
    "ne": "खजुरा गाउँपालिका, बाँके"
   },
   "president": {
@@ -2060,7 +2060,7 @@
    "w": 120,
    "h": 120,
    "src": "http://www.suryabinayakmun.gov.np/",
-   "en": "Municipality in Bhaktapur district",
+   "en": "Suryabinayak Nagarpalika, Bhaktapur",
    "ne": "सूर्यविनायक नगरपालिका"
   },
   "lg-madhyapurthimimun": {
@@ -2090,7 +2090,7 @@
    "w": 111,
    "h": 120,
    "src": "http://gangajamunamun.gov.np/",
-   "en": "Rural municipality in Dhading district",
+   "en": "Gangajamuna Rural Municipality, Dhading",
    "ne": "गङ्गाजमुना गाउँपालिका, धादिङ"
   },
   "lg-aamachhodingmomun": {
@@ -2100,7 +2100,7 @@
    "w": 128,
    "h": 120,
    "src": "http://aamachhodingmomun.gov.np/",
-   "en": "Rural municipality in Rasuwa district",
+   "en": "Aamachodingmo Gaunpalika, Rasuwa",
    "ne": "आमाछोदिङमो गाउँपालिका"
   },
   "lg-uttargayamun": {
@@ -2110,7 +2110,7 @@
    "w": 120,
    "h": 120,
    "src": "http://www.uttargayamun.gov.np/",
-   "en": "Rural municipality in Rasuwa district",
+   "en": "Uttargaya Gaunpalika, Rasuwa",
    "ne": "उत्तरगया गाउँपालिका"
   },
   "lg-kalikamunrasuwa": {
@@ -2120,7 +2120,7 @@
    "w": 122,
    "h": 120,
    "src": "http://kalikamunrasuwa.gov.np/",
-   "en": "Rural municipality in Rasuwa district",
+   "en": "Kalika Gaunpalika Rasuwa",
    "ne": "कालिका गाउँपालिका"
   },
   "lg-madimunkaski": {
@@ -2140,7 +2140,7 @@
    "w": 123,
    "h": 120,
    "src": "http://phedikholamun.gov.np/",
-   "en": "Rural municipality in Syangja district",
+   "en": "Phedikhola Rural Municipality, Syangja",
    "ne": "फेदीखोला गाउँपालिका, स्याङ्जा"
   },
   "lg-jhapamun": {
@@ -2230,7 +2230,7 @@
    "w": 111,
    "h": 120,
    "src": "http://bhimsenthapamun.gov.np/",
-   "en": "Rural municipality in Gorkha district",
+   "en": "Bhimsen Thapa Rural Municipality, Gorkha",
    "ne": "भिमसेनथापा गाउँपालिका, गोरखा"
   },
   "lg-bhumlumun": {
@@ -2722,6 +2722,466 @@
    "src": "https://customer.kukl.org.np/",
    "en": "Kathmandu Upatyaka Khanepani Limited",
    "ne": "काठमाडौं उपत्यका खानेपानी लिमिटेड"
+  },
+  "lg-baijanathmun": {
+   "for": [
+    "lg-baijanathmun"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "http://baijanathmun.gov.np/",
+   "en": "Baijanath Gaunpalika, Banke",
+   "ne": "बैजनाथ गाउँपालिका, बाँके"
+  },
+  "lg-bardaghatmun": {
+   "for": [
+    "lg-bardaghatmun"
+   ],
+   "w": 125,
+   "h": 120,
+   "src": "https://www.bardaghatmun.gov.np/",
+   "en": "Bardaghat Nagarpalika, Nawalparasi (Bardaghat Susta West)",
+   "ne": "बर्दघाट नगरपालिका"
+  },
+  "lg-belakamun": {
+   "for": [
+    "lg-belakamun"
+   ],
+   "w": 118,
+   "h": 120,
+   "src": "http://belakamun.gov.np/",
+   "en": "Belaka Municipality, Udayapur",
+   "ne": "वेलका नगरपालिका, उदयपुर"
+  },
+  "lg-brahmapurimun": {
+   "for": [
+    "lg-brahmapurimun"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "http://brahmapurimun.gov.np/",
+   "en": "Brahmapuri Rural Municipality, Sarlahi",
+   "ne": "ब्रह्मपुरी गाउँपालिका, सर्लाही"
+  },
+  "lg-chhatharmun": {
+   "for": [
+    "lg-chhatharmun"
+   ],
+   "w": 130,
+   "h": 120,
+   "src": "https://chhatharmun.gov.np/",
+   "en": "Chhathar Rural Municipality, Terhathum",
+   "ne": "छथर गाउँपालिका"
+  },
+  "lg-chhatrakotmun": {
+   "for": [
+    "lg-chhatrakotmun"
+   ],
+   "w": 143,
+   "h": 120,
+   "src": "http://chhatrakotmun.gov.np/",
+   "en": "Chatrakot Gaunpalika, Gulmi",
+   "ne": "छत्रकोट गाउँपालिका, गुल्मी"
+  },
+  "lg-churemun": {
+   "for": [
+    "lg-churemun"
+   ],
+   "w": 130,
+   "h": 120,
+   "src": "http://churemun.gov.np/",
+   "en": "Chure Rural Municipality, Kailali",
+   "ne": "चुरे गाउँपालिका, कैलाली"
+  },
+  "lg-duhunmun": {
+   "for": [
+    "lg-duhunmun"
+   ],
+   "w": 115,
+   "h": 120,
+   "src": "https://www.duhunmun.gov.np/",
+   "en": "Duhun Rural Municipality, Darchula",
+   "ne": "दुहुँ गाउँपालिका"
+  },
+  "lg-gaidahawamun": {
+   "for": [
+    "lg-gaidahawamun"
+   ],
+   "w": 115,
+   "h": 120,
+   "src": "https://gaidahawamun.gov.np/",
+   "en": "Gaidahawa Gaunpalika, Rupandehi",
+   "ne": "गैडहवा गाउँपालिका"
+  },
+  "lg-godawarimunkailali": {
+   "for": [
+    "lg-godawarimunkailali"
+   ],
+   "w": 118,
+   "h": 120,
+   "src": "http://godawarimunkailali.gov.np/",
+   "en": "Municipality in Kailali district",
+   "ne": "गोदावरी नगरपालिका, कैलाली"
+  },
+  "lg-ismamun": {
+   "for": [
+    "lg-ismamun"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "http://ismamun.gov.np/",
+   "en": "Isma Gaunpalika, Gulmi",
+   "ne": "इस्मा गाउँपालिका, गुल्मी"
+  },
+  "lg-jhimrukmun": {
+   "for": [
+    "lg-jhimrukmun"
+   ],
+   "w": 119,
+   "h": 120,
+   "src": "http://jhimrukmun.gov.np/",
+   "en": "Jhimruk Rural Municipality, Pyuthan",
+   "ne": "झिमरुक गाउँपालिका"
+  },
+  "lg-dharchemun": {
+   "for": [
+    "lg-dharchemun"
+   ],
+   "w": 156,
+   "h": 120,
+   "src": "https://dharchemun.gov.np/",
+   "en": "Dharche Rural Municipality, Gorkha",
+   "ne": "धार्चे गाउँपालिका, गोरखा"
+  },
+  "lg-laljhadimun": {
+   "for": [
+    "lg-laljhadimun"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "https://laljhadimun.gov.np/",
+   "en": "Laljhadi Gaupalika, Kanchanpur",
+   "ne": "लालझाडी गाँउपालिका"
+  },
+  "lg-lamahimun": {
+   "for": [
+    "lg-lamahimun"
+   ],
+   "w": 113,
+   "h": 120,
+   "src": "https://lamahimun.gov.np/",
+   "en": "Lamahi Nagarpalika, Dang",
+   "ne": "लमही नगरपालिका"
+  },
+  "lg-lekammun": {
+   "for": [
+    "lg-lekammun"
+   ],
+   "w": 131,
+   "h": 120,
+   "src": "http://lekammun.gov.np/",
+   "en": "Lekam Gaupalika, Darchula",
+   "ne": "लेकम गाउँपालिका, दार्चुला"
+  },
+  "lg-lumbinisanskritikmun": {
+   "for": [
+    "lg-lumbinisanskritikmun"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "https://lumbinisanskritikmun.gov.np/",
+   "en": "Lumbini Sanskritik Nagarpalika, Rupandehi",
+   "ne": "लुम्बिनी सांस्कृतिक नगरपालिका"
+  },
+  "lg-madanemun": {
+   "for": [
+    "lg-madanemun"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "http://madanemun.gov.np/",
+   "en": "Madane Rural Municipality, Gulmi",
+   "ne": "मदाने गाउँपालिका, गुल्मी"
+  },
+  "lg-madhuwanmun": {
+   "for": [
+    "lg-madhuwanmun"
+   ],
+   "w": 103,
+   "h": 120,
+   "src": "http://madhuwanmun.gov.np/",
+   "en": "Madhuwan Nagarpalika, Bardiya",
+   "ne": "मधुवन नगरपालिका"
+  },
+  "lg-madimunrolpa": {
+   "for": [
+    "lg-madimunrolpa"
+   ],
+   "w": 113,
+   "h": 120,
+   "src": "http://madimunrolpa.gov.np/",
+   "en": "Madi Gaunpalika, Rolpa",
+   "ne": "माडी गाउँपालिका, रोल्पा"
+  },
+  "lg-mangalsenmun": {
+   "for": [
+    "lg-mangalsenmun"
+   ],
+   "w": 121,
+   "h": 120,
+   "src": "http://mangalsenmun.gov.np",
+   "en": "Municipality in Achham district",
+   "ne": "मंगलसेन नगरपालिका"
+  },
+  "lg-meringdenmun": {
+   "for": [
+    "lg-meringdenmun"
+   ],
+   "w": 116,
+   "h": 120,
+   "src": "http://meringdenmun.gov.np",
+   "en": "Meringden Gaunpalika, Taplejung",
+   "ne": "मेरिङदेन गाउँपालिका, ताप्लेजुङ"
+  },
+  "lg-mikwakholamun": {
+   "for": [
+    "lg-mikwakholamun"
+   ],
+   "w": 125,
+   "h": 120,
+   "src": "http://mikwakholamun.gov.np",
+   "en": "Mikwakhola Rural Municipality, Taplejung",
+   "ne": "मिक्वाखोला गाउँपालिका, ताप्लेजुङ"
+  },
+  "lg-narahamun": {
+   "for": [
+    "lg-narahamun"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "https://www.narahamun.gov.np/",
+   "en": "Naraha Gaunpalika, Siraha",
+   "ne": "नरहा गाउँपालिका, सिराहा"
+  },
+  "lg-palhinandanmun": {
+   "for": [
+    "lg-palhinandanmun"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "https://palhinandanmun.gov.np/",
+   "en": "Palhi Nandan Gaunpalika, Nawalparasi (Bardaghat Susta West)",
+   "ne": "पाल्हीनन्दन गाउँपालिका"
+  },
+  "lg-phaktanglungmun": {
+   "for": [
+    "lg-phaktanglungmun"
+   ],
+   "w": 126,
+   "h": 120,
+   "src": "http://phaktanglungmun.gov.np",
+   "en": "Phaktanglung Rural Municipality, Taplejung",
+   "ne": "फक्ताङलुङ गाउँपालिका, ताप्लेजुङ"
+  },
+  "lg-phedapmun": {
+   "for": [
+    "lg-phedapmun"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "https://phedapmun.gov.np/",
+   "en": "Phedap Rural Municipality, Terhathum",
+   "ne": "फेदाप गाउँपालिका"
+  },
+  "lg-rambhamun": {
+   "for": [
+    "lg-rambhamun"
+   ],
+   "w": 110,
+   "h": 120,
+   "src": "http://rambhamun.gov.np/",
+   "en": "Rambha Gaunpalika, Palpa",
+   "ne": "रम्भा गाउँपालिका, पाल्पा"
+  },
+  "lg-ramgrammun": {
+   "for": [
+    "lg-ramgrammun"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "https://ramgrammun.gov.np/",
+   "en": "Ramgram Nagarpalika, Nawalparasi (Bardaghat Susta West)",
+   "ne": "रामग्राम नगरपालिका"
+  },
+  "lg-resungamun": {
+   "for": [
+    "lg-resungamun"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "http://resungamun.gov.np/",
+   "en": "Resunga Municipality, Gulmi",
+   "ne": "रेसुंगा नगरपालिका, गुल्मी"
+  },
+  "lg-purbakholamun": {
+   "for": [
+    "lg-purbakholamun"
+   ],
+   "w": 113,
+   "h": 120,
+   "src": "http://purbakholamun.gov.np/",
+   "en": "Purbakhola Gaunpalika, Palpa",
+   "ne": "पूर्वखोला गाउँपालिका, पाल्पा"
+  },
+  "lg-rurumun": {
+   "for": [
+    "lg-rurumun"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "http://rurumun.gov.np/",
+   "en": "Ruru Gaunpalika, Gulmi",
+   "ne": "रुरुक्षेत्र गाउँपालिका, गुल्मी"
+  },
+  "lg-siyarimun": {
+   "for": [
+    "lg-siyarimun"
+   ],
+   "w": 115,
+   "h": 120,
+   "src": "http://siyarimun.gov.np/",
+   "en": "Siyari Gaunpalika, Rupandehi",
+   "ne": "सियारी गाउँपालिका, रुपन्देही"
+  },
+  "lg-sunchhaharimun": {
+   "for": [
+    "lg-sunchhaharimun"
+   ],
+   "w": 109,
+   "h": 120,
+   "src": "http://sunchhaharimun.gov.np/",
+   "en": "Sunchhahari Gaunpalika, Rolpa",
+   "ne": "सुनछहरी गाउँपालिका, रोल्पा"
+  },
+  "lg-sunilsmritimun": {
+   "for": [
+    "lg-sunilsmritimun"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "http://sunilsmritimun.gov.np/",
+   "en": "Sunil Smriti Gaunpalika, Rolpa",
+   "ne": "सुनिल स्मृति गाउँपालिका, रोल्पा"
+  },
+  "lg-thabangmun": {
+   "for": [
+    "lg-thabangmun"
+   ],
+   "w": 81,
+   "h": 120,
+   "src": "http://thabangmun.gov.np/",
+   "en": "Thawang Gaunpalika, Rolpa",
+   "ne": "थवाङ गाउँपालिका, रोल्पा"
+  },
+  "lg-thakurbabamun": {
+   "for": [
+    "lg-thakurbabamun"
+   ],
+   "w": 134,
+   "h": 120,
+   "src": "http://thakurbabamun.gov.np",
+   "en": "Thakurbaba Nagarpalika, Bardiya",
+   "ne": "ठाकुरबाबा नगरपालिका"
+  },
+  "lg-shantinagarmun": {
+   "for": [
+    "lg-shantinagarmun"
+   ],
+   "w": 106,
+   "h": 120,
+   "src": "https://shantinagarmun.gov.np/",
+   "en": "Shantinagar Rural Municipality, Dang",
+   "ne": "शान्तिनगर गाउँपालिका"
+  },
+  "lg-annapurnamunkaski": {
+   "for": [
+    "lg-annapurnamunkaski"
+   ],
+   "w": 115,
+   "h": 120,
+   "src": "https://www.annapurnamunkaski.gov.np/",
+   "en": "Annapurna Rural Municipality, Kaski",
+   "ne": "अन्नपूर्ण गाउँपालिका, कास्की"
+  },
+  "lg-besishaharmun": {
+   "for": [
+    "lg-besishaharmun"
+   ],
+   "w": 182,
+   "h": 120,
+   "src": "https://besishaharmun.gov.np/",
+   "en": "Besishahar Municipality, Lamjung",
+   "ne": "बेसीशहर नगरपालिका, लमजुङ"
+  },
+  "lg-bhaktapurmun": {
+   "for": [
+    "lg-bhaktapurmun"
+   ],
+   "w": 105,
+   "h": 106,
+   "src": "https://www.bhaktapurmun.gov.np/",
+   "en": "Bhaktapur Municipality",
+   "ne": "भक्तपुर नगरपालिका"
+  },
+  "lg-bheerkotmun": {
+   "for": [
+    "lg-bheerkotmun"
+   ],
+   "w": 114,
+   "h": 120,
+   "src": "https://bheerkotmun.gov.np/",
+   "en": "Bhirkot Municipality, Syangja",
+   "ne": "भीरकोट नगरपालिका, स्याङ्जा"
+  },
+  "lg-harinasmun": {
+   "for": [
+    "lg-harinasmun"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "https://harinasmun.gov.np/",
+   "en": "Harinas Rural Municipality, Syangja",
+   "ne": "हरिनास गाउँपालिका, स्याङ्जा"
+  },
+  "lg-kamalamaimun": {
+   "for": [
+    "lg-kamalamaimun"
+   ],
+   "w": 119,
+   "h": 120,
+   "src": "https://kamalamaimun.gov.np/",
+   "en": "Kamalamai Nagarpalika, Sindhuli",
+   "ne": "कमलामाई नगरपालिका, सिन्धुली"
+  },
+  "lg-mandandeupurmun": {
+   "for": [
+    "lg-mandandeupurmun"
+   ],
+   "w": 120,
+   "h": 120,
+   "src": "https://mandandeupurmun.gov.np/",
+   "en": "Mandandeupur Nagarpalika, Kavrepalanchok",
+   "ne": "मण्डनदेउपुर नगरपालिका, काभ्रेपलाञ्चोक"
+  },
+  "lg-panchkhalmun": {
+   "for": [
+    "lg-panchkhalmun"
+   ],
+   "w": 118,
+   "h": 120,
+   "src": "https://panchkhalmun.gov.np/",
+   "en": "Panchkhal Nagarpalika, Kavrepalanchok",
+   "ne": "पांचखाल नगरपालिका, काभ्रेपलाञ्चोक"
   },
   "immigration": {
    "for": [
@@ -3736,10 +4196,7 @@
     "bharatpur",
     "janakpurdham",
     "lg-maiwakholamun",
-    "lg-phaktanglungmun",
     "lg-sirijanghamun",
-    "lg-mikwakholamun",
-    "lg-meringdenmun",
     "lg-sidingbamun",
     "lg-aathraitribenimun",
     "lg-phunglingmun",
@@ -3765,9 +4222,7 @@
     "lg-mahalaxmimundhankuta",
     "lg-laliguransmun",
     "lg-menchhayayemmun",
-    "lg-chhatharmun",
     "lg-aathraimun",
-    "lg-phedapmun",
     "lg-myanglungmun",
     "lg-bhotkholamun",
     "lg-silichongmun",
@@ -3811,19 +4266,16 @@
     "lg-bagmatimunlalitpur",
     "lg-konjyosommun",
     "lg-changunarayanmun",
-    "lg-bhaktapurmun",
     "lg-panautimun",
     "lg-banepamun",
     "lg-siddharthanagarmun",
     "lg-tilottamamun",
     "lg-sainamainamun",
     "lg-devdahamun",
-    "lg-lumbinisanskritikmun",
     "lg-sammarimaimun",
     "lg-omsatiyamun",
     "lg-mayadevimunrupandehi",
     "lg-kotahimaimun",
-    "lg-gaidahawamun",
     "lg-narpabhumimun",
     "lg-nasonmun",
     "lg-galkotmun",
@@ -3836,17 +4288,14 @@
     "lg-phalewasmun",
     "lg-bihadimun",
     "lg-kushmamun",
-    "lg-lamahimun",
     "lg-gadhawamun",
     "lg-raptimundang",
     "lg-bangalachulimun",
     "lg-dangisharanmun",
-    "lg-shantinagarmun",
     "lg-babaimun",
     "lg-rajpurmundang",
     "lg-pyuthanmun",
     "lg-swargadwarimun",
-    "lg-jhimrukmun",
     "lg-mallaranimun",
     "lg-naubahinimun",
     "lg-airawatimun",
@@ -3895,8 +4344,6 @@
     "lg-geruwamun",
     "lg-badhaiyatalmun",
     "lg-barbardiyamun",
-    "lg-thakurbabamun",
-    "lg-madhuwanmun",
     "lg-rajapurmun",
     "lg-bansgadhimun",
     "lg-gulariyamun",
@@ -3912,7 +4359,6 @@
     "lg-panchadewalbinayakmun",
     "lg-sanfebagarmun",
     "lg-kamalbazarmun",
-    "lg-mangalsenmun",
     "lg-turmakhadmun",
     "lg-bannigadhijaygadhmun",
     "lg-mellekhmun",
@@ -3926,7 +4372,6 @@
     "lg-marmamun",
     "lg-apihimalmun",
     "lg-malikarjunmun",
-    "lg-duhunmun",
     "lg-navadurgamun",
     "lg-ajayamerumun",
     "lg-bhageshwormun",
@@ -3935,7 +4380,6 @@
     "lg-parshurammun",
     "lg-amargadhimun",
     "lg-beldandimun",
-    "lg-laljhadimun",
     "lg-punarbasmun",
     "lg-belaurimun",
     "lg-krishnapurmun",
@@ -3943,19 +4387,15 @@
     "lg-dodharachandanimun",
     "lg-bedkotmun",
     "lg-bheemdattamun",
-    "lg-palhinandanmun",
     "lg-sarawalmun",
     "lg-pratappurmun",
     "lg-sustamun",
-    "lg-bardaghatmun",
     "lg-sunwalmun",
-    "lg-ramgrammun",
     "lg-trivenimunrukum",
     "lg-banphikotmun",
     "lg-aathbiskotmun",
     "lg-sanibherimun",
     "lg-chaurjaharimun",
-    "lg-kamalamaimun",
     "lg-dudhaulimun",
     "lg-golanjormun",
     "lg-tinpatanmun",
@@ -4004,8 +4444,6 @@
     "lg-budhanilkanthamun",
     "lg-shankharapurmun",
     "lg-namobuddhamun",
-    "lg-panchkhalmun",
-    "lg-mandandeupurmun",
     "lg-khanikholamun",
     "lg-chaurideuralimun",
     "lg-temalmun",
@@ -4092,7 +4530,6 @@
     "lg-katarimun",
     "lg-chaudandigadhimun",
     "lg-triyugamun",
-    "lg-belakamun",
     "lg-udayapurgadhimun",
     "lg-taplimun",
     "lg-rautamaimun",
@@ -4127,7 +4564,6 @@
     "lg-anarmamun",
     "lg-aurahimunsiraha",
     "lg-karjanhamun",
-    "lg-narahamun",
     "lg-nawarajpurmun",
     "lg-bariyapattimun",
     "lg-bhagwanpurmun",
@@ -4174,7 +4610,6 @@
     "lg-chakraghattamun",
     "lg-chandranagarmun",
     "lg-dhankaulmun",
-    "lg-brahmapurimun",
     "lg-ramnagarmun",
     "lg-bishnumun",
     "lg-basbariyamun",
@@ -4235,12 +4670,10 @@
     "lg-aarughatmun",
     "lg-gandakimun",
     "lg-chumanuwrimun",
-    "lg-dharchemun",
     "lg-shahidlakhanmun",
     "lg-siranchowkmun",
     "lg-barpaksulikotmun",
     "d-dcclamjung",
-    "lg-besishaharmun",
     "lg-madhyanepalmun",
     "lg-rainasmun",
     "lg-sundarbazarmun",
@@ -4261,15 +4694,12 @@
     "lg-galyangmun",
     "lg-chapakotmun",
     "lg-putalibazarmun",
-    "lg-bheerkotmun",
     "lg-walingmun",
     "lg-arjunchauparimun",
     "lg-aandhikholamun",
     "lg-kaligandakimunsyangja",
     "lg-biruwamun",
-    "lg-harinasmun",
     "d-dcckaski",
-    "lg-annapurnamunkaski",
     "lg-machhapuchhremun",
     "lg-rupamun",
     "d-dccmanang",
@@ -4302,24 +4732,17 @@
     "lg-rampurmun",
     "lg-tinaumun",
     "lg-nisdimun",
-    "lg-purbakholamun",
     "lg-baganaskalimun",
     "lg-mathagadhimun",
-    "lg-rambhamun",
     "lg-ribdikotmun",
     "lg-rainadevichhaharamun",
     "d-dccgulmi",
     "lg-musikotmungulmi",
-    "lg-resungamun",
-    "lg-ismamun",
     "lg-kaligandakimungulmi",
     "lg-gulmidarbarmun",
     "lg-chandrakotmun",
-    "lg-chhatrakotmun",
     "lg-dhurkotmun",
-    "lg-madanemun",
     "lg-malikamungulmi",
-    "lg-rurumun",
     "lg-satyawatimun",
     "d-dccnawalparasiwest",
     "d-dccrupandehi",
@@ -4327,19 +4750,14 @@
     "lg-marchawarimun",
     "lg-rohinimun",
     "lg-shuddhodhanmunrupandehi",
-    "lg-siyarimun",
     "d-dccpyuthan",
     "d-dccrolpa",
     "lg-rolpamun",
     "lg-trivenimunrolpa",
-    "lg-thabangmun",
     "lg-paribartanmun",
-    "lg-madimunrolpa",
     "lg-runtigadhimun",
     "lg-lungrimun",
     "lg-gangadevmun",
-    "lg-sunchhaharimun",
-    "lg-sunilsmritimun",
     "d-dccrukumeast",
     "d-dccdang",
     "d-dccbanke",
@@ -4347,7 +4765,6 @@
     "lg-janakimunbanke",
     "lg-duduwamun",
     "lg-narainapurmun",
-    "lg-baijanathmun",
     "lg-raptisonarimun",
     "d-dccsalyan",
     "lg-bagchaurmun",
@@ -4398,14 +4815,12 @@
     "d-dccdoti",
     "lg-sayalmun",
     "d-dcckailali",
-    "lg-godawarimunkailali",
     "lg-gaurigangamun",
     "lg-ghodaghodimun",
     "lg-tikapurmun",
     "lg-bhajanimun",
     "lg-lamkichuhamun",
     "lg-kailarimun",
-    "lg-churemun",
     "lg-janakimunkailali",
     "lg-joshipurmun",
     "lg-bardgoriyamun",
@@ -4426,7 +4841,6 @@
     "lg-mahakalimun",
     "lg-naugadmun",
     "lg-vyansmun",
-    "lg-lekammun",
     "lg-harinagaramun",
     "lg-bhokrahamun",
     "lg-kapilvastu-1",
