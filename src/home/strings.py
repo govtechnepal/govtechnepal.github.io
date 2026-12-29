@@ -184,6 +184,8 @@ STR = {
     "hd_cip": ("connectIPS", "कनेक्ट आईपीएस"), "bt_cip": ("transactions in 2082/83", "२०८२/८३ को कारोबार"), "hd_nchl": ("2082/83, Nepal Clearing House", "२०८२/८३, नेपाल क्लियरिङ हाउस"),
     "hd_ibf": ("Instant bank transfers", "तत्काल बैंक रकमान्तर"), "bt_ibf": ("moved through connectIPS in the year", "वर्षभरि कनेक्ट आईपीएसबाट"),
     "hd_mob": ("Mobile banking and wallets", "मोबाइल बैंकिङ र वालेट"), "bt_mob": ("mobile banking accounts", "मोबाइल बैंकिङ खाता"),
+    "hd_trk": ("Trekking routes", "पदयात्रा मार्ग"), "bt_trk": ("Nepal Telecom sites on trekking routes", "पदयात्रा मार्गमा नेपाल टेलिकमका साइट"), "bt_trk_more": ("and {n} more in the list", "सूचीमा थप {n}"),
+    "hd_ntc": ("Annual report 2081/82, Nepal Telecom", "वार्षिक प्रतिवेदन २०८१/८२, नेपाल टेलिकम"),
     "hd_dem": ("Share accounts", "सेयर खाता"), "bt_dem": ("demat accounts", "डिम्याट खाता"), "hd_cdsc": ("Shown on CDSC's site, 29 Dec 2026", "सिडिएससीको साइट, २०२६ डिसेम्बर २९"),
     "dt_sub": ("Tap a tile for its charts, exact figures and source.", "टाइल थिचेपछि चार्ट, ठ्याक्कै संख्या र स्रोत खुल्छ।"),
     "dt_map": ("Map of Nepal's provinces by number of voters, the province with the most in red", "मतदाताको संख्याअनुसार नेपालका प्रदेशको नक्सा, सबैभन्दा धेरै मतदाता भएको प्रदेश रातोमा"),

@@ -687,6 +687,312 @@
    ]
   },
   {
+   "id": "trek",
+   "icon": "swatch",
+   "title": {
+    "en": "Mobile network on trekking routes",
+    "ne": "पदयात्रा मार्गमा मोबाइल नेटवर्क"
+   },
+   "office": {
+    "en": "Nepal Telecom",
+    "ne": "नेपाल टेलिकम"
+   },
+   "office_id": "ntc",
+   "when": {
+    "en": "Annual report 2081/82",
+    "ne": "वार्षिक प्रतिवेदन २०८१/८२"
+   },
+   "doc": {
+    "en": "Nepal Telecom annual report 2024/25, pages 18 and 45",
+    "ne": "नेपाल टेलिकमको वार्षिक प्रतिवेदन २०८१/८२, पृष्ठ १८ र ४५"
+   },
+   "src": "https://cms.ntc.net.np/storage/media/dhFtN6ixvsUBdst7WcBwbkuxylIXdNM0HDlPyW2W.pdf",
+   "links": [
+    {
+     "t": {
+      "en": "News report on the gaps, NepaliTelecom",
+      "ne": "सिग्नल नपुगेका ठाउँबारे समाचार, नेपाली टेलिकम"
+     },
+     "u": "https://www.nepalitelecom.com/2026/12/mobile-network-coverage-reaches-nepals-popular-himalayan-trekking-routes.html"
+    }
+   ],
+   "tiles": [
+    {
+     "t": {
+      "en": "Nepal Telecom sites serving popular trekking routes",
+      "ne": "लोकप्रिय पदयात्रा मार्गमा सेवा दिने नेपाल टेलिकमका साइट"
+     },
+     "v": 73
+    }
+   ],
+   "notes": [
+    {
+     "en": "The company lists these routes as served by its sites. It does not say that a whole route has signal, or where it stops, and gives no 4G or voice detail by route.",
+     "ne": "कम्पनीले यी मार्गमा आफ्ना साइटले सेवा दिने भनेको छ। पूरै मार्गमा सिग्नल हुन्छ भनेको होइन; कहाँ टुट्छ र कुन मार्गमा फोरजी वा भ्वाइस मात्र छ भन्ने पनि खुलाएको छैन।"
+    }
+   ],
+   "kw": "trekking route mobile network signal coverage everest base camp annapurna manaslu mustang manang mardi kanchenjunga nepal telecom ntc पदयात्रा ट्रेकिङ मार्ग मोबाइल नेटवर्क सिग्नल सगरमाथा अन्नपूर्ण मनास्लु मुस्ताङ मनाङ मर्दी कञ्चनजङ्घा नेपाल टेलिकम",
+   "charts": [
+    {
+     "k": "routes",
+     "id": "list",
+     "wide": true,
+     "t": {
+      "en": "Routes and places the company lists",
+      "ne": "कम्पनीले सूचीमा राखेका मार्ग र ठाउँ"
+     },
+     "tab": {
+      "en": "Page 18",
+      "ne": "पृष्ठ १८"
+     },
+     "rows": [
+      {
+       "t": {
+        "en": "Everest region",
+        "ne": "सगरमाथा क्षेत्र"
+       },
+       "d": {
+        "en": "Solukhumbu",
+        "ne": "सोलुखुम्बु"
+       }
+      },
+      {
+       "t": {
+        "en": "Annapurna Base Camp",
+        "ne": "अन्नपूर्ण आधार शिविर"
+       },
+       "d": {
+        "en": "Kaski",
+        "ne": "कास्की"
+       }
+      },
+      {
+       "t": {
+        "en": "Manang, Upper Manang, Tilicho Lake, Thorong La",
+        "ne": "मनाङ, उपल्लो मनाङ, तिलिचो ताल, थोराङ ला"
+       },
+       "d": {
+        "en": "Manang",
+        "ne": "मनाङ"
+       }
+      },
+      {
+       "t": {
+        "en": "Jomsom, Muktinath, Lo Manthang, Korala border",
+        "ne": "जोमसोम, मुक्तिनाथ, लोमान्थाङ, कोरला नाका"
+       },
+       "d": {
+        "en": "Mustang",
+        "ne": "मुस्ताङ"
+       }
+      },
+      {
+       "t": {
+        "en": "Manaslu route (Arughat to Manang)",
+        "ne": "मनास्लु मार्ग (आरुघाटदेखि मनाङ)"
+       },
+       "d": {
+        "en": "Gorkha, Manang",
+        "ne": "गोरखा, मनाङ"
+       }
+      },
+      {
+       "t": {
+        "en": "Kanchenjunga route, Pathibhara, Olangchungola",
+        "ne": "कञ्चनजङ्घा मार्ग, पाथीभरा, ओलाङचुङगोला"
+       },
+       "d": {
+        "en": "Taplejung",
+        "ne": "ताप्लेजुङ"
+       }
+      },
+      {
+       "t": {
+        "en": "Tatopani, Ghorepani, Ghandruk, Ulleri, Nayapul",
+        "ne": "तातोपानी, घोरेपानी, घान्द्रुक, उल्लेरी, नयाँपुल"
+       },
+       "d": {
+        "en": "Kaski, Myagdi",
+        "ne": "कास्की, म्याग्दी"
+       }
+      },
+      {
+       "t": {
+        "en": "Mardi Himal",
+        "ne": "मर्दी हिमाल"
+       },
+       "d": {
+        "en": "Kaski",
+        "ne": "कास्की"
+       }
+      },
+      {
+       "t": {
+        "en": "Khumai Danda (from Lahachok)",
+        "ne": "खुमाई डाँडा (लाहाचोकदेखि)"
+       },
+       "d": {
+        "en": "Kaski",
+        "ne": "कास्की"
+       }
+      },
+      {
+       "t": {
+        "en": "Sikles, Kapuche Lake, Kori",
+        "ne": "सिक्लेस, कपुचे ताल, कोरी"
+       },
+       "d": {
+        "en": "Kaski",
+        "ne": "कास्की"
+       }
+      },
+      {
+       "t": {
+        "en": "Ghalegaun",
+        "ne": "घलेगाउँ"
+       },
+       "d": {
+        "en": "Lamjung",
+        "ne": "लमजुङ"
+       }
+      },
+      {
+       "t": {
+        "en": "Bhujung",
+        "ne": "भुजुङ"
+       },
+       "d": {
+        "en": "Lamjung",
+        "ne": "लमजुङ"
+       }
+      },
+      {
+       "t": {
+        "en": "Barpak",
+        "ne": "बारपाक"
+       },
+       "d": {
+        "en": "Gorkha",
+        "ne": "गोरखा"
+       }
+      },
+      {
+       "t": {
+        "en": "Kimathanka",
+        "ne": "किमाथाङ्का"
+       },
+       "d": {
+        "en": "Sankhuwasabha",
+        "ne": "सङ्खुवासभा"
+       }
+      },
+      {
+       "t": {
+        "en": "Arun III",
+        "ne": "अरुण तेस्रो"
+       },
+       "d": {
+        "en": "Sankhuwasabha",
+        "ne": "सङ्खुवासभा"
+       }
+      },
+      {
+       "t": {
+        "en": "Sabhapokhari",
+        "ne": "सभापोखरी"
+       },
+       "d": {
+        "en": "Sankhuwasabha",
+        "ne": "सङ्खुवासभा"
+       }
+      }
+     ]
+    },
+    {
+     "k": "routes",
+     "id": "g4",
+     "wide": true,
+     "t": {
+      "en": "Places where the report says 4G was extended",
+      "ne": "फोरजी विस्तार भएको भनी प्रतिवेदनले लेखेका ठाउँ"
+     },
+     "tab": {
+      "en": "Page 45",
+      "ne": "पृष्ठ ४५"
+     },
+     "rows": [
+      {
+       "t": {
+        "en": "Tilicho Base Camp",
+        "ne": "तिलिचो आधार शिविर"
+       },
+       "d": {
+        "en": "Manang",
+        "ne": "मनाङ"
+       }
+      },
+      {
+       "t": {
+        "en": "Korala border pass",
+        "ne": "कोरला नाका"
+       },
+       "d": {
+        "en": "Mustang",
+        "ne": "मुस्ताङ"
+       }
+      },
+      {
+       "t": {
+        "en": "Dhaulagiri trekking route",
+        "ne": "धौलागिरि पदयात्रा मार्ग"
+       },
+       "d": {
+        "en": "Not stated",
+        "ne": "उल्लेख छैन"
+       }
+      },
+      {
+       "t": {
+        "en": "Dhorpatan",
+        "ne": "ढोरपाटन"
+       },
+       "d": {
+        "en": "Not stated",
+        "ne": "उल्लेख छैन"
+       }
+      }
+     ]
+    }
+   ],
+   "alert": [
+    {
+     "en": "Signal can fail anywhere in the mountains. Do not plan a rescue around a phone.",
+     "ne": "हिमाली क्षेत्रमा सिग्नल जहाँ पनि टुट्न सक्छ। उद्धारका लागि फोनमा मात्र भर नपर्नुहोस्।"
+    },
+    {
+     "en": "A news report of 29 December 2026, not an official source, says there is no reliable signal at Gorak Shep, Everest Base Camp, Gokyo, Thorong La or Larkya La.",
+     "ne": "गोरकशेप, सगरमाथा आधार शिविर, गोक्यो, थोराङ ला र लार्के ला भञ्ज्याङमा भरपर्दो सिग्नल छैन भन्ने सन् २०२६ डिसेम्बर २९ को समाचारमा छ; यो आधिकारिक स्रोत होइन।"
+    }
+   ],
+   "tile": {
+    "districts": [
+     "Taplejung",
+     "Sankhuwasabha",
+     "Solukhumbu",
+     "Gorkha",
+     "Lamjung",
+     "Manang",
+     "Mustang",
+     "Myagdi",
+     "Kaski"
+    ],
+    "caption": {
+     "en": "Coloured districts have a listed route",
+     "ne": "रङ लगाइएका जिल्लामा सूचीका मार्ग छन्"
+    }
+   }
+  },
+  {
    "id": "payments",
    "icon": "budget",
    "title": {

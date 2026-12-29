@@ -429,6 +429,10 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
     dm = X["shares"]["charts"][0]["rows"]
     fig("data-shares", "shares", ["Share accounts", "सेयर खाता"], "demat, demat account, डिम्याट, डिम्याट खाता, meroshare, mero share, मेरो सेयर, cdsc, सिडिएससी, share account",
         [f"CDSC's site showed {en_n(dm[0]['v'])} demat accounts on 29 December 2026.", f"सन् २०२६ डिसेम्बर २९ मा सिडिएससीको साइटमा {ne_n(dm[0]['v'])} डिम्याट खाता देखिए।"], [row(x) for x in dm[1:]])
+    tk = X["trek"]
+    fig("data-trek", "trek", ["Mobile network on trekking routes", "पदयात्रा मार्गमा मोबाइल नेटवर्क"], "trekking network, trek network, trekking route signal, mobile signal trek, everest base camp network, everest base camp signal, annapurna network, manaslu network, network on trekking, ट्रेकिङ नेटवर्क, पदयात्रा मार्ग, पदयात्रा नेटवर्क, हिमाल नेटवर्क",
+        [f"Nepal Telecom counts {en_n(tk['tiles'][0]['v'])} sites that serve popular trekking routes. That does not mean a whole route has signal. " + tk["alert"][0]["en"] + " " + tk["alert"][1]["en"],
+         f"लोकप्रिय पदयात्रा मार्गमा सेवा दिने नेपाल टेलिकमका साइट {ne_n(tk['tiles'][0]['v'])} छन्। यसको अर्थ पूरै मार्गमा सिग्नल हुन्छ भन्ने होइन। " + tk["alert"][0]["ne"] + " " + tk["alert"][1]["ne"]], [])
     t = topic("data", ["Public figures", "सार्वजनिक तथ्याङ्क"], "statistics, tathyanka, tathyank, तथ्याङ्क, तथ्यांक, dashboard, public data, data, figures")
     t["A"]["about"] = {"p": [f"The site has {len(X)} sets of public figures, each with its source and date. Which one?", f"यस साइटमा स्रोत र मितिसहित {ne_n(len(X))} विषयका सार्वजनिक तथ्याङ्क छन्। कुन हेर्ने?"], "go": ["data", "", ["Open the Data page", "तथ्याङ्क पृष्ठ खोल्नुहोस्"]]}
     t["rel"] = ["data-internet:count", "national-id:count", "voter:count", "passport:count"]

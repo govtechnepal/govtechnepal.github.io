@@ -201,6 +201,22 @@
    "k": "demat account, demat accounts, meroshare, mero share, cdsc, डिम्याट खाता, मेरो सेयर"
   },
   {
+   "id": "data-trek",
+   "t": [
+    "Mobile network on trekking routes",
+    "पदयात्रा मार्गमा मोबाइल नेटवर्क"
+   ],
+   "to": {
+    "data": "trek"
+   },
+   "basis": "read",
+   "sub": [
+    "Routes Nepal Telecom lists, and places with no reliable signal",
+    "नेपाल टेलिकमको सूचीका मार्ग र भरपर्दो सिग्नल नभएका ठाउँ"
+   ],
+   "k": "trekking network, trek network, trekking signal, everest network, everest base camp network, annapurna network, mobile network trekking route, ट्रेकिङ नेटवर्क, पदयात्रा मार्ग, पदयात्रा नेटवर्क"
+  },
+  {
    "id": "data",
    "t": [
     "Public data and figures",

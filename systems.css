@@ -1,5 +1,4 @@
 /* GovTech Nepal, government systems: the list and the card. Uses the site's own tokens and card classes (home.css). */
-.sy .sg-find{margin-top:0}
 .sy-n{margin-top:1.1rem;color:var(--muted);font-weight:600}
 .sy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5rem),1fr));gap:.7rem;margin-top:.7rem}
 .sy-tile{display:flex;flex-direction:column;gap:.2rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--text);text-decoration:none;min-width:0;overflow-wrap:anywhere;transition:border-color .15s,box-shadow .15s}
