@@ -22,3 +22,11 @@ Rule: list an entry only after reading it at an official or primary source.
 - Share preview pictures: `python3 src/home/gen_og.py` writes `assets/og/<page>-<lang>.png` and `assets/og/cat-<category>-<lang>.png` with the figures of the data. It needs WeasyPrint and pdftoppm; the site builds without them. Run it after the data changes.
 - Common questions: the site's own are in `strings.py` (FAQ). An answer about anything else goes in `data/faq.json` with `q`, `a` (each `{"en": ..., "ne": ...}`), `src`, `src_url`, `read_on` and `"status": "confirmed"`; only confirmed ones with a source show.
 - Policies and laws: `data/policies.json` is the register of documents, each with a `stage` (`in_force`, `approved`, `passed`, `bill`, `draft`, `review`, `progress`, `announced`, `superseded`, `lapsed`), what the source showed, and the official page it was read on. The page shows it in groups that open; the search box and the status buttons reach inside. `gen_research.py` writes it, `data/faq.json` and the investment entry from the research file; an answer or entry that is not confirmed at an official source stays out.
+
+## Data feed for the browser extension
+
+- The GovTech Nepal browser extension reads newer data from `https://govtechnepal.com/feed/`. `src/build.py` runs `src/make_feed.py` as its last step: it reads the pages just built and writes `feed/*.json` (no scripts, only what the pages show). Commit `feed/` with the pages.
+- `feed/version.json` holds a stamp for every file; the extension fetches only the files whose stamp changed.
+- It relies on `<main id="main">`, `<nav class="pn">`, `<nav class="tabbar">`, the footer's `<p class="muted">`, the `gtn-index` block, and `window.GTN_DATA`, `window.GTN_POSTAL` and `window.GTN_ASK`. If one of these is renamed the step stops with an error.
+- A page that gains a new CSS class or element is not taken by extensions already installed: a new look there needs a new version of the extension. Offices, search, postal codes and the helper go on updating.
+- Do not raise `FORMAT` in `src/sitekit.py` unless installed extensions must stop reading the feed.
