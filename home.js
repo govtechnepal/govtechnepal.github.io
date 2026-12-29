@@ -181,6 +181,8 @@
     dBack.hidden = stack.length < 2;
     try { dBody.scrollTop = 0; } catch (e) {}
     var h = $('h2', dBody); if (h) { h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {} }
+    function up() { try { dBody.scrollTop = 0; dlg.scrollTop = 0; } catch (e) {} }
+    up(); if (window.requestAnimationFrame) window.requestAnimationFrame(up);
   }
   function pushView(v) { stack.push(v); paintDlg(); }
   function openDlg(v) {
@@ -1126,165 +1128,549 @@
     });
   })();
 
-  /* ------------------------------------------------------------------ the helper: answers only from what this site holds */
+  var loadRates = null;   /* today's rates from Nepal Rastra Bank, shared by the Services page and the helper */
+  /* ------------------------------------------------------------------ the helper: answers only from what this site holds.
+     Not an AI model: the words typed are matched, on the reader's own device, with topics written into ask.js by scripts/ask_kb.py,
+     with the offices of the directory and with the list of policies and projects. Nothing typed is sent or kept anywhere.
+     A question is read as a subject (passport), what is asked about it (the fee) and sometimes a place (Palpa); the subject is
+     remembered inside the open panel, so "and how long does it take?" is still about the passport. */
   (function () {
     if (!T.ask || !document.body || !C.s_ask_btn) return;
-    var ASK = null, askWait = [], askLoading = false;
+    var A = null, U = null, TOP = {}, askWait = [], askLoading = false;
+    function words(s) { return nTokens(s); }
+    function phrases(k) { return String(k || '').split(',').map(function (p) { return words(p); }).filter(function (p) { return p.length; }); }
     function withAsk(cb) {
-      if (ASK) { cb(false); return; }
+      if (A) { cb(false); return; }
       askWait.push(cb); if (askLoading) return; askLoading = true;
       function done(fail) { askLoading = false; var w = askWait; askWait = []; w.forEach(function (c) { try { c(fail); } catch (e) {} }); }
-      function take() { ASK = window.GTN_ASK; ASK.faq.forEach(function (f) { f.h1 = clean(f.q[0] + ' ' + f.q[1] + ' ' + f.kw); f.h2 = ' ' + clean(f.a[0] + ' ' + f.a[1]); }); ASK.svc.forEach(function (v) { v.h1 = clean(v.t[0] + ' ' + v.t[1] + ' ' + v.kw); }); done(false); }
+      function take() {
+        A = window.GTN_ASK; U = A.ui;
+        A.top.forEach(function (t) { TOP[t.id] = t; t.ph = phrases(t.k); t.A = t.A || {}; (t.sp || []).forEach(function (s) { s.ph = phrases(s.k); }); });
+        done(false);
+      }
       if (window.GTN_ASK) { take(); return; }
       var sc = document.createElement('script'); sc.src = T.ask; sc.async = true;
       sc.onload = function () { if (window.GTN_ASK) take(); else done(true); };
       sc.onerror = function () { done(true); };
       document.head.appendChild(sc);
     }
-    var STOP = {}, GEN = {};
-    ('how do i the a an to for of in on at is are was what where which who when can could my me we you your get does did much many it this that and or with from about please need want '
-      + 'kasari ke ko ka ki ma ra kati kaha kun mero garne line ho cha '
-      + '\u0915\u0938\u0930\u0940 \u0915\u0947 \u0915\u094B \u0915\u093E \u0915\u0940 \u092E\u093E \u0930 \u0932\u093E\u0908 \u091B \u0939\u094B \u0915\u0924\u093F \u0915\u0939\u093E\u0901 \u0915\u0941\u0928 \u092E\u0947\u0930\u094B \u092E \u0917\u0930\u094D\u0928\u0947 \u0932\u093F\u0928\u0947 \u0939\u0941\u0928\u094D\u091B \u092C\u093E\u0930\u0947')
-      .split(' ').forEach(function (w) { STOP[w] = 1; });
-    'office offices karyalaya \u0915\u093E\u0930\u094D\u092F\u093E\u0932\u092F \u0915\u093E\u0930\u094D\u092F\u093E\u0932\u092F\u0939\u0930\u0942'.split(' ').forEach(function (w) { GEN[w] = 1; });
-    var SUF = ['\u0939\u0930\u0942\u0915\u094B', '\u0939\u0930\u0942', '\u0932\u093E\u0908', '\u092C\u093E\u091F', '\u0938\u0901\u0917', '\u0915\u094B', '\u0915\u093E', '\u0915\u0940', '\u092E\u093E', '\u0932\u0947'];
-    function stem(w) {
-      if (!/[\u0900-\u097F]/.test(w)) return w;
-      for (var i = 0; i < SUF.length; i++) { var x = SUF[i]; if (w.length > x.length + 1 && w.slice(-x.length) === x) return w.slice(0, -x.length); }
-      return w;
-    }
-    function clean(text) { return norm(String(text || '').replace(/[?!.,;:"'()\/\u0964\u2019\u2018]/g, ' ')); }
-    function words(text) { return clean(text).split(' ').filter(function (w) { return w && !STOP[w]; }).map(stem).filter(function (w) { return w && !STOP[w]; }); }
-    /* a word counts when a word of the text starts with it; a short word has to be the whole word */
-    function has(hay, w) { var h = ' ' + hay + ' '; if (w.length <= 3) return h.indexOf(' ' + w + ' ') >= 0; return h.indexOf(' ' + w) >= 0 || hitz(hay, [w]); }
-    /* [share of the words found, how many of them in the question or its keywords]: an answer that only mentions a word is a weak match */
-    function score(f, ws) { var sc = 0, top = 0; ws.forEach(function (w) { if (has(f.h1, w)) { sc += 2; top++; } else if (f.h2 && f.h2.indexOf(' ' + w) >= 0) sc += 1; }); return [sc / (2 * ws.length), top]; }
 
-    var L2 = T.ne ? 1 : 0, open = false, greeted = false;
+    /* ---- words */
+    function set(s) { var o = {}; s.split(' ').forEach(function (w) { o[w] = 1; }); return o; }
+    /* said often, never the subject */
+    var FILL = set('ani pani tara le dincha dinchha dinxa offices karyalaya karyalayaharu \u0915\u093E\u0930\u094D\u092F\u093E\u0932\u092F\u0939\u0930\u0942 want go going get give tell show please also both know about need new old near nearest my me can online nepal nepali latest current today now here there much k gare garera garna garnu parne parcha milcha paincha pauna bhayo thiyo yo tyo ek euta malai tapai bhanne janna manchu hola sir dai didi hajur and or then any some one use using make made made do done find search see look has have had been will would should first just so if im id2 '
+      + 'lagcha lagchha lagne lagla nepalma nepalko sakincha sakinchha chha banaunu banauna banaune linu lina line dinu dine bharne bhar jane janu aaucha aauchha payo paye payeko payeka gate hernu herne kina kaam kam sewa service services info information details list '
+      + '\u0928\u0947\u092A\u093E\u0932 \u0928\u0947\u092A\u093E\u0932\u0940 \u0905\u0928\u093F \u092A\u0928\u093F \u092F\u094B \u0924\u094D\u092F\u094B \u092E\u0932\u093E\u0908 \u092D\u092F\u094B \u0917\u0930\u094D\u0928 \u092C\u0928\u093E\u0909\u0928 \u0932\u093F\u0928 \u092A\u093E\u0907\u0928\u094D\u091B \u092E\u093F\u0932\u094D\u091B \u0938\u0947\u0935\u093E \u091C\u093E\u0928\u0947 \u0906\u0909\u0901\u091B \u0935\u093F\u0935\u0930\u0923 \u0932\u093E\u0917\u094D\u091B \u0939\u094B\u0932\u093E \u0917\u0930\u0947\u0915\u094B \u092A\u093E\u090F\u0915\u094B \u092A\u093E\u0909\u0928 \u092E\u093E\u0917\u0947 \u0939\u0941\u0928\u0947 \u092D\u0928\u0947\u0915\u094B');
+    /* what is asked about the subject; the first that fits decides */
+    var ASP = [
+      ['time', 'how long|how many days|kati din|kati samaya|processing time|\u0915\u0924\u093F \u0926\u093F\u0928|\u0915\u0924\u093F \u0938\u092E\u092F|last date|closing date|deadline|antim miti|\u0905\u0928\u094D\u0924\u093F\u092E \u092E\u093F\u0924\u093F'],
+      ['lost', 'lost|haray|harau|harae|stolen|chori|damaged|bigri|\u0939\u0930\u093E|\u091A\u094B\u0930\u0940|\u092C\u093F\u0917\u094D\u0930'],
+      ['password', 'password|\u092A\u093E\u0938\u0935\u0930\u094D\u0921'],
+      ['banks', 'which bank|kun bank|kun kun bank|\u0915\u0941\u0928 \u092C\u0948\u0902\u0915|\u0915\u0941\u0928 \u0915\u0941\u0928 \u092C\u0948\u0902\u0915'],
+      ['offline', 'offline|at a bank|bank ma tir|\u092C\u0948\u0902\u0915\u092E\u093E \u0924\u093F\u0930'],
+      ['who', 'spokesperson|pravakta|prabakta|\u092A\u094D\u0930\u0935\u0915\u094D\u0924\u093E|information officer|suchana adhikari|\u0938\u0942\u091A\u0928\u093E \u0905\u0927\u093F\u0915\u093E\u0930\u0940|grievance officer|gunaso adhikari|who is|\u0915\u094B \u0939\u094B|\u0915\u094B \u0939\u0941\u0928|mayor|\u092E\u0947\u092F\u0930'],
+      ['hours', 'opening hour|office hour|working hour|office time|open time|opening time|what time|kati baje|\u0915\u0924\u093F \u092C\u091C\u0947|khulcha|khulchha|\u0916\u0941\u0932\u094D\u091B|\u0915\u093E\u0930\u094D\u092F\u093E\u0932\u092F \u0938\u092E\u092F|hours'],
+      ['limit', 'limit|maximum|how much can|kati samma|\u0915\u0924\u093F\u0938\u092E\u094D\u092E|\u0938\u0940\u092E\u093E'],
+      ['status', 'status|track|ready|sthiti|\u0938\u094D\u0925\u093F\u0924\u093F|tayar|\u0924\u092F\u093E\u0930'],
+      ['count', 'how many|kati jana|kati ota|kati wata|kati bhayo|kati chan|kati chhan|number of|total|sankhya|\u0915\u0924\u093F \u091C\u0928\u093E|\u0915\u0924\u093F \u0935\u091F\u093E|\u0915\u0924\u093F \u091B\u0928\u094D|\u0915\u0924\u093F\u0932\u0947|\u0938\u0902\u0916\u094D\u092F\u093E|\u0938\u0919\u094D\u0916\u094D\u092F\u093E|statistics|\u0915\u0924\u093F \u092D\u092F\u094B|distributed'],
+      ['child', 'child|kid|kids|baby|minor|bachha|baccha|bachcha|chhora|chhori|\u092C\u091A\u094D\u091A\u093E|\u092C\u093E\u0932|\u0928\u093E\u092C\u093E\u0932|\u091B\u094B\u0930\u093E|\u091B\u094B\u0930\u0940'],
+      ['fee', 'fee|fees|cost|price|charge|paisa|paise|shulka|sulka|\u0936\u0941\u0932\u094D\u0915|\u092A\u0948\u0938\u093E|\u0926\u0938\u094D\u0924\u0941\u0930|dastur|how much|kati parcha|kati lagcha|kati lagchha|kati ho|\u0915\u0924\u093F \u0932\u093E\u0917\u094D\u091B|\u0915\u0924\u093F \u092A\u0930\u094D\u091B|\u0915\u0924\u093F \u0939\u094B|amount|rakam|\u0930\u0915\u092E|kharcha|\u0916\u0930\u094D\u091A'],
+      ['renew', 'renew|renwal|nabikaran|nawikaran|\u0928\u0935\u0940\u0915\u0930\u0923|expire|\u092E\u094D\u092F\u093E\u0926'],
+      ['docs', 'document|docs|kagaj|\u0915\u093E\u0917\u091C|papers|chahinch|chahinx|\u091A\u093E\u0939\u093F\u0928\u094D\u091B|\u091A\u093E\u0939\u093F\u0928\u0947|requirement|required|do i need|to bring'],
+      ['time', 'kahile|\u0915\u0939\u093F\u0932\u0947|when'],
+      ['download', 'download|\u0921\u093E\u0909\u0928\u0932\u094B\u0921'],
+      ['check', 'my name|mero naam|mero nam|\u092E\u0947\u0930\u094B \u0928\u093E\u092E'],
+      ['source', 'source|srot|\u0938\u094D\u0930\u094B\u0924|come from'],
+      ['contact', 'phone|telephone|contact|number|helpline|hotline|call|email|sampark|\u092B\u094B\u0928|\u0938\u092E\u094D\u092A\u0930\u094D\u0915|\u0928\u092E\u094D\u092C\u0930|\u0907\u092E\u0947\u0932'],
+      ['website', 'website|web site|link|\u0935\u0947\u092C\u0938\u093E\u0907\u091F|\u0932\u093F\u0919\u094D\u0915'],
+      ['where', 'where|kaha|address|thegana|location|\u0915\u0939\u093E\u0901|\u0915\u0939\u093E\u0902|\u0920\u0947\u0917\u093E\u0928\u093E'],
+      ['how', 'how to|how do|how can|how|kasari|\u0915\u0938\u0930\u0940|apply|process|prakriya|\u092A\u094D\u0930\u0915\u094D\u0930\u093F\u092F\u093E|steps|register|registration|form|\u092B\u093E\u0930\u093E\u092E|\u0926\u0930\u094D\u0924\u093E|darta']
+    ].map(function (a) { return [a[0], a[1].split('|')]; });
+    var LIKE_OFFICE = { contact: 1, website: 1, where: 1, who: 1, hours: 1 };
+    var RO = set('kasari kati kaha kahile kun ko ke lai garne garna banaune banauna banaunu tirne tirna lagcha lagchha cha chha chaina ho hoina haru mero hamro harayo chahincha chahinchha paincha parcha huncha bhayo aaja aaucha herne kina ani pani gareko malai jane nagarikta rahadani bhau payo payeko line lina ma bharne darta gunaso ujuri jana ghus nabikaran samma');
+    var EN = set('how what where when which who why is are do does can the an i my of for to in and need much many did get tell with on from cost renew tomorrow want');
+    var INST = /(ministry|mantralaya|department|vibhag|bibhag|commission|ayog|aayog|authority|pradhikaran|board|council|embassy|metropolitan|academy|corporation|\u092E\u0928\u094D\u0924\u094D\u0930\u093E\u0932\u092F|\u0935\u093F\u092D\u093E\u0917|\u0906\u092F\u094B\u0917|\u092A\u094D\u0930\u093E\u0927\u093F\u0915\u0930\u0923|\u092C\u094B\u0930\u094D\u0921|\u092E\u0939\u093E\u0928\u0917\u0930)/;
+    function clean(text) { return ' ' + norm(String(text || '').replace(/[?!.,;:"'()\/\-\u0964\u2019\u2018]/g, ' ')) + ' '; }
+    function langOf(text) {
+      if (/[\u0900-\u097F]/.test(text)) return 1;
+      var r = 0, e = 0; clean(text).split(' ').forEach(function (w) { if (RO[w]) r++; if (EN[w]) e++; });
+      return r > e ? 1 : e ? 0 : -1;
+    }
+    /* every aspect asked for, each with the words that said so */
+    function aspects(text) {
+      var c = clean(text), out = [], seen = {};
+      ASP.forEach(function (a) {
+        a[1].forEach(function (p) {
+          var i = c.indexOf(' ' + p + (p.length <= 4 && !/[\u0900-\u097F]/.test(p) ? ' ' : ''));
+          if (i < 0) return;
+          var ws = p.split(' ').length, got = c.slice(i + 1).split(' ').slice(0, ws).map(nStem);
+          if (seen[a[0]]) { seen[a[0]].w = seen[a[0]].w.concat(got); return; }
+          out.push(seen[a[0]] = { a: a[0], w: got });
+        });
+      });
+      return out;
+    }
+
+    /* ---- numbers, dates and names in the language of the question */
+    var MON = { 0: 'January February March April May June July August September October November December'.split(' '), 1: '\u091C\u0928\u0935\u0930\u0940 \u092B\u0947\u092C\u094D\u0930\u0941\u0905\u0930\u0940 \u092E\u093E\u0930\u094D\u091A \u0905\u092A\u094D\u0930\u093F\u0932 \u092E\u0947 \u091C\u0941\u0928 \u091C\u0941\u0932\u093E\u0908 \u0905\u0917\u0938\u094D\u091F \u0938\u0947\u092A\u094D\u091F\u0947\u092E\u094D\u092C\u0930 \u0905\u0915\u094D\u091F\u094B\u092C\u0930 \u0928\u094B\u092D\u0947\u092E\u094D\u092C\u0930 \u0921\u093F\u0938\u0947\u092E\u094D\u092C\u0930'.split(' ') };
+    var lang = L;   /* of the answer being written */
+    function P(pair) { return pair ? pair[lang] : ''; }
+    function dg(n) { n = String(n); return lang ? n.replace(/[0-9]/g, function (d) { return NE_D.charAt(+d); }) : ascii(n); }
+    function day(iso) { var p = String(iso || '').split('-'); if (p.length !== 3) return ''; return lang ? '\u0938\u0928\u094D ' + dg(p[0]) + ' ' + MON[1][+p[1] - 1] + ' ' + dg(+p[2]) : (+p[2]) + ' ' + MON[0][+p[1] - 1] + ' ' + p[0]; }
+    function say(k, o) { var s = P(U[k]); Object.keys(o || {}).forEach(function (x) { s = s.split('{' + x + '}').join(o[x]); }); return s; }
+    function nm(x) { var en = x.n[0] || '', ne = x.n[1] || ''; return lang || (GENERIC.test(en) && ne) ? ne || en : en || ne; }
+    function where(x) { return [x.d && DATA.dBySlug[x.d] ? DATA.dBySlug[x.d][1 + lang] : '', x.pi >= 0 ? DATA.pv[x.pi][1 + lang] : ''].filter(Boolean).join(', '); }
+
+    /* ---- finding the subject */
+    function read(text) {
+      var toks = words(text), asp = aspects(text), aw = {};
+      asp.forEach(function (a) { a.w.forEach(function (w) { aw[w] = 1; }); });
+      toks.forEach(function (t) { t.k = !(aw[t.w] || FILL[t.w] || N_WEAK[t.w]); });
+      return { text: text, toks: toks, asp: asp, key: toks.filter(function (t) { return t.k; }) };
+    }
+    function fits(ph, toks) {
+      var used = [], sc = 0, key = 0;
+      for (var i = 0; i < ph.length; i++) {
+        var f = -1, fq = 0;
+        for (var j = 0; j < toks.length; j++) { if (used.indexOf(toks[j]) >= 0) continue; var m = nMatch(toks[j], ph[i]); if (m > fq) { fq = m; f = j; if (m === 1) break; } }
+        if (f < 0) return null;
+        used.push(toks[f]); sc += fq * (toks[f].k ? 1 : 0.35); if (toks[f].k) key++;
+      }
+      if (!key && ph.length < 2) return null;
+      return { used: used, sc: sc + 0.5 * (ph.length - 1), key: key };
+    }
+    function subjects(r) {
+      var out = [];
+      A.top.forEach(function (t, order) {
+        var best = null, cov = [];
+        t.ph.forEach(function (ph) { var f = fits(ph, r.toks); if (!f) return; f.used.forEach(function (u) { if (cov.indexOf(u) < 0) cov.push(u); }); if (!best || f.sc > best.sc) best = f; });
+        if (!best) return;
+        var key = cov.filter(function (u) { return u.k; }).length;
+        out.push({ t: t, sc: best.sc + 0.2 * Math.max(0, key - best.key), used: cov, key: key, o: order });
+      });
+      return out.sort(function (a, b) { return b.sc - a.sc || b.key - a.key || a.o - b.o; });
+    }
+    /* a district, a local level or a province named in the question */
+    var LOCAL = null;
+    function localKeys() {
+      if (LOCAL) return LOCAL;
+      LOCAL = [];
+      DATA.offices.forEach(function (x) {
+        if (x.c !== 'local') return;
+        var ne = norm(x.n[1]).replace(/,.*$/, '').replace(/(\u092E\u0939\u093E\u0928\u0917\u0930\u092A\u093E\u0932\u093F\u0915\u093E|\u0909\u092A\u092E\u0939\u093E\u0928\u0917\u0930\u092A\u093E\u0932\u093F\u0915\u093E|\u0928\u0917\u0930\u092A\u093E\u0932\u093F\u0915\u093E|\u0917\u093E\u0909\u0901\u092A\u093E\u0932\u093F\u0915\u093E|\u0917\u093E\u0909\u0902\u092A\u093E\u0932\u093F\u0915\u093E|\u0917\u093E\u0901\u0909\u092A\u093E\u0932\u093F\u0915\u093E|\u092A\u093E\u0932\u093F\u0915\u093E).*$/, '').replace(/\s/g, '');
+        var en = host(x.w).split('.')[0].replace(/(mun|municipality|metro)$/i, '');
+        LOCAL.push({ x: x, ne: ne, en: en, s: skel(ne) });
+      });
+      return LOCAL;
+    }
+    function near(a, b, sa, sb) { return a === b || (sa.length >= 3 && sa === sb && (/[\u0900-\u097F]/.test(a) !== /[\u0900-\u097F]/.test(b) || a.charAt(0) === b.charAt(0))); }
+    function places(toks) {
+      var out = { used: [] }, ws = toks.map(function (t) { return { w: t.w, s: t.s, u: [t] }; });
+      for (var i = 0; i + 1 < toks.length; i++) ws.push({ w: toks[i].w + toks[i + 1].w, s: skel(toks[i].w + toks[i + 1].w), u: [toks[i], toks[i + 1]] });
+      function mark(w) { w.u.forEach(function (u) { if (out.used.indexOf(u) < 0) out.used.push(u); }); }
+      ws.forEach(function (w) {
+        if (w.w.length < 3) return;
+        DATA.pv.forEach(function (p, i) { if (out.p != null) return; if (near(w.w, norm(p[0]), w.s, skel(p[0])) || w.w === norm(p[2]).split(' ')[0]) { out.p = i; mark(w); } });
+        DATA.dist.forEach(function (d) { if (out.d) return; if (w.w === d[0] || near(w.w, norm(d[1]), w.s, skel(d[1])) || w.w === norm(d[2])) { out.d = d; mark(w); } });
+        if (!out.lg) localKeys().some(function (k) {
+          if (w.w === k.en || w.w === k.ne || (w.w.length >= 5 && w.s.length >= 4 && w.s === k.s)) { out.lg = k.x; mark(w); return true; }
+          return false;
+        });
+      });
+      return out;
+    }
+    /* offices whose own name holds every word that counts */
+    function nameTokens(x) { if (!x._nt) { x._nt = words([x.n[0], x.n[1], x.kw || '', x.c === 'local' ? host(x.w).split('.')[0].replace(/mun$/, '') : ''].join(' ')); x._nl = words(x.n[0]).length || words(x.n[1]).length; } return x._nt; }
+    function offices(keys) {
+      if (!keys.length) return [];
+      var out = [];
+      DATA.offices.forEach(function (x) {
+        var nt = nameTokens(x), sc = 0;
+        for (var i = 0; i < keys.length; i++) { var b = 0; for (var j = 0; j < nt.length; j++) { var m = nMatch(keys[i], nt[j]); if (m > b) b = m; if (b === 1) break; } if (b < 0.8) return; sc += b; }
+        out.push({ x: x, sc: sc / keys.length - 0.03 * Math.max(0, x._nl - keys.length) - 0.01 * CAT_ORDER[x.c] });
+      });
+      return out.sort(function (a, b) { return b.sc - a.sc || CAT_ORDER[a.x.c] - CAT_ORDER[b.x.c]; });
+    }
+    function listed(keys) {
+      if (!keys.length) return [];
+      return A.lst.map(function (e) {
+        if (!e.t) { e.t = words(e[1] + ' ' + e[2]); e.l = words(e[1]).length; }
+        var sc = 0;
+        for (var i = 0; i < keys.length; i++) { var b = 0; for (var j = 0; j < e.t.length; j++) { var m = nMatch(keys[i], e.t[j]); if (m > b) b = m; } if (b < 0.8) return null; sc += b; }
+        return { e: e, sc: sc / keys.length - 0.03 * Math.max(0, e.l - keys.length) - (e[0] === 'policies' ? 0.01 : 0) };
+      }).filter(Boolean).sort(function (a, b) { return b.sc - a.sc; });
+    }
+
+    /* ---- the panel */
+    var open = false, ctx = {}, small = window.matchMedia ? window.matchMedia('(max-width:640px)') : { matches: false }, fine = window.matchMedia ? window.matchMedia('(hover:hover)') : { matches: true };
     var fab = el('button', 'ask-fab'); fab.type = 'button'; fab.setAttribute('aria-haspopup', 'dialog'); fab.setAttribute('aria-expanded', 'false');
     var fi = el('img'); fi.src = T.askIcon; fi.alt = ''; fi.width = 30; fi.height = 30; fab.appendChild(fi); fab.appendChild(el('span', '', C.s_ask_btn));
-    var pan = el('section', 'ask-pan'); pan.hidden = true; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', C.s_ask_title);
+    var pan = el('section', 'ask-pan'); pan.hidden = true; pan.tabIndex = -1; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', C.s_ask_title);
     var hd = el('header', 'ask-hd'), hi = el('img'); hi.src = T.askIcon; hi.alt = ''; hi.width = 34; hi.height = 34; hd.appendChild(hi);
     var ht = el('div', 'ask-t'); ht.appendChild(el('b', '', C.s_ask_title)); ht.appendChild(el('small', '', C.s_ask_sub)); hd.appendChild(ht);
+    var again = btn('ask-x ask-new', 'plus', C.s_ask_new); again.hidden = true; hd.appendChild(again);
     var cls = btn('ask-x', 'close'); cls.setAttribute('aria-label', C.s_ask_close); hd.appendChild(cls); pan.appendChild(hd);
-    var log = el('div', 'ask-log'); log.setAttribute('aria-live', 'polite'); pan.appendChild(log);
-    var tries = el('div', 'ask-try'); (T.askTry || []).forEach(function (t) { var c = el('button', 'tag', t); c.type = 'button'; c.addEventListener('click', function () { ask(t); }); tries.appendChild(c); }); pan.appendChild(tries);
-    var fm = el('form', 'ask-f'), inp = el('input'); inp.type = 'text'; inp.autocomplete = 'off'; inp.placeholder = C.s_ask_ph; inp.setAttribute('aria-label', C.s_ask_ph); inp.maxLength = 160;
+    var log = el('div', 'ask-log'); log.setAttribute('role', 'log'); log.setAttribute('aria-live', 'polite'); log.tabIndex = 0; log.setAttribute('aria-label', C.s_ask_log); pan.appendChild(log);
+    var fm = el('form', 'ask-f'), inp = el('input'); inp.type = 'text'; inp.autocomplete = 'off'; inp.enterKeyHint = 'send'; inp.placeholder = C.s_ask_ph; inp.setAttribute('aria-label', C.s_ask_ph); inp.maxLength = 160;
     var send = btn('ask-go', 'arrow'); send.type = 'submit'; send.setAttribute('aria-label', C.s_ask_send); fm.appendChild(inp); fm.appendChild(send); pan.appendChild(fm);
     pan.appendChild(el('p', 'ask-note', C.s_ask_note));
     document.body.appendChild(fab); document.body.appendChild(pan);
 
-    function bubble(cls2) { var b = el('div', 'ask-b ' + cls2); log.appendChild(b); return b; }
-    function down(node) { try { log.scrollTop = node ? Math.max(0, node.offsetTop - 8) : log.scrollHeight; } catch (e) {} }
+    function welcome() {
+      var w = el('div', 'ask-w'); w.appendChild(el('h2', '', C.s_ask_hello)); w.appendChild(el('p', '', C.s_ask_hello2));
+      var s = el('div', 'ask-try'); (T.askTry || []).forEach(function (t) { var c = el('button', 'ask-s'); c.type = 'button'; c.appendChild(el('span', '', t[1])); c.appendChild(icon('arrow')); c.addEventListener('click', function () { ask(t[1], t[0]); }); s.appendChild(c); });
+      w.appendChild(s); log.appendChild(w);
+    }
+    function reset() { log.textContent = ''; ctx = {}; again.hidden = true; welcome(); }
+    /* on a phone the panel fills what the keyboard leaves free */
+    function fit() {
+      var v = window.visualViewport;
+      if (!v || !open || !small.matches) { pan.style.height = ''; pan.style.top = ''; return; }
+      pan.style.height = Math.round(v.height) + 'px'; pan.style.top = Math.round(v.offsetTop) + 'px';
+    }
+    if (window.visualViewport) { window.visualViewport.addEventListener('resize', fit); window.visualViewport.addEventListener('scroll', fit); }
     function setOpen(on) {
-      open = on; pan.hidden = !on; fab.hidden = on; fab.setAttribute('aria-expanded', String(on));
-      if (on) { if (!greeted) { greeted = true; bubble('bot').appendChild(el('p', '', C.s_ask_hello)); } withAsk(function () {}); try { inp.focus({ preventScroll: true }); } catch (e) {} }
-      else { try { fab.focus({ preventScroll: true }); } catch (e) {} }
+      open = on; pan.hidden = !on; fab.hidden = on; fab.setAttribute('aria-expanded', String(on)); body.classList.toggle('ask-on', on);
+      if (on) {
+        if (small.matches) pan.setAttribute('aria-modal', 'true'); else pan.removeAttribute('aria-modal');
+        if (!log.firstChild) welcome();
+        withAsk(function () {}); fit();
+        try { (fine.matches ? inp : pan).focus({ preventScroll: true }); } catch (e) {}
+      } else { fit(); try { fab.focus({ preventScroll: true }); } catch (e) {} }
     }
     fab.addEventListener('click', function () { setOpen(true); });
     cls.addEventListener('click', function () { setOpen(false); });
-    pan.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); } });
-    fm.addEventListener('submit', function (e) { e.preventDefault(); ask(inp.value); });
+    again.addEventListener('click', function () { reset(); try { (fine.matches ? inp : pan).focus({ preventScroll: true }); } catch (e) {} });
+    pan.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); return; }
+      if (e.key !== 'Tab' || !small.matches) return;
+      var f = $$('button,a[href],input,summary,[tabindex="0"]', pan).filter(function (n) { return !n.hidden && n.offsetParent !== null; }), a = document.activeElement;
+      if (!f.length) return;
+      if (e.shiftKey && (a === f[0] || a === pan)) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+    fm.addEventListener('submit', function (e) { e.preventDefault(); if (!fine.matches) inp.blur(); ask(inp.value); });
 
-    function svcHref(id) { var p = PAGES.services; return p ? p.u + (MULTI ? '#svc-' + id : '') : '#'; }
-    function answer(text, b) {
-      var ws = words(text), any = false;
-      if (!ws.length) { b.appendChild(el('p', '', C.s_ask_none)); return; }
-      var ws2 = ws.filter(function (w) { return !GEN[w]; }); if (!ws2.length) ws2 = ws;
-      /* 1. a common question whose own words match */
-      /* filler words (pay, bill, garne) do not decide which question fits; they only break a tie */
-      var wsC = ws2.filter(function (w) { return !N_WEAK[w]; }); if (!wsC.length) wsC = ws2;
-      var all = ASK.faq.map(function (f) { var r = score(f, wsC); return [r[0], f, r[1], score(f, ws2)[0]]; }).filter(function (r) { return r[0] >= 0.5; }).sort(function (x, y) { return y[0] - x[0] || y[3] - x[3]; });
-      var ranked = all.filter(function (r) { return r[2] > 0; }), weak = all.filter(function (r) { return r[2] === 0; });
-      var best = ranked.length ? ranked[0][1] : null, shownSvc = {};
-      function showFaq(best, ranked) {
-        any = true;
-        b.appendChild(el('b', 'ask-q', best.q[L2])); b.appendChild(el('p', '', best.a[L2]));
-        if (best.src && best.src.length) {
-          var sp = el('p', 'ask-src', C.s_ask_src + ': ');
-          best.src.forEach(function (r, i) { if (i) sp.appendChild(document.createTextNode(', ')); sp.appendChild(link('', null, r[L2] || host(r[2]), r[2], true)); });
-          if (best.on) sp.appendChild(document.createTextNode('. ' + date(best.on)));
-          b.appendChild(sp);
-        }
-        if (best.go) { shownSvc[best.go] = 1; var ln = el('p', 'ask-l'); ln.appendChild(link('btn line sm', 'card', C.s_ask_steps, svcHref(best.go))); b.appendChild(ln); }
-        var also = ranked.slice(1, 3);
-        if (also.length) {
-          b.appendChild(el('p', 'ask-h', C.s_ask_also)); var box = el('div', 'ask-also');
-          also.forEach(function (r) { var c = el('button', 'tag', r[1].q[L2]); c.type = 'button'; c.addEventListener('click', function () { ask(r[1].q[L2]); }); box.appendChild(c); });
-          b.appendChild(box);
-        }
-      }
-      if (best) showFaq(best, ranked);
-      /* a need said in plain words that fits every word goes before a service card that only sounds alike */
-      var nd0 = DATA ? needsFor(text) : [], needFirst = nd0.length && nd0[0].cov >= 1 && !nd0[0].n.to.svc;
-      /* 2. a service card, when no question covered it */
-      if (!best && !needFirst) {
-        var sv = ASK.svc.map(function (v) { var n = 0; wsC.forEach(function (w) { if (has(v.h1, w)) n++; }); return [n / wsC.length, v]; }).filter(function (r) { return r[0] >= 0.5; }).sort(function (x, y) { return y[0] - x[0]; })[0];
-        if (sv) { any = true; b.appendChild(el('b', 'ask-q', sv[1].t[L2])); b.appendChild(el('p', '', sv[1].s[L2])); var l2 = el('p', 'ask-l'); l2.appendChild(link('btn line sm', 'card', C.s_ask_steps, svcHref(sv[1].id))); b.appendChild(l2); }
-      }
-      /* 2b. a need said in plain words: the office or the service card for it */
-      var needShown = false;
-      if (!any && DATA) {
-        nd0.slice(0, 2).forEach(function (r, i) {
-          any = true; needShown = true;
-          var g = needGo(r);
-          b.appendChild(el(i ? 'p' : 'b', i ? 'ask-h' : 'ask-q', r.n.t[L2]));
-          if (g.card) {
-            if (!i) b.appendChild(el('p', '', C.s_ask_need));
-            var nb = el('div', 'ask-o');
-            [r.o].concat((r.n.al || []).map(function (id) { return DATA.byId[id]; })).filter(Boolean).slice(0, 3).forEach(function (x) {
-              var c = el('button', 'ask-oc'); c.type = 'button'; c.appendChild(el('b', '', names(x)[0])); var sub = [kindOf(x, gLabel(x)), host(x.w)].filter(Boolean).join(' \u00B7 '); if (sub) c.appendChild(el('small', '', sub));
-              c.addEventListener('click', function () { openDlg(viewCard(x.i)); }); nb.appendChild(c);
-            });
-            b.appendChild(nb);
-          } else {
-            var nl = el('p', 'ask-l'), na = link('btn line sm', g.ic === 'card' || g.ic === 'globe' ? g.ic : 'district', g.sub, g.href); needClick(na, g, text); nl.appendChild(na); b.appendChild(nl);
-          }
-        });
-        if (needShown) b.appendChild(el('p', 'ask-src', C.s_ask_need_note));
-      }
-      /* 3. places and offices */
-      if (DATA) {
-        var place = null;
-        DATA.dist.forEach(function (d) { if (place) return; var en = norm(d[1]), ne = norm(d[2]); ws2.forEach(function (w) { if (w === en || w === d[0] || w === ne || (ne.length > 2 && w.indexOf(ne) === 0)) place = d; }); });
-        if (place) {
-          any = true;
-          var n = DATA.offices.filter(function (x) { return x.d === place[0]; }).length;
-          b.appendChild(el('b', 'ask-q', place[1 + L2] + ', ' + DATA.pv[place[3]][1 + L2])); b.appendChild(el('p', '', nOffices(n)));
-          var pb = btn('btn line sm', 'district', C.s_ask_place); pb.addEventListener('click', function () { openDistrict(place[0]); }); var pl = el('p', 'ask-l'); pl.appendChild(pb); b.appendChild(pl);
-        }
-        var offs = DATA.offices.filter(function (x) { return hit(x.q, ws2); });
-        if (!offs.length && !best && !needShown) offs = DATA.offices.filter(function (x) { return hitz(x.q, ws2); });
-        if (offs.length && !(place && offs.length > 12 && ws2.length === 1)) {
-          any = true;
-          var low = ws2.join(' ');
-          offs.forEach(function (x) { var a1 = norm(x.n[0]), b1 = norm(x.n[1]); x._r = (a1.indexOf(low) === 0 || b1.indexOf(low) === 0) ? 0 : (a1.indexOf(low) >= 0 || b1.indexOf(low) >= 0) ? 1 : 2; });
-          offs.sort(function (x, y) { return x._r - y._r || CAT_ORDER[x.c] - CAT_ORDER[y.c]; });
-          b.appendChild(el('p', 'ask-h', C.s_ask_offices + ' \u00B7 ' + num(offs.length))); var ob = el('div', 'ask-o');
-          offs.slice(0, 3).forEach(function (x) {
-            var c = el('button', 'ask-oc'); c.type = 'button'; c.appendChild(el('b', '', names(x)[0])); var sub = [kindOf(x, gLabel(x)), placeOf(x)].filter(Boolean).join(' \u00B7 '); if (sub) c.appendChild(el('small', '', sub));
-            c.addEventListener('click', function () { openDlg(viewCard(x.i)); }); ob.appendChild(c);
-          });
-          b.appendChild(ob);
-        }
-      }
-      /* 4. nothing else: an answer that mentions the words */
-      if (!any && weak.length) { showFaq(weak[0][1], weak); return; }
-      if (!any) {
-        b.appendChild(el('p', '', C.s_ask_none));
-        var cp = PAGES.contact; if (cp) { var tl = el('p', 'ask-l'); tl.appendChild(link('btn line sm', 'plus', C.s_ask_tell, cp.u)); b.appendChild(tl); }
-      }
+    /* ---- the pieces of an answer */
+    function acts(b) { var x = $('.ask-l', b); if (!x) { x = el('div', 'ask-l'); b.appendChild(x); } return x; }
+    function chips(b, list) {
+      list = list.filter(Boolean).slice(0, 4); if (!list.length) return;
+      var box = el('div', 'ask-n'); list.forEach(function (c) { var n = el('button', 'tag', c.t); n.type = 'button'; n.addEventListener('click', function () { if (c.f) c.f(); else ask(c.t, c.go, c.pl); }); box.appendChild(n); }); b.appendChild(box);
     }
-    function ask(text) {
+    function table(b, tb) {
+      var t = el('table', 'ask-tb'), body2 = el('tbody');
+      if (tb[0]) { var h = el('thead'), hr = el('tr'); hr.appendChild(el('td')); tb[0].forEach(function (c) { var x = el('th', '', P(c)); x.setAttribute('scope', 'col'); hr.appendChild(x); }); h.appendChild(hr); t.appendChild(h); }
+      tb[1].forEach(function (r) { var tr = el('tr'), th = el('th', '', P(r[0])); th.setAttribute('scope', 'row'); tr.appendChild(th); r[1].forEach(function (v) { tr.appendChild(el('td', '', P(v))); }); body2.appendChild(tr); });
+      t.appendChild(body2); b.appendChild(t);
+    }
+    function fold(b, label, fill2) { var d = el('details', 'ask-d'), s = el('summary', '', label); s.appendChild(icon('chev')); d.appendChild(s); var i = el('div'); fill2(i); d.appendChild(i); b.appendChild(d); }
+    function part(b, a) {
+      if (a.p) b.appendChild(el('p', '', P(a.p)));
+      if (a.tb) table(b, a.tb);
+      if (a.li) { var u = el('ul'); a.li.forEach(function (x) { u.appendChild(el('li', '', P(x))); }); b.appendChild(u); }
+    }
+    function source(b, src, on, note, pub) {
+      if (!src || !src.length) return;
+      var s = el('p', 'ask-src', P(U.src) + ': ');
+      src.slice(0, 3).forEach(function (r, i) { if (i) s.appendChild(document.createTextNode(', ')); s.appendChild(link('', null, P(r), r[2], true)); });
+      if (on) s.appendChild(document.createTextNode(', ' + say(pub ? 'pub' : 'read', { d: day(on) })));
+      if (note) s.appendChild(document.createTextNode('. ' + P(note)));
+      b.appendChild(s);
+    }
+    function pageLink(cls2, ic, label, id, hash) {
+      var p = PAGES[id], a = link(cls2, ic, label, (p ? p.u : '#') + (hash && MULTI ? '#' + hash : ''));
+      a.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        if (hash && window.GTN_svc && window.GTN_svc.node(hash)) { e.preventDefault(); window.GTN_svc.open(hash); return; }
+        if (!MULTI && typeof show === 'function') { e.preventDefault(); setOpen(false); show(id); }
+      });
+      return a;
+    }
+    function go(b, g, second) {
+      if (!g) return; var cl = 'btn sm ' + (second || $('.btn.primary', b) ? 'line' : 'primary'), n;
+      if (g[0] === 'u') n = link(cl, 'ext', P(g[2]) || P(U.off), g[1], true);
+      else if (g[0] === 'pair') n = link(cl, 'ext', P(g[2]) || P(U.off), g[1][lang], true);
+      else if (g[0] === 'svc') n = pageLink(cl, 'card', P(U.all), 'services', 'svc-' + g[1]);
+      else if (g[0] === 'data') n = pageLink(cl, 'chart', P(g[2]), 'data', g[1] ? 'pd-' + g[1] : '');
+      else if (g[0] === 'page') n = pageLink(cl, 'arrow', P(g[2]), g[1], g[3] || '');
+      if (n) acts(b).appendChild(n);
+    }
+    function tel(b, t) { var n = P(t); acts(b).appendChild(link('btn sm ' + ($('.btn.primary', b) ? 'line' : 'primary'), 'phone', say('call', { n: dg(n) }), 'tel:' + ascii(n).replace(/[^0-9+]/g, ''))); }
+    function phones(x) { return (x.tf || []).map(function (p) { return ['tf', p[1], p[2]]; }).concat((x.ph || []).map(function (p) { return ['phone', p[1], p[2]]; })); }
+    /* a number as the card prints it, without the words around it */
+    function short(v) { var m = /^[^(,;]*[0-9\u0966-\u096F]{2,}[^(,;]*/.exec(v.replace(/^\s*(\([^)]*\))/, function (z) { return z.replace(/[()]/g, ''); })); m = (m ? m[0] : v).trim(); return lang ? m : ascii(m); }
+    function dial(v) { var d = ascii(short(v)).replace(/[^0-9+]/g, ''); return d.length >= 3 && d.length <= 14 ? 'tel:' + d : ''; }
+    /* an office: its name opens the full card; under it the phone and the website */
+    function officeCard(b, x, brief) {
+      var c = el('div', 'ask-oc'), n = el('button', 'ask-on'); n.type = 'button'; n.appendChild(el('b', '', nm(x)));
+      var sub = [P(DATA.groups[x.g]), where(x)].filter(Boolean).join(' \u00B7 '); if (sub) n.appendChild(el('small', '', sub)); n.appendChild(icon('arrow'));
+      n.addEventListener('click', function () { openDlg(viewCard(x.i)); }); c.appendChild(n);
+      if (!brief) {
+        var r = el('div', 'ask-or');
+        phones(x).slice(0, 2).forEach(function (p) { var h = p[2] || dial(p[1]), a = h ? link('', 'phone', short(p[1]), h) : el('span'); if (!h) { a.appendChild(icon('phone')); a.appendChild(el('span', '', p[1])); } r.appendChild(a); });
+        if (!phones(x).length && x.em) r.appendChild(link('', 'mail', x.em[0][1], 'mailto:' + x.em[0][1]));
+        if (x.w) r.appendChild(link('', 'globe', host(x.w), x.w, true));
+        if (r.firstChild) c.appendChild(r);
+      }
+      b.appendChild(c);
+    }
+    function eyebrow(b, t) { b.appendChild(el('p', 'ask-e', t)); }
+    function lead(b, t) { b.appendChild(el('p', 'ask-p', t)); }
+    function topicChip(ref) { var id = ref.split(':'), t = TOP[id[0]]; return t && { t: id[1] && A.asp[id[1]] && id[1] !== 'contact' ? P(t.n) + ': ' + label(t, id[1]) : P(t.n), go: ref }; }
+
+    function noAns(a, x) { return say('no_a', { x: P(A.noun[a] || A.noun['']) }).replace(/^[a-z]/, function (c) { return c.toUpperCase(); }) + (x ? ' ' + say('no_ask', { o: nm(x) }) : ''); }
+    function label(t, a) { return P(t.lb && t.lb[a] || A.asp[a]); }
+    /* ---- answers */
+    function sayOffice(b, x, as, keepTopic) {
+      var a = as[0] || '', ph = phones(x), nam = nm(x);
+      if (!keepTopic) { ctx.t = null; } ctx.o = x; ctx.a = a;
+      eyebrow(b, nam);
+      var ps = x.pe || [], role = null;
+      if (a === 'who') {
+        role = /spokes|pravakta|prabakta|\u092A\u094D\u0930\u0935\u0915\u094D\u0924\u093E/.test(ctx.q) ? ['spokesperson', 'sp'] : /information|suchana|\u0938\u0942\u091A\u0928\u093E/.test(ctx.q) ? ['information_officer', 'io'] : /griev|gunaso|\u0917\u0941\u0928\u093E\u0938\u094B/.test(ctx.q) ? ['grievance_officer', 'gr'] : ['office_head', 'head'];
+        var pp = ps.filter(function (p) { return (p.r || []).indexOf(role[0]) >= 0 && p.n; })[0];
+        if (pp) { lead(b, P(U[role[1]]) + ': ' + pp.n); if (pp.p) b.appendChild(el('p', '', P(U.phone) + ': ' + pp.p)); if (pp.e) b.appendChild(el('p', '', P(U.mail) + ': ' + pp.e)); }
+        else lead(b, P(U.noperson));
+      } else if (a === 'where') { lead(b, x.a || where(x) || P(U.no_a)); }
+      else if (a === 'website') { lead(b, x.w ? host(x.w) : P(U.no_a)); }
+      else if (a === 'hours') { lead(b, P(U.nohours) + ' ' + say('no_ask', { o: nam })); }
+      else if (ph.length && (a === 'contact' || !a)) lead(b, P(U[ph[0][0]]) + ': ' + short(ph[0][1]));
+      else if (a === 'contact') lead(b, P(U.nophone));
+      else if (!a) lead(b, x.w ? P(U.web) + ': ' + host(x.w) : P(DATA.groups[x.g]));
+      else lead(b, noAns(a, x));
+      officeCard(b, x);
+      source(b, [[host(x.src || x.w), host(x.src || x.w), x.src || x.w]], x.ro);
+      var ex = [];
+      if (a !== 'who' && ps.some(function (p) { return (p.r || []).indexOf('spokesperson') >= 0 && p.n; })) ex.push({ t: P(U.sp), f: function () { ask(P(U.sp), null, null, { o: x, a: 'who', q: 'spokesperson' }); } });
+      if (a !== 'where' && x.a) ex.push({ t: P(U.addr), f: function () { ask(P(U.addr), null, null, { o: x, a: 'where' }); } });
+      if (a && a !== 'contact') ex.push({ t: P(U.phone), f: function () { ask(P(U.phone), null, null, { o: x, a: 'contact' }); } });
+      chips(b, ex);
+    }
+    function nextOf(t, a, pl) {
+      var l = (t.nx || []).filter(function (x) { return x !== a; }).map(function (x) { return { t: label(t, x), go: t.id + ':' + x, pl: pl }; }).slice(0, 3);
+      (t.rel || []).forEach(function (r) { if (l.length < 4) l.push(topicChip(r)); });
+      if (t.o && !t.of && a !== 'contact' && l.length < 3 && (t.nx || []).indexOf('contact') < 0) l.push({ t: P(A.asp.contact), go: t.id + ':contact' });
+      return l;
+    }
+    function province(pl) { return pl.p != null ? pl.p : pl.d ? pl.d[3] : pl.lg ? pl.lg.pi : null; }
+    function dao(d) { return DATA.byId['dao' + d[0]] || DATA.offices.filter(function (x) { return x.d === d[0] && /^District Administration Office/.test(x.n[0]); })[0]; }
+    function withPostal(cb) {
+      if (window.GTN_POSTAL) { cb(window.GTN_POSTAL); return; }
+      if (!T.postal) { cb(null); return; }
+      var sc = document.createElement('script'); sc.src = T.postal; sc.async = true; sc.onload = function () { cb(window.GTN_POSTAL || null); }; sc.onerror = function () { cb(null); }; document.head.appendChild(sc);
+    }
+    function sayPostal(b, t, toks, done) {
+      withPostal(function (rows) {
+        eyebrow(b, P(t.n));
+        var got = [];
+        if (rows) {
+          var cards = rows.map(function (r) { var tw = r[5] || ['', '']; return { r: r, k: [r[6], r[3][0], r[3][1], r[4][0], r[4][1], tw[0], tw[1]].join(' ').toLowerCase().replace(/[\u00B7,]/g, ' ') }; });
+          got = PCS.find(cards, toks.map(function (x) { return x.w; })).list;
+          got.sort(function (x, y) { function z(c) { var tw = c.r[5] ? norm(c.r[5].join(' ')) : ''; return toks.some(function (q) { return tw.split(/[\s,\/]+/).indexOf(q.w) >= 0; }) ? 0 : 1; } return z(x) - z(y); });
+        }
+        if (!got.length) { ctx.slot = 'postal'; lead(b, rows ? P(U.slot_no) : C.s_ask_off); done(); return; }
+        function name(r) { return r[5] ? P(r[5]) : P(r[3]); }
+        if (got.length === 1 || got[0].r[5]) lead(b, name(got[0].r) + ': ' + dg(got[0].r[0])); else lead(b, say('pcn', { t: toks.map(function (x) { return x.w; }).join(' ') }));
+        var rest = got.length > 1 ? got.slice(got[0].r[5] ? 1 : 0).slice(0, 4) : [];
+        if (rest.length) table(b, [null, rest.map(function (c) { var n = name(c.r); return [[n, n], [[c.r[0], ascii(c.r[0]).replace(/[0-9]/g, function (d) { return NE_D.charAt(+d); })]]]; })]);
+        acts(b).appendChild(pageLink('btn sm line', 'mail', P(U.pcgo), 'postal', ''));
+        b.appendChild(el('p', 'ask-src', P(U.pcsrc))); ctx.slot = 'postal'; done();
+      });
+    }
+    function embassy(b, t, keys) {
+      var got = DATA.offices.filter(function (x) { return /embassy|consulate|permanent mission|\u0926\u0942\u0924\u093E\u0935\u093E\u0938/i.test(x.n[0] + x.n[1]) && hit(x.q, keys.map(function (k) { return k.w; })); });
+      if (!keys.length || !got.length) { eyebrow(b, P(t.n)); lead(b, keys.length ? P(U.none) : P(t.A.about.p)); ctx.slot = 'embassy'; return; }
+      if (got.length === 1) { sayOffice(b, got[0], [], true); return; }
+      eyebrow(b, P(t.n)); lead(b, say('many', { n: dg(got.length) })); got.slice(0, 4).forEach(function (x) { officeCard(b, x, true); });
+    }
+    function saySubject(b, t, as, r, pl, done) {
+      done = done || function () {}; as = as.slice(); pl = pl || {};
+      var toks = r ? r.toks : [], keys = r ? r.key.filter(function (k) { return !(r.used || []).some(function (u) { return u === k; }); }) : [];
+      /* after "if it is lost", "how much?" is the price of a new one */
+      if ((ctx.a === 'lost' || ctx.a === 'child') && ctx.t === t && as[0] !== ctx.a && t.A[ctx.a + '_' + as[0]]) as.unshift(ctx.a + '_' + as[0]);
+      if (as.indexOf('child') >= 0 && ctx.t === t && ctx.a && t.A['child_' + ctx.a]) as.unshift('child_' + ctx.a);
+      if (as.length > 1 && t.A[as[0] + '_' + as[1]]) as.unshift(as[0] + '_' + as[1]);
+      ctx.t = t; ctx.o = null; ctx.slot = '';
+      if (t.live) { sayRates(b, t, done); return; }
+      if (t.slot === 'postal') { var w = toks.filter(function (k) { return (pl.used || []).indexOf(k) >= 0; }); if (!w.length) w = keys; if (w.length) { sayPostal(b, t, w, done); return; } }
+      if (t.slot === 'embassy') { embassy(b, t, keys); done(); return; }
+      var office = t.o && DATA.byId[t.o], a = '', ans = null, sp = null;
+      (t.sp || []).forEach(function (s) { if (!sp && s.ph.some(function (ph) { return fits(ph, toks) || (ph.length === 1 && toks.some(function (k) { return nMatch(k, ph[0]) === 1; })); })) sp = s; });
+      if (sp) ans = sp;
+      else {
+        as.some(function (x) { if (t.A[x]) { a = x; ans = t.A[x]; } else if (t.no && t.no[x]) { a = x; ans = { p: t.no[x], no: 1 }; } else if (LIKE_OFFICE[x] && office) { a = x; } else return false; return true; });
+        if (!a && as.length && as[0] !== 'how' && !LIKE_OFFICE[as[0]]) { a = as[0]; ans = { t: noAns(a, office), no: 1 }; }
+      }
+      if (t.of && a === 'where' && !/address|thegana|location|\u0920\u0947\u0917\u093E\u0928\u093E/.test(ctx.q)) { var on2 = office && nameTokens(office); if (!(r && r.key.length > 1 && r.key.every(function (k) { return on2.some(function (z) { return nMatch(k, z) === 1; }); }))) a = ''; }
+      if (LIKE_OFFICE[a] && t.al && r) { var ax = t.al.map(function (i) { return DATA.byId[i]; }).filter(function (x2) { return x2 && r.key.length && r.key.every(function (k) { return nameTokens(x2).some(function (z) { return nMatch(k, z) === 1; }); }); })[0]; if (ax) office = ax; }
+      if (!ans && LIKE_OFFICE[a] && office && !t.A[a]) { sayOffice(b, office, [a], true); ctx.t = t; done(); return; }
+      if (!ans && !t.of) { a = 'about'; ans = t.A.about; }
+      ctx.a = a;
+      /* a place answers it at once */
+      if (t.slot === 'dao' && !pl.d && !pl.lg && ctx.d && ctx.t0 === t) pl = { d: ctx.d };
+      ctx.t0 = t;
+      if (t.slot === 'dao' && (pl.d || pl.lg)) { var d = pl.d || DATA.dBySlug[pl.lg.d], x = dao(d); if (x && ans && ans.pt) { ctx.o = x; ctx.d = d; eyebrow(b, P(t.n)); lead(b, P(ans.p)); officeCard(b, x); done(); return; } if (x) { sayOffice(b, x, LIKE_OFFICE[as[0]] ? [as[0]] : [], true); ctx.t = t; ctx.d = d; done(); return; } }
+      if (t.slot === 'local' && (pl.lg || pl.d)) {
+        var lg = pl.lg; if (lg) { sayOffice(b, lg, LIKE_OFFICE[as[0]] ? as : [], true); done(); return; }
+        ctx.slot = 'local'; eyebrow(b, pl.d[1 + lang]); lead(b, P(t.A.about.p)); acts(b).appendChild(distBtn(pl.d)); done(); return;
+      }
+      if (t.slot) ctx.slot = t.slot;
+      eyebrow(b, P(t.n));
+      if (t.of && !ans) {
+        lead(b, say('ofc', { o: nm(office) })); officeCard(b, office); b.appendChild(el('p', 'ask-src', P(U.ofc_no)));
+        chips(b, nextOf(t, a)); done(); return;
+      }
+      var pv = province(pl);
+      if (ans.pvn && pv != null) { lead(b, say('pvn', { p: DATA.pv[pv][1 + lang], v: P(ans.pvn[pv]) })); }
+      lead(b, (ans.t || P(ans.p)) + (ans.q ? ' ' + P(ans.q) : ''));
+      if (ans.tb) table(b, ans.tb);
+      if (ans.li) { var ul = el('ul'); ans.li.forEach(function (x2) { ul.appendChild(el('li', '', P(x2))); }); b.appendChild(ul); }
+      if (ans.ol) fold(b, say('steps', { n: dg(ans.ol.length) }), function (i) { var o = el('ol'); ans.ol.forEach(function (x2) { o.appendChild(el('li', '', P(x2))); }); i.appendChild(o); if (t.nt) i.appendChild(el('p', 'ask-src', P(t.nt))); });
+      if (ans.more) fold(b, P(ans.more[0]), function (i) { part(i, ans.more[1]); });
+      if (ans.pv && t.pv) {
+        if (pv != null) acts(b).appendChild(link('btn sm primary', 'ext', say('pvgo', { p: DATA.pv[pv][1 + lang] }), t.pv[pv], true));
+        else { b.appendChild(el('p', 'ask-h', P(U.pv))); var box = el('div', 'ask-n pv'); t.pv.forEach(function (u, i) { box.appendChild(link('tag', null, DATA.pv[i][1 + lang].replace(/ Province$| \u092A\u094D\u0930\u0926\u0947\u0936$/, ''), u, true)); }); b.appendChild(box); }
+      }
+      if (ans.no || ans.ct || ans.of) { var ox = ans.of ? DATA.byId[ans.of] : office; if (ans.go) go(b, ans.go); if (ox && !ans.nc) officeCard(b, ox); else if (t.go && !ans.nc) go(b, t.go); }
+      else {
+        if (ans.tel) tel(b, ans.tel);
+        if (!ans.pv && !t.slot) go(b, ans.go || t.go);
+        if (ans.go2) go(b, ans.go2, true);
+        if (t.svc && ans.ol && !(t.go && t.go[0] === 'svc')) acts(b).appendChild(pageLink('ask-a', null, P(U.card), 'services', 'svc-' + t.svc));
+        source(b, ans.src || (t.slot ? null : t.src), ans.pub || (ans.on != null ? ans.on : t.on), ans.ol ? null : t.nt, ans.pub);
+      }
+      var more = (r && r.other ? [topicChip(r.other)] : []).map(function (c) { return c && { t: say('also', { t: c.t }), go: c.go }; });
+      chips(b, more.concat(nextOf(t, a, null))); done();
+    }
+    function distBtn(d) { var p = btn('btn sm primary', 'district', P(U.distgo)); p.addEventListener('click', function () { openDistrict(d[0]); }); return p; }
+    function sayDistrict(b, d) {
+      var n = DATA.offices.filter(function (x) { return x.d === d[0]; }).length; ctx.t = TOP.dao; ctx.a = ''; ctx.slot = ''; ctx.o = null;
+      eyebrow(b, d[1 + lang]); lead(b, say('dist', { t: d[1 + lang] + ', ' + DATA.pv[d[3]][1 + lang], n: dg(n) }));
+      var x = dao(d); if (x) { ctx.o = x; officeCard(b, x); } acts(b).appendChild(distBtn(d));
+    }
+    function sayRates(b, t, done) {
+      ctx.a = 'about'; eyebrow(b, P(t.n));
+      function fail() { lead(b, P(t.A.about.p)); go(b, t.go); source(b, t.src, t.on); done(); }
+      if (!loadRates) { fail(); return; }
+      loadRates(function (v) {
+        var u = v.rows.filter(function (r) { return r[0] === 'USD'; })[0]; if (!u || !/^\d{4}-\d\d-\d\d$/.test(v.date)) { fail(); return; }
+        lead(b, say('rate', { b: dg(u[3]), s: dg(u[4]) }));
+        var ot = ['INR', 'EUR', 'GBP', 'AED', 'QAR', 'SAR', 'MYR', 'KRW', 'JPY', 'AUD'].map(function (k) { return v.rows.filter(function (r) { return r[0] === k; })[0]; }).filter(Boolean).slice(0, 6);
+        function two(z) { z = String(z); return [z, z.replace(/[0-9]/g, function (d) { return NE_D.charAt(+d); })]; }
+        table(b, [[U.buy, U.sell], ot.map(function (r) { var q = two(r[2]); return [[q[0] + ' ' + r[0], q[1] + ' ' + r[0]], [two(r[3]), two(r[4])]]; })]);
+        go(b, t.go); b.appendChild(el('p', 'ask-src', P(U.src) + ': ' + say('rated', { d: day(v.date) }) + '. ' + P(t.nt))); done();
+      }, fail);
+    }
+    function sayListed(b, got) {
+      ctx.t = null; ctx.o = null; ctx.a = '';
+      var top = got[0].e; got = got.filter(function (g) { return g.sc >= got[0].sc - 0.35; });
+      eyebrow(b, top[1 + lang]); lead(b, got.length === 1 && top[6 + lang] ? top[6 + lang] : got.length === 1 ? P(U.docs_1) : say('docs_f', { n: dg(got.length) }));
+      got.slice(0, 3).forEach(function (g) { var a = el('a', 'ask-oc ask-on'); a.href = g.e[5]; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(el('b', '', g.e[1 + lang])); if (g.e[3 + lang]) a.appendChild(el('small', '', g.e[3 + lang])); a.appendChild(icon('ext')); b.appendChild(a); });
+      var pg = { policies: 1, initiatives: 1, 'open-source': 1, organisations: 1, highlighted: 1 }[top[0]] && PAGES[top[0]] ? top[0] : null;
+      if (pg && got.length > 3) acts(b).appendChild(pageLink('btn sm line', 'policy', P(U.distgo), pg, ''));
+    }
+    function sayNone(b, cand) {
+      var c = (cand || []).slice(0, 3).map(function (x) { return { t: P(x.t.n), go: x.t.id }; });
+      lead(b, c.length ? P(U.near) : P(U.none));
+      chips(b, c.length ? c : A.start.slice(0, 3).map(function (s) { return { t: P(s[1]), go: s[0] }; }));
+      var cp = PAGES.contact; if (cp) { var tl = el('p', 'ask-src'); tl.appendChild(pageLink('', null, P(U.tell), 'contact', '')); b.appendChild(tl); }
+    }
+    function askBack(b, m) { lead(b, P(m.q)); chips(b, m.o.map(function (o) { var c = topicChip(o); return c && { t: P(TOP[o.split(':')[0]].n), go: o }; })); }
+
+    function talk(b, text) {
+      var c = clean(text).trim(), n = c.split(' ').length;
+      function one(k, ch) { lead(b, P(U[k])); if (ch) chips(b, A.start.slice(0, 3).map(function (s) { return { t: P(s[1]), go: s[0] }; })); return true; }
+      if (n <= 3 && /^(hi+|hello|hey|namaste|namaskar|\u0928\u092E\u0938\u094D\u0924\u0947|\u0928\u092E\u0938\u094D\u0915\u093E\u0930|\u0939\u0947\u0932\u094B|good (morning|evening|afternoon))( (dai|didi|sir|there|hajur))?$/.test(c)) return one('hi', 1);
+      if (n <= 5 && /(^| )(thanks|thank you|thankyou|dhanyabad|dhanyawad|\u0927\u0928\u094D\u092F\u0935\u093E\u0926)( |$)/.test(c)) return one('ty');
+      if (n <= 2 && /^(bye|goodbye|good bye|ok|okay|thik cha|hunchha|\u0920\u0940\u0915 \u091B|\u0939\u0941\u0928\u094D\u091B)$/.test(c)) return one(/bye/.test(c) ? 'bye' : 'ty');
+      if (/(^| )(are you|r u|timi|tapai|\u0924\u092A\u093E\u0908\u0902|\u0924\u092A\u093E\u0908\u0901|\u0924\u093F\u092E\u0940)( | .* )(ai|a robot|robot|bot|human|manche|real|\u090F\u0906\u0908|\u092E\u093E\u0928\u094D\u091B\u0947|chatgpt|gpt)( |$)/.test(' ' + c + ' ') || /^(who are you|what are you|chatgpt|timi ko ho|\u0924\u092A\u093E\u0908\u0902 \u0915\u094B)/.test(c)) return one('ai');
+      if (/(^| )(joke|chutkila|\u091A\u0941\u091F\u094D\u0915\u093F\u0932\u093E)( |$)/.test(c)) return one('joke');
+      if (/(^| )(who|whose|kasle|kasko|\u0915\u0938\u0932\u0947|\u0915\u0938\u0915\u094B)( | .* )(made|make|built|runs|behind|website|site|banay|\u092C\u0928\u093E|\u0938\u093E\u0907\u091F|\u0935\u0947\u092C\u0938\u093E\u0907\u091F)/.test(c) && !/ministry|\u092E\u0928\u094D\u0924\u094D\u0930\u093E\u0932\u092F/.test(c)) { saySubject(b, TOP.site, [], null, {}); return true; }
+      if (/^(help|help me|madat|\u092E\u0926\u094D\u0926\u0924|\u092E\u0926\u0924|what can you do|what can i ask|k garna sakchau)$/.test(c)) return one('help', 1);
+      return false;
+    }
+    function answer(text, b, done) {
+      if (talk(b, text)) { done(); return; }
+      text = clean(text).replace(/ (ai|a i|\u090F\u0906\u0908|\u090F\u0906\u0907|\u0915\u0943\u0924\u094D\u0930\u093F\u092E \u092C\u0941\u0926\u094D\u0927\u093F\u092E\u0924\u094D\u0924\u093E) /, ' artificial intelligence ').trim(); ctx.q = text;
+      var r = read(text), cand = subjects(r), as = r.asp.map(function (x) { return x.a; }), conj = /^(and|ani|\u0905\u0928\u093F|what about|how about|or)( |$)/.test(text);
+      if (cand[0] && cand[0].t.id === 'levels') { var p0 = places(r.key.filter(function (k) { return cand[0].used.indexOf(k) < 0; })); if (p0.used.length) { cand[0].used.forEach(function (u) { u.k = false; }); r.key = r.toks.filter(function (t) { return t.k; }); cand = cand.slice(1); } }
+      var top = cand[0], pl = places(r.key.filter(function (k) { return !top || top.used.indexOf(k) < 0 || /[\u0900-\u097F]/.test(k.w) === false && !top.key; }));
+      var rest = r.key.filter(function (k) { return pl.used.indexOf(k) < 0; });
+      /* a word that is part of the subject's own name is not a question about it, unless the subject has that answer */
+      if (top) as = r.asp.filter(function (x) { return top.t.A[x.a] || (top.t.no && top.t.no[x.a]) || x.w.some(function (w) { return !top.used.some(function (u) { return u.w === w; }); }); }).map(function (x) { return x.a; });
+      if (as[0] === 'who' && /who is|\u0915\u094B \u0939/.test(text) && !INST.test(text) && top && top.key) as.shift();
+
+      /* waiting for a place: "Kaski" */
+      if (ctx.slot && (!top || !top.key || (top.t.slot && top.t.slot === ctx.slot)) && (pl.d || pl.lg || (rest.length && (ctx.slot === 'postal' || ctx.slot === 'embassy')))) {
+        var st = ctx.t && ctx.t.slot === ctx.slot ? ctx.t : A.top.filter(function (t) { return t.slot === ctx.slot; })[0];
+        r.used = []; saySubject(b, st, as.length ? as : [ctx.a || 'about'], r, pl, done); return;
+      }
+      var keys = r.key, offs = offices(keys), lst = listed(keys);
+      /* one common word inside a long title is not an answer */
+      if (keys.length === 1) { lst = lst.filter(function (g) { return g.sc >= 0.8; }); if (offs.length > 12 && offs[0].sc < 0.9 && !INST.test(text)) offs = []; }
+      var nOff = offs.length ? keys.length : 0, nLst = lst.length ? keys.length : 0, nTop = top ? top.key + (top.t.slot || top.t.pv || top.t.id === 'voter' ? pl.used.length : 0) : 0;
+      /* nothing new named: a question about what we were talking of */
+      var byPv = ctx.t && pl.p != null && !rest.length && !(top && top.key) && (ctx.t.pv || (ctx.t.A.count && ctx.t.A.count.pvn));
+      if (!keys.length || byPv) {
+        var amb = A.amb.filter(function (m) { var ks = m.k.split(' '); return r.toks.some(function (t) { return ks.some(function (k) { return nMatch(t, nWord(k)) === 1 || t.w === nStem(k); }); }); })[0];
+        var has = ctx.t && as.some(function (x) { return ctx.t.A[x] || (ctx.t.no && ctx.t.no[x]) || LIKE_OFFICE[x]; });
+        if (top && !top.key && top.used.length > 1) { saySubject(b, top.t, as, r, pl, done); return; }
+        if (ctx.o && as.length && (LIKE_OFFICE[as[0]] || !ctx.t)) { sayOffice(b, ctx.o, as, !!ctx.t); done(); return; }
+        if (ctx.t && (has || (as.length && r.toks.length + as.length > 1 && !(amb && r.toks.length <= 1)) || byPv)) { saySubject(b, ctx.t, as.length ? as : [ctx.t.pv ? ctx.a : 'count'], r, pl, done); return; }
+        if (amb) { askBack(b, amb); done(); return; }
+        if (!pl.d && !pl.lg && as[0] === 'contact') { saySubject(b, TOP.site, ['contact'], null, {}); done(); return; }
+        if (!pl.d && !pl.lg) { sayNone(b); done(); return; }
+      }
+      var sec = top && cand.filter(function (c) { return c.key && c !== top && c.used.every(function (u) { return top.used.indexOf(u) < 0 || !u.k; }); })[0];
+      if (sec && nTop + sec.key > nOff) nTop += sec.key;
+      if (top && top.key && nTop >= nOff && nTop >= nLst && nTop / Math.max(1, keys.length) >= 0.5) {
+        r.used = top.used;
+        if (sec) r.other = sec.t.id + (as[0] && sec.t.A[as[0]] ? ':' + as[0] : '');
+        if (!as.length && conj && ctx.a && (top.t.A[ctx.a] || (top.t.no && top.t.no[ctx.a]))) as = [ctx.a];
+        saySubject(b, top.t, as, r, pl, done); return;
+      }
+      /* a place alone, or a place with nothing but filler around it */
+      if (pl.p != null && !pl.d && !rest.length && !/palika|\u092A\u093E\u0932\u093F\u0915\u093E/.test(text)) {
+        var pn = DATA.pv[pl.p][1 + lang], nd = DATA.dist.filter(function (d) { return d[3] === pl.p; }).length, no = DATA.offices.filter(function (x) { return x.pi === pl.p; }).length;
+        eyebrow(b, pn); lead(b, say('pvall', { p: pn, n: dg(nd), o: dg(no) })); var pb = btn('btn sm primary', 'district', P(U.distgo)); pb.addEventListener('click', function () { openProvince(pl.p); }); acts(b).appendChild(pb); done(); return;
+      }
+      if ((pl.d || pl.lg) && !rest.length) {
+        if (pl.lg && (as.length || !pl.d)) { sayOffice(b, pl.lg, as); done(); return; }
+        if (pl.d && as.length && LIKE_OFFICE[as[0]] && !pl.lg) { sayOffice(b, dao(pl.d), as); done(); return; }
+        if (pl.d) { sayDistrict(b, pl.d); if (pl.lg) chips(b, [{ t: nm(pl.lg), f: function () { ask(nm(pl.lg), null, null, { o: pl.lg, a: 'contact' }); } }]); done(); return; }
+      }
+      if (nLst && nLst > nOff || (nLst && nLst === nOff && lst[0].sc > offs[0].sc)) { sayListed(b, lst); done(); return; }
+      if (nOff) {
+        var close = offs.filter(function (o) { return o.sc >= offs[0].sc - 0.02; });
+        if (!(keys.length === 1 && INST.test(keys[0].w)) && (close.length === 1 || offs[0].sc >= 0.92)) { sayOffice(b, offs[0].x, as); done(); return; }
+        ctx.t = null; lead(b, say('many', { n: dg(offs.length) })); offs.slice(0, 4).forEach(function (o) { officeCard(b, o.x, true); }); done(); return;
+      }
+      ctx.slot = '';
+      if (as[0] === 'contact' && !keys.length) { saySubject(b, TOP.site, ['contact'], null, {}); done(); return; }
+      sayNone(b, cand.filter(function (c) { return c.key && c.sc >= 0.8; })); done();
+    }
+
+    /* go: "topic:aspect" when a button was pressed, so its words need no reading */
+    function ask(text, goTo, pl, office) {
       text = String(text || '').trim(); if (!text) return;
       if (!open) setOpen(true);
-      inp.value = ''; tries.hidden = true;
-      var u = bubble('me'); u.textContent = text;
-      var b = bubble('bot'); b.appendChild(el('p', 'ask-wait', '\u2026'));
-      down(u);
+      inp.value = ''; again.hidden = false; var w = $('.ask-w', log); if (w) log.removeChild(w);
+      var turn = el('div', 'ask-turn'), u = el('p', 'ask-me', text), b = el('div', 'ask-b bot'); turn.appendChild(u); turn.appendChild(b); log.appendChild(turn);
+      b.appendChild(el('p', 'ask-wait', '\u2026'));
+      function down() { try { log.scrollTop = Math.max(0, turn.offsetTop - 10); } catch (e) {} }
+      down();
       withAsk(function (fail) {
-        if (fail || !ASK) { b.textContent = ''; b.appendChild(el('p', '', C.s_ask_off)); return; }
-        withData(function () { b.textContent = ''; try { answer(text, b); } catch (e) { b.appendChild(el('p', '', C.s_ask_none)); } down(u); });
+        if (fail || !A) { b.textContent = ''; b.appendChild(el('p', '', C.s_ask_off)); return; }
+        withData(function () {
+          var g = goTo || office ? -1 : langOf(text); lang = g >= 0 ? g : ctx.l != null && (goTo || office || !/[a-z]{3}/i.test(text) || log.children.length > 1) ? ctx.l : L; ctx.l = lang;
+          var f = el('div'); b.setAttribute('lang', lang ? 'ne' : 'en');
+          function done() { b.textContent = ''; while (f.firstChild) b.appendChild(f.firstChild); down(); }
+          try {
+            if (office) { ctx.q = office.q || ''; sayOffice(f, office.o, [office.a], !!ctx.t); done(); }
+            else if (goTo) { var p = goTo.split(':'); ctx.q = ''; if (TOP[p[0]] !== ctx.t) ctx.a = ''; else if (p[1] === 'fee') ctx.a = ''; saySubject(f, TOP[p[0]], p[1] ? [p[1]] : [], null, pl, done); }
+            else answer(text, f, done);
+          } catch (e) { if (window.GTN_ask_debug) throw e; b.textContent = ''; sayNone(b); }
+        });
       });
     }
     window.GTN_ask = ask;
@@ -1295,7 +1681,6 @@
      Everything the feeds return is written as text, never as markup. When a feed does not answer, a link to the source shows. */
   (function () {
     var boxes = $$('[data-live]'), imei = $('[data-tool="imei"]');
-    if (!boxes.length && !imei) return;
     function cacheGet(k, mins) { try { var v = JSON.parse(sessionStorage.getItem(k) || 'null'); if (v && Date.now() - v.t < mins * 60000) return v.d; } catch (e) {} return null; }
     function cacheSet(k, d) { try { sessionStorage.setItem(k, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} }
     function getJSON(url, key, mins, shape, ok, fail) {
@@ -1314,14 +1699,17 @@
     /* the calendar day in Nepal, which is 5 hours 45 minutes ahead of UTC */
     function npDay(off) { return new Date(Date.now() + (5 * 60 + 45) * 60000 + (off || 0) * 86400000).toISOString().slice(0, 10); }
     var FIRST = ['USD', 'EUR', 'GBP', 'AUD', 'INR', 'SAR', 'QAR', 'AED', 'MYR', 'KRW', 'JPY', 'CNY'];
-    function rates(box) {
+    loadRates = function (ok, fail) {
       var url = 'https://www.nrb.org.np/api/forex/v1/rates?page=1&per_page=10&from=' + npDay(-6) + '&to=' + npDay(0);
       getJSON(url, 'gtn-rates-' + npDay(0), 30, function (d) {
         var days = d.data.payload.filter(function (x) { return x && x.rates && x.rates.length; });
         days.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
         var last = days[days.length - 1];
         return { date: String(last.date).slice(0, 10), rows: last.rates.map(function (r) { return [String(r.currency.iso3).slice(0, 3), String(r.currency.name).slice(0, 40), +r.currency.unit || 1, String(r.buy).slice(0, 12), String(r.sell).slice(0, 12)]; }) };
-      }, function (v) {
+      }, ok, fail);
+    };
+    function rates(box) {
+      loadRates(function (v) {
         if (!/^\d{4}-\d\d-\d\d$/.test(v.date) || !v.rows.length) { failBox(box); return; }
         var rows = v.rows.slice().sort(function (a, b) { var x = FIRST.indexOf(a[0]), y = FIRST.indexOf(b[0]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); });
         box.textContent = '';

@@ -375,21 +375,14 @@ STR = {
     "s_need_dao": ("The District Administration Office of your district", "तपाईंको जिल्लाको जिल्ला प्रशासन कार्यालय"),
     "s_need_find": ("Open the list", "सूची खोल्नुहोस्"),
     "s_need_local": ("Your municipality or rural municipality: choose the province, then the district", "तपाईंको नगरपालिका वा गाउँपालिका: प्रदेश छानेर जिल्ला छान्नुहोस्"),
-    "s_ask_need": ("The office for this, from our directory:", "यस कामको कार्यालय, हाम्रो निर्देशिकाबाट:"),
-    "s_ask_need_note": ("Matched from your words. Check the office's own site before you apply or pay.", "तपाईंका शब्दबाट मिलाइएको हो। आवेदन वा भुक्तानी गर्नुअघि कार्यालयको आफ्नै साइट हेर्नुहोस्।"),
     "s_ask_btn": ("Ask", "सोध्नुहोस्"),
-    "s_ask_title": ("GovTech Nepal helper", "गभटेक नेपाल सहयोगी"),
-    "s_ask_sub": ("Answers only from this site", "यस साइटमा भएको कुराबाट मात्र जवाफ"),
-    "s_ask_hello": ("Namaste. Ask about an office, a service or a payment rule. I answer only from what is on this site, and I am not a government service.",
-                    "नमस्ते। कार्यालय, सेवा वा भुक्तानी नियमबारे सोध्नुहोस्। म यस साइटमा भएको कुराबाट मात्र जवाफ दिन्छु, र म सरकारी सेवा होइन।"),
+    "s_ask_title": ("Ask GovTech Nepal", "गभटेक नेपाललाई सोध्नुहोस्"),
+    "s_ask_sub": ("Answers from this site only", "यसै साइटको जानकारीबाट जवाफ"),
+    "s_ask_hello": ("What would you like to know?", "के जान्न चाहनुहुन्छ?"), "s_ask_hello2": ("A service, an office, a place or a figure. In Nepali, English or Roman Nepali.", "सेवा, कार्यालय, ठाउँ वा तथ्याङ्क। नेपाली, अङ्ग्रेजी वा रोमन नेपालीमा।"),
+    "s_ask_new": ("New question", "नयाँ प्रश्न"), "s_ask_log": ("Conversation", "कुराकानी"),
     "s_ask_ph": ("Type your question", "आफ्नो प्रश्न लेख्नुहोस्"),
     "s_ask_send": ("Ask", "सोध्नुहोस्"), "s_ask_close": ("Close", "बन्द गर्नुहोस्"),
-    "s_ask_none": ("I do not have that on this site yet. Try an office name, a place or a service, or tell us what is missing.",
-                   "त्यो कुरा यस साइटमा अझै छैन। कार्यालयको नाम, ठाउँ वा सेवा लेखेर हेर्नुहोस्, वा के छुटेको छ हामीलाई भन्नुहोस्।"),
     "s_ask_off": ("The answers did not load. Check your connection and ask again.", "जवाफहरू लोड भएनन्। इन्टरनेट जाँचेर फेरि सोध्नुहोस्।"),
-    "s_ask_src": ("Source", "स्रोत"), "s_ask_also": ("Related questions", "सम्बन्धित प्रश्न"),
-    "s_ask_offices": ("Offices that match", "मिल्ने कार्यालय"), "s_ask_place": ("Open the district", "जिल्ला खोल्नुहोस्"),
-    "s_ask_steps": ("Steps and official link", "चरण र आधिकारिक लिङ्क"), "s_ask_tell": ("Tell us what is missing", "के छुटेको छ भन्नुहोस्"),
     "s_ask_note": ("Not an AI model and not a government service. Nothing you type leaves your device.",
                    "यो एआई मोडेल होइन र सरकारी सेवा पनि होइन। तपाईंले लेखेको कुरा तपाईंको उपकरणबाट बाहिर जाँदैन।"),
     "s_fuzzy": ("No exact match. These names sound like what you typed.", "ठ्याक्कै मिलेन। तपाईंले लेखेजस्तै सुनिने नाम देखाइएको छ।"),
@@ -730,4 +723,3 @@ FAQ = [
 ]
 
 # example questions on the helper's panel
-ASK_TRY = (["Pay electricity bill", "Passport fee", "Nagarikta banaune", "Dollar card", "Offices in Palpa"], ["बिजुलीको बिल तिर्ने", "राहदानी शुल्क", "नागरिकता बनाउने", "डलर कार्ड", "पाल्पाका कार्यालय"])

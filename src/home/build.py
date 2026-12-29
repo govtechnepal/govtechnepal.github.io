@@ -23,8 +23,9 @@ from urllib.parse import urlparse, quote
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from strings import STR, LEVELS, TAGS, COLS, WAYS, PROVINCES, PROVINCE_NE, GROUPS, GROUP_ORDER, CAT_BLURB, MENU, BIG, PLAIN, STAGES, PDESC, FAQ, PGROUPS, ASK_TRY  # noqa: E402
+from strings import STR, LEVELS, TAGS, COLS, WAYS, PROVINCES, PROVINCE_NE, GROUPS, GROUP_ORDER, CAT_BLURB, MENU, BIG, PLAIN, STAGES, PDESC, FAQ, PGROUPS  # noqa: E402
 from strings import SVC_GROUPS, SVC_TILE  # noqa: E402
+import ask_kb  # noqa: E402
 import offices as OF  # noqa: E402
 from art import ART, HERO  # noqa: E402
 
@@ -1603,7 +1604,7 @@ class Site:
               "titles": {p: self.title(p) for p in PAGE_IDS},
               "c": {k: s(k) for k in keys}, "st": {k: s("st_" + k) for k in ST_ICON}, "std": {k: s("st_" + k + "_d") for k in ST_ICON},
               "levels": {k: LEVELS[k][self.L] for k in LEVELS}, "noneH": s("none_h"), "noneP": s("none_p"), "suggest": s("suggest"),
-              "data": up + self.base + "offices.js" + v, "ask": up + self.base + "ask.js" + va, "postal": up + self.base + "postal.js" + vp, "askIcon": up + self.base + "assets/favicon.svg", "askTry": ASK_TRY[self.L],
+              "data": up + self.base + "offices.js" + v, "ask": up + self.base + "ask.js" + va, "postal": up + self.base + "postal.js" + vp, "askIcon": up + self.base + "assets/favicon.svg", "askTry": [[g, q[self.L]] for g, q in ask_kb.START],
               "share": CANON + ("" if self.lang == "en" else "ne/"),
               "o": (up + "o/") if MULTI else CANON + ("" if self.lang == "en" else "ne/") + "o/", "dir": DIRECTORY_URL, "issues": ISSUES,
               "read": s("read"), "mon": MON_EN if self.lang == "en" else MON_NE, "nosite": s("w_nosite"), "all": s("d_all")}
@@ -1870,8 +1871,23 @@ def build_ask(en, ne):
         faq.append({"q": [a["q"], b["q"]], "a": [a["a"], b["a"]], "kw": kw, "go": go, "on": a.get("read_on", ""),
                     "src": [[x["label"], y["label"], x["url"]] for x, y in zip(a.get("sources") or [], b.get("sources") or [])]})
     sv = [{"id": x["id"], "t": [x["title"]["en"], x["title"]["ne"]], "s": [x["sum"]["en"], x["sum"]["ne"]], "kw": x["kw"]} for x in en.services]
+    raw = lambda name: json.loads((DATA / name).read_text(encoding="utf-8"))
+    top = ask_kb.build(raw("services.json")["services"], raw("direct.json")["cards"], raw("stats.json")["sets"], raw("budget.json"), raw("needs.json")["needs"], raw("faq.json"), len(en.comp))
+    ids = set(en.comp)
+    for t in top:
+        for o in [t.get("o")] + t.get("al", []) + [a.get("of") for a in t.get("A", {}).values()]:
+            assert not o or o in ids, ("the helper points to an office that is not in the directory", t["id"], o)
+    known = {t["id"] for t in top}
+    for a in ask_kb.AMBIG:
+        assert {o.split(":")[0] for o in a["o"]} <= known, a
+    assert {x[0].split(":")[0] for x in ask_kb.START} <= known
+    # policies, projects, initiatives and bodies: the name, who it is by, what the page says of it and its official page
+    lst = [[x["c"], x["name"], x.get("name_ne") or x["name"], x.get("by") or "", x.get("by_ne") or x.get("by") or "", x["url"], x.get("summary") or "", x.get("summary_ne") or x.get("summary") or ""] for x in raw("entries.json")["entries"] if x["c"] != "policies"]
+    lst += [["policies", x["name"], x.get("name_ne") or x["name"], " \u00b7 ".join(v for v in (STAGES[x["stage"]][0], x.get("by")) if v), " \u00b7 ".join(v for v in (STAGES[x["stage"]][1], x.get("by_ne") or x.get("by")) if v), x["url"]] for x in raw("policies.json")["entries"]]
+    kb = {"faq": faq, "svc": sv, "top": top, "asp": ask_kb.ASPECTS, "noun": ask_kb.NOUN, "amb": ask_kb.AMBIG, "start": ask_kb.START, "ui": ask_kb.UI, "lst": lst}
     js = ("/* GovTech Nepal: what the helper answers from. Written by scripts/build.py, do not edit by hand. */\n"
-          "window.GTN_ASK=" + json.dumps({"faq": faq, "svc": sv}, ensure_ascii=False, separators=(",", ":")) + ";\n")
+          "window.GTN_ASK=" + json.dumps(kb, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    assert "\u2014" not in json.dumps([top, ask_kb.ASPECTS, ask_kb.AMBIG, ask_kb.START, ask_kb.UI], ensure_ascii=False)
     (OUT / "ask.js").write_text(js, encoding="utf-8")
     return len(js.encode("utf-8"))
 
