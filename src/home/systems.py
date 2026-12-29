@@ -49,12 +49,16 @@ def words(site):
 
 
 def logo(site, slug, icon, cls, up="", named=False):
-    """The system's own logo, or its office's, as its page shows it; a plain icon where there is only the national emblem or nothing."""
+    """The system's own logo, or its office's, as its page shows it; a plain icon where there is none.
+    A logo cut with its page's own coloured ground gets the class g, for a small round of the corners,
+    and its width in the list and on the card, so that the round sits on the picture itself."""
     k = LOGO.get(slug)
     if not k:
         return f'<span class="{cls} no">{icon("server")}</span>'
     v = LG["logos"][k]
-    return f'<span class="{cls}"><img src="{up}{site.base}assets/sys/{k}.webp" alt="{e(v[site.lang]) if named else ""}" width="{v["w"]}" height="{v["h"]}" loading="lazy" decoding="async"></span>'
+    r = v["w"] / v["h"]
+    g = f' style="--a:{min(11.5, 3.5 * r):.2f}rem;--b:{min(15, 4.5 * r):.2f}rem"' if v.get("ground") else ""
+    return f'<span class="{cls}{" g" if g else ""}"{g}><img src="{up}{site.base}assets/sys/{k}.webp" alt="{e(v[site.lang]) if named else ""}" width="{v["w"]}" height="{v["h"]}" decoding="async"></span>'
 
 
 def home_box(site, icon, asset_v):

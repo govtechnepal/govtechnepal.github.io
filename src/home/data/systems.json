@@ -19,7 +19,7 @@
    "office": {
     "id": "",
     "en": "Information Technology and Digital Governance Office",
-    "ne": ""
+    "ne": "सूचना प्रविधि तथा विद्युतीय शासन कार्यालय"
    },
    "by": "Max International Pvt. Ltd.",
    "url": "https://nagarikapp.gov.np/",
@@ -827,7 +827,7 @@
    "office": {
     "id": "o-swc",
     "en": "Social Welfare Council",
-    "ne": "समाज कल्याण परिषद"
+    "ne": "समाज कल्याण परिषद्"
    },
    "by": "Everest Investment and Management Company Pvt. Ltd.",
    "url": "https://billing.swc.org.np/",
@@ -873,7 +873,7 @@
    "office": {
     "id": "o-swc",
     "en": "Social Welfare Council",
-    "ne": "समाज कल्याण परिषद"
+    "ne": "समाज कल्याण परिषद्"
    },
    "by": "Everest Investment and Management Company Pvt. Ltd.",
    "url": "https://account.swc.org.np/",
@@ -896,7 +896,7 @@
    "office": {
     "id": "o-dudbc",
     "en": "Department of Urban Development and Building Construction",
-    "ne": "शहरी विकास तथा भवन निर्माण विभाग"
+    "ne": "शहरी बिकास तथा भवन निर्माण बिभाग"
    },
    "by": "Matrix Softtech Pvt. Ltd.",
    "url": "https://bmis.dudbc.gov.np/",
@@ -965,11 +965,11 @@
    "office": {
     "id": "",
     "en": "Information Technology and Digital Governance Office",
-    "ne": ""
+    "ne": "सूचना प्रविधि तथा विद्युतीय शासन कार्यालय"
    },
    "by": "Perfect Active Solutions",
    "url": "https://attendance.gov.np/",
-   "opened": false,
+   "opened": true,
    "free": null,
    "account": "",
    "service": "",
@@ -988,7 +988,7 @@
    "office": {
     "id": "o-ncrc",
     "en": "National Child Rights Council",
-    "ne": "राष्ट्रिय बाल अधिकार परिषद"
+    "ne": "राष्ट्रिय बाल अधिकार परिषद्"
    },
    "by": "",
    "url": "https://nepal.primero.org/",
@@ -1057,7 +1057,7 @@
    "office": {
     "id": "",
     "en": "Rastriya Kitabkhana (Teachers' Section)",
-    "ne": ""
+    "ne": "राष्ट्रिय किताबखाना, शिक्षक शाखा"
    },
    "by": "Cloud Tech Solutions Pvt. Ltd.",
    "url": "",
@@ -1175,7 +1175,7 @@
    "office": {
     "id": "",
     "en": "Information Technology and Digital Governance Office",
-    "ne": ""
+    "ne": "सूचना प्रविधि तथा विद्युतीय शासन कार्यालय"
    },
    "by": "InfoDevelopers Pvt. Ltd.",
    "url": "https://gioms.gov.np/",
@@ -1198,7 +1198,7 @@
    "office": {
     "id": "",
     "en": "Information Technology and Digital Governance Office",
-    "ne": ""
+    "ne": "सूचना प्रविधि तथा विद्युतीय शासन कार्यालय"
    },
    "by": "Prixa",
    "url": "",
@@ -1294,7 +1294,7 @@
    },
    "by": "",
    "url": "https://ipfms.fcgo.gov.np/",
-   "opened": false,
+   "opened": true,
    "free": null,
    "account": "",
    "service": "",
@@ -1455,7 +1455,7 @@
    },
    "by": "Financial Comptroller General Office",
    "url": "https://newpams.fcgo.gov.np/",
-   "opened": false,
+   "opened": true,
    "free": null,
    "account": "",
    "service": "",
@@ -1573,7 +1573,7 @@
    },
    "by": "",
    "url": "https://sutra.fcgo.gov.np/",
-   "opened": false,
+   "opened": true,
    "free": null,
    "account": "",
    "service": "",

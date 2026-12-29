@@ -177,6 +177,312 @@
    "for": [
     "cpims"
    ]
+  },
+  "moless": {
+   "en": "Ministry of Youth, Labour and Employment",
+   "ne": "युवा, श्रम तथा रोजगार मन्त्रालय",
+   "src": "https://shramsansar.gov.np/",
+   "w": 440,
+   "h": 78,
+   "for": [
+    "nepp-emis"
+   ]
+  },
+  "dudbc": {
+   "en": "Department of Urban Development and Building Construction",
+   "ne": "शहरी बिकास तथा भवन निर्माण बिभाग",
+   "src": "https://www.dudbc.gov.np/",
+   "w": 440,
+   "h": 184,
+   "for": [
+    "bmis"
+   ],
+   "ground": 1
+  },
+  "uitrtc": {
+   "en": "Urban Infrastructure Technology Research and Training Center",
+   "ne": "शहरी पूर्वाधार प्रविधि अनुसन्धान तथा तालिम केन्द्र",
+   "src": "https://uitrtc.moud.gov.np/",
+   "w": 440,
+   "h": 182,
+   "for": [
+    "uitrtc-archive"
+   ],
+   "ground": 1
+  },
+  "mof": {
+   "en": "Ministry of Finance",
+   "ne": "अर्थ मन्त्रालय",
+   "src": "https://mof.gov.np/",
+   "w": 440,
+   "h": 157,
+   "for": [
+    "lmbis"
+   ],
+   "ground": 1
+  },
+  "dolma": {
+   "en": "Department of Land Management and Archive",
+   "ne": "भूमि व्यवस्थापन तथा अभिलेख विभाग",
+   "src": "https://dolma.gov.np/",
+   "w": 440,
+   "h": 103,
+   "for": [
+    "pam"
+   ],
+   "ground": 1
+  },
+  "moha": {
+   "en": "Ministry of Home Affairs",
+   "ne": "गृह मन्त्रालय",
+   "src": "https://www.moha.gov.np/",
+   "w": 440,
+   "h": 138,
+   "for": [
+    "npo-portal",
+    "cpas",
+    "cims",
+    "decorations",
+    "eris"
+   ]
+  },
+  "egp": {
+   "en": "Nepal e-GP",
+   "ne": "Nepal e-GP",
+   "src": "https://bolpatra.gov.np/",
+   "w": 440,
+   "h": 93,
+   "for": [
+    "e-gp"
+   ],
+   "ground": 1
+  },
+  "ncra": {
+   "en": "National Cooperatives Regulatory Authority",
+   "ne": "राष्ट्रिय सहकारी नियमन प्राधिकरण",
+   "src": "https://fcrs.ncra.gov.np/",
+   "w": 440,
+   "h": 80,
+   "for": [
+    "fcrs"
+   ],
+   "ground": 1
+  },
+  "doind": {
+   "en": "Department of Industry",
+   "ne": "उद्योग विभाग",
+   "src": "https://www.doind.gov.np/",
+   "w": 440,
+   "h": 135,
+   "for": [
+    "imis-industry"
+   ],
+   "ground": 1
+  },
+  "pdmo": {
+   "en": "Public Debt Management Office",
+   "ne": "सार्वजनिक ऋण व्यवस्थापन कार्यालय",
+   "src": "https://investor.doms.gov.np/",
+   "w": 440,
+   "h": 105,
+   "for": [
+    "doms"
+   ],
+   "ground": 1
+  },
+  "tourism": {
+   "en": "Ministry of Culture, Tourism and Civil Aviation",
+   "ne": "संस्कृति, पर्यटन तथा नागरिक उड्डयन मन्त्रालय",
+   "src": "https://cetmis.tourism.gov.np/",
+   "w": 440,
+   "h": 104,
+   "for": [
+    "cetmis"
+   ]
+  },
+  "lgpas": {
+   "en": "LGPAS",
+   "ne": "LGPAS",
+   "src": "https://lgpas.mofaga.gov.np/",
+   "w": 440,
+   "h": 63,
+   "for": [
+    "lgpas"
+   ]
+  },
+  "mofaga": {
+   "en": "Ministry of Land Management, Cooperatives, Federal Affairs and General Administration",
+   "ne": "भूमि व्यवस्था, सहकारी, सङ्घीय मामिला तथा सामान्य प्रशासन मन्त्रालय",
+   "src": "https://saruwa.mofaga.gov.np/",
+   "w": 440,
+   "h": 36,
+   "for": [
+    "employee-transfer"
+   ]
+  },
+  "npbmis": {
+   "en": "NPBMIS",
+   "ne": "राष्ट्रिय आयोजना बैंक",
+   "src": "https://npbmis.npc.gov.np/",
+   "w": 366,
+   "h": 100,
+   "for": [
+    "npbmis"
+   ]
+  },
+  "mtef": {
+   "en": "MTEF",
+   "ne": "मध्यमकालीन खर्च संरचना",
+   "src": "https://mtef.npc.gov.np/",
+   "w": 440,
+   "h": 158,
+   "for": [
+    "mtef"
+   ],
+   "ground": 1
+  },
+  "nahis": {
+   "en": "NAHIS",
+   "ne": "NAHIS",
+   "src": "https://nahis.dls.gov.np/",
+   "w": 440,
+   "h": 131,
+   "for": [
+    "nahis"
+   ],
+   "ground": 1
+  },
+  "dopm": {
+   "en": "Department of Prison Management",
+   "ne": "कारागार व्यवस्थापन विभाग",
+   "src": "https://pmis.dopm.gov.np/",
+   "w": 440,
+   "h": 91,
+   "for": [
+    "pmis"
+   ]
+  },
+  "sutra": {
+   "en": "SuTRA",
+   "ne": "SuTRA",
+   "src": "https://sutra.fcgo.gov.np/",
+   "w": 303,
+   "h": 220,
+   "for": [
+    "sutra"
+   ],
+   "ground": 1
+  },
+  "fcgo": {
+   "en": "Financial Comptroller General Office",
+   "ne": "महालेखा नियन्त्रक कार्यालय",
+   "src": "https://ipfms.fcgo.gov.np/",
+   "w": 440,
+   "h": 94,
+   "for": [
+    "ipfms",
+    "pams"
+   ]
+  },
+  "mowcgss": {
+   "en": "Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",
+   "ne": "महिला, बालबालिका, लैङ्गिक तथा यौनिक अल्पसङ्ख्यक र सामाजिक सुरक्षा मन्त्रालय",
+   "src": "https://mowcgss.gov.np/",
+   "w": 440,
+   "h": 168,
+   "for": [
+    "e-shasan",
+    "spmis"
+   ],
+   "ground": 1
+  },
+  "gbvims": {
+   "en": "GBVIMS",
+   "ne": "GBVIMS",
+   "src": "https://gbvims.sims.gov.np/",
+   "w": 428,
+   "h": 220,
+   "for": [
+    "gbvims"
+   ],
+   "ground": 1
+  },
+  "doib": {
+   "en": "Department of Information and Broadcasting",
+   "ne": "सूचना तथा प्रसारण विभाग",
+   "src": "https://brlms.doib.gov.np/",
+   "w": 400,
+   "h": 220,
+   "for": [
+    "ims-press",
+    "brlms"
+   ],
+   "ground": 1
+  },
+  "attendance": {
+   "en": "E-attendance",
+   "ne": "एकिकृत हाजिरी व्यवस्थापन प्रणाली",
+   "src": "https://attendance.gov.np/",
+   "w": 338,
+   "h": 220,
+   "for": [
+    "e-attendance"
+   ],
+   "ground": 1
+  },
+  "nnrfc": {
+   "en": "National Natural Resources and Fiscal Commission",
+   "ne": "राष्ट्रिय प्राकृतिक स्रोत तथा वित्त आयोग",
+   "src": "https://plprs.nnrfc.gov.np/",
+   "w": 440,
+   "h": 130,
+   "for": [
+    "nnrfc-performance"
+   ],
+   "ground": 1
+  },
+  "gioms": {
+   "en": "GIOMS",
+   "ne": "एकीकृत कार्यालय व्यवस्थापन प्रणाली",
+   "src": "https://gioms.gov.np/",
+   "w": 340,
+   "h": 220,
+   "for": [
+    "gioms"
+   ],
+   "ground": 1
+  },
+  "dmg": {
+   "en": "Department of Mines and Geology",
+   "ne": "खानी तथा भूगर्भ विभाग",
+   "src": "https://dmgnepal.gov.np/",
+   "w": 440,
+   "h": 116,
+   "for": [
+    "geo-portal"
+   ]
+  },
+  "teachers": {
+   "en": "Rastriya Kitabkhana (Teachers' Section)",
+   "ne": "राष्ट्रिय किताबखाना, शिक्षक शाखा",
+   "src": "https://stro.gov.np/",
+   "w": 440,
+   "h": 103,
+   "for": [
+    "e-pension"
+   ],
+   "ground": 1
+  },
+  "itdgo": {
+   "en": "Information Technology and Digital Governance Office",
+   "ne": "सूचना प्रविधि तथा विद्युतीय शासन कार्यालय",
+   "src": "https://doit.gov.np/",
+   "w": 440,
+   "h": 177,
+   "for": [
+    "giwms"
+   ],
+   "ground": 1
   }
  }
 }
