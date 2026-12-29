@@ -19,6 +19,8 @@ REG = sum(bool(x["sdoc"]) for x in SYS)  # how many are in SDOC's registry
 import offices as OF  # noqa: E402  the offices' logos stand in where a system has none of its own
 LG = json.loads(next(p for p in (HERE / "data" / "system-logos.json", HERE.parent / "data" / "system-logos.json") if p.exists()).read_text(encoding="utf-8"))
 LOGO = {s: k for k, v in LG["logos"].items() for s in v["for"]}
+# systems taken off the list, their page or app being gone: the old address leads to what is nearest
+MOVED = {"moctca-app": "o/tourism", "nhrc-app": "systems/nhrc-complaint", "nwash-service-provider": "systems/nwash"}
 # the systems on the home page: slug, what it is for in a word or two, and its own name
 HOME = [("nagarik-app", ("Nagarik App", "नागरिक एप"), ("Services on your phone", "मोबाइलमै सरकारी सेवा")), ("camis", ("Company registration", "कम्पनी दर्ता"), ("CAMIS", "CAMIS")),
         ("taxpayer-portal", ("Tax services", "कर सेवा"), ("Taxpayer Portal", "करदाता पोर्टल")), ("shram-sansar", ("Jobs and labour", "रोजगारी र श्रम"), ("Shram Sansar", "श्रम संसार")),
@@ -242,6 +244,12 @@ def pages(site, outdir, icon, asset_v, canon, live):
         assert "\u2014" not in doc[doc.index("<main"):], x["slug"]
         (od / name).write_text(doc, encoding="utf-8")
         keep.add(name)
+    for old, new in MOVED.items():
+        if live and old + ".html" not in keep:
+            (od / (old + ".html")).write_text(f'<!DOCTYPE html><html lang="{site.lang}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+                                              f'<link rel="canonical" href="{canon}{'' if site.lang == 'en' else 'ne/'}{new}.html"><meta http-equiv="refresh" content="0; url=../{new}.html"><title>GovTech Nepal</title></head>'
+                                              f'<body><p><a href="../{new}.html">{e(s("sy_title"))}</a></p></body></html>\n', encoding="utf-8")
+            keep.add(old + ".html")
     for f in od.glob("*.html"):
         if f.name not in keep:
             f.unlink()

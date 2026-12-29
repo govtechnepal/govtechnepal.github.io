@@ -515,7 +515,7 @@ def offices(lang, D):
 
 def systems(lang):
     base, n = B[lang], 0
-    fs = sorted((folder(lang) / "systems").glob("*.html"))
+    fs = [f for f in sorted((folder(lang) / "systems").glob("*.html")) if 'http-equiv="refresh"' not in read(f)]  # an old address that only leads on is left alone
     seen = collections.Counter(words(re.search(r"<h1[^>]*>(.*?)</h1>", read(f), re.S).group(1)) for f in fs)
     for f in fs:
         t = read(f)

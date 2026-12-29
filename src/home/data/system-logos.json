@@ -22,7 +22,8 @@
     "police-clearance",
     "police-recruitment",
     "police-app",
-    "tvrs"
+    "tvrs",
+    "cyber-crime-report"
    ]
   },
   "ird": {
@@ -480,9 +481,744 @@
    "w": 440,
    "h": 177,
    "for": [
-    "giwms"
+    "giwms",
+    "gov-email",
+    "gioms-public",
+    "itdgo-services"
    ],
    "ground": 1
+  },
+  "app-law-commission-app": {
+   "en": "Law Comission (Law Commission of Nepal)",
+   "ne": "Law Comission (Law Commission of Nepal)",
+   "src": "https://apps.apple.com/us/app/law-comission/id1629724949",
+   "w": 177,
+   "h": 177,
+   "for": [
+    "law-commission-app"
+   ]
+  },
+  "sys-census-results": {
+   "en": "National Population and Housing Census 2021 Results",
+   "ne": "राष्ट्रिय जनगणना २०७८ पोर्टल",
+   "src": "https://censusresults.nsonepal.gov.np/",
+   "w": 84,
+   "h": 100,
+   "for": [
+    "census-results"
+   ]
+  },
+  "app-llrp": {
+   "en": "Local Level Revenue Portal (LLRP)",
+   "ne": "Local Level Revenue Portal (LLRP)",
+   "src": "https://apps.apple.com/us/app/llrp/id6752010386",
+   "w": 177,
+   "h": 177,
+   "for": [
+    "llrp"
+   ]
+  },
+  "app-epf-portal": {
+   "en": "EPF Individual Portal and EPF Mobile App",
+   "ne": "EPF Individual Portal and EPF Mobile App",
+   "src": "https://apps.apple.com/np/app/epf-mobile-app/id6450533757",
+   "w": 175,
+   "h": 175,
+   "for": [
+    "epf-portal"
+   ]
+  },
+  "app-cit-eservice": {
+   "en": "CIT eService and CIT Smart Mobile App",
+   "ne": "CIT eService and CIT Smart Mobile App",
+   "src": "https://apps.apple.com/us/app/cit-smart-mobile-app/id6448749422",
+   "w": 175,
+   "h": 175,
+   "for": [
+    "cit-eservice"
+   ]
+  },
+  "app-nrb-app": {
+   "en": "Nepal Rastra Bank App",
+   "ne": "Nepal Rastra Bank App",
+   "src": "https://play.google.com/store/apps/details?id=np.org.nrb",
+   "w": 214,
+   "h": 214,
+   "for": [
+    "nrb-app"
+   ]
+  },
+  "app-meroshare": {
+   "en": "MeroShare",
+   "ne": "MeroShare",
+   "src": "https://play.google.com/store/apps/details?id=com.meroshare.app",
+   "w": 214,
+   "h": 214,
+   "for": [
+    "meroshare"
+   ]
+  },
+  "app-rbb-digital-sansar": {
+   "en": "RBB Digital Sansar",
+   "ne": "RBB Digital Sansar",
+   "src": "https://apps.apple.com/us/app/rbb-digital-sansar/id881869839",
+   "w": 177,
+   "h": 177,
+   "for": [
+    "rbb-digital-sansar"
+   ]
+  },
+  "app-immigration-app": {
+   "en": "Nepal Immigration",
+   "ne": "Nepal Immigration",
+   "src": "https://play.google.com/store/apps/details?id=com.govnp.doi",
+   "w": 218,
+   "h": 218,
+   "for": [
+    "immigration-app"
+   ]
+  },
+  "app-apf-nepal-app": {
+   "en": "APF Nepal",
+   "ne": "APF Nepal",
+   "src": "https://play.google.com/store/apps/details?id=com.apf.mobileapp",
+   "w": 218,
+   "h": 218,
+   "for": [
+    "apf-nepal-app"
+   ]
+  },
+  "app-nepal-epassport": {
+   "en": "Nepal ePassport",
+   "ne": "Nepal ePassport",
+   "src": "https://play.google.com/store/apps/details?id=com.dop.passport",
+   "w": 218,
+   "h": 218,
+   "for": [
+    "nepal-epassport"
+   ]
+  },
+  "sys-ewars": {
+   "en": "Early Warning, Alert and Response System (EWARS)",
+   "ne": "Early Warning, Alert and Response System (EWARS)",
+   "src": "https://ewars.edcd.gov.np/ewars/dhis-web-commons/security/login.action",
+   "w": 440,
+   "h": 97,
+   "for": [
+    "ewars"
+   ],
+   "ground": "own"
+  },
+  "app-hib-profile": {
+   "en": "Hib Profile",
+   "ne": "Hib Profile एप",
+   "src": "https://apps.apple.com/us/app/hib-profile/id1623058255",
+   "w": 175,
+   "h": 175,
+   "for": [
+    "hib-profile",
+    "hib-eportal",
+    "hib-dashboard",
+    "hib-vacancy"
+   ]
+  },
+  "app-btdms": {
+   "en": "BTDMS NPHL",
+   "ne": "BTDMS NPHL",
+   "src": "https://apps.apple.com/us/app/btdms-nphl/id6749549967",
+   "w": 175,
+   "h": 175,
+   "for": [
+    "btdms"
+   ]
+  },
+  "app-shaikshik-suchana": {
+   "en": "Shaikshik Suchana",
+   "ne": "शैक्षिक सूचना",
+   "src": "https://play.google.com/store/apps/details?id=np.gov.moest.iemis",
+   "w": 214,
+   "h": 214,
+   "for": [
+    "shaikshik-suchana"
+   ]
+  },
+  "app-namaste-pay": {
+   "en": "Namaste Pay",
+   "ne": "Namaste Pay",
+   "src": "https://play.google.com/store/apps/details?id=app.namasteypay.consumer",
+   "w": 217,
+   "h": 218,
+   "for": [
+    "namaste-pay"
+   ]
+  },
+  "app-nepal-telecom-app": {
+   "en": "Nepal Telecom",
+   "ne": "नेपाल टेलिकम",
+   "src": "https://apps.apple.com/us/app/nepal-telecom/id977544513",
+   "w": 175,
+   "h": 175,
+   "for": [
+    "nepal-telecom-app"
+   ]
+  },
+  "app-ntv-app": {
+   "en": "PSB Nepal",
+   "ne": "PSB Nepal",
+   "src": "https://play.google.com/store/apps/details?id=com.ott.ntv",
+   "w": 217,
+   "h": 218,
+   "for": [
+    "ntv-app"
+   ]
+  },
+  "app-radio-nepal-app": {
+   "en": "Radio Nepal",
+   "ne": "रेडियो नेपाल",
+   "src": "https://play.google.com/store/apps/details?id=com.newitventure.radionepal",
+   "w": 218,
+   "h": 218,
+   "for": [
+    "radio-nepal-app"
+   ]
+  },
+  "app-nepal-weather-official": {
+   "en": "Nepal Weather Official",
+   "ne": "Nepal Weather Official",
+   "src": "https://play.google.com/store/apps/details?id=np.gov.dhm.nepalweather",
+   "w": 218,
+   "h": 218,
+   "for": [
+    "nepal-weather-official"
+   ]
+  },
+  "app-ampis": {
+   "en": "Agriculture Market Price Information System (AMPIS)",
+   "ne": "Agriculture Market Price Information System (AMPIS)",
+   "src": "https://play.google.com/store/apps/details?id=com.npgov.ampisnp",
+   "w": 218,
+   "h": 218,
+   "for": [
+    "ampis"
+   ]
+  },
+  "sys-kisan-portal": {
+   "en": "Kisan Portal",
+   "ne": "किसान पोर्टल",
+   "src": "https://kisan.aitc.gov.np/",
+   "w": 440,
+   "h": 128,
+   "for": [
+    "kisan-portal"
+   ]
+  },
+  "app-fruit-plant-balance": {
+   "en": "NCFD Nepal (FSSMS)",
+   "ne": "NCFD Nepal (FSSMS)",
+   "src": "https://play.google.com/store/apps/details?id=com.dws.ncfd.nepal",
+   "w": 217,
+   "h": 218,
+   "for": [
+    "fruit-plant-balance"
+   ]
+  },
+  "app-vcdc-app": {
+   "en": "VCDC Nepal",
+   "ne": "VCDC Nepal",
+   "src": "https://play.google.com/store/apps/details?id=com.dws.vcdc",
+   "w": 217,
+   "h": 218,
+   "for": [
+    "vcdc-app"
+   ]
+  },
+  "app-dor-navigate": {
+   "en": "Navigate",
+   "ne": "Navigate",
+   "src": "https://apps.apple.com/us/app/dor-navigate/id6743069596",
+   "w": 173,
+   "h": 173,
+   "for": [
+    "dor-navigate"
+   ]
+  },
+  "app-kukl-customer-app": {
+   "en": "KUKL Customer App",
+   "ne": "KUKL Customer App",
+   "src": "https://play.google.com/store/apps/details?id=com.kukl.kukl_customer_app",
+   "w": 214,
+   "h": 214,
+   "for": [
+    "kukl-customer-app"
+   ]
+  },
+  "app-ktm-public-transport": {
+   "en": "KTM Public Transport FCCPTA",
+   "ne": "KTM Public Transport FCCPTA",
+   "src": "https://apps.apple.com/us/app/ktm-public-transport-fccpta/id6748438188",
+   "w": 177,
+   "h": 177,
+   "for": [
+    "ktm-public-transport"
+   ]
+  },
+  "app-nea-official": {
+   "en": "NEA Official",
+   "ne": "NEA Official",
+   "src": "https://play.google.com/store/apps/details?id=com.nepalelectricityauthority.nea",
+   "w": 217,
+   "h": 218,
+   "for": [
+    "nea-official"
+   ]
+  },
+  "app-nea-charge": {
+   "en": "NEA Charge",
+   "ne": "NEA Charge",
+   "src": "https://apps.apple.com/us/app/nea-charge/id1635288488",
+   "w": 177,
+   "h": 176,
+   "for": [
+    "nea-charge"
+   ]
+  },
+  "sys-aepc-grievance": {
+   "en": "AEPC Submit Complaint",
+   "ne": "AEPC Submit Complaint",
+   "src": "https://www.aepc.gov.np/",
+   "w": 63,
+   "h": 62,
+   "for": [
+    "aepc-grievance"
+   ]
+  },
+  "app-merokitta": {
+   "en": "Mero Kitta",
+   "ne": "मेरो कित्ता",
+   "src": "https://play.google.com/store/apps/details?id=np.gov.dos.merokitta",
+   "w": 218,
+   "h": 218,
+   "for": [
+    "merokitta"
+   ]
+  },
+  "app-nepal-airlines-booking": {
+   "en": "Nepal Airlines International",
+   "ne": "Nepal Airlines International",
+   "src": "https://play.google.com/store/apps/details?id=com.hititcs.nepalair",
+   "w": 214,
+   "h": 214,
+   "for": [
+    "nepal-airlines-booking"
+   ]
+  },
+  "sys-national-archives-repository": {
+   "en": "National Archives Repository",
+   "ne": "National Archives Repository",
+   "src": "https://repository.narchives.gov.np/",
+   "w": 388,
+   "h": 108,
+   "for": [
+    "national-archives-repository"
+   ]
+  },
+  "app-eps-app": {
+   "en": "EPS Section Nepal",
+   "ne": "EPS Section Nepal",
+   "src": "https://play.google.com/store/apps/details?id=com.epssectionnepal",
+   "w": 217,
+   "h": 218,
+   "for": [
+    "eps-app"
+   ]
+  },
+  "app-hami-app": {
+   "en": "HaMi - Happy Migration",
+   "ne": "HaMi - Happy Migration",
+   "src": "https://play.google.com/store/apps/details?id=np.gov.hami",
+   "w": 217,
+   "h": 218,
+   "for": [
+    "hami-app"
+   ]
+  },
+  "sys-khabar-garau-1145": {
+   "en": "Khabar Garaun 1145",
+   "ne": "खबर गरौं ११४५",
+   "src": "https://nwchelpline.gov.np/index",
+   "w": 181,
+   "h": 202,
+   "for": [
+    "khabar-garau-1145"
+   ]
+  },
+  "app-bethanchowk-app": {
+   "en": "Bethanchowk Gaupalika App",
+   "ne": "बेथानचोक गाउँपालिका एप",
+   "src": "https://apps.apple.com/app/bethanchowk-gaupalika/id6840872837",
+   "w": 178,
+   "h": 178,
+   "for": [
+    "bethanchowk-app"
+   ]
+  },
+  "sys-parliament-library": {
+   "en": "Federal Parliament Secretariat Library",
+   "ne": "संसद् पुस्तकालय",
+   "src": "https://library.parliament.gov.np/",
+   "w": 440,
+   "h": 125,
+   "for": [
+    "parliament-library"
+   ]
+  },
+  "app-supreme-court-app": {
+   "en": "Supreme Court of Nepal",
+   "ne": "Supreme Court of Nepal",
+   "src": "https://play.google.com/store/apps/details?id=com.app.supremeCourtNepal",
+   "w": 217,
+   "h": 218,
+   "for": [
+    "supreme-court-app"
+   ]
+  },
+  "x-nso-data-portal": {
+   "en": "National Statistics Office",
+   "ne": "राष्ट्रिय तथ्याङ्क कार्यालय",
+   "src": "https://censusresults.nsonepal.gov.np/",
+   "w": 326,
+   "h": 73,
+   "for": [
+    "nso-data-portal",
+    "nso-microdata",
+    "census-2021"
+   ]
+  },
+  "x-nhtc-tims": {
+   "en": "National Health Training Centre",
+   "ne": "राष्ट्रिय स्वास्थ्य तालिम केन्द्र",
+   "src": "https://www.nhtc.gov.np/",
+   "w": 283,
+   "h": 94,
+   "for": [
+    "nhtc-tims",
+    "nhtc-tims-dashboard",
+    "nhtc-elibrary"
+   ],
+   "ground": "own"
+  },
+  "x-nheicc-digital-library": {
+   "en": "National Health Education, Information and Communication Centre",
+   "ne": "राष्ट्रिय स्वास्थ्य शिक्षा, सूचना तथा सञ्चार केन्द्र",
+   "src": "https://sormas.dohs.gov.np/resources",
+   "w": 440,
+   "h": 105,
+   "for": [
+    "nheicc-digital-library"
+   ],
+   "ground": "own"
+  },
+  "x-nnc-application": {
+   "en": "Nepal Nursing Council",
+   "ne": "नेपाल नर्सिङ परिषद्",
+   "src": "https://application.nnc.org.np/",
+   "w": 210,
+   "h": 211,
+   "for": [
+    "nnc-application"
+   ]
+  },
+  "x-irerp": {
+   "en": "Nepal Health Research Council",
+   "ne": "नेपाल स्वास्थ्य अनुसन्धान परिषद्",
+   "src": "https://nhrc.gov.np/about/",
+   "w": 344,
+   "h": 71,
+   "for": [
+    "irerp",
+    "clinical-trial-registry",
+    "nhrc-elibrary",
+    "nepmed"
+   ]
+  },
+  "x-nmc-doctor-search": {
+   "en": "Nepal Medical Council",
+   "ne": "नेपाल मेडिकल काउन्सिल",
+   "src": "https://nmc.org.np/search-registered-doctor/",
+   "w": 204,
+   "h": 50,
+   "for": [
+    "nmc-doctor-search",
+    "nmc-doctor-portal",
+    "nmc-cpd"
+   ]
+  },
+  "x-nhpc-exam": {
+   "en": "Nepal Health Professional Council",
+   "ne": "नेपाल स्वास्थ्य व्यवसायी परिषद्",
+   "src": "https://nhpc.gov.np/",
+   "w": 186,
+   "h": 185,
+   "for": [
+    "nhpc-exam"
+   ]
+  },
+  "x-npc-registration": {
+   "en": "Nepal Pharmacy Council",
+   "ne": "नेपाल फार्मेसी परिषद्",
+   "src": "https://onlinenameregistration.nepalpharmacycouncil.org.np/",
+   "w": 440,
+   "h": 86,
+   "for": [
+    "npc-registration"
+   ]
+  },
+  "x-bir-appointment": {
+   "en": "Bir Hospital",
+   "ne": "वीर अस्पताल",
+   "src": "https://birhospital.gov.np/en",
+   "w": 182,
+   "h": 220,
+   "for": [
+    "bir-appointment",
+    "bir-lab-report"
+   ]
+  },
+  "x-blood-stock": {
+   "en": "National Public Health Laboratory",
+   "ne": "राष्ट्रिय जनस्वास्थ्य प्रयोगशाला",
+   "src": "https://donateblood.nphl.gov.np/btscs",
+   "w": 408,
+   "h": 97,
+   "for": [
+    "blood-stock",
+    "blood-donor",
+    "nphl-report",
+    "nphl-booking"
+   ],
+   "ground": "own"
+  },
+  "x-csh-app": {
+   "en": "Civil Service Hospital",
+   "ne": "निजामती कर्मचारी अस्पताल",
+   "src": "https://csh.gov.np/",
+   "w": 440,
+   "h": 95,
+   "for": [
+    "csh-app"
+   ],
+   "ground": "own"
+  },
+  "x-ewars": {
+   "en": "Epidemiology and Disease Control Division",
+   "ne": "इपिडिमियोलोजी तथा रोग नियन्त्रण महाशाखा",
+   "src": "https://www.edcd.gov.np/",
+   "w": 440,
+   "h": 98,
+   "for": [
+    "edcd-dashboard"
+   ]
+  },
+  "x-nnl-catalogue": {
+   "en": "Nepal National Library",
+   "ne": "नेपाल राष्ट्रिय पुस्तकालय",
+   "src": "https://nnl.gov.np/",
+   "w": 368,
+   "h": 114,
+   "for": [
+    "nnl-catalogue",
+    "nnl-elibrary",
+    "issn-nepal"
+   ],
+   "ground": "own"
+  },
+  "x-ctevt-training-portal": {
+   "en": "Council for Technical Education and Vocational Training",
+   "ne": "प्राविधिक शिक्षा तथा व्यावसायिक तालिम परिषद्",
+   "src": "https://ctevt.org.np/trainingportal/public/",
+   "w": 62,
+   "h": 69,
+   "for": [
+    "ctevt-training-portal",
+    "ctevt-mapping"
+   ]
+  },
+  "x-tu-student-portal": {
+   "en": "Tribhuvan University, Office of the Controller of Examinations",
+   "ne": "त्रिभुवन विश्वविद्यालय, परीक्षा नियन्त्रण कार्यालय",
+   "src": "https://exam.tu.edu.np/downloads",
+   "w": 172,
+   "h": 202,
+   "for": [
+    "tu-student-portal",
+    "tu-results"
+   ]
+  },
+  "x-tsc-license": {
+   "en": "Teacher Service Commission",
+   "ne": "शिक्षक सेवा आयोग",
+   "src": "https://license.tsc.gov.np/auth/home",
+   "w": 391,
+   "h": 118,
+   "for": [
+    "tsc-license"
+   ]
+  },
+  "x-tuth-appointment": {
+   "en": "Tribhuvan University Teaching Hospital",
+   "ne": "त्रिभुवन विश्वविद्यालय शिक्षण अस्पताल",
+   "src": "https://vacancy.tuth.org.np/",
+   "w": 124,
+   "h": 115,
+   "for": [
+    "tuth-appointment",
+    "tuth-vacancy"
+   ]
+  },
+  "x-dkrml-catalogue": {
+   "en": "Dilliraman Kalyani Regmi Memorial Library",
+   "ne": "डिल्लीरमण कल्याणी रेग्मी स्मारक पुस्तकालय",
+   "src": "https://dkrml.gov.np/",
+   "w": 328,
+   "h": 94,
+   "for": [
+    "dkrml-catalogue",
+    "dkrml-elibrary"
+   ],
+   "ground": "own"
+  },
+  "x-dhm-weather-forecast": {
+   "en": "Department of Hydrology and Meteorology",
+   "ne": "जल तथा मौसम विज्ञान विभाग",
+   "src": "https://dhm.gov.np/pages/data",
+   "w": 440,
+   "h": 73,
+   "for": [
+    "dhm-weather-forecast",
+    "dhm-flood-forecast",
+    "dhm-river-watch",
+    "dhm-tourism-weather",
+    "dhm-data-request"
+   ],
+   "ground": "own"
+  },
+  "x-forest-fire": {
+   "en": "Department of Forests and Soil Conservation",
+   "ne": "वन तथा भू-संरक्षण विभाग",
+   "src": "https://nepal.spatialapps.net/NepalForestFire/",
+   "w": 382,
+   "h": 104,
+   "for": [
+    "forest-fire"
+   ],
+   "ground": "own"
+  },
+  "x-air-quality": {
+   "en": "Department of Environment",
+   "ne": "वातावरण विभाग",
+   "src": "https://doenv.gov.np/",
+   "w": 440,
+   "h": 163,
+   "for": [
+    "air-quality"
+   ],
+   "ground": "own"
+  },
+  "x-dnpwc-ticketing": {
+   "en": "Department of National Parks and Wildlife Conservation",
+   "ne": "राष्ट्रिय निकुञ्ज तथा वन्यजन्तु संरक्षण विभाग",
+   "src": "https://onlineticketing.dnpwc.gov.np/login",
+   "w": 140,
+   "h": 142,
+   "for": [
+    "dnpwc-ticketing"
+   ],
+   "ground": "own"
+  },
+  "x-nfis-forest": {
+   "en": "REDD Implementation Centre",
+   "ne": "कार्बन व्यवस्थापन तथा रेड फरेष्ट्री केन्द्र",
+   "src": "https://nfis.redd.gov.np/nfis",
+   "w": 440,
+   "h": 91,
+   "for": [
+    "nfis-forest"
+   ]
+  },
+  "x-mapchem": {
+   "en": "Department of Plant Resources",
+   "ne": "वनस्पति विभाग",
+   "src": "https://phytochemicaldb.dpr.gov.np/",
+   "w": 440,
+   "h": 94,
+   "for": [
+    "mapchem"
+   ]
+  },
+  "x-kalimati-prices": {
+   "en": "Kalimati Fruits and Vegetable Market Development Board",
+   "ne": "कालीमाटी फलफूल तथा तरकारी बजार विकास समिति",
+   "src": "https://kalimatimarket.gov.np/price",
+   "w": 126,
+   "h": 125,
+   "for": [
+    "kalimati-prices"
+   ]
+  },
+  "x-ntnc-epermit": {
+   "en": "National Trust for Nature Conservation",
+   "ne": "राष्ट्रिय प्रकृति संरक्षण कोष",
+   "src": "https://epermit.ntnc.org.np/",
+   "w": 440,
+   "h": 107,
+   "for": [
+    "ntnc-epermit"
+   ],
+   "ground": "own"
+  },
+  "x-ctrc-tms": {
+   "en": "Cooperative Training and Research Centre",
+   "ne": "सहकारी प्रशिक्षण तथा अनुसन्धान केन्द्र",
+   "src": "https://tms.ctrc.gov.np/welcome",
+   "w": 440,
+   "h": 127,
+   "for": [
+    "ctrc-tms"
+   ],
+   "ground": "own"
+  },
+  "x-pis-eservice": {
+   "en": "Department of National Personnel Records (Civil)",
+   "ne": "राष्ट्रिय किताबखाना (निजामती)",
+   "src": "https://nijamati.pis.gov.np/pages/online-sheetroll-registration/",
+   "w": 440,
+   "h": 97,
+   "for": [
+    "pis-eservice",
+    "online-sheetroll"
+   ],
+   "ground": "own"
+  },
+  "x-nasc-tms": {
+   "en": "Nepal Administrative Staff College",
+   "ne": "नेपाल प्रशासनिक प्रशिक्षण प्रतिष्ठान",
+   "src": "https://tms.nasc.org.np/user",
+   "w": 166,
+   "h": 170,
+   "for": [
+    "nasc-tms",
+    "nasc-library"
+   ]
+  },
+  "x-digital-parliament": {
+   "en": "Federal Parliament Secretariat",
+   "ne": "संघीय संसद सचिवालय",
+   "src": "https://digital.parliament.gov.np/",
+   "w": 121,
+   "h": 128,
+   "for": [
+    "digital-parliament"
+   ]
   }
  }
 }
