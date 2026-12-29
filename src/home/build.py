@@ -190,6 +190,8 @@ class Site:
         self.counts["services"] = len(self.services)
         self.stats = json.loads((DATA / "stats.json").read_text(encoding="utf-8"))
         self.counts["data"] = len(self.stats["sets"])
+        self.postal = json.loads((DATA / "postal.json").read_text(encoding="utf-8"))
+        self.counts["postal"] = len(self.postal["rows"])
         self.index = []
         self.map = load("map.json")
         self.map_names = {x["name"] for x in self.map["districts"]}
@@ -744,7 +746,7 @@ class Site:
         s = self.s
         top = [("home", "", s("nav_home"), "home"), ("services", "", s("nav_services"), "card"), ("websites", "", s("nav_dir"), "federal"),
                ("websites", "map", s("nav_map"), "province"), ("policies", "", s("nav_pol"), "policy"), ("open-source", "", s("nav_projects"), "code")]
-        g_dir, g_about = ["directory", "data", "organisations", "initiatives", "highlighted", "budget"], ["about", "impact", "contact", "brand"]
+        g_dir, g_about = ["directory", "data", "postal", "organisations", "initiatives", "highlighted", "budget"], ["about", "impact", "contact", "brand"]
         s_dir = ["policies"] + g_dir + ["open-source"]
 
         def a(cls, p, frag, t, ic=""):
@@ -1179,6 +1181,77 @@ class Site:
 {self.more("data")}</div>'''
         return self.view("data", head + body)
 
+    def postal_view(self):
+        """Postal code finder over the list in data/postal.json. Office names and codes stay as the list prints them."""
+        s, pd = self.s, self.postal
+        en = self.lang == "en"
+        dmap = {x["name"]: x for x in self.map["districts"]}
+        pvn = lambda p: p if en else PROVINCE_NE[p]
+        dn = lambda n: n if en else dmap[n]["ne"]
+        slug = lambda n: re.sub(r"[^a-z0-9]+", "-", n.lower()).strip("-")
+        KIND = {"po": ("Post Office", "हुलाक कार्यालय"), "dpo": ("District Post Office", "जिल्ला हुलाक कार्यालय"),
+                "dir": ("Postal Directorate", "हुलाक निर्देशनालय"), "gpo": ("General Post Office", "गोश्वारा हुलाक कार्यालय")}
+        TYPE = {"rm": ("Rural Municipality", "गाउँपालिका"), "m": ("Municipality", "नगरपालिका"), "sm": ("Sub-Metropolitan City", "उपमहानगरपालिका")}
+        rows = pd["rows"]
+
+        def card(x):
+            kind, where = KIND[x["kind"]][self.L], f'{dn(x["district"])}, {pvn(x["prov"])}'
+            if x["kind"] == "po":
+                title, sub = f'{x["place"]} {TYPE[x["type"]][self.L]}', f"{kind} · {where}"
+            else:
+                title, sub = kind, where
+            key = " ".join([x["name"], x["place"], TYPE[x["type"]][0] if x["type"] else "", TYPE[x["type"]][1] if x["type"] else "", KIND[x["kind"]][0], KIND[x["kind"]][1],
+                            x["district"], dmap[x["district"]]["ne"], x["prov"], PROVINCE_NE[x["prov"]], x["lcode"], x["pcode"]]).lower()
+            flag = f'<p class="pc-flag">{icon("info")}<span>{s("pc_flag")}</span></p>' if x.get("flag") else ""
+            return (f'<article class="pc" data-pc="{x["pcode"]}" data-d="{slug(x["district"])}" data-k="{e(key)}">'
+                    f'<div class="pc-t"><b>{e(title)}</b><span>{e(sub)}</span></div>'
+                    f'<p class="pc-code"><span class="pc-num" aria-label="{s("pc_code")} {x["pcode"]}">{x["pcode"][:5]}<i>{x["pcode"][5:]}</i></span>'
+                    f'<button type="button" class="pc-copy" data-copy="{x["pcode"]}" aria-label="{s("pc_copy")} {x["pcode"]}">{icon("copy")}<span>{s("pc_copy")}</span></button></p>'
+                    f'<p class="pc-meta">{s("pc_lcode")} <b>{x["lcode"]}</b> · {s("pc_ward")} <b>{x["ward"]}</b></p>{flag}</article>')
+
+        provs, dists, store = [], [], []
+        for pv in PROVINCES:
+            prs = [x for x in rows if x["prov"] == pv]
+            provs.append(f'<button type="button" class="pc-chip" data-pc-pv="{pv}" aria-pressed="false">{e(pvn(pv))}<small>{self.num(len(prs))}</small></button>')
+            order = []
+            for x in prs:
+                if x["district"] not in order:
+                    order.append(x["district"])
+            blocks = []
+            for d in order:
+                drs = [x for x in prs if x["district"] == d]
+                dists.append(f'<button type="button" class="pc-chip" data-pc-d="{slug(d)}" data-pv="{pv}" aria-pressed="false" hidden>{e(dn(d))}<small>{self.num(len(drs))}</small></button>')
+                blocks.append(f'<h3 class="pc-dh" id="pc-{slug(d)}">{e(dn(d))} <small>{self.num(len(drs))}</small></h3><div class="pc-grid">{"".join(card(x) for x in drs)}</div>')
+            store.append(f'<section><h2 class="sec-h">{icon("district")}{e(pvn(pv))} <small>{self.num(len(prs))}</small></h2>{"".join(blocks)}</section>')
+        assert len(dists) == 77 and len(rows) == 753
+
+        ex = rows[0]
+        assert ex["kind"] == "po" and ex["pcode"][:5] == ex["lcode"]
+        seg = [(ex["pcode"][0], s("pc_seg_p"), pvn(ex["prov"])), (ex["pcode"][1:3], s("pc_seg_d"), dn(ex["district"])),
+               (ex["pcode"][3:5], s("pc_seg_l"), f'{ex["place"]} {TYPE[ex["type"]][self.L]}'), (ex["pcode"][5:], s("pc_seg_w"), f'{s("pc_ward")} {ex["ward"]}')]
+        how = (f'<section class="pc-how"><h2 class="sg-h">{s("pc_how_h")}</h2><p>{s("pc_how_p").format(code=ex["pcode"])}</p>'
+               f'<ol class="pc-seg">{"".join(f"<li><b>{a}</b><span>{e(b)}</span><small>{e(c)}</small></li>" for a, b, c in seg)}</ol></section>')
+        doc = pd["doc"]
+        src = s("pc_src_p").format(title=e(doc["title"]), pages=self.num(doc["pages"]), made=self.date(doc["file_made"]), got=self.date(doc["received"]))
+        dept = ""
+        if any(o["id"] == "o-postalservice" for o in self.d["offices"]):
+            dept = f' <a class="pd-oc" href="{self.office_href({"id": "o-postalservice"})}">{icon("federal")}{s("pc_dept")}</a>'
+        note_en = "" if en else f'<p class="sg-note">{icon("info")}<span>{s("pc_en_note")}</span></p>'
+        head = self.page_head("postal", s("pc_title"), s("pc_other"), s("pc_blurb"), count=len(rows), with_filter=False)
+        body = f'''<div class="wrap pb pc-page" data-pc-root data-l-n="{s("pc_l_n")}" data-l-more="{s("pc_l_more")}" data-l-none="{s("pc_l_none")}" data-l-near="{s("pc_l_near")}" data-l-pick="{s("pc_l_pick")}" data-l-in="{s("pc_l_in")}">
+<div class="sg-find pc-find"><label class="sr" for="pc-q">{s("pc_find")}</label>{icon("search")}<input id="pc-q" type="search" data-pc-filter autocomplete="off" spellcheck="false" placeholder="{s("pc_ph")}"></div>
+<div class="pc-browse" data-pc-browse hidden><p class="sg-h">{s("pc_browse")}</p><div class="pc-chips" data-pc-provs>{"".join(provs)}</div><div class="pc-chips sub" data-pc-dists hidden>{"".join(dists)}</div></div>
+<p class="pc-line" data-pc-line role="status" hidden></p>
+<div class="pc-grid" data-pc-out hidden></div>
+<div class="pc-store" data-pc-store>{"".join(store)}</div><script>(function(r){{r.querySelector('[data-pc-store]').hidden=true;r.querySelector('[data-pc-browse]').hidden=false}})(document.currentScript.parentNode)</script>
+{how}
+<p class="pd-src"><b>{s("c_source")}:</b> <span>{src}</span>{dept}</p>
+{note_en}
+<p class="cta"><a class="btn line" data-nav="contact" href="{self.link("contact", cur="postal")}">{icon("chat")}{s("pc_tell")}</a></p>
+{self.more("postal")}</div>'''
+        self.index.append(["postal", s("pc_title"), s("pc_idx"), "", "postal code postal codes post code postcode zip code zip pin code post office hulak code हुलाक कोड पोस्टल कोड जिप कोड पोस्ट कोड हुलाक कार्यालय"])
+        return self.view("postal", head + body)
+
     def impact_view(self):
         s = self.s
         head = self.page_head("impact", s("imp_title"), s("imp_other"), s("imp_blurb"), with_filter=False)
@@ -1396,6 +1469,7 @@ class Site:
         views["brand"] = self.brand_view()
         views["services"] = self.services_view()
         views["data"] = self.data_view()
+        views["postal"] = self.postal_view()
         views["directory"] = self.directory_view()
         views["home"] = self.home_view()  # last: it carries the search index of everything above
         outdir = OUT if self.lang == "en" else OUT / "ne"
@@ -1538,6 +1612,7 @@ def build_data(en, ne):
             assert "svc" not in to or to["svc"] in svc, ("need points to a missing service card", n["id"])
             assert "direct" not in to or to["direct"] in {c["id"] for c in en.direct_data()["cards"]}, ("need points to a missing direct card", n["id"])
             assert "data" not in to or to["data"] in {""} | {x["id"] for x in en.stats["sets"]}, ("need points to a missing data set", n["id"])
+            assert set(to) <= {"o", "svc", "direct", "data", "dao", "find", "local", "postal"}, ("need has a target the page script does not know", n["id"], to)
             assert "\u2014" not in n["t"][0] + n["t"][1], n["id"]
             needs.append({"id": n["id"], "t": n["t"], "k": n["k"], "to": to, "al": [a for a in n.get("also", []) if a in ids], **({"sub": n["sub"]} if n.get("sub") else {})})
     size = OF.write_data(OUT, comp, places, groups, en.meta["read_on"] + "-" + str(len(comp)), needs)

@@ -325,6 +325,32 @@ STR = {
     "s_dx_imei_bad": ("The last digit does not fit the first fourteen. Look for a typing mistake.", "अन्तिम अङ्क अघिल्ला चौध अङ्कसँग मिलेन। टाइप गर्दा गल्ती भएको छ कि हेर्नुहोस्।"),
     "s_dx_copied": ("Copied, ready to paste.", "कपी भयो, पेस्ट गर्न तयार।"),
     "s_need_svc": ("Service card: steps, fee and official link", "सेवा कार्ड: चरण, शुल्क र आधिकारिक लिङ्क"),
+    "pc_title": ("Postal codes", "हुलाक कोड"), "pc_other": ("हुलाक कोड", "Postal codes"),
+    "pc_blurb": ("The new 7-digit postal codes of 753 post offices, one for each local level. Type a place, a district or a code.",
+                 "७५३ हुलाक कार्यालयका नयाँ ७ अङ्कका हुलाक कोड, हरेक स्थानीय तहका लागि एक। ठाउँ, जिल्ला वा कोड टाइप गर्नुहोस्।"),
+    "pc_idx": ("753 post offices, by district and local level", "७५३ हुलाक कार्यालय, जिल्ला र स्थानीय तहअनुसार"),
+    "pc_find": ("Find a postal code", "हुलाक कोड खोज्नुहोस्"),
+    "pc_ph": ("Place, district or code: Jhapa, Tikapur, 70810", "ठाउँ, जिल्ला वा कोड: झापा, Tikapur, 70810"),
+    "pc_browse": ("Or pick a province", "वा प्रदेश छान्नुहोस्"),
+    "pc_l_n": ("{n} post offices match", "{n} हुलाक कार्यालय मिले"),
+    "pc_l_more": ("Showing {n} of {m}. Type more to narrow it down.", "{m} मध्ये {n} देखाइएको। छोट्याउन थप टाइप गर्नुहोस्।"),
+    "pc_l_none": ("No post office in the list matches. Try the district's name: the list gives some offices by district only.", "सूचीमा कुनै हुलाक कार्यालय मिलेन। जिल्लाको नाम टाइप गरी हेर्नुहोस्: सूचीमा केही कार्यालय जिल्लाको नामले मात्र छन्।"),
+    "pc_l_near": ("No exact match. These are spelled alike:", "ठ्याक्कै मिलेन। उस्तै हिज्जे भएका:"),
+    "pc_l_pick": ("Now pick a district.", "अब जिल्ला छान्नुहोस्।"),
+    "pc_l_in": ("{d}: {n} post offices", "{d}: {n} हुलाक कार्यालय"),
+    "pc_code": ("Postal code", "हुलाक कोड"), "pc_lcode": ("Local level code", "स्थानीय तह कोड"), "pc_ward": ("Ward", "वडा"), "pc_copy": ("Copy", "कपी"),
+    "pc_flag": ("Shown as the list prints it: this code does not begin with the row's own local level code.",
+                "सूचीमा छापिएअनुसार नै: यो कोड यस पङ्क्तिको आफ्नै स्थानीय तह कोडबाट सुरु हुँदैन।"),
+    "pc_how_h": ("How a code is built", "कोड कसरी बनेको छ"),
+    "pc_how_p": ("As the list shows it, with {code} as the example. The first five digits are the local level code.",
+                 "सूचीले देखाएअनुसार, {code} लाई उदाहरण लिँदा। पहिला पाँच अङ्क स्थानीय तह कोड हुन्।"),
+    "pc_seg_p": ("Province", "प्रदेश"), "pc_seg_d": ("District", "जिल्ला"), "pc_seg_l": ("Local level", "स्थानीय तह"), "pc_seg_w": ("Ward of the office", "कार्यालय रहेको वडा"),
+    "pc_src_p": ("The list titled \"{title}\", {pages} pages, in a file made on {made}, as GovTech Nepal received it on {got}. The list names no issuing office and no date of its own, and the Department of Postal Services' site did not open on {got} to compare. Confirm a code with your post office before you rely on it.",
+                 "\"{title}\" शीर्षकको सूची, {pages} पृष्ठ, {made} मा बनेको फाइल, गभटेक नेपालले {got} मा पाएअनुसार। सूचीमा जारी गर्ने कार्यालय र आफ्नै मिति उल्लेख छैन, र तुलना गर्न हुलाक सेवा विभागको साइट {got} मा खुलेन। कोडमा भर पर्नुअघि आफ्नो हुलाक कार्यालयसँग रुजु गर्नुहोस्।"),
+    "pc_dept": ("Department of Postal Services", "हुलाक सेवा विभाग"),
+    "pc_en_note": ("सूचीमा कार्यालयका नाम अङ्ग्रेजीमा मात्र छन्, त्यसैले स्थानीय तहका नाम यहाँ अङ्ग्रेजीमै राखिएका छन्।", "सूचीमा कार्यालयका नाम अङ्ग्रेजीमा मात्र छन्, त्यसैले स्थानीय तहका नाम यहाँ अङ्ग्रेजीमै राखिएका छन्।"),
+    "pc_tell": ("Found a wrong code? Tell us", "गलत कोड भेट्नुभयो? हामीलाई भन्नुहोस्"),
+    "s_need_postal": ("Postal code finder: 753 post offices", "हुलाक कोड खोज: ७५३ हुलाक कार्यालय"),
     "s_need_data": ("Public figures with source and date", "स्रोत र मितिसहित सार्वजनिक तथ्याङ्क"),
     "s_need_dao": ("The District Administration Office of your district", "तपाईंको जिल्लाको जिल्ला प्रशासन कार्यालय"),
     "s_need_find": ("Open the list", "सूची खोल्नुहोस्"),
@@ -576,6 +602,7 @@ MENU = [
     ("highlighted", "star", "red", ("Highlighted", "अघि सारिएका"), ("Projects the government put forward", "सरकारले अघि सारेका परियोजना")),
     ("budget", "budget", "gold", ("Tech budget", "प्रविधिमा बजेट"), ("Budget lines by fiscal year", "आर्थिक वर्षअनुसार बजेटका बुँदा")),
     ("data", "chart", "", ("Data", "तथ्याङ्क"), ("Public figures with source and date", "स्रोत र मितिसहित सार्वजनिक तथ्याङ्क")),
+    ("postal", "mail", "", ("Postal codes", "हुलाक कोड"), ("Find a post office's code by place", "ठाउँअनुसार हुलाक कार्यालयको कोड")),
     ("open-source", "code", "green", ("Open GovTech projects", "ओपन गभटेक परियोजना"), ("Open source products for Nepal", "नेपालका लागि ओपन सोर्स उत्पादन")),
     ("get-involved", "users", "red", ("Get involved", "सहभागी हुनुहोस्"), ("Suggest, fix, contribute", "सुझाउनुहोस्, सच्याउनुहोस्, योगदान गर्नुहोस्")),
     ("about", "info", "", ("About us", "हाम्रो बारेमा"), ("What this is and who builds it", "यो के हो र कसले बनाउँछ")),
@@ -585,7 +612,7 @@ MENU = [
 ]
 
 # pages that are plain text pages, not lists: id -> (title key, other-language title key, blurb key)
-PLAIN = {"about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb"), "brand": ("br_title", "br_other", "br_blurb"), "services": ("sv_title", "sv_other", "sv_blurb"), "data": ("dt_title", "dt_other", "dt_blurb")}
+PLAIN = {"about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb"), "brand": ("br_title", "br_other", "br_blurb"), "services": ("sv_title", "sv_other", "sv_blurb"), "data": ("dt_title", "dt_other", "dt_blurb"), "postal": ("pc_title", "pc_other", "pc_blurb")}
 
 # the Services page: its groups in order, and for every service its group, the short name on its tile and a few words under it
 SVC_GROUPS = ["docs", "money", "phone", "voice", "work"]

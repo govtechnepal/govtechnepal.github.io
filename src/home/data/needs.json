@@ -121,6 +121,18 @@
    "k": "statistics, tathyanka, tathyank, तथ्याङ्क, तथ्यांक, dashboard, data dashboard, public data"
   },
   {
+   "id": "postal-code",
+   "t": [
+    "Postal code of a place",
+    "ठाउँको हुलाक कोड"
+   ],
+   "to": {
+    "postal": 1
+   },
+   "basis": "list",
+   "k": "postal code, postal codes, post code, postcode, zip code, zip, pin code, pincode, hulak code, हुलाक कोड, पोस्टल कोड, जिप कोड, पोस्ट कोड, पिन कोड"
+  },
+  {
    "id": "electricity",
    "t": [
     "Electricity bill and connection",

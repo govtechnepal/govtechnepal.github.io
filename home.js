@@ -947,6 +947,7 @@
     if (r.o) return { sub: names(r.o)[0] + (r.o.w ? ' \u00B7 ' + host(r.o.w) : ''), href: (T.o || '') + r.o.i + '.html', ic: r.o.c, card: r.o.i };
     if (to.direct) { var dp = PAGES.services; return { sub: r.n.sub ? r.n.sub[T.ne ? 1 : 0] : C.s_need_svc, href: dp ? dp.u + (MULTI ? '#dx-' + to.direct : '') : '#', ic: 'globe' }; }
     if (to.data !== undefined) { var xp = PAGES.data; return { sub: r.n.sub ? r.n.sub[T.ne ? 1 : 0] : C.s_need_data, href: xp ? xp.u + (MULTI && to.data ? '#pd-' + to.data : '') : '#', ic: 'chart' }; }
+    if (to.postal) { var zp = PAGES.postal; return { sub: C.s_need_postal, href: zp ? zp.u : '#', ic: 'mail', pc: 1 }; }
     if (to.svc) { var sp = PAGES.services; return { sub: C.s_need_svc, href: sp ? sp.u + (MULTI ? '#svc-' + to.svc : '') : '#', ic: 'card' }; }
     if (to.dao || to.find) { var wp = PAGES.websites || { u: '#' }; return { sub: to.dao ? C.s_need_dao : C.s_need_find, href: wp.u, ic: 'district', find: to.find || 'District Administration Office' }; }
     var mp = PAGES.map || PAGES.websites || { u: '#' }; return { sub: C.s_need_local, href: mp.u, ic: 'district' };
@@ -956,6 +957,7 @@
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (g.card) { e.preventDefault(); remember(text); openDlg(viewCard(g.card)); }
       else if (g.find) goFiltered('websites', g.find, e);
+      else if (g.pc) goFiltered('postal', text, e);
       else remember(text);
     });
   }
@@ -1502,5 +1504,56 @@
       var one = Object.keys(SV).filter(function (k) { return SV[k].getAttribute('data-sp-t') === handed.q; })[0];
       if (one) openSvc(one); else if (fi) { fi.value = handed.q; applyF(); }
     }
+  })();
+  /* ------------------------------------------------------------------ Postal codes: a finder over the list's rows.
+     The cards are in the page for readers without scripts; here they move into a store and show on a search or a pick. */
+  (function () {
+    var root = $('[data-pc-root]'); if (!root) return;
+    var store = $('[data-pc-store]', root), fi = $('[data-pc-filter]', root), out = $('[data-pc-out]', root), line = $('[data-pc-line]', root);
+    var browse = $('[data-pc-browse]', root), dsWrap = $('[data-pc-dists]', root);
+    if (!store || !fi || !out || !line || !browse) return;
+    var pvs = $$('[data-pc-pv]', root), ds = $$('[data-pc-d]', root);
+    var cards = $$('.pc', store).map(function (n) { return { n: n, k: n.getAttribute('data-k') || '', d: n.getAttribute('data-d') }; });
+    if (store.parentNode) store.parentNode.removeChild(store);
+    browse.hidden = false;
+    var LIMIT = 30, L = function (k) { return root.getAttribute('data-l-' + k) || ''; };
+    /* words of the question itself, not of a place */
+    var STOP = {}; 'postal post code codes postcode zip pin pincode of ko for the new hulak number'.split(' ').concat(['हुलाक', 'कोड', 'को', 'पोस्टल', 'पोस्ट', 'जिप', 'पिन', 'नयाँ']).forEach(function (w) { STOP[w] = 1; });
+    function latin(t) { return String(t).replace(/[\u0966-\u096F]/g, function (c) { return String(c.charCodeAt(0) - 0x0966); }); }
+    function fill(t, o) { return t.replace(/\{(\w)\}/g, function (m, k) { return o[k] != null ? o[k] : m; }); }
+    function say(text) { line.textContent = text; line.hidden = !text; }
+    function paint(list) { out.textContent = ''; list.slice(0, LIMIT).forEach(function (c) { out.appendChild(c.n); }); out.hidden = !list.length; }
+    function press(btns, attr, val) { btns.forEach(function (b) { b.setAttribute('aria-pressed', val && b.getAttribute(attr) === val ? 'true' : 'false'); }); }
+    function pickPv(pv) {
+      press(pvs, 'data-pc-pv', pv); press(ds, 'data-pc-d', '');
+      ds.forEach(function (b) { b.hidden = b.getAttribute('data-pv') !== pv; });
+      dsWrap.hidden = !pv; paint([]); say(pv ? L('pick') : '');
+    }
+    function pickD(b) {
+      var d = b.getAttribute('data-pc-d'), list = cards.filter(function (c) { return c.d === d; });
+      press(ds, 'data-pc-d', d); paint(list);
+      say(fill(L('in'), { d: b.firstChild ? b.firstChild.textContent : '', n: num(list.length) }));
+    }
+    function apply() {
+      var toks = tokens(latin(fi.value)).filter(function (t) { return !STOP[t]; });
+      pickPv('');
+      if (!toks.length) return;
+      var list = cards.filter(function (c) { return hit(c.k, toks); }), near = false;
+      if (!list.length && !toks.some(function (t) { return /\d/.test(t); })) { list = cards.filter(function (c) { return hitz(c.k, toks); }); near = list.length > 0; }
+      paint(list);
+      say(!list.length ? L('none') : near ? L('near') : list.length > LIMIT ? fill(L('more'), { n: num(LIMIT), m: num(list.length) }) : fill(L('n'), { n: num(list.length) }));
+    }
+    fi.addEventListener('input', apply);
+    fi.addEventListener('search', apply);
+    pvs.forEach(function (b) { b.addEventListener('click', function () { fi.value = ''; pickPv(b.getAttribute('aria-pressed') === 'true' ? '' : b.getAttribute('data-pc-pv')); }); });
+    ds.forEach(function (b) { b.addEventListener('click', function () { pickD(b); }); });
+    root.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('.pc-copy') : null;
+      if (b) copyText(b.getAttribute('data-copy'), b);
+    });
+    var view = byId.postal; if (view) { view._input = fi; view._apply = apply; }
+    window.GTN_pc = { n: cards.length, shown: function () { return $$('.pc', out).map(function (n) { return n.getAttribute('data-pc'); }); } };
+    var first = (handed && handed.p === 'postal' && handed.q) || (body.getAttribute('data-page') === 'postal' && param('q')) || '';
+    if (first) { fi.value = first; apply(); }
   })();
 })();
