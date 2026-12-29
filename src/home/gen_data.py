@@ -14,7 +14,7 @@ NTA_ACT = "https://www.nta.gov.np/page/acts"
 NTA_BYL = "https://www.nta.gov.np/page/nta-bylaws"
 U = "https://www.nta.gov.np/uploads/contents/"
 GH = "GitHub"
-SITE = "govtechnepal.org"
+SITE = "govtechnepal.com"
 SITE_URL = "https://govtechnepal.com/"
 SPEECH = "https://giwmscdnone.gov.np/media/pdf_upload/budget%20speech%202083_nz9wmgt.pdf"
 
@@ -50,7 +50,7 @@ add("organisations", "Software Development and Operation Centre (SDOC)", "सफ
     facts=[fact("contact", "Inquiry form on its site, answered by email", "यसको साइटमा सोधपुछ फारम, जवाफ इमेलबाट", "https://sdoc.gov.np/contact"),
            fact("pages", "Notices and vacancies are on its site", "सूचना र रिक्त पद यसको साइटमा छन्", "https://sdoc.gov.np/notices"),
            fact("latest", "Latest notice seen: 22 December 2026", "पछिल्लो देखिएको सूचना: २२ डिसेम्बर २०२६")])
-DIRECTORY = "https://nirajbhusal.github.io/GovTech/directory/"
+DIRECTORY = "https://govtechnepal.com/websites.html"
 add("organisations", "Ministry of Science, Technology and Innovation (MOSTI)", "विज्ञान, प्रविधि तथा नवप्रवर्तन मन्त्रालय", "Ministry", "", "",
     "Listed in the Nepal Government Directory at mosti.gov.np. The ministry's own site did not open for our reader, so its role and contacts are not confirmed here yet. The Budget Speech 2083/84 sets aside NPR 4 billion for science, technology and innovation.",
     "नेपाल सरकारका कार्यालयको निर्देशिकामा mosti.gov.np ठेगानासहित सूचीकृत। मन्त्रालयको आफ्नै साइट हाम्रो पाठकमा खुलेन, त्यसैले भूमिका र सम्पर्क यहाँ अझै पुष्टि भएको छैन। बजेट वक्तव्य २०८३/८४ ले विज्ञान, प्रविधि र नवप्रवर्तनका लागि रु. ४ अर्ब छुट्याएको छ।",
@@ -305,9 +305,9 @@ SRC_DIR = {"en": "Nepal Government Directory, 28 Dec 2026", "ne": "नेपा�
 impact = {
     # build.py replaces these four numbers with the directory's own counts at build time
     "stats": [
-        {"n": 219, "label": {"en": "government offices in the directory", "ne": "निर्देशिकामा सरकारी कार्यालय"}, "src": SRC_DIR, "src_url": DIRU},
-        {"n": 57, "label": {"en": "offices read live on their own site", "ne": "आफ्नै साइटमा पढिएका कार्यालय"}, "src": SRC_DIR, "src_url": DIRU},
-        {"n": 138, "label": {"en": "named focal persons", "ne": "नाम खुलेका सम्पर्क व्यक्ति"}, "src": SRC_DIR, "src_url": DIRU},
+        {"n": 219, "label": {"en": "government offices in the directory", "ne": "निर्देशिकामा सरकारी कार्यालय"}, "src": SRC_DIR, "src_url": "https://govtechnepal.com/websites.html"},
+        {"n": 57, "label": {"en": "offices read live on their own site", "ne": "आफ्नै साइटमा पढिएका कार्यालय"}, "src": SRC_DIR, "src_url": "https://govtechnepal.com/websites.html"},
+        {"n": 138, "label": {"en": "named focal persons", "ne": "नाम खुलेका सम्पर्क व्यक्ति"}, "src": SRC_DIR, "src_url": "https://govtechnepal.com/websites.html"},
         {"n": 325, "label": {"en": "phone lines in the open phone list", "ne": "सार्वजनिक टेलिफोन सूचीमा नम्बर"}, "src": SRC_DIR, "src_url": DIRU + "?view=phones"},
     ],
     "notes": [
