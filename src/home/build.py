@@ -169,6 +169,9 @@ def sprite():
     return "".join(out)
 
 
+PV_AT = {'Koshi': (882, 455), 'Madhesh': (668, 491), 'Bagmati': (657, 386), 'Gandaki': (490, 294), 'Lumbini': (348, 351), 'Karnali': (284, 172), 'Sudurpashchim': (117, 156)}  # where each province's name stands on the map
+
+
 class Site:
     """Everything for one language."""
 
@@ -1222,7 +1225,7 @@ class Site:
     def ch_rows(self, c):
         pk, top = self.pick, max(r["v"] for r in c["rows"])
         return '<ul class="pd-rows">' + "".join(
-            f'<li><span class="pd-l">{e(pk(r["t"]))}</span><span class="pd-v">{self.big(r["v"])}</span><span class="pd-bar" aria-hidden="true"><i style="width:{100 * r["v"] / top:.1f}%"></i></span></li>' for r in c["rows"]) + "</ul>"
+            f'<li><span class="pd-l">{e(pk(r["t"]))}</span><span class="pd-v">{self.big(r["v"])}</span><span class="pd-bar" aria-hidden="true"><i{" class=c1" if r["v"] == top else ""} style="width:{100 * r["v"] / top:.1f}%"></i></span></li>' for r in c["rows"]) + "</ul>"
 
     def ch_pair(self, c):
         """The same month in two years, two bars to a row, all on one scale."""
@@ -1269,16 +1272,18 @@ class Site:
         return v[0], v[1] if len(v) > 1 else ""
 
     def pv_map(self, rows, own=True):
-        """The seven provinces, each as dark as its share of the largest count. The second map on a page reuses the shapes of the first."""
+        """The seven provinces in steps of black by count, the largest in red. The second map on a page reuses the shapes of the first and names each province."""
         pk, top = self.pick, max(r["v"] for r in rows)
+        by = {r["t"]["en"]: r for r in rows}
+        step = lambda n: .12 + .88 * (by[n]["v"] / top) ** 2
         if own:
-            by = {r["t"]["en"]: r for r in rows}
             assert set(by) == {p["name"] for p in self.map["provinces"]}, "one figure for every province"
             thin = lambda d: re.sub(r"\d+\.\d+", lambda x: str(round(float(x.group()))), d)
-            paths = "".join(f'<path d="{thin(p["d"])}" fill-opacity="{.16 + .84 * (by[p["name"]]["v"] / top) ** 1.6:.2f}"><title>{e(pk(by[p["name"]]["t"]))}: {self.big(by[p["name"]]["v"])}</title></path>' for p in self.map["provinces"])
+            paths = "".join(f'<path{" class=top" if by[p["name"]]["v"] == top else ""} d="{thin(p["d"])}" fill-opacity="{step(p["name"]):.2f}"><title>{e(pk(by[p["name"]]["t"]))}: {self.big(by[p["name"]]["v"])}</title></path>' for p in self.map["provinces"])
             body = f'<g id="pvm">{paths}</g>'
         else:
-            body = '<use href="#pvm"/>'
+            at = PV_AT
+            body = '<use href="#pvm"/>' + "".join(f'<text x="{at[n][0]}" y="{at[n][1]}"{" class=hi" if step(n) > .5 else ""}>{e(pk(by[n]["t"]))}</text>' for n in by)
         return f'<svg class="pvm" viewBox="0 0 {self.map["w"]} {self.map["h"]}" role="img" aria-label="{self.s("dt_map")}">{body}</svg>'
 
     def bento(self, cur):
@@ -1310,7 +1315,7 @@ class Site:
         for k, (cls, sid, t, n, cap, vis, src) in enumerate(T):
             v, unit = self.nu(n)
             sp = "" if cur == "home" and MULTI else f' data-sp="pd-{sid}"'
-            li.append(f'<li class="bt bt-{cls}" style="--i:{k}"><a href="{self.link("data", "pd-" + sid, cur)}"{sp}>'
+            li.append(f'<li class="bt bt-{cls}{" t-k" if cls in ("nid", "g4") else " t-r" if cls == "pas" else ""}" style="--i:{k}"><a href="{self.link("data", "pd-" + sid, cur)}"{sp}>'
                       f'<span class="bt-t">{s(t)}{icon("arrow")}</span><div class="bt-h"><b class="bt-n">{v}{f" <small>{unit}</small>" if unit else ""}</b><span class="bt-c">{e(cap)}</span></div>'
                       f'<div class="bt-v">{vis}</div><span class="bt-s">{s(src)}</span></a></li>')
         return f'<ul class="bt-g{" bt-full" if cur == "data" else ""}" data-rise>{"".join(li)}</ul>'

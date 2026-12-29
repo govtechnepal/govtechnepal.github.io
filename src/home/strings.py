@@ -174,7 +174,7 @@ STR = {
     "bt_lic1": ("In all", "जम्मा"), "bt_lic2": ("2082/83, 8 months", "२०८२/८३, आठ महिना"),
     "bt_sub": ("subscriptions", "ग्राहक"), "bt_qr": ("transactions in the month", "महिनाभरको कारोबार"),
     "dt_sub": ("Tap a tile for its charts, exact figures and source.", "टाइल थिचेपछि चार्ट, ठ्याक्कै संख्या र स्रोत खुल्छ।"),
-    "dt_map": ("Map of Nepal's provinces, darker where there are more voters", "नेपालका प्रदेशको नक्सा, धेरै मतदाता भएको प्रदेश गाढा रङमा"),
+    "dt_map": ("Map of Nepal's provinces by number of voters, the province with the most in red", "मतदाताको संख्याअनुसार नेपालका प्रदेशको नक्सा, सबैभन्दा धेरै मतदाता भएको प्रदेश रातोमा"),
     "dt_title": ("Public data", "सार्वजनिक तथ्याङ्क"), "dt_other": ("सार्वजनिक तथ्याङ्क", "Public data"),
     "dt_blurb": ("Figures that public bodies publish on national ID, driving licences, passports, telecom, voters and digital payments, each with its date and a link to the source.",
                  "राष्ट्रिय परिचयपत्र, सवारी चालक अनुमतिपत्र, राहदानी, दूरसञ्चार, मतदाता र डिजिटल भुक्तानीबारे सार्वजनिक निकायले प्रकाशित गरेका तथ्याङ्क, प्रत्येकको मिति र स्रोतको लिङ्कसहित।"),

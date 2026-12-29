@@ -1389,7 +1389,7 @@ html{scroll-padding-bottom:5rem}
 .pd-v{font-family:var(--num);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pd-v small{color:var(--muted);font-weight:500;margin-left:.4rem}
 .pd-bar{grid-column:1/-1;height:.5rem;border-radius:999px;background:var(--tint);overflow:hidden}
-.pd-bar i{display:block;height:100%;border-radius:999px;background:var(--primary);transform-origin:left center;animation:pd-grow .9s cubic-bezier(.2,.7,.2,1) both}
+.pd-bar i{display:block;height:100%;border-radius:999px;background-color:var(--primary);transform-origin:left center;animation:pd-grow .9s cubic-bezier(.2,.7,.2,1) both}
 @keyframes pd-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.pd-bar i{animation:none}}
 .pd-note{color:var(--muted);margin-top:1rem;max-width:78ch;line-height:1.5}
@@ -1649,7 +1649,7 @@ i.c1,.k.c1{background:var(--c1)}i.c2,.k.c2{background:var(--c2)}i.c3,.k.c3{backg
   html:lang(en) .hero h1::after{display:none}
 }
 
-/* the data dashboard: tiles, one topic and one chart each (Data page and home page), all in the same blue tints; a tile opens its card in the pop-up.
+/* the data dashboard: tiles, one topic and one chart each (Data page and home page), in red, white and black; a tile opens its card in the pop-up.
    Three wide tiles, then four; every chart takes the height its row leaves, so no tile has an empty part. */
 .bt-g{list-style:none;margin:.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
 .bt-full{margin-top:1.6rem}
@@ -1671,7 +1671,7 @@ i.c1,.k.c1{background:var(--c1)}i.c2,.k.c2{background:var(--c2)}i.c3,.k.c3{backg
 .bt-bars{list-style:none;flex:1 1 auto;margin:0;padding:0;display:grid;grid-auto-rows:minmax(min-content,1fr);gap:.5rem}
 .bt-bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(.8rem,1fr);gap:.15rem .5rem;font-size:.92rem;line-height:1.3}
 .bt-bars b{font:700 .98rem/1.3 var(--num);white-space:nowrap}
-.bt-bars i{grid-column:1/-1;max-height:1.9rem;border-radius:7px;background:var(--tint);overflow:hidden}
+.bt-bars i{grid-column:1/-1;max-height:1.9rem;border-radius:7px;background:var(--track);overflow:hidden}
 .bt-bars u{display:block;height:100%;min-width:3px;border-radius:7px;transform-origin:left center}
 u.c1{background:var(--c1)}u.c2{background:var(--c2)}u.c3{background:var(--c3)}
 .bt-cols{list-style:none;flex:1 1 auto;margin:0;padding:0;display:flex;align-items:stretch;gap:.4rem;min-height:5rem}
@@ -1690,6 +1690,8 @@ u.c1{background:var(--c1)}u.c2{background:var(--c2)}u.c3{background:var(--c3)}
 /* the province map */
 .pvm{display:block;width:100%;height:auto}
 .pvm path,#pvm path{fill:var(--map);stroke:var(--surface);stroke-width:3;stroke-linejoin:round}
+#pvm .top{fill:var(--c1);fill-opacity:1}
+.pvm text{font:700 33px/1 var(--body);text-anchor:middle;dominant-baseline:middle;fill:var(--text)}.pvm text.hi{fill:var(--on-map)}
 .bt-vot .bt-v{justify-content:center}
 @media (max-width:379px){.bt-n{font-size:1.65rem}.bt>a{padding:.75rem .75rem .7rem}}
 @media (max-width:759px){.bt-nid>a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:1rem}.bt-nid .bt-t,.bt-nid .bt-s{grid-column:1/-1}.bt-nid .bt-v{margin-top:.2rem}.bt-nid .bt-n{font-size:2.3rem}.bt-nid .bt-bars{gap:.3rem}}
@@ -1739,3 +1741,21 @@ u.c1{background:var(--c1)}u.c2{background:var(--c2)}u.c3{background:var(--c3)}
 .pd-gapx>summary .chev{margin-left:auto;transition:transform .18s}.pd-gapx[open]>summary .chev{transform:rotate(180deg)}
 .pd-gapx>p{color:var(--muted)}.pd-gapx .cta{margin:1rem 0 1.2rem}
 @media (min-width:640px){.dlg .pd-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.dlg .pd-g.wide{grid-column:1/-1}.pd-map{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+
+/* the public data in red, white and black. Red marks the one thing to read; black and grey carry the rest.
+   Two black tiles, one red, four white; in the dark design the white ones are charcoal and the black ones get an edge. The rest of the page keeps its blue. */
+.bt>a,.dlg:has(.pd),.sp.pd{--surface:#fff;--text:#0F1115;--muted:#545A63;--line:#DDDFE3;--primary:#0F1115;--on-primary:#fff;--link:#0F1115;--blue:#0F1115;--navy:#0F1115;--tint:#ECEDF0;--bg-alt:#F4F5F6;--track:#ECEDF0;
+  --c1:#DC143C;--c2:#0F1115;--c3:#8C929B;--map:#0F1115;--on-map:#fff;--ico-a:#ECEDF0;--ico-b:#ECEDF0}
+:root[data-gtn-theme=dark] :is(.bt>a,.dlg:has(.pd),.sp.pd){--surface:#24272E;--text:#fff;--muted:#BCC0C8;--line:#3A3E47;--primary:#fff;--on-primary:#0F1115;--link:#fff;--blue:#fff;--navy:#000;--tint:#343841;--bg-alt:#1A1C21;--track:#343841;
+  --c1:#F23B5C;--c2:#fff;--c3:#858B95;--map:#fff;--on-map:#0F1115}
+.t-k>a,:root[data-gtn-theme=dark] .t-k>a{--surface:#0F1115;--text:#fff;--muted:#BCC0C8;--line:#0F1115;--primary:#fff;--tint:#1F2228;--track:#2B2F36;--c1:#F23B5C;--c2:#fff;--c3:#858B95}
+:root[data-gtn-theme=dark] .t-k>a{--line:#4B505A}
+.t-r>a,:root[data-gtn-theme=dark] .t-r>a{--surface:#DC143C;--text:#fff;--muted:#fff;--line:#DC143C;--primary:#fff;--tint:#C00F33;--c1:#fff;--c2:#0F1115;--c3:#0F1115}
+.t-r .bt-t .i,.t-k .bt-t .i{opacity:.8}
+.bt.t-k>a:hover,.bt.t-r>a:hover{border-color:transparent}
+.pd-pick a[aria-current],.pd-pick a[aria-current]:hover{color:var(--on-primary)}
+.dlg .pd .pd-tiles li:first-child{background:#0F1115;box-shadow:inset 0 0 0 1px var(--line)}
+.dlg .pd .pd-tiles li:first-child b{color:#fff}.dlg .pd .pd-tiles li:first-child span{color:#D3D6DB}
+.dlg .pd .ico{color:var(--primary);background:var(--tint);box-shadow:none}
+:root[data-gtn-theme=dark] .dlg .pd h2,:root[data-gtn-theme=dark] .dlg .pd h3{color:#fff}
+.pd-news{border-left-color:var(--c1)}
