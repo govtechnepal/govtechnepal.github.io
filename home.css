@@ -1958,3 +1958,16 @@ nav.op{margin-top:1rem;padding:0;max-width:none}
 @media(max-width:1000px){.fm-subs{grid-template-columns:repeat(2,1fr)}.fm-subs.n5{grid-template-columns:repeat(2,1fr)}.fm-subs.n5>:last-child{grid-column:1/-1}}
 @media(max-width:600px){.fm-subs,.fm-subs.n5{gap:.55rem}.fm-sub{padding:.75rem .7rem;gap:.55rem}.fm-sub b{font-size:1rem}}
 @media print{.fm-cats{display:none}}
+
+/* the blue tick beside an office's name: details matched with its own website */
+.tk{display:inline-flex;align-items:center;justify-content:center;position:relative;width:1.05rem;height:1.05rem;padding:0;margin:0 .1rem;border:0;border-radius:.34rem;background:#003893;color:#fff;vertical-align:-.13em;flex:none}
+.o-name .tk,.o-name b .tk{display:inline-flex;color:#fff}
+button.tk{cursor:pointer}
+button.tk::after{content:"";position:absolute;inset:-.7rem}
+button.tk:focus-visible{outline:3px solid var(--focus,#F5A524);outline-offset:2px}
+.tk .i{width:.95rem;height:.95rem;color:#fff}
+.oc-name .tk,.oc-static h1 .tk{width:1.2rem;height:1.2rem;vertical-align:-.08em}
+.tk-b{position:fixed;left:0;top:0;z-index:90;max-width:17rem;padding:.5rem .7rem;border-radius:.7rem;background:#0B2A6B;color:#fff;font-family:var(--body,inherit);font-size:.92rem;font-weight:600;line-height:1.4;letter-spacing:0;text-align:left;box-shadow:0 8px 24px rgba(0,30,90,.22);pointer-events:none}
+.o-meta>.o-card:only-child{margin-left:0}
+:root[data-gtn-theme=dark] .tk{background:#5B8DEF;color:#0B1530}
+:root[data-gtn-theme=dark] .tk .i{color:#0B1530}

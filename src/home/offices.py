@@ -35,6 +35,17 @@ def host(url):
     return urlparse(url).netloc.replace("www.", "") if url else ""
 
 
+NOT_OWN = {"koshi-ocmcm"}  # read on another page than the office's own site (the province's portal), so no tick
+
+
+def ticked(o):
+    """The blue tick: the card's details were read on the office's own website. Taken from the data: status live, the page read is on the
+    office's own address, and there is something on the card to match (a contact, an address or a person)."""
+    own = {host(u if isinstance(u, str) else u.get("url", "")) for u in o.get("sources") or []}
+    return (o.get("status") == "live" and o["id"] not in NOT_OWN and o.get("own_site") is not False and bool(o.get("read_on")) and host(o.get("website")) in own
+            and any(o.get(k) for k in ("phones", "emails", "people", "address")))
+
+
 def compact(o, dist_slug, group_ix):
     """One office as the pop-up card needs it. Empty fields are left out to keep the file small."""
     x = {"i": o["id"], "c": o["cat"], "g": group_ix, "n": [o.get("name_en", ""), o.get("name_ne", "")], "s": o["status"]}
@@ -89,6 +100,8 @@ def compact(o, dist_slug, group_ix):
         x["src"] = o["sources"][0]
     if o.get("read_on"):
         x["ro"] = o["read_on"]
+    if ticked(o):
+        x["k"] = 1
     if o.get("note"):
         x["nt"] = clean(o["note"])
     if o.get("keywords"):

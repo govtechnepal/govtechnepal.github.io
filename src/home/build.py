@@ -147,6 +147,7 @@ SYM = {
     "notice": '<path d="M4 10v4h3.2l8.3 4.2V5.8L7.2 10z"/><path d="M18.6 9.4a3.6 3.6 0 0 1 0 5.2"/><path d="M8.2 14.4l1 5h2.3l-.7-3.7"/>',
     "cal": '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',
     "list": '<path d="M9 7h10M9 12h10M9 17h10"/><path d="M5 7v.01M5 12v.01M5 17v.01"/>',
+    "tick": '<path stroke-width="3" d="M7 12.4l3.4 3.4 6.8-7.4"/>',
     "alert": '<path d="M12 4 3.5 19h17z"/><path d="M12 10v4.5M12 16.8v.2"/>',
     "user": '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
     "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
@@ -235,6 +236,7 @@ class Site:
         self.no_min = [p for p in PROVINCES if p not in with_min]
         names = [PROVINCE_NE[p] if lang == "ne" else p for p in self.no_min]
         joined = (", ".join(names[:-1]) + (" र " if lang == "ne" else " and ") + names[-1]) if len(names) > 1 else "".join(names)
+        self.ticks = sum(OF.ticked(o) for o in self.d["offices"])
         self.f = {"total": self.num(self.meta["total"]), "n": self.num(self.meta["total"]), "live": self.num(sum(v["live"] for v in c.values())),
                   "listed": self.num(sum(v["listed"] for v in c.values())), "unc": self.num(sum(v["unconfirmed"] for v in c.values())),
                   "local": self.num(c["local"]["total"]), "all_local": self.num(LOCAL_LEVELS),
@@ -556,9 +558,12 @@ class Site:
             at += f' data-dist="{dslug(x["name"])}"'
         if o["cat"] in ("district", "local"):
             at += f' data-g="{dslug(o.get("group", ""))}"'
+        if OF.ticked(o):  # home.js puts the tick beside the name
+            at += f' data-k="{e(o["read_on"])}"'
+        chip = "" if st == "live" else f'<span class="st st-{st}">{icon(ST_ICON[st])}{s("st_" + st)}</span>'
         return (f'<li class="o-row" data-id="{e(o["id"])}" data-q="{e(q)}"{at}><div class="o-head"><span class="ico sm">{icon(o["cat"])}</span><div class="o-name"><b{fl}>{e(first)}</b>{sec}{ex}</div></div>'
                 f'<ul class="o-facts">{"".join(facts)}</ul>'
-                f'<div class="o-meta"><span class="st st-{st}">{icon(ST_ICON[st])}{s("st_" + st)}</span>'
+                f'<div class="o-meta">{chip}'
                 f'<a class="o-card" href="{self.office_href(o)}" data-card>{icon("card")}{s("c_open")}</a></div></li>')
 
     def subgroup(self, title, rows, extra=None):
@@ -698,8 +703,9 @@ class Site:
                 f'<details class="cat" id="cat-{k}"{" open" if k == "federal" else ""}{types(k, rows)}><summary><span class="ico">{icon(k)}</span>'
                 f'<span class="c-t"><b>{LEVELS[k][L]} <i lang="{self.other}">{LEVELS[k][1 - L]}</i></b><small>{e(CAT_BLURB[k][L])}</small></span>'
                 f'<span class="n">{num(len(rows))}</span>{icon("chev", "i chev")}</summary><div class="cat-body">{"".join(subs)}</div></details>')
-        legend = "".join(f'<li><span class="st st-{k}">{icon(ST_ICON[k])}{s("st_" + k)}</span><span>{s("st_" + k + "_d")} ({num(sum(v[k] for v in c.values()))})</span></li>'
-                         for k in ("live", "listed", "unconfirmed"))
+        legend = f'<li><span class="tk">{icon("tick")}</span><span>{s("tk_l")} ({num(self.ticks)})</span></li>' + "".join(
+            f'<li><span class="st st-{k}">{icon(ST_ICON[k])}{s("st_" + k)}</span><span>{s("st_" + k + "_d")} ({num(sum(v[k] for v in c.values()))})</span></li>'
+            for k in ("listed", "unconfirmed"))
         cta = (f'<p class="cta" data-rest><a class="btn primary" data-nav="directory" href="{self.link("directory", cur="websites")}">{icon("grid")}{s("w_open")}</a>'
                f'<a class="btn line" href="{DIRECTORY_URL}?view=phones" rel="noopener" target="_blank">{icon("list")}{s("w_phone_list")}</a>'
                f'<a class="btn line" href="{DIRECTORY_URL}data/directory.json" rel="noopener" target="_blank">{icon("code")}{s("w_data")}</a></p>')
@@ -999,7 +1005,7 @@ class Site:
 <ul class="hw"><li><b>{s("hw1_b")}</b><span>{s("hw1_p")}</span></li><li><b>{s("hw2_b")}</b><span>{s("hw2_p")}</span></li><li><b>{s("hw3_b")}</b><span>{s("hw3_p")}</span></li></ul>
 <h2 class="sec-h">{icon("grid")}{s("ab_in_h")}</h2><ul class="h-stats flat">{stats}</ul><p class="sec-lead">{s("ab_date").format(date=self.f["date"])}</p>
 <h2 class="sec-h" id="method">{icon("check")}{s("mt_h")}</h2><p class="sec-lead wide">{s("mt_lead")}</p>
-<ul class="hw mt"><li><b>{s("mt1_b").format(n=self.f["live"])}</b><span>{s("mt1_p")}</span></li><li><b>{s("mt2_b").format(n=self.f["listed"])}</b><span>{s("mt2_p")}</span></li><li><b>{s("mt3_b").format(n=self.f["unc"])}</b><span>{s("mt3_p")}</span></li></ul>
+<ul class="hw mt"><li><b><span class="tk">{icon("tick")}</span> {s("mt1_b").format(n=self.num(self.ticks))}</b><span>{s("mt1_p")}</span></li><li><b>{s("mt2_b").format(n=self.f["listed"])}</b><span>{s("mt2_p")}</span></li><li><b>{s("mt3_b").format(n=self.f["unc"])}</b><span>{s("mt3_p")}</span></li></ul>
 <p class="svc-safe mt-safe">{icon("alert")}<span>{s("mt_safe")}</span></p>
 <p class="mt-need">{s("mt_need")}</p>
 <h2 class="sec-h">{icon("alert")}{s("ab_not_h")}</h2><p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
@@ -1841,7 +1847,7 @@ class Site:
         """Words and addresses the script needs. `up` leads from the page back to the pages' folder (the page of an office sits one level down)."""
         s = self.s
         lk = lambda p: up + self.link(p, cur=cur) if MULTI else self.link(p, cur=cur)
-        keys = [k for k in STR if k.startswith(("c_", "sh_", "dlg_", "pl_", "f_", "s_"))]
+        keys = [k for k in STR if k.startswith(("c_", "tk_t", "sh_", "dlg_", "pl_", "f_", "s_"))]
         v = ("?v=" + asset_v("offices.js")) if LIVE else ""
         va = ("?v=" + asset_v("ask.js")) if LIVE else ""
         vp = ("?v=" + asset_v("postal.js")) if LIVE else ""
@@ -2017,6 +2023,8 @@ class Site:
             first, second, fl = self.names(o)
             place = self.place(o)
             when = self.date(o.get("read_on") or self.meta["read_on"])
+            tt = e(s("tk_t").format(date=when))
+            tk = f' <span class="tk" role="img" aria-label="{tt}" title="{tt}">{ic("tick")}</span>' if x.get("k") else ""
             rows = OF.static_fields(x, s, place, when, s("st_" + o["status"] + "_d"))
             dl = "".join(f"<div><dt>{e(k)}</dt><dd>{v or none}</dd></div>" for k, v in rows)
             bits = []
@@ -2065,7 +2073,7 @@ class Site:
 <main id="main"><div class="wrap op">
 <p class="crumbs"><a href="{up}">{ic("home")}{s("nav_home")}</a><span aria-hidden="true">/</span><a href="{up}websites.html">{e(MEN["websites"][3][self.L])}</a><span aria-hidden="true">/</span><a href="{up}websites.html#cat-{o["cat"]}">{e(LEVELS[o["cat"]][self.L])}</a></p>
 <article class="oc oc-page" data-office-page><script type="application/json" id="oc-data">{data}</script>
-<div class="oc-static"><p class="oc-kind">{e(kind)}</p><h1{(' lang="' + fl + '"') if fl != self.lang else ""}>{e(first)}</h1>{('<p class="oc-alt">' + e(second) + "</p>") if second else ""}
+<div class="oc-static"><p class="oc-kind">{e(kind)}</p><h1{(' lang="' + fl + '"') if fl != self.lang else ""}>{e(first)}{tk}</h1>{('<p class="oc-alt">' + e(second) + "</p>") if second else ""}
 <dl class="oc-dl">{dl}</dl></div></article>
 <p class="op-more">{more}</p>
 </div></main>

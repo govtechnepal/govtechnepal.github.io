@@ -360,16 +360,43 @@
     if (c.e) { var m = el('a', '', c.e); m.href = 'mailto:' + c.e; s.appendChild(m); }
     return s;
   }
+  /* the blue tick beside a name: the details were matched with the office's own website, and when. A button where it stands alone,
+     a plain picture inside a link or a button. The words come up on tap, hover or focus (tkShow). */
+  function tick(on, plain) {
+    var t = el(plain ? 'span' : 'button', 'tk'); if (plain) t.setAttribute('role', 'img'); else t.type = 'button';
+    t.setAttribute('aria-label', String(C.tk_t || '').replace('{date}', date(on))); t.appendChild(icon('tick')); return t;
+  }
+  function addTick(b, x, plain) { if (b && x.k) { b.appendChild(document.createTextNode(' ')); b.appendChild(tick(x.ro, plain)); } }
+  var tkB = null, tkOf = null, tkPin = false;
+  function tkHide() { if (tkB && tkB.parentNode) tkB.parentNode.removeChild(tkB); tkB = tkOf = null; tkPin = false; }
+  function tkShow(t) {
+    if (tkOf === t) return; tkHide(); tkOf = t;
+    var home = t.closest('dialog,.ask-pan') || body, W = document.documentElement.clientWidth, r = t.getBoundingClientRect(), lim = home === body ? { left: 0, right: W, bottom: window.innerHeight } : home.getBoundingClientRect();
+    tkB = el('span', 'tk-b', t.getAttribute('aria-label')); tkB.setAttribute('aria-hidden', 'true'); home.appendChild(tkB);
+    var z = tkB.getBoundingClientRect(), x = Math.max(lim.left + 10, Math.min(r.left + r.width / 2 - z.width / 2, Math.min(lim.right, W) - z.width - 10)), y = r.bottom + 7;
+    if (y + z.height > Math.min(lim.bottom, window.innerHeight) - 8) y = r.top - z.height - 7;
+    tkB.style.left = Math.round(x - z.left) + 'px'; tkB.style.top = Math.round(y - z.top) + 'px';
+  }
+  function tkAt(e) { return e.target && e.target.closest ? e.target.closest('.tk[aria-label]') : null; }
+  document.addEventListener('click', function (e) {
+    var t = tkAt(e); if (!t || t.tagName !== 'BUTTON') { tkHide(); return; }
+    e.preventDefault(); e.stopPropagation(); if (tkPin && tkOf === t) tkHide(); else { tkShow(t); tkPin = true; }
+  }, true);
+  document.addEventListener('mouseover', function (e) { var t = tkAt(e); if (t) { t.removeAttribute('title'); tkShow(t); } else if (tkB && !tkPin) tkHide(); });
+  document.addEventListener('focusin', function (e) { var t = tkAt(e), v = false; try { v = t && t.matches(':focus-visible'); } catch (x) {} if (v) tkShow(t); else if (!t) tkHide(); });
+  document.addEventListener('scroll', function () { if (tkB) tkHide(); }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tkB) { e.preventDefault(); e.stopPropagation(); tkHide(); } }, true);
+  $$('.o-row[data-k]').forEach(function (r) { var b = $('.o-name b', r); if (b) addTick(b, { k: 1, ro: r.getAttribute('data-k') }); });
+
   function cardNode(x, ctx, page) {
     var nm = names(x), box = el('div', 'oc-in');
     /* head */
     var head = el('div', 'oc-h'), ico = el('span', 'ico'); ico.appendChild(icon(x.c)); head.appendChild(ico);
     var ht = el('div', 'oc-ht');
     var kind = kindOf(x, ctx.gl); if (kind) ht.appendChild(el('p', 'oc-kind', kind));
-    ht.appendChild(el(page ? 'h1' : 'h2', 'oc-name', nm[0]));
+    var hn = el(page ? 'h1' : 'h2', 'oc-name', nm[0]); addTick(hn, x); ht.appendChild(hn);
     if (nm[1]) ht.appendChild(el('p', 'oc-alt', nm[1]));
-    var st = el('span', 'st st-' + x.s); st.appendChild(icon(x.s === 'live' ? 'check' : x.s === 'listed' ? 'list' : 'alert')); st.appendChild(document.createTextNode((T.st || {})[x.s] || x.s));
-    ht.appendChild(st);
+    if (x.s !== 'live') { var st = el('span', 'st st-' + x.s); st.appendChild(icon(x.s === 'listed' ? 'list' : 'alert')); st.appendChild(document.createTextNode((T.st || {})[x.s] || x.s)); ht.appendChild(st); }
     head.appendChild(ht); box.appendChild(head);
     /* quick actions */
     var acts = el('div', 'oc-acts'), phones = phoneLines(x), firstTel = null;
@@ -480,7 +507,7 @@
     var nm = names(x), ctx = ctxOf(x), r = el('div', 'pr'); r.setAttribute('data-q', x.q);
     var h = el('button', 'pr-h'); h.type = 'button'; h.setAttribute('aria-expanded', 'false');
     var ic = el('span', 'ico sm'); ic.appendChild(icon(x.c)); h.appendChild(ic);
-    var t = el('span', 'pr-t'); t.appendChild(el('b', '', nm[0]));
+    var t = el('span', 'pr-t'), tb = el('b', '', nm[0]); addTick(tb, x, true); t.appendChild(tb);
     if (nm[1]) t.appendChild(el('span', 'pr-alt', nm[1]));
     var line = [kindOf(x, ctx.gl), x.a].filter(Boolean).join(' \u00B7 '); if (line) t.appendChild(el('small', '', line));
     h.appendChild(t); h.appendChild(icon('chev', 'i go')); r.appendChild(h);
@@ -1180,6 +1207,7 @@
       var b, o = x.row.o, r = x.row.r;
       if (o) {
         b = item(o.c, names(o)[0], [kindOf(o, gLabel(o)), placeOf(o)].filter(Boolean).join(' \u00B7 '), '', (T.o || '') + o.i + EXT);
+        addTick($('b', b), o, true);
         b.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); remember(text); openDlg(viewCard(o.i)); });
       } else {
         var p = PAGES[r[0]]; if (!p) return;
@@ -1229,7 +1257,7 @@
         pop.appendChild(group(p.t, offs.length));
         offs.slice(0, 6).forEach(function (x) {
           var sub = [kindOf(x, gLabel(x)), placeOf(x)].filter(Boolean).join(' \u00B7 ');
-          var b = item(x.c, names(x)[0], sub, '', (T.o || '') + x.i + EXT); b.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); remember(text); openDlg(viewCard(x.i)); }); pop.appendChild(b);
+          var b = item(x.c, names(x)[0], sub, '', (T.o || '') + x.i + EXT); addTick($('b', b), x, true); b.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); remember(text); openDlg(viewCard(x.i)); }); pop.appendChild(b);
         });
         if (offs.length > 6) { var more = link('s-more', null, fill(T.seeAll || 'See all {n}', offs.length), p.u); more.appendChild(icon('arrow')); more.addEventListener('click', function (ev) { goFiltered('websites', text, ev); }); pop.appendChild(more); }
       }
@@ -1653,7 +1681,7 @@
     function formCard(b, f) { var a = pageLink('ask-oc ask-ob', null, '', 'forms', 'f=' + f[0]); a.textContent = ''; a.appendChild(el('b', '', P(f[1]))); a.appendChild(el('small', '', P(f[2]))); a.appendChild(icon('arrow')); b.appendChild(a); }
     /* an office: its name opens the full card; under it the phone and the website */
     function officeCard(b, x, brief) {
-      var c = el('div', 'ask-oc'), n = el('button', 'ask-ob'); n.type = 'button'; n.appendChild(el('b', '', nm(x)));
+      var c = el('div', 'ask-oc'), n = el('button', 'ask-ob'), bn = el('b', '', nm(x)); n.type = 'button'; addTick(bn, x, true); n.appendChild(bn);
       var sub = [P(DATA.groups[x.g]), where(x)].filter(Boolean).join(' \u00B7 '); if (sub) n.appendChild(el('small', '', sub)); n.appendChild(icon('arrow'));
       n.addEventListener('click', function () { openDlg(viewCard(x.i)); }); c.appendChild(n);
       if (!brief) {
