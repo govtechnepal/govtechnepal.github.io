@@ -978,7 +978,7 @@
     if (!toks.length) { if (keep || document.activeElement === q) idle(); else closePop(); return 0; }
     pop.textContent = '';
     var total = 0, low = norm(text);
-    var nd = DATA ? needsFor(text) : [], ndTop = nd.length && nd[0].cov >= 1;
+    var nd = DATA ? needsFor(text) : [], ndTop = nd.length && (nd[0].cov >= 1 || (nd[0].cov >= 0.5 && toks.length > 2 && !DATA.offices.some(function (x) { return M(x.q, toks); })));  /* a need that fits most of a longer sentence leads too */
     function showNeeds() { pop.appendChild(group(C.s_need, nd.length)); total += nd.length; nd.forEach(function (r) { pop.appendChild(needItem(r, text)); }); }
     if (ndTop) showNeeds();
     /* places */
@@ -1022,11 +1022,12 @@
       pop.appendChild(group(p.t, rws.length));
       rws.slice(0, 3).forEach(function (r) {
         var a = item(p.i, r[1], r[2], p.tone, p.u);
-        if (pid === 'forms') a.href = p.u + (r[3] ? '#f=' + r[3] : '');  /* a form opens by its own address */
+        if (pid === 'systems') a.href = p.u.replace(/systems\.html$/, 'systems/') + r[3] + '.html';  /* every system has a page of its own */
+        else if (pid === 'forms') a.href = p.u + (r[3] ? '#f=' + r[3] : '');  /* a form opens by its own address */
         else a.addEventListener('click', function (ev) { goFiltered(pid, r[1], ev); });
         pop.appendChild(a);
       });
-      if (rws.length > 3) { var more = link('s-more', null, fill(T.seeAll || 'See all {n}', rws.length), p.u); more.appendChild(icon('arrow')); if (pid !== 'forms') more.addEventListener('click', function (ev) { goFiltered(pid, text, ev); }); pop.appendChild(more); }
+      if (rws.length > 3) { var more = link('s-more', null, fill(T.seeAll || 'See all {n}', rws.length), p.u); more.appendChild(icon('arrow')); if (pid === 'systems') more.href = p.u + '?q=' + encodeURIComponent(text); else if (pid !== 'forms') more.addEventListener('click', function (ev) { goFiltered(pid, text, ev); }); pop.appendChild(more); }
     });
     if (!total && DATA && M === hit) return searchRun(keep, hitz);
     var plainN = total - (ndTop ? nd.length : 0);
@@ -1575,7 +1576,7 @@
       var top = got[0].e; got = got.filter(function (g) { return g.sc >= got[0].sc - 0.35; });
       eyebrow(b, top[1 + lang]); lead(b, got.length === 1 && top[6 + lang] ? top[6 + lang] : got.length === 1 ? P(U.docs_1) : say('docs_f', { n: dg(got.length) }));
       got.slice(0, 3).forEach(function (g) { var a = el('a', 'ask-oc ask-ob'); a.href = g.e[5]; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(el('b', '', g.e[1 + lang])); if (g.e[3 + lang]) a.appendChild(el('small', '', g.e[3 + lang])); a.appendChild(icon('ext')); b.appendChild(a); });
-      var pg = { policies: 1, initiatives: 1, 'open-source': 1, organisations: 1, highlighted: 1 }[top[0]] && PAGES[top[0]] ? top[0] : null;
+      var pg = { policies: 1, initiatives: 1, 'open-source': 1, organisations: 1, highlighted: 1, systems: 1 }[top[0]] && PAGES[top[0]] ? top[0] : null;
       if (pg && got.length > 3) acts(b).appendChild(pageLink('btn sm line', 'policy', P(U.distgo), pg, ''));
     }
     function sayNone(b, cand) {

@@ -5,8 +5,8 @@
    "ne": "४ वटा आधिकारिक साइटमा पढिएका र २ मन्त्रालय सूचीकृत तर पुष्टि हुन बाँकी, किनकि तिनका आफ्नै साइट हाम्रो पाठकमा खुलेनन्। निकायको आफ्नै साइटमा देखिएको लोगो मात्र देखाइएको छ। पुष्टि हुन बाँकी: राष्ट्रिय परिचयपत्र तथा पञ्जिकरण विभाग र अन्य सूचना प्रविधि निकाय।"
   },
   "initiatives": {
-   "en": "11 read on their own official sites on 28 Dec 2026. Still to confirm at an official page: GIOMS, the national ID system, the taxpayer portal, driving licence and company registration services.",
-   "ne": "सन् २०२६ डिसेम्बर २८ मा ११ वटा आफ्नै आधिकारिक साइटमा पढिएका। आधिकारिक पृष्ठमा पुष्टि हुन बाँकी: GIOMS, राष्ट्रिय परिचयपत्र प्रणाली, करदाता पोर्टल, सवारी चालक अनुमतिपत्र र कम्पनी दर्ता सेवा।"
+   "en": "8 read on their own official sites on 28 Dec 2026. Systems in the government's own registry have their own page, Government systems.",
+   "ne": "सन् २०२६ डिसेम्बर २८ मा ८ वटा आफ्नै आधिकारिक साइटमा पढिएका। सरकारको अभिलेखमा रहेका प्रणाली छुट्टै पृष्ठमा छन्: सरकारी प्रणाली।"
   },
   "policies": {
    "en": "307 documents and commitments, each named on an official page or document read on 28 or 29 Dec 2026. The status is what that page showed on that day. English names of documents published only in Nepali are our translations. Whether an announced commitment was carried out was not checked. Not in yet: the contents of the Good Governance Roadmap 2082, published on 15 Chaitra 2082; its file did not load.",
@@ -263,21 +263,6 @@
   },
   {
    "c": "initiatives",
-   "name": "Nagarik App",
-   "name_ne": "नागरिक एप",
-   "tag": "Citizen service",
-   "by": "",
-   "by_ne": "",
-   "summary": "One app for government e-services. It works as a service delivery gateway that calls data from the connected agencies' own systems.",
-   "summary_ne": "सरकारी विद्युतीय सेवाका लागि एउटै एप। जोडिएका निकायका प्रणालीबाट डाटा लिएर सेवा दिने प्रवेशद्वारका रूपमा काम गर्छ।",
-   "url": "https://nagarikapp.gov.np/",
-   "src": "nagarikapp.gov.np",
-   "src_url": "https://nagarikapp.gov.np/privacy-policy",
-   "read_on": "2026-12-28",
-   "featured": true
-  },
-  {
-   "c": "initiatives",
    "name": "Hello Sarkar",
    "name_ne": "हेलो सरकार",
    "tag": "Citizen service",
@@ -353,21 +338,6 @@
   },
   {
    "c": "initiatives",
-   "name": "Sosys Online",
-   "name_ne": "",
-   "tag": "Citizen service",
-   "by": "Social Security Fund",
-   "by_ne": "सामाजिक सुरक्षा कोष",
-   "summary": "The Social Security Fund's online system, with separate log-ins for employers and contributors, self-service pages and mobile apps.",
-   "summary_ne": "सामाजिक सुरक्षा कोषको अनलाइन प्रणाली। रोजगारदाता र योगदानकर्ताका लागि छुट्टाछुट्टै लग-इन, स्वयं सेवा पृष्ठ र मोबाइल एप छन्।",
-   "url": "https://ssf.gov.np/",
-   "src": "ssf.gov.np",
-   "src_url": "https://ssf.gov.np/",
-   "read_on": "2026-12-28",
-   "keywords": "SSF social security"
-  },
-  {
-   "c": "initiatives",
    "name": "Nepal National Single Window (NNSW)",
    "name_ne": "",
    "tag": "Business service",
@@ -380,21 +350,6 @@
    "src_url": "https://nnsw.gov.np/trade/adminFaq/list",
    "read_on": "2026-12-28",
    "keywords": "customs trade भन्सार"
-  },
-  {
-   "c": "initiatives",
-   "name": "Nepal e-GP",
-   "name_ne": "",
-   "tag": "Business service",
-   "by": "Public Procurement Monitoring Office",
-   "by_ne": "",
-   "summary": "National Electronic Government Procurement System. Search published projects, read bidding documents and check deadlines.",
-   "summary_ne": "राष्ट्रिय विद्युतीय सरकारी खरिद प्रणाली। प्रकाशित परियोजना खोज्न, बोलपत्र कागजात पढ्न र म्याद हेर्न मिल्छ।",
-   "url": "https://bolpatra.gov.np/",
-   "src": "bolpatra.gov.np",
-   "src_url": "https://bolpatra.gov.np/",
-   "read_on": "2026-12-28",
-   "keywords": "bolpatra procurement tender बोलपत्र"
   },
   {
    "c": "initiatives",

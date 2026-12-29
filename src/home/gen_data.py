@@ -78,10 +78,6 @@ add("organisations", "Nepal Telecom", "नेपाल टेलिकम", "Ope
            fact("spokes", "Dr. Kamal Lamichhane, 01-4210204", "", "tel:+97714210204")])
 
 # ---------------------------------------------------------------- initiatives and projects
-add("initiatives", "Nagarik App", "नागरिक एप", "Citizen service", "", "",
-    "One app for government e-services. It works as a service delivery gateway that calls data from the connected agencies' own systems.",
-    "सरकारी विद्युतीय सेवाका लागि एउटै एप। जोडिएका निकायका प्रणालीबाट डाटा लिएर सेवा दिने प्रवेशद्वारका रूपमा काम गर्छ।",
-    "https://nagarikapp.gov.np/", "nagarikapp.gov.np", "https://nagarikapp.gov.np/privacy-policy", featured=True)
 add("initiatives", "Hello Sarkar", "हेलो सरकार", "Citizen service", "Office of the Prime Minister and Council of Ministers", "प्रधानमन्त्री तथा मन्त्रिपरिषद्को कार्यालय",
     "The government's complaint portal. Send and track complaints and suggestions about public bodies on the web, by phone 1111, SMS, WhatsApp, Viber or social media.",
     "सरकारको गुनासो पोर्टल। सार्वजनिक निकायबारे गुनासो र सुझाव वेब, फोन ११११, एसएमएस, WhatsApp, Viber वा सामाजिक सञ्जालबाट पठाउन र ट्र्याक गर्न मिल्छ।",
@@ -102,18 +98,10 @@ add("initiatives", "Voter roll pre-registration and election results", "मत�
     "Online pre-registration and update of the voter roll, the voter roll page and the election results site.",
     "मतदाता नामावलीको अनलाइन प्रि-रजिष्ट्रेशन र अध्यावधिक, मतदाता नामावली पृष्ठ र निर्वाचन परिणाम साइट।",
     "https://election.gov.np/np/", "election.gov.np", "https://election.gov.np/np/", keywords="election voter निर्वाचन")
-add("initiatives", "Sosys Online", "", "Citizen service", "Social Security Fund", "सामाजिक सुरक्षा कोष",
-    "The Social Security Fund's online system, with separate log-ins for employers and contributors, self-service pages and mobile apps.",
-    "सामाजिक सुरक्षा कोषको अनलाइन प्रणाली। रोजगारदाता र योगदानकर्ताका लागि छुट्टाछुट्टै लग-इन, स्वयं सेवा पृष्ठ र मोबाइल एप छन्।",
-    "https://ssf.gov.np/", "ssf.gov.np", "https://ssf.gov.np/", keywords="SSF social security")
 add("initiatives", "Nepal National Single Window (NNSW)", "", "Business service", "Department of Customs, Ministry of Finance", "भन्सार विभाग, अर्थ मन्त्रालय",
     "One online interface for customs and trade: trade transactions, licences, permits and certificates, and EXIM code applications.",
     "भन्सार र व्यापारका लागि एउटै अनलाइन प्रणाली: व्यापार कारोबार, इजाजत, अनुमति र प्रमाणपत्र तथा EXIM कोड आवेदन।",
     "https://nnsw.gov.np/trade/?lang=en", "nnsw.gov.np", "https://nnsw.gov.np/trade/adminFaq/list", keywords="customs trade भन्सार")
-add("initiatives", "Nepal e-GP", "", "Business service", "Public Procurement Monitoring Office", "",
-    "National Electronic Government Procurement System. Search published projects, read bidding documents and check deadlines.",
-    "राष्ट्रिय विद्युतीय सरकारी खरिद प्रणाली। प्रकाशित परियोजना खोज्न, बोलपत्र कागजात पढ्न र म्याद हेर्न मिल्छ।",
-    "https://bolpatra.gov.np/", "bolpatra.gov.np", "https://bolpatra.gov.np/", keywords="bolpatra procurement tender बोलपत्र")
 add("initiatives", "BIPAD Portal and NDRRMA portals", "", "Platform", "National Disaster Risk Reduction and Management Authority", "राष्ट्रिय विपद् जोखिम न्यूनीकरण तथा व्यवस्थापन प्राधिकरण",
     "The disaster authority's site names 13 portals, among them the BIPAD Portal, DRR Portal and Volunteer Management System, with national alerts and a daily bulletin.",
     "प्राधिकरणको साइटमा BIPAD Portal, DRR Portal र Volunteer Management System सहित १३ पोर्टलको नाम छ, साथै राष्ट्रिय सतर्कता र दैनिक बुलेटिन।",
@@ -217,8 +205,8 @@ NOTES = {
     # the note for government websites is written by build.py from the directory data (strings.py, w_note)
     "organisations": ("4 read on official sites and 2 ministries that are listed but not yet confirmed, because their own sites did not open for our reader. A logo is shown only where it was seen on the body's own site. Still to confirm: the Department of National ID and Civil Registration and other IT bodies.",
                       "४ वटा आधिकारिक साइटमा पढिएका र २ मन्त्रालय सूचीकृत तर पुष्टि हुन बाँकी, किनकि तिनका आफ्नै साइट हाम्रो पाठकमा खुलेनन्। निकायको आफ्नै साइटमा देखिएको लोगो मात्र देखाइएको छ। पुष्टि हुन बाँकी: राष्ट्रिय परिचयपत्र तथा पञ्जिकरण विभाग र अन्य सूचना प्रविधि निकाय।"),
-    "initiatives": ("11 read on their own official sites on 28 Dec 2026. Still to confirm at an official page: GIOMS, the national ID system, the taxpayer portal, driving licence and company registration services.",
-                    "सन् २०२६ डिसेम्बर २८ मा ११ वटा आफ्नै आधिकारिक साइटमा पढिएका। आधिकारिक पृष्ठमा पुष्टि हुन बाँकी: GIOMS, राष्ट्रिय परिचयपत्र प्रणाली, करदाता पोर्टल, सवारी चालक अनुमतिपत्र र कम्पनी दर्ता सेवा।"),
+    "initiatives": ("8 read on their own official sites on 28 Dec 2026. Systems in the government's own registry have their own page, Government systems.",
+                    "सन् २०२६ डिसेम्बर २८ मा ८ वटा आफ्नै आधिकारिक साइटमा पढिएका। सरकारको अभिलेखमा रहेका प्रणाली छुट्टै पृष्ठमा छन्: सरकारी प्रणाली।"),
     "policies": ("17 documents found on government sites on 28 Dec 2026. Not in yet because the Law Commission site did not open for our reader: the Electronic Transactions Act 2063, the Individual Privacy Act 2075 and the National ID and Civil Registration Act 2076.",
                  "सन् २०२६ डिसेम्बर २८ मा सरकारी साइटमा भेटिएका १७ दस्तावेज। कानून आयोगको साइट नखुलेकाले अझै नराखिएका: विद्युतीय कारोबार ऐन २०६३, वैयक्तिक गोपनीयतासम्बन्धी ऐन २०७५ र राष्ट्रिय परिचयपत्र तथा पञ्जीकरण ऐन २०७६।"),
     "highlighted": ("2 confirmed entries. A project appears here only when an official page or document names it. News reports about a data centre project at the Nepal Infrastructure Summit give differing figures, so that one waits for an official page.",

@@ -1,0 +1,1629 @@
+{
+ "note": "Government systems as registered by SDOC. Written by source/make_data.py of designs/govtech-nepal-systems, do not edit by hand.",
+ "source": {
+  "url": "https://sdoc.gov.np/registry",
+  "url_ne": "https://sdoc.gov.np/ne/registry",
+  "read_on": "2026-12-29"
+ },
+ "systems": [
+  {
+   "slug": "nagarik-app",
+   "sdoc": "SW-01MAYM5YK0PEE25KSDHA1JARGP",
+   "for": "public",
+   "name": "Nagarik App",
+   "name_ne": "नागरिक एप",
+   "what": {
+    "en": "Government services and personal records for citizens on mobile and web.",
+    "ne": "मोबाइल र वेबमा नागरिकका लागि सरकारी सेवा र व्यक्तिगत अभिलेख।"
+   },
+   "office": {
+    "id": "",
+    "en": "Information Technology and Digital Governance Office",
+    "ne": ""
+   },
+   "by": "Max International Pvt. Ltd.",
+   "url": "https://nagarikapp.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "App download links, help phone and email",
+    "ne": "एप डाउनलोडका लिङ्क, सहायता फोन र इमेल"
+   },
+   "account": "",
+   "service": "nagarik-app",
+   "kw": "nagarik app nagrik mobile citizen एप"
+  },
+  {
+   "slug": "police-clearance",
+   "sdoc": "SW-01MAYM5YGYF934N3C6B6N7KQ33",
+   "for": "public",
+   "name": "Online Police Clearance Registration System",
+   "name_ne": "",
+   "what": {
+    "en": "Applications for police clearance certificates.",
+    "ne": "प्रहरी चारित्रिक प्रमाणपत्रको आवेदन।"
+   },
+   "office": {
+    "id": "police",
+    "en": "Nepal Police Headquarters",
+    "ne": "नेपाल प्रहरी"
+   },
+   "by": "InfoDevelopers Pvt. Ltd.",
+   "url": "https://opcr.nepalpolice.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "How-to-apply video, help phone and office hours",
+    "ne": "आवेदन दिने तरिकाको भिडियो, सहायता फोन र कार्यालय समय"
+   },
+   "account": "own",
+   "service": "police-report",
+   "kw": "police report character certificate opcr charitrik pramanpatra प्रहरी रिपोर्ट चालचलन"
+  },
+  {
+   "slug": "taxpayer-portal",
+   "sdoc": "SW-01MAYM5YEV0E8S23KP8BMRD419",
+   "for": "public",
+   "name": "Integrated Tax System",
+   "name_ne": "",
+   "what": {
+    "en": "Tax administration and taxpayer services. In use since BS 2070.",
+    "ne": "कर प्रशासन र करदाता सेवा। वि.सं. २०७० देखि प्रयोगमा।"
+   },
+   "office": {
+    "id": "ird",
+    "en": "Inland Revenue Department",
+    "ne": "आन्तरिक राजस्व विभाग"
+   },
+   "by": "Professional Computer System (P.) Ltd.",
+   "url": "https://taxpayerportal.ird.gov.np/taxpayer/app.html",
+   "opened": true,
+   "free": {
+    "en": "The menu of taxpayer e-services: PAN, VAT, income tax, excise, E-TDS and refunds",
+    "ne": "करदाताका विद्युतीय सेवाको सूची: PAN, VAT, आयकर, अन्तःशुल्क, E-TDS र फिर्ता"
+   },
+   "account": "",
+   "service": "pan",
+   "kw": "tax pan vat income tax return kar aaykar taxpayer portal ird karadata कर प्यान भ्याट"
+  },
+  {
+   "slug": "camis",
+   "sdoc": "SW-01MAYM5YCK58Z3H2M88ZPFGNA2",
+   "for": "public",
+   "name": "Company Registration and Management Information System (CAMIS)",
+   "name_ne": "",
+   "what": {
+    "en": "Company registration and administration services, online.",
+    "ne": "कम्पनी दर्ता र प्रशासनका सेवा अनलाइन।"
+   },
+   "office": {
+    "id": "ocr",
+    "en": "Office of the Company Registrar",
+    "ne": "कम्पनी रजिष्ट्रारको कार्यालय"
+   },
+   "by": "",
+   "url": "https://camis.ocr.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Links to company search, company name check and the user manual",
+    "ne": "कम्पनी खोज, कम्पनीको नाम जाँच र प्रयोगकर्ता पुस्तिकाका लिङ्क"
+   },
+   "account": "own",
+   "service": "",
+   "kw": "company registration darta ocr business name search कम्पनी दर्ता"
+  },
+  {
+   "slug": "sosys",
+   "sdoc": "SW-01MAYM5YHC126BCCGPH5NDQYPX",
+   "for": "public",
+   "name": "SOSYS",
+   "name_ne": "",
+   "what": {
+    "en": "Registration of contributors and employers, collection of contributions, benefit payments, accounts and reports.",
+    "ne": "योगदानकर्ता र रोजगारदाताको दर्ता, योगदान सङ्कलन, सुविधा भुक्तानी, लेखा र प्रतिवेदन।"
+   },
+   "office": {
+    "id": "ssf",
+    "en": "Social Security Fund",
+    "ne": "सामाजिक सुरक्षा कोष"
+   },
+   "by": "Tinker Technology",
+   "url": "https://sosys.ssf.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Steps for employer registration and both portals",
+    "ne": "रोजगारदाता दर्ता र दुवै पोर्टल चलाउने चरण"
+   },
+   "account": "own",
+   "service": "",
+   "kw": "ssf social security fund contributor employer samajik suraksha kosh योगदान सामाजिक सुरक्षा कोष"
+  },
+  {
+   "slug": "shram-sansar",
+   "sdoc": "SW-01MAYM5YEMQBQS7WJ1T06YKE3N",
+   "for": "public",
+   "name": "Shram Sansar",
+   "name_ne": "",
+   "what": {
+    "en": "Labour and employment information portal.",
+    "ne": "श्रम र रोजगार सूचनाको पोर्टल।"
+   },
+   "office": {
+    "id": "moyle",
+    "en": "Ministry of Youth, Labour and Employment",
+    "ne": "युवा, श्रम तथा रोजगार मन्त्रालय"
+   },
+   "by": "",
+   "url": "https://shramsansar.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Job openings, trainings, services with prices, and notices",
+    "ne": "रोजगारीका अवसर, तालिम, मूल्यसहितका सेवा र सूचना"
+   },
+   "account": "own",
+   "service": "",
+   "kw": "job rojgari vacancy labour employment training foreign employment jagir काम जागिर श्रम"
+  },
+  {
+   "slug": "job-fair",
+   "sdoc": "SW-01MAYM5YEPVD6RS86N5WB9MYK3",
+   "for": "public",
+   "name": "Skill and Employment Fair Portal",
+   "name_ne": "सीप तथा रोजगार मेला पोर्टल",
+   "what": {
+    "en": "Portal of the skill and employment fair.",
+    "ne": "सीप तथा रोजगार मेलाको पोर्टल।"
+   },
+   "office": {
+    "id": "moyle",
+    "en": "Ministry of Youth, Labour and Employment",
+    "ne": "युवा, श्रम तथा रोजगार मन्त्रालय"
+   },
+   "by": "",
+   "url": "https://jobfair.shramsansar.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Links to vacancies, free training and notices",
+    "ne": "रिक्त पद, निःशुल्क तालिम र सूचनाका लिङ्क"
+   },
+   "account": "own",
+   "service": "",
+   "kw": "job fair rojgar mela training vacancy रोजगार मेला"
+  },
+  {
+   "slug": "rtims",
+   "sdoc": "SW-01MB03H6MEANX0CND2TBHNF0MN",
+   "for": "public",
+   "name": "Right to Information Management System (RTIMS)",
+   "name_ne": "राष्ट्रिय सूचना आयोगको सूचना माग गर्ने पोर्टल",
+   "what": {
+    "en": "Requests for information from public bodies, and their status.",
+    "ne": "सार्वजनिक निकायसँग सूचनाको माग र त्यसको अवस्था।"
+   },
+   "office": {
+    "id": "nic",
+    "en": "National Information Commission",
+    "ne": "राष्ट्रिय सूचना आयोग"
+   },
+   "by": "",
+   "url": "https://rtims.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "The way to ask a public body for information and to follow the request",
+    "ne": "सार्वजनिक निकायसँग सूचना माग्ने र मागको अवस्था हेर्ने बाटो"
+   },
+   "account": "",
+   "service": "",
+   "kw": "rti right to information request suchana hak सूचनाको हक सूचना माग"
+  },
+  {
+   "slug": "e-gp",
+   "sdoc": "SW-01MAYM5YE2YT89Z3P9RZQ65SRX",
+   "for": "public",
+   "name": "Electronic Government Procurement System (e-GP)",
+   "name_ne": "",
+   "what": {
+    "en": "Public procurement notices, bids and contracts, online.",
+    "ne": "सार्वजनिक खरिदका सूचना, बोलपत्र र सम्झौता अनलाइन।"
+   },
+   "office": {
+    "id": "o-ppmo",
+    "en": "Public Procurement Monitoring Office",
+    "ne": "सार्वजनिक खरिद अनुगमन कार्यालय"
+   },
+   "by": "",
+   "url": "https://bolpatra.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Published projects, bid deadlines, notices and help",
+    "ne": "प्रकाशित परियोजना, बोलपत्रको म्याद, सूचना र सहायता"
+   },
+   "account": "own",
+   "service": "",
+   "kw": "tender bid bolpatra thekka procurement contract egp बोलपत्र ठेक्का खरिद"
+  },
+  {
+   "slug": "police-recruitment",
+   "sdoc": "SW-01MAYM5YGVT2WJZ9HQA7K3NM0B",
+   "for": "public",
+   "name": "Online Recruitment Management System",
+   "name_ne": "",
+   "what": {
+    "en": "Applications for recruitment to Nepal Police.",
+    "ne": "नेपाल प्रहरीमा भर्नाको आवेदन।"
+   },
+   "office": {
+    "id": "police",
+    "en": "Nepal Police Headquarters",
+    "ne": "नेपाल प्रहरी"
+   },
+   "by": "InfoDevelopers Pvt. Ltd.",
+   "url": "https://careers.nepalpolice.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Open vacancies, notices and how to apply",
+    "ne": "खुला विज्ञापन, सूचना र आवेदन दिने तरिका"
+   },
+   "account": "own",
+   "service": "",
+   "kw": "police recruitment career bharna vacancy प्रहरी भर्ना"
+  },
+  {
+   "slug": "npo-portal",
+   "sdoc": "SW-01MB03H6P8X4885S3FZZHY3T8R",
+   "for": "public",
+   "name": "Non-Profit Organization (NPO) Portal",
+   "name_ne": "",
+   "what": {
+    "en": "Records of the associations and organizations in Nepal, in one place.",
+    "ne": "नेपालका सङ्घसंस्थाको अभिलेख एकै ठाउँमा।"
+   },
+   "office": {
+    "id": "moha",
+    "en": "Ministry of Home Affairs",
+    "ne": "गृह मन्त्रालय"
+   },
+   "by": "",
+   "url": "https://npo.moha.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Search of non-profit organizations by place, type or name",
+    "ne": "ठाउँ, प्रकार वा नामअनुसार गैरनाफामूलक संस्थाको खोज"
+   },
+   "account": "own",
+   "service": "",
+   "kw": "ngo sanstha organisation registration sangh गैसस संस्था दर्ता"
+  },
+  {
+   "slug": "imis-industry",
+   "sdoc": "SW-01MAYM5YEDM1PJ9CDX9JJESYQF",
+   "for": "public",
+   "name": "Industry Management Information System (IMIS)",
+   "name_ne": "उद्योग व्यवस्थापन सूचना प्रणाली",
+   "what": {
+    "en": "Industry registration and later changes, foreign investment approval, business visa and facility recommendations, online with digitally signed letters.",
+    "ne": "उद्योग दर्ता र पछिका परिवर्तन, वैदेशिक लगानी स्वीकृति, व्यावसायिक भिसा र सुविधाका सिफारिस, डिजिटल हस्ताक्षर भएका पत्रसहित अनलाइन।"
+   },
+   "office": {
+    "id": "o-doind",
+    "en": "Department of Industry",
+    "ne": "उद्योग विभाग"
+   },
+   "by": "",
+   "url": "https://imis.doind.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "User manual for external users",
+    "ne": "बाह्य प्रयोगकर्ताका लागि पुस्तिका"
+   },
+   "account": "own",
+   "service": "",
+   "kw": "industry registration udyog darta foreign investment fdi business visa उद्योग दर्ता वैदेशिक लगानी"
+  },
+  {
+   "slug": "sams",
+   "sdoc": "SW-01MAYM5YFKVH04B9X66GFZM4GE",
+   "for": "public",
+   "name": "Startup Application Management System (SAMS)",
+   "name_ne": "स्टार्टअप उद्यम कर्जा कार्यक्रम",
+   "what": {
+    "en": "Receives and manages startup applications. In use since fiscal year 2081/82.",
+    "ne": "स्टार्टअपका आवेदन लिने र व्यवस्थापन गर्ने। आर्थिक वर्ष २०८१/८२ देखि प्रयोगमा।"
+   },
+   "office": {
+    "id": "o-iedi",
+    "en": "Industrial Enterprise Development Institute",
+    "ne": "औद्योगिक व्यवसाय विकास प्रतिष्ठान"
+   },
+   "by": "White Swan Informatics Pvt. Ltd.",
+   "url": "https://sams.iedi.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "The loan steps, the documents needed and the user manual",
+    "ne": "कर्जाका चरण, चाहिने कागजात र प्रयोगकर्ता पुस्तिका"
+   },
+   "account": "own",
+   "service": "",
+   "kw": "startup loan karja iedi स्टार्टअप कर्जा"
+  },
+  {
+   "slug": "bams",
+   "sdoc": "SW-01MAYM5YFNM89EWDPYMH0R48F9",
+   "for": "public",
+   "name": "Bhagat Sarvajit Shilpa Udhyam Karyakram Application Management System (BAMS)",
+   "name_ne": "भगत सर्वजित शिल्प उद्यम विकास कार्यक्रम",
+   "what": {
+    "en": "Receives and manages applications to the Bhagat Sarvajit Shilpa Udhyam Karyakram. In use since fiscal year 2082/83.",
+    "ne": "भगत सर्वजित शिल्प उद्यम कार्यक्रमका आवेदन लिने र व्यवस्थापन गर्ने। आर्थिक वर्ष २०८२/८३ देखि प्रयोगमा।"
+   },
+   "office": {
+    "id": "o-iedi",
+    "en": "Industrial Enterprise Development Institute",
+    "ne": "औद्योगिक व्यवसाय विकास प्रतिष्ठान"
+   },
+   "by": "",
+   "url": "https://bams.iedi.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Who may apply, dates, documents needed and the manual",
+    "ne": "को योग्य, मिति, चाहिने कागजात र पुस्तिका"
+   },
+   "account": "own",
+   "service": "",
+   "kw": "bhagat sarvajit dalit enterprise training grant shilpa दलित उद्यम तालिम अनुदान"
+  },
+  {
+   "slug": "neffils",
+   "sdoc": "SW-01MB03H6KNJHWVS8NWWCBB5KGM",
+   "for": "public",
+   "name": "Nepal Food and Feed Industry Licensing System (NeFFILS)",
+   "name_ne": "",
+   "what": {
+    "en": "Licensing of food and feed industries, online.",
+    "ne": "खाद्य तथा दाना उद्योगको अनुमति अनलाइन।"
+   },
+   "office": {
+    "id": "o-dftqc",
+    "en": "Department of Food Technology and Quality Control",
+    "ne": "खाद्य प्रविधि तथा गुण नियन्त्रण विभाग"
+   },
+   "by": "",
+   "url": "https://neffils.dftqc.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "User guide and resources",
+    "ne": "प्रयोगकर्ता पुस्तिका र स्रोत सामग्री"
+   },
+   "account": "own",
+   "service": "",
+   "kw": "food licence khadya feed dana dftqc anumati खाद्य अनुमति दाना"
+  },
+  {
+   "slug": "dams",
+   "sdoc": "SW-01MAYM5YFSD4K1M76XD8SR0HP8",
+   "for": "public",
+   "name": "Drug Administration and Management System (DAMS)",
+   "name_ne": "",
+   "what": {
+    "en": "Drug administration and regulatory services.",
+    "ne": "औषधि प्रशासन र नियमनका सेवा।"
+   },
+   "office": {
+    "id": "o-dda",
+    "en": "Department of Drug Administration",
+    "ne": "औषधि व्यवस्था विभाग"
+   },
+   "by": "",
+   "url": "https://dams.dda.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Acts, rules and directives",
+    "ne": "ऐन, नियम र निर्देशिका"
+   },
+   "account": "own",
+   "service": "",
+   "kw": "drug medicine pharmacy importer manufacturer aushadhi औषधि फार्मेसी"
+  },
+  {
+   "slug": "fcrs",
+   "sdoc": "SW-01MAYM5YDNVPGQY0KY03ECY0J4",
+   "for": "public",
+   "name": "Financial Cooperatives Registration System (FCRS)",
+   "name_ne": "सहकारी दर्ता प्रणाली (FCRS)",
+   "what": {
+    "en": "Registration of cooperatives that carry out savings and credit business.",
+    "ne": "बचत तथा ऋणको कारोबार गर्ने सहकारीको दर्ता।"
+   },
+   "office": {
+    "id": "o-ncra",
+    "en": "National Cooperatives Regulatory Authority",
+    "ne": "राष्ट्रिय सहकारी नियमन प्राधिकरण"
+   },
+   "by": "Debugsoft Pvt. Ltd.",
+   "url": "https://fcrs.ncra.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Short instructions on starting a registration",
+    "ne": "दर्ता सुरु गर्ने छोटो निर्देशन"
+   },
+   "account": "own",
+   "service": "",
+   "kw": "cooperative sahakari saving credit registration सहकारी दर्ता बचत ऋण"
+  },
+  {
+   "slug": "ims-press",
+   "sdoc": "SW-01MAYM5YJQ7WVKA6YBWKMXS0WV",
+   "for": "public",
+   "name": "Information Management System (IMS)",
+   "name_ne": "सूचना व्यवस्थापन प्रणाली",
+   "what": {
+    "en": "Registration of newspapers and online media, and press passes. In use since BS 2078.",
+    "ne": "पत्रपत्रिका र अनलाइन सञ्चारमाध्यमको दर्ता तथा प्रेस पास। वि.सं. २०७८ देखि प्रयोगमा।"
+   },
+   "office": {
+    "id": "o-doinepal",
+    "en": "Department of Information and Broadcasting",
+    "ne": "सूचना तथा प्रसारण विभाग"
+   },
+   "by": "Saipal Technologies Pvt. Ltd.",
+   "url": "https://ims.doib.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "A button to a public portal",
+    "ne": "सार्वजनिक पोर्टलमा जाने बटन"
+   },
+   "account": "",
+   "service": "",
+   "kw": "press pass newspaper online media journalist patrakar darta प्रेस पास पत्रकार पत्रिका अनलाइन मिडिया"
+  },
+  {
+   "slug": "brlms",
+   "sdoc": "SW-01MAYM5YJTHC87Z6ZSEZTKN8DB",
+   "for": "public",
+   "name": "Broadcasting and Radio License Management System (BRLMS)",
+   "name_ne": "",
+   "what": {
+    "en": "Licences for radio, television and other broadcasting, and for radio equipment. In use since BS 2078.",
+    "ne": "रेडियो, टेलिभिजन र अन्य प्रसारण तथा रेडियो उपकरणको इजाजतपत्र। वि.सं. २०७८ देखि प्रयोगमा।"
+   },
+   "office": {
+    "id": "o-doinepal",
+    "en": "Department of Information and Broadcasting",
+    "ne": "सूचना तथा प्रसारण विभाग"
+   },
+   "by": "Upveda Technology Pvt. Ltd.",
+   "url": "https://brlms.doib.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "own",
+   "service": "",
+   "kw": "radio television tv fm broadcasting licence रेडियो टेलिभिजन इजाजत"
+  },
+  {
+   "slug": "doms",
+   "sdoc": "SW-01MAYM5YEB8BDRHSRX56MKZB2T",
+   "for": "public",
+   "name": "Debt Operation and Management Software (DOMS)",
+   "name_ne": "",
+   "what": {
+    "en": "Records and management of public debt.",
+    "ne": "सार्वजनिक ऋणको अभिलेख र व्यवस्थापन।"
+   },
+   "office": {
+    "id": "o-pdmo",
+    "en": "Public Debt Management Office",
+    "ne": "सार्वजनिक ऋण व्यवस्थापन कार्यालय"
+   },
+   "by": "MORTRAN USA",
+   "url": "https://investor.doms.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "What the investor portal is for, and its manuals",
+    "ne": "लगानीकर्ता पोर्टल केका लागि हो, र त्यसका पुस्तिका"
+   },
+   "account": "own",
+   "service": "",
+   "kw": "bond saving bachat patra rinpatra investor foreign employment bond ऋणपत्र बचतपत्र लगानी"
+  },
+  {
+   "slug": "cetmis",
+   "sdoc": "SW-01MB03H6NX60YHXRGVP4R661FM",
+   "for": "public",
+   "name": "CeTMIS",
+   "name_ne": "",
+   "what": {
+    "en": "Centralized management of tourist information.",
+    "ne": "पर्यटकीय सूचनाको केन्द्रीकृत व्यवस्थापन।"
+   },
+   "office": {
+    "id": "tourism",
+    "en": "Ministry of Culture, Tourism and Civil Aviation",
+    "ne": "संस्कृति, पर्यटन तथा नागरिक उड्डयन मन्त्रालय"
+   },
+   "by": "Perfect Active Solutions",
+   "url": "https://cetmis.tourism.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Search of tourism places by province, and homestay links",
+    "ne": "प्रदेशअनुसार पर्यटकीय स्थलको खोज र होमस्टेका लिङ्क"
+   },
+   "account": "",
+   "service": "",
+   "kw": "tourism paryatan homestay hotel museum national park पर्यटन होमस्टे"
+  },
+  {
+   "slug": "box-office",
+   "sdoc": "SW-01MAYM5YCDJ233DN8YBT6TCRFT",
+   "for": "public",
+   "name": "Box Office Management System",
+   "name_ne": "",
+   "what": {
+    "en": "Records and reports film ticket sales.",
+    "ne": "चलचित्रको टिकट बिक्रीको अभिलेख र प्रतिवेदन।"
+   },
+   "office": {
+    "id": "o-film",
+    "en": "Film Development Board",
+    "ne": "चलचित्र विकास बोर्ड"
+   },
+   "by": "",
+   "url": "https://boxoffice.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Nepali films, artists and a film search",
+    "ne": "नेपाली चलचित्र, कलाकार र चलचित्रको खोज"
+   },
+   "account": "",
+   "service": "",
+   "kw": "film movie box office cinema chalchitra चलचित्र सिनेमा"
+  },
+  {
+   "slug": "geo-portal",
+   "sdoc": "SW-01MAYM5YDD8V43CGKH40HFMKS5",
+   "for": "public",
+   "name": "Geo-Portal",
+   "name_ne": "",
+   "what": {
+    "en": "Geological and mineral information on maps.",
+    "ne": "भौगर्भिक र खनिजसम्बन्धी सूचना नक्सामा।"
+   },
+   "office": {
+    "id": "o-dmgnepal",
+    "en": "Department of Mines and Geology",
+    "ne": "खानी तथा भूगर्भ विभाग"
+   },
+   "by": "",
+   "url": "http://gis.dmgnepal.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Map of mining licences, licence finder and lease area finder",
+    "ne": "खानी अनुमतिको नक्सा, अनुमति खोज र लिज क्षेत्र खोज"
+   },
+   "account": "",
+   "service": "",
+   "kw": "map mine mineral geology khani licence खानी खनिज नक्सा"
+  },
+  {
+   "slug": "lgpas",
+   "sdoc": "SW-01MB070HPNEP9FK4J8B0GTK71W",
+   "for": "public",
+   "name": "Local Governance Performance Assessment System (LGPAS)",
+   "name_ne": "स्थानीय शासन कार्यसम्पादन मूल्याङ्कन प्रणाली",
+   "what": {
+    "en": "Performance assessment of local governments.",
+    "ne": "स्थानीय सरकारको कार्यसम्पादन मूल्याङ्कन।"
+   },
+   "office": {
+    "id": "molcfaga",
+    "en": "Ministry of Land Management, Cooperatives, Federal Affairs and General Administration",
+    "ne": "भूमि व्यवस्था, सहकारी, सङ्घीय मामिला तथा सामान्य प्रशासन मन्त्रालय"
+   },
+   "by": "Dream Makers Engineering Pvt. Ltd.",
+   "url": "https://lgpas.mofaga.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Scores by theme and local level, and a comparison of local levels",
+    "ne": "विषय र स्थानीय तहअनुसार अङ्क, र स्थानीय तहको तुलना"
+   },
+   "account": "",
+   "service": "",
+   "kw": "local level palika score performance स्थानीय तह पालिका मूल्याङ्कन"
+  },
+  {
+   "slug": "npbmis",
+   "sdoc": "SW-01MB03H6N52EJC1KB6V25M1M41",
+   "for": "public",
+   "name": "National Project Bank Management Information System (NPBMIS)",
+   "name_ne": "राष्ट्रिय आयोजना बैंक सूचना व्यवस्थापन प्रणाली",
+   "what": {
+    "en": "Records of the projects in the national project bank.",
+    "ne": "राष्ट्रिय आयोजना बैंकमा रहेका आयोजनाको अभिलेख।"
+   },
+   "office": {
+    "id": "npc",
+    "en": "National Planning Commission",
+    "ne": "राष्ट्रिय योजना आयोग"
+   },
+   "by": "",
+   "url": "https://npbmis.npc.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Project counts, a project map and the user manual",
+    "ne": "आयोजनाको सङ्ख्या, आयोजनाको नक्सा र प्रयोगकर्ता पुस्तिका"
+   },
+   "account": "",
+   "service": "",
+   "kw": "project bank aayojana planning commission आयोजना योजना"
+  },
+  {
+   "slug": "pam",
+   "sdoc": "SW-01MAYM5YC9S7H1CH121E1PQS2Q",
+   "for": "public",
+   "name": "Public Access Module (PAM)",
+   "name_ne": "",
+   "what": {
+    "en": "Public access to land administration services.",
+    "ne": "भूमि प्रशासनका सेवामा सर्वसाधारणको पहुँच।"
+   },
+   "office": {
+    "id": "o-dolma",
+    "en": "Department of Land Management and Archive",
+    "ne": "भूमि व्यवस्थापन तथा अभिलेख विभाग"
+   },
+   "by": "",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "land malpot jagga lalpurja मालपोत जग्गा भूमि"
+  },
+  {
+   "slug": "police-app",
+   "sdoc": "SW-01MAYM5YH1M2Z1EG333MZ6PYF4",
+   "for": "public",
+   "name": "Nepal Police Mobile Application",
+   "name_ne": "",
+   "what": {
+    "en": "Nepal Police services and information on mobile.",
+    "ne": "नेपाल प्रहरीका सेवा र सूचना मोबाइलमा।"
+   },
+   "office": {
+    "id": "police",
+    "en": "Nepal Police Headquarters",
+    "ne": "नेपाल प्रहरी"
+   },
+   "by": "InfoDevelopers Pvt. Ltd.",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "police app mobile प्रहरी एप"
+  },
+  {
+   "slug": "ssf-app",
+   "sdoc": "SW-01MAYM5YHNQR9E4W7P9H8WE316",
+   "for": "public",
+   "name": "SSF Mobile App",
+   "name_ne": "",
+   "what": {
+    "en": "Contributors' loans, withdrawals, payments and contribution statements on mobile.",
+    "ne": "योगदानकर्ताको कर्जा, रकम झिक्ने, भुक्तानी र योगदान विवरण मोबाइलमा।"
+   },
+   "office": {
+    "id": "ssf",
+    "en": "Social Security Fund",
+    "ne": "सामाजिक सुरक्षा कोष"
+   },
+   "by": "Bitskraft Pvt. Ltd.",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "ssf app social security fund loan contributor सामाजिक सुरक्षा कोष एप"
+  },
+  {
+   "slug": "video-kyc",
+   "sdoc": "SW-01MAYM5YHYBZNT57KG58X2GN6T",
+   "for": "public",
+   "name": "Video KYC",
+   "name_ne": "",
+   "what": {
+    "en": "Keeps contributors' identity details up to date by video.",
+    "ne": "भिडियोमार्फत योगदानकर्ताको परिचय विवरण अद्यावधिक राख्ने।"
+   },
+   "office": {
+    "id": "ssf",
+    "en": "Social Security Fund",
+    "ne": "सामाजिक सुरक्षा कोष"
+   },
+   "by": "Tinker Technology",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "kyc ssf video identity परिचय केवाईसी"
+  },
+  {
+   "slug": "ird-app",
+   "sdoc": "SW-01MAYM5YFFYA8G3RH9CPYQPP9W",
+   "for": "open",
+   "name": "Inland Revenue Department Mobile App",
+   "name_ne": "",
+   "what": {
+    "en": "Mobile app for Android and iOS. In use since BS 2078.",
+    "ne": "एन्ड्रोइड र आईओएसका लागि मोबाइल एप। वि.सं. २०७८ देखि प्रयोगमा।"
+   },
+   "office": {
+    "id": "ird",
+    "en": "Inland Revenue Department",
+    "ne": "आन्तरिक राजस्व विभाग"
+   },
+   "by": "GIZ",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "tax app ird mobile कर एप"
+  },
+  {
+   "slug": "fincloud",
+   "sdoc": "SW-01MAYM5YHJTBQ0BHFFCX7D4GMY",
+   "for": "open",
+   "name": "Fincloud",
+   "name_ne": "",
+   "what": {
+    "en": "Loans to contributors.",
+    "ne": "योगदानकर्तालाई कर्जा।"
+   },
+   "office": {
+    "id": "ssf",
+    "en": "Social Security Fund",
+    "ne": "सामाजिक सुरक्षा कोष"
+   },
+   "by": "Professional Computer System (P.) Ltd.",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "loan ssf karja कर्जा"
+  },
+  {
+   "slug": "film-fee",
+   "sdoc": "SW-01MAYM5YCFS1TYJ2WDAAJPZ1W8",
+   "for": "open",
+   "name": "Film Development Fee Portal",
+   "name_ne": "",
+   "what": {
+    "en": "Collects the film development fee, with its payment records and reports.",
+    "ne": "चलचित्र विकास शुल्कको सङ्कलन, भुक्तानीको अभिलेख र प्रतिवेदनसहित।"
+   },
+   "office": {
+    "id": "o-film",
+    "en": "Film Development Board",
+    "ne": "चलचित्र विकास बोर्ड"
+   },
+   "by": "",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "film fee चलचित्र शुल्क"
+  },
+  {
+   "slug": "swc-billing",
+   "sdoc": "SW-01MAYM5YJ2E3NTFP9JDJZ0BYNM",
+   "for": "open",
+   "name": "Billing System",
+   "name_ne": "",
+   "what": {
+    "en": "Rent billing for Bhrikutimandap.",
+    "ne": "भृकुटीमण्डपको भाडाको बिलिङ।"
+   },
+   "office": {
+    "id": "o-swc",
+    "en": "Social Welfare Council",
+    "ne": "समाज कल्याण परिषद"
+   },
+   "by": "Everest Investment and Management Company Pvt. Ltd.",
+   "url": "https://billing.swc.org.np/",
+   "opened": true,
+   "free": null,
+   "account": "own",
+   "service": "",
+   "kw": "bhrikutimandap rent billing भृकुटीमण्डप भाडा"
+  },
+  {
+   "slug": "e-shasan",
+   "sdoc": "SW-01MAYM5YJHRKKNNBKVAE3JXEJW",
+   "for": "open",
+   "name": "E-shasan",
+   "name_ne": "",
+   "what": {
+    "en": "Digital archive of the ministry's documents.",
+    "ne": "मन्त्रालयका कागजातको डिजिटल अभिलेख।"
+   },
+   "office": {
+    "id": "mowcgss",
+    "en": "Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",
+    "ne": "महिला, बालबालिका, लैङ्गिक तथा यौनिक अल्पसङ्ख्यक र सामाजिक सुरक्षा मन्त्रालय"
+   },
+   "by": "Ninja Infosys Pvt. Ltd.",
+   "url": "https://archive.mowcgss.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "archive document अभिलेख"
+  },
+  {
+   "slug": "swc-accounts",
+   "sdoc": "SW-01MAYM5YJ5GTP37WAJV3WXGPM0",
+   "for": "office",
+   "name": "Account System",
+   "name_ne": "",
+   "what": {
+    "en": "Accounts of the Council.",
+    "ne": "परिषद्को लेखा।"
+   },
+   "office": {
+    "id": "o-swc",
+    "en": "Social Welfare Council",
+    "ne": "समाज कल्याण परिषद"
+   },
+   "by": "Everest Investment and Management Company Pvt. Ltd.",
+   "url": "https://account.swc.org.np/",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": ""
+  },
+  {
+   "slug": "bmis",
+   "sdoc": "SW-01MB03H6NP50ZVFPD2TJ7HC0HX",
+   "for": "office",
+   "name": "Building Management Information System (BMIS)",
+   "name_ne": "",
+   "what": {
+    "en": "Records of government buildings, their condition and their repair.",
+    "ne": "सरकारी भवन, तिनको अवस्था र मर्मतको अभिलेख।"
+   },
+   "office": {
+    "id": "o-dudbc",
+    "en": "Department of Urban Development and Building Construction",
+    "ne": "शहरी विकास तथा भवन निर्माण विभाग"
+   },
+   "by": "Matrix Softtech Pvt. Ltd.",
+   "url": "https://bmis.dudbc.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "bhawan भवन"
+  },
+  {
+   "slug": "cpas",
+   "sdoc": "SW-01MAYM5YD9N24Y45721YNS01DA",
+   "for": "office",
+   "name": "CDO Performance Appraisal System (CPAS)",
+   "name_ne": "कार्य सम्पादन सम्झौता मूल्याङ्कन प्रणाली",
+   "what": {
+    "en": "Performance appraisal of Chief District Officers.",
+    "ne": "प्रमुख जिल्ला अधिकारीको कार्यसम्पादन मूल्याङ्कन।"
+   },
+   "office": {
+    "id": "moha",
+    "en": "Ministry of Home Affairs",
+    "ne": "गृह मन्त्रालय"
+   },
+   "by": "",
+   "url": "https://cpas.moha.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "pramukh jilla adhikari"
+  },
+  {
+   "slug": "cbms",
+   "sdoc": "SW-01MAYM5YEZZN0Z17J5M9C7TTYA",
+   "for": "office",
+   "name": "Central Billing Monitoring System (CBMS)",
+   "name_ne": "",
+   "what": {
+    "en": "Monitors the invoices that taxpayers issue. In use since BS 2076.",
+    "ne": "करदाताले जारी गर्ने बीजकको अनुगमन। वि.सं. २०७६ देखि प्रयोगमा।"
+   },
+   "office": {
+    "id": "ird",
+    "en": "Inland Revenue Department",
+    "ne": "आन्तरिक राजस्व विभाग"
+   },
+   "by": "GIZ",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "bill invoice बीजक"
+  },
+  {
+   "slug": "e-attendance",
+   "sdoc": "SW-01MAYM5YK625XJMZWXZTSQ0HQB",
+   "for": "office",
+   "name": "Centralized E-attendance System",
+   "name_ne": "",
+   "what": {
+    "en": "Attendance of government employees.",
+    "ne": "सरकारी कर्मचारीको हाजिरी।"
+   },
+   "office": {
+    "id": "",
+    "en": "Information Technology and Digital Governance Office",
+    "ne": ""
+   },
+   "by": "Perfect Active Solutions",
+   "url": "https://attendance.gov.np/",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "hajiri हाजिरी"
+  },
+  {
+   "slug": "cpims",
+   "sdoc": "SW-01MAYM5YH7G4FRNJ06QGVXJM1K",
+   "for": "office",
+   "name": "Child Protection Information Management System (CPIMS)",
+   "name_ne": "",
+   "what": {
+    "en": "Child protection case management. Built on the open-source Primero platform with the support of UNICEF.",
+    "ne": "बाल संरक्षणका घटनाको व्यवस्थापन। युनिसेफको सहयोगमा खुला स्रोतको Primero मा बनेको।"
+   },
+   "office": {
+    "id": "o-ncrc",
+    "en": "National Child Rights Council",
+    "ne": "राष्ट्रिय बाल अधिकार परिषद"
+   },
+   "by": "",
+   "url": "https://nepal.primero.org/",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "bal balika बाल संरक्षण"
+  },
+  {
+   "slug": "cims",
+   "sdoc": "SW-01MAYM5YD75G4DMEV94E4BD4VF",
+   "for": "office",
+   "name": "Citizenship Information Management System (CIMS)",
+   "name_ne": "",
+   "what": {
+    "en": "Issue and records of citizenship certificates.",
+    "ne": "नागरिकता प्रमाणपत्र जारी र त्यसको अभिलेख।"
+   },
+   "office": {
+    "id": "moha",
+    "en": "Ministry of Home Affairs",
+    "ne": "गृह मन्त्रालय"
+   },
+   "by": "",
+   "url": "https://cims.gov.np/",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "nagarikta citizenship नागरिकता"
+  },
+  {
+   "slug": "decorations",
+   "sdoc": "SW-01MB03H6P3SPAMHCPB46TQP89F",
+   "for": "office",
+   "name": "Decorations Record System",
+   "name_ne": "",
+   "what": {
+    "en": "Records of the decorations awarded by the Government of Nepal.",
+    "ne": "नेपाल सरकारले प्रदान गरेका विभूषणको अभिलेख।"
+   },
+   "office": {
+    "id": "moha",
+    "en": "Ministry of Home Affairs",
+    "ne": "गृह मन्त्रालय"
+   },
+   "by": "",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "medal bibhushan विभूषण"
+  },
+  {
+   "slug": "e-pension",
+   "sdoc": "SW-01MAYM5YFZ0ABYP08KGRRX4PEV",
+   "for": "office",
+   "name": "E-pension MIS",
+   "name_ne": "",
+   "what": {
+    "en": "Management of teachers' pensions.",
+    "ne": "शिक्षकको निवृत्तिभरणको व्यवस्थापन।"
+   },
+   "office": {
+    "id": "",
+    "en": "Rastriya Kitabkhana (Teachers' Section)",
+    "ne": ""
+   },
+   "by": "Cloud Tech Solutions Pvt. Ltd.",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "pension shikshak शिक्षक पेन्सन निवृत्तिभरण"
+  },
+  {
+   "slug": "eims",
+   "sdoc": "SW-01MAYM5YF5JR9ZWCSJDRXHVSVD",
+   "for": "office",
+   "name": "EIMS",
+   "name_ne": "",
+   "what": {
+    "en": "Used within the Inland Revenue Department since BS 2072.",
+    "ne": "वि.सं. २०७२ देखि आन्तरिक राजस्व विभागभित्र प्रयोगमा।"
+   },
+   "office": {
+    "id": "ird",
+    "en": "Inland Revenue Department",
+    "ne": "आन्तरिक राजस्व विभाग"
+   },
+   "by": "Professional Computer System (P.) Ltd.",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": ""
+  },
+  {
+   "slug": "eris",
+   "sdoc": "SW-01MB03H6PCQZ1QSR41HJG564ZM",
+   "for": "office",
+   "name": "Employee Registration Information System (ERIS)",
+   "name_ne": "कर्मचारी विवरण सूचना प्रणाली",
+   "what": {
+    "en": "Staff records of the ministry and the offices under it.",
+    "ne": "मन्त्रालय र मातहतका कार्यालयका कर्मचारीको अभिलेख।"
+   },
+   "office": {
+    "id": "moha",
+    "en": "Ministry of Home Affairs",
+    "ne": "गृह मन्त्रालय"
+   },
+   "by": "",
+   "url": "https://eris.moha.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "karmachari कर्मचारी"
+  },
+  {
+   "slug": "employee-transfer",
+   "sdoc": "SW-01MB070HPWGX36BNW84NKFTAZM",
+   "for": "office",
+   "name": "Employee Transfer Management System",
+   "name_ne": "कर्मचारी सरुवा व्यवस्थापन प्रणाली",
+   "what": {
+    "en": "Transfers of federal civil servants, online.",
+    "ne": "सङ्घीय निजामती कर्मचारीको सरुवा अनलाइन।"
+   },
+   "office": {
+    "id": "molcfaga",
+    "en": "Ministry of Land Management, Cooperatives, Federal Affairs and General Administration",
+    "ne": "भूमि व्यवस्था, सहकारी, सङ्घीय मामिला तथा सामान्य प्रशासन मन्त्रालय"
+   },
+   "by": "Rahamat Service Pvt. Ltd.",
+   "url": "https://saruwa.mofaga.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "The steps of a transfer request and the user manual",
+    "ne": "सरुवा निवेदनका चरण र प्रयोगकर्ता पुस्तिका"
+   },
+   "account": "staff",
+   "service": "",
+   "kw": "saruwa transfer civil servant सरुवा निजामती"
+  },
+  {
+   "slug": "gbvims",
+   "sdoc": "SW-01MAYM5YJEJ5YPQ06K9PB7W0QX",
+   "for": "office",
+   "name": "Gender-Based Violence Information Management System (GBVIMS)",
+   "name_ne": "सुरक्षित आवास गृह लैङ्गिक हिंसा घटना व्यवस्थापन प्रणाली",
+   "what": {
+    "en": "Records of persons affected by gender-based violence. In its pilot phase.",
+    "ne": "लैङ्गिक हिंसाबाट प्रभावित व्यक्तिको अभिलेख। परीक्षण चरणमा।"
+   },
+   "office": {
+    "id": "mowcgss",
+    "en": "Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",
+    "ne": "महिला, बालबालिका, लैङ्गिक तथा यौनिक अल्पसङ्ख्यक र सामाजिक सुरक्षा मन्त्रालय"
+   },
+   "by": "Young Innovations Pvt. Ltd.",
+   "url": "https://gbvims.sims.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": ""
+  },
+  {
+   "slug": "gioms",
+   "sdoc": "SW-01MAYM5YJXXE9WNQEST4P99P73",
+   "for": "office",
+   "name": "Government Integrated Office Management System (GIOMS)",
+   "name_ne": "एकीकृत कार्यालय व्यवस्थापन प्रणाली",
+   "what": {
+    "en": "Office management for federal and provincial offices. In use since BS 2079.",
+    "ne": "सङ्घीय र प्रदेश कार्यालयको कार्यालय व्यवस्थापन। वि.सं. २०७९ देखि प्रयोगमा।"
+   },
+   "office": {
+    "id": "",
+    "en": "Information Technology and Digital Governance Office",
+    "ne": ""
+   },
+   "by": "InfoDevelopers Pvt. Ltd.",
+   "url": "https://gioms.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "darta chalani gioms दर्ता चलानी"
+  },
+  {
+   "slug": "giwms",
+   "sdoc": "SW-01MAYM5YK3K6C71D3Z0C0VZP4X",
+   "for": "office",
+   "name": "Government Integrated Website Management System (GIWMS)",
+   "name_ne": "",
+   "what": {
+    "en": "Builds and manages the websites of federal and provincial offices. Version 2.0 in use since BS 2081.",
+    "ne": "सङ्घीय र प्रदेश कार्यालयका वेबसाइट बनाउने र व्यवस्थापन गर्ने। संस्करण २.० वि.सं. २०८१ देखि प्रयोगमा।"
+   },
+   "office": {
+    "id": "",
+    "en": "Information Technology and Digital Governance Office",
+    "ne": ""
+   },
+   "by": "Prixa",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "website giwms वेबसाइट"
+  },
+  {
+   "slug": "ssf-hris",
+   "sdoc": "SW-01MAYM5YHSP8H10V53DPFS7EY4",
+   "for": "office",
+   "name": "Human Resource Information System (HRIS)",
+   "name_ne": "",
+   "what": {
+    "en": "Attendance and payroll of the Fund's staff.",
+    "ne": "कोषका कर्मचारीको हाजिरी र तलब।"
+   },
+   "office": {
+    "id": "ssf",
+    "en": "Social Security Fund",
+    "ne": "सामाजिक सुरक्षा कोष"
+   },
+   "by": "Nimble Technology",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": ""
+  },
+  {
+   "slug": "imis-ssf",
+   "sdoc": "SW-01MAYM5YHFA9CHNDJ38DP972AF",
+   "for": "office",
+   "name": "IMIS (openIMIS)",
+   "name_ne": "",
+   "what": {
+    "en": "Medical claims of contributors and their dependants. Built on open-source software.",
+    "ne": "योगदानकर्ता र आश्रितको उपचार दाबी। खुला स्रोतको सफ्टवेयरमा बनेको।"
+   },
+   "office": {
+    "id": "ssf",
+    "en": "Social Security Fund",
+    "ne": "सामाजिक सुरक्षा कोष"
+   },
+   "by": "Tinker Technology",
+   "url": "https://openimis.ssf.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "medical claim hospital upachar दाबी उपचार"
+  },
+  {
+   "slug": "election-imis",
+   "sdoc": "SW-01MB03H6NDDK9RE05RMJVFKEA8",
+   "for": "office",
+   "name": "Integrated Election Information Management System",
+   "name_ne": "",
+   "what": {
+    "en": "Management of election information.",
+    "ne": "निर्वाचनसम्बन्धी सूचनाको व्यवस्थापन।"
+   },
+   "office": {
+    "id": "ecn",
+    "en": "Election Commission, Nepal",
+    "ne": "निर्वाचन आयोग नेपाल"
+   },
+   "by": "Professional Computer System (P.) Ltd.",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "election nirwachan निर्वाचन"
+  },
+  {
+   "slug": "ipfms",
+   "sdoc": "SW-01MAYM5YCTQN41T0MATY9QP5S2",
+   "for": "office",
+   "name": "Integrated Public Financial Management Services (IPFMS)",
+   "name_ne": "",
+   "what": {
+    "en": "Financial administration and accounting.",
+    "ne": "आर्थिक प्रशासन र लेखा।"
+   },
+   "office": {
+    "id": "o-fcgo",
+    "en": "Financial Comptroller General Office",
+    "ne": "महालेखा नियन्त्रक कार्यालय"
+   },
+   "by": "",
+   "url": "https://ipfms.fcgo.gov.np/",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": ""
+  },
+  {
+   "slug": "lmbis",
+   "sdoc": "SW-01MAYM5YD3WJH644ZP2TR4ZE1W",
+   "for": "office",
+   "name": "Line Ministry Budget Information System (LMBIS)",
+   "name_ne": "",
+   "what": {
+    "en": "Budget preparation and management.",
+    "ne": "बजेट तर्जुमा र व्यवस्थापन।"
+   },
+   "office": {
+    "id": "mof",
+    "en": "Ministry of Finance",
+    "ne": "अर्थ मन्त्रालय"
+   },
+   "by": "Ministry of Finance",
+   "url": "https://public.lmbis.gov.np/login",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "budget बजेट"
+  },
+  {
+   "slug": "mtef",
+   "sdoc": "SW-01MB03H6MZ1RBFDEJ5TR9381ZE",
+   "for": "office",
+   "name": "Medium Term Expenditure Framework (MTEF)",
+   "name_ne": "मध्यमकालीन खर्च संरचना",
+   "what": {
+    "en": "Preparation of the medium-term expenditure framework.",
+    "ne": "मध्यमकालीन खर्च संरचनाको तयारी।"
+   },
+   "office": {
+    "id": "npc",
+    "en": "National Planning Commission",
+    "ne": "राष्ट्रिय योजना आयोग"
+   },
+   "by": "",
+   "url": "https://mtef.npc.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": ""
+  },
+  {
+   "slug": "nahis",
+   "sdoc": "SW-01MAYM5YDZ979GRVXFAYAJDZTH",
+   "for": "office",
+   "name": "National Animal Health Information System (NAHIS)",
+   "name_ne": "",
+   "what": {
+    "en": "Collects, verifies, analyses and reports animal disease information from across the country.",
+    "ne": "देशभरका पशु रोगको सूचना सङ्कलन, प्रमाणीकरण, विश्लेषण र प्रतिवेदन।"
+   },
+   "office": {
+    "id": "o-dls",
+    "en": "Department of Livestock Services",
+    "ne": "पशु सेवा विभाग"
+   },
+   "by": "",
+   "url": "https://nahis.dls.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "pashu animal पशु रोग"
+  },
+  {
+   "slug": "nepp-emis",
+   "sdoc": "SW-01MAYM5YEJ7MV2G403ENVBY9GY",
+   "for": "office",
+   "name": "NEPP-EMIS",
+   "name_ne": "रोजगार व्यवस्थापन सूचना प्रणाली",
+   "what": {
+    "en": "Employment information system.",
+    "ne": "रोजगार सूचना प्रणाली।"
+   },
+   "office": {
+    "id": "moyle",
+    "en": "Ministry of Youth, Labour and Employment",
+    "ne": "युवा, श्रम तथा रोजगार मन्त्रालय"
+   },
+   "by": "",
+   "url": "https://emis.nepp.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": ""
+  },
+  {
+   "slug": "nnrfc-performance",
+   "sdoc": "SW-01MAYM5YDS4RM9TRFQTAN2BQ25",
+   "for": "office",
+   "name": "Performance Portal",
+   "name_ne": "",
+   "what": {
+    "en": "Performance measures of the provincial and local governments, used in recommending grants.",
+    "ne": "अनुदान सिफारिसमा प्रयोग हुने, प्रदेश र स्थानीय सरकारका कार्यसम्पादन सूचक।"
+   },
+   "office": {
+    "id": "nnrfc",
+    "en": "National Natural Resources and Fiscal Commission",
+    "ne": "राष्ट्रिय प्राकृतिक स्रोत तथा वित्त आयोग"
+   },
+   "by": "",
+   "url": "https://plprs.nnrfc.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "grant anudan अनुदान"
+  },
+  {
+   "slug": "pmis",
+   "sdoc": "SW-01MB03H6PNKZY8Q569H0GTV307",
+   "for": "office",
+   "name": "Prison Management Information System (PMIS)",
+   "name_ne": "कारागार व्यवस्थापन सूचना प्रणाली (PMIS)",
+   "what": {
+    "en": "Prison management records.",
+    "ne": "कारागार व्यवस्थापनको अभिलेख।"
+   },
+   "office": {
+    "id": "o-dopm",
+    "en": "Department of Prison Management",
+    "ne": "कारागार व्यवस्थापन विभाग"
+   },
+   "by": "",
+   "url": "https://pmis.dopm.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "karagar कारागार"
+  },
+  {
+   "slug": "pams",
+   "sdoc": "SW-01MAYM5YCYV4XGW92RAX6BV975",
+   "for": "office",
+   "name": "Public Asset Management System (PAMS)",
+   "name_ne": "",
+   "what": {
+    "en": "Management of government stores and property.",
+    "ne": "सरकारी जिन्सी र सम्पत्तिको व्यवस्थापन।"
+   },
+   "office": {
+    "id": "o-fcgo",
+    "en": "Financial Comptroller General Office",
+    "ne": "महालेखा नियन्त्रक कार्यालय"
+   },
+   "by": "Financial Comptroller General Office",
+   "url": "https://newpams.fcgo.gov.np/",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "jinsi जिन्सी"
+  },
+  {
+   "slug": "ras",
+   "sdoc": "SW-01MAYM5YF8MWEHNTZR9JYHYVHJ",
+   "for": "office",
+   "name": "RAS",
+   "name_ne": "",
+   "what": {
+    "en": "Used within the Inland Revenue Department since BS 2070.",
+    "ne": "वि.सं. २०७० देखि आन्तरिक राजस्व विभागभित्र प्रयोगमा।"
+   },
+   "office": {
+    "id": "ird",
+    "en": "Inland Revenue Department",
+    "ne": "आन्तरिक राजस्व विभाग"
+   },
+   "by": "GIZ",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": ""
+  },
+  {
+   "slug": "ssf-reconciliation",
+   "sdoc": "SW-01MAYM5YHVAP5PP7WXGK475XBW",
+   "for": "office",
+   "name": "Reconciliation Software",
+   "name_ne": "",
+   "what": {
+    "en": "Reconciliation of accounts.",
+    "ne": "हिसाब मिलान।"
+   },
+   "office": {
+    "id": "ssf",
+    "en": "Social Security Fund",
+    "ne": "सामाजिक सुरक्षा कोष"
+   },
+   "by": "Tinker Technology",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": ""
+  },
+  {
+   "slug": "sims",
+   "sdoc": "SW-01MAYM5YJBF4ZZP8BC3MP6X2JR",
+   "for": "office",
+   "name": "Social Information Management System (SIMS)",
+   "name_ne": "सामाजिक सूचना व्यवस्थापन प्रणाली (SIMS)",
+   "what": {
+    "en": "Social data collected through local levels, and identity cards for persons with disabilities and senior citizens.",
+    "ne": "स्थानीय तहमार्फत सङ्कलित सामाजिक तथ्याङ्क, र अपाङ्गता भएका व्यक्ति तथा ज्येष्ठ नागरिकको परिचयपत्र।"
+   },
+   "office": {
+    "id": "mowcgss",
+    "en": "Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",
+    "ne": "महिला, बालबालिका, लैङ्गिक तथा यौनिक अल्पसङ्ख्यक र सामाजिक सुरक्षा मन्त्रालय"
+   },
+   "by": "Professional Computer System (P.) Ltd.",
+   "url": "https://sims.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Four charts of totals by group, fiscal year 2021/22",
+    "ne": "समूहअनुसार जम्मा सङ्ख्याका चार चार्ट, आर्थिक वर्ष २०२१/२२"
+   },
+   "account": "in",
+   "service": "",
+   "kw": "disability card senior citizen apangata अपाङ्गता ज्येष्ठ नागरिक परिचयपत्र"
+  },
+  {
+   "slug": "spmis",
+   "sdoc": "SW-01MAYM5YJ8JTQXD4PF76F58TTE",
+   "for": "office",
+   "name": "Social Protection Management Information System (SPMIS)",
+   "name_ne": "",
+   "what": {
+    "en": "Registration of social security allowance recipients and payment of the allowance. Developed in-house by the Department of National ID and Civil Registration.",
+    "ne": "सामाजिक सुरक्षा भत्ता पाउने व्यक्तिको दर्ता र भत्ताको भुक्तानी। राष्ट्रिय परिचयपत्र तथा पञ्जीकरण विभागले आफैँ बनाएको।"
+   },
+   "office": {
+    "id": "mowcgss",
+    "en": "Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",
+    "ne": "महिला, बालबालिका, लैङ्गिक तथा यौनिक अल्पसङ्ख्यक र सामाजिक सुरक्षा मन्त्रालय"
+   },
+   "by": "",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "bhatta allowance सामाजिक सुरक्षा भत्ता"
+  },
+  {
+   "slug": "sutra",
+   "sdoc": "SW-01MAYM5YCQ4NQZ1GZ5132YSBNX",
+   "for": "office",
+   "name": "Sub-National Treasury Regulatory Application (SuTRA)",
+   "name_ne": "",
+   "what": {
+    "en": "Budget, accounting and reporting for local governments. In use since fiscal year 2074/75.",
+    "ne": "स्थानीय सरकारको बजेट, लेखा र प्रतिवेदन। आर्थिक वर्ष २०७४/७५ देखि प्रयोगमा।"
+   },
+   "office": {
+    "id": "o-fcgo",
+    "en": "Financial Comptroller General Office",
+    "ne": "महालेखा नियन्त्रक कार्यालय"
+   },
+   "by": "",
+   "url": "https://sutra.fcgo.gov.np/",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "sutra सूत्र"
+  },
+  {
+   "slug": "tvrs",
+   "sdoc": "SW-01MAYM5YH4EWKTRZ261QH44XCQ",
+   "for": "office",
+   "name": "Traffic Violation Record System (TVRS) and Lost Vehicle/Document Management System",
+   "name_ne": "",
+   "what": {
+    "en": "Records of traffic violations and of lost vehicles and documents.",
+    "ne": "ट्राफिक नियम उल्लङ्घन तथा हराएका सवारी साधन र कागजातको अभिलेख।"
+   },
+   "office": {
+    "id": "police",
+    "en": "Nepal Police Headquarters",
+    "ne": "नेपाल प्रहरी"
+   },
+   "by": "Treeleaf Pvt. Ltd.",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "traffic lost vehicle document ट्राफिक हराएको"
+  },
+  {
+   "slug": "uitrtc-archive",
+   "sdoc": "SW-01MAYM5YE6KR8SEEXET4BMSSFT",
+   "for": "office",
+   "name": "Web-Based Archive",
+   "name_ne": "",
+   "what": {
+    "en": "Archive of the center's training, study, research and monitoring records.",
+    "ne": "केन्द्रका तालिम, अध्ययन, अनुसन्धान र अनुगमनको अभिलेख।"
+   },
+   "office": {
+    "id": "",
+    "en": "Urban Infrastructure Technology Research and Training Center",
+    "ne": "शहरी पूर्वाधार प्रविधि अनुसन्धान तथा तालिम केन्द्र"
+   },
+   "by": "",
+   "url": "",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": ""
+  }
+ ]
+}

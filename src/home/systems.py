@@ -1,0 +1,179 @@
+"""Government systems: the Government of Nepal's own systems as registered by SDOC (sdoc.gov.np/registry).
+
+data/systems.json is written by designs/govtech-nepal-systems/source/make_data.py. `site` below is build.Site for one language.
+  view(site)          the list page, systems.html
+  pages(site, out)    one page per system, systems/<slug>.html; the list opens the same card as a pop-up at the same address
+The registry's own checks (online, certificate) change by the minute, so they are left to the registry's page."""
+import html
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+D = json.loads(next(p for p in (HERE / "data" / "systems.json", HERE.parent / "data" / "systems.json") if p.exists()).read_text(encoding="utf-8"))
+SYS, SRC = D["systems"], D["source"]
+KINDS = ["public", "office", "open"]
+e = lambda s: html.escape(str(s or ""), quote=True)
+W = {
+    "find": ("Search systems", "प्रणाली खोज्नुहोस्"), "ph": ("Company, tax, job, office…", "कम्पनी, कर, रोजगारी, कार्यालय…"),
+    "who": ("Who is it for?", "कसका लागि?"), "all": ("All", "सबै"),
+    "k_public": ("For the public", "सर्वसाधारणका लागि"), "k_office": ("For office staff", "कार्यालयका कर्मचारीका लागि"), "k_open": ("Users not stated", "प्रयोगकर्ता नखुलेको"),
+    "s_public": ("Public", "सर्वसाधारण"), "s_office": ("Office staff", "कार्यालय"), "s_open": ("Not stated", "नखुलेको"),
+    "n": ("{n} systems", "{n} प्रणाली"), "n1": ("1 system", "१ प्रणाली"), "none": ("No system matches. Try the office's name.", "मिल्ने प्रणाली भेटिएन। कार्यालयको नामले खोज्नुहोस्।"),
+    "note": ("These are the government's own systems, as registered by the Software Development and Operation Centre (SDOC). SDOC is still compiling the registry, so not every system is in it. Read on {d}.",
+             "यी सरकारका आफ्नै प्रणाली हुन्, सफ्टवेयर विकास तथा सञ्चालन केन्द्र (SDOC) को अभिलेखअनुसार। SDOC ले अभिलेख तयार गर्दै छ, त्यसैले सबै प्रणाली यसमा छैनन्। पढिएको {d}। नेपाली विवरण हाम्रो अनुवाद हो।"),
+    "reg": ("SDOC registry", "SDOC को अभिलेख"), "tell": ("Something wrong? Tell us", "केही मिलेन? हामीलाई भन्नुहोस्"),
+    "go": ("Open the system", "प्रणाली खोल्नुहोस्"), "steps": ("See the steps", "सेवाका चरण हेर्नुहोस्"), "share": ("Share", "सेयर गर्नुहोस्"), "copied": ("Link copied", "लिङ्क कपी भयो"),
+    "r_for": ("For", "कसका लागि"), "r_free": ("Without signing in", "साइन इन नगरी"), "r_acc": ("Account", "खाता"), "r_off": ("Office", "कार्यालय"),
+    "r_by": ("Developer or maintainer", "विकास वा मर्मत गर्ने"), "r_url": ("Address", "ठेगाना"), "r_src": ("Source", "स्रोत"),
+    "v_public": ("The public, businesses or organisations", "सर्वसाधारण, व्यवसाय वा संस्था"), "v_office": ("Staff of government offices", "सरकारी कार्यालयका कर्मचारी"),
+    "v_open": ("Neither the registry nor its page says", "अभिलेख वा प्रणालीको पृष्ठमा खुलाइएको छैन"),
+    "f_in": ("Its front page shows only a sign-in", "पहिलो पृष्ठमा साइन इन मात्र देखिन्छ"), "f_no": ("Not checked, the page did not open for us", "जाँचिएको छैन, पृष्ठ हामीकहाँ खुलेन"),
+    "a_own": ("Can be made on its page", "प्रणालीकै पृष्ठमा बनाउन मिल्छ"), "a_staff": ("Civil servants can make one on its page", "निजामती कर्मचारीले प्रणालीकै पृष्ठमा बनाउन मिल्छ"),
+    "a_in": ("No way to register was seen on its page", "पृष्ठमा दर्ता गर्ने बाटो देखिएन"), "a_": ("Not stated", "खुलाइएको छैन"),
+    "x_by": ("Not reported in the registry", "अभिलेखमा जानकारी छैन"), "x_url": ("Not in the registry", "अभिलेखमा छैन"),
+    "src": ("read on {d}. Its current status is there.", "पढिएको {d}। अहिलेको अवस्था त्यहीँ हेर्नुहोस्।"),
+    "close": ("Close", "बन्द गर्नुहोस्"), "every": ("All government systems", "सबै सरकारी प्रणाली"), "search": ("Search the directory", "निर्देशिकामा खोज्नुहोस्"),
+    "desc": ("{name}: {what} A system of the Government of Nepal, {office}. From the SDOC registry, read on {d}.", "{name}: {what} नेपाल सरकारको प्रणाली, {office}। SDOC को अभिलेखबाट, {d} मा पढिएको।"),
+}
+
+
+def words(site):
+    return lambda k: W[k][site.L]
+
+
+def names(site, x):
+    """Name to show first and the other one, each with its language. The registry keeps names in English only."""
+    if site.lang == "ne" and x["name_ne"]:
+        return (x["name_ne"], "ne"), (x["name"], "en")
+    return (x["name"], "en"), (x["name_ne"], "ne")
+
+
+def office(site, x):
+    o = x["office"]
+    return (o["ne"], "ne") if site.lang == "ne" and o["ne"] else (o["en"], "en")
+
+
+def tl(site, t):
+    """Text with its language marked where it is not the page's."""
+    return f'<span lang="{t[1]}">{e(t[0])}</span>' if t[1] != site.lang else e(t[0])
+
+
+def view(site, icon, asset_v):
+    t, num = words(site), site.num
+    n = {k: sum(x["for"] == k for x in SYS) for k in KINDS}
+    chip = lambda k, label, c, on: f'<button type="button" class="pc-chip" data-sy-pick="{k}" aria-pressed="{"true" if on else "false"}">{label} <small>{num(c)}</small></button>'
+    chips = "".join(chip(k, t("s_" + k), n[k], k == "public") for k in KINDS) + chip("", t("all"), len(SYS), False)
+    tiles = []
+    for x in SYS:
+        a, _ = names(site, x)
+        o = office(site, x)
+        kw = " ".join([x["name"], x["name_ne"], x["what"]["en"], x["what"]["ne"], x["office"]["en"], x["office"]["ne"], x["kw"], x["url"].split("//")[-1]])
+        kw = " ".join([kw, x["name"].replace("-", " "), x["name"].replace("-", "")]).lower() if "-" in x["name"] else kw.lower()
+        tiles.append(f'<a class="sy-tile" data-for="{x["for"]}" data-s="{e(kw)}" href="systems/{x["slug"]}.html"><b>{tl(site, a)}</b><small>{e(site.pick(x["what"]))}</small><i>{tl(site, o)}</i></a>')
+        site.index.append(["systems", a[0], o[0], x["slug"], kw])
+    note = t("note").format(d=site.date(SRC["read_on"]))
+    src = SRC["url_ne"] if site.lang == "ne" else SRC["url"]
+    base = site.base
+    body = (f'<div class="wrap pb sy" data-sy data-pick="public" data-n="{e(t("n"))}" data-n1="{e(t("n1"))}" data-close="{t("close")}" data-copied="{t("copied")}">'
+            f'<label class="sg-find">{icon("search")}<span class="sr">{t("find")}</span><input type="search" data-sy-q placeholder="{t("ph")}" autocomplete="off" spellcheck="false"></label>'
+            f'<div class="pc-chips" role="group" aria-label="{t("who")}">{chips}</div>'
+            f'<p class="sy-n" data-sy-n role="status">{t("n").format(n=num(n["public"]))}</p>'
+            f'<div class="sy-grid">{"".join(tiles)}</div><p class="none" data-sy-none hidden>{t("none")}</p>'
+            f'<p class="sg-note">{icon("info")}<span>{e(note)}</span></p>'
+            f'<p class="cta"><a class="btn line" href="{src}" target="_blank" rel="noopener">{icon("ext")}{t("reg")}</a><a class="btn line" href="{site.link("contact", cur="systems")}">{icon("chat")}{t("tell")}</a></p>')
+    head = site.page_head("systems", site.s("sy_title"), site.s("sy_other"), site.s("sy_blurb"), count=len(SYS), with_filter=False)
+    tail = f'<noscript><style>.sy .sy-tile{{display:flex!important}}</style></noscript><script src="{base}systems.js?v={asset_v("systems.js")}" defer></script>'
+    return site.view("systems", head + body + site.more("systems") + "</div>") + tail
+
+
+def card(site, x, icon, up):
+    """The card, the same on the system's own page and in the pop-up. `up` leads back to the pages of this language."""
+    t = words(site)
+    a, b = names(site, x)
+    ext = lambda u, s, cls="": f'<a{cls} href="{e(u)}" target="_blank" rel="noopener">{s}</a>'
+    host = x["url"].split("//")[-1].split("/")[0]
+    free = e(site.pick(x["free"])) if x["free"] else t("x_url") if not x["url"] else t("f_in") if x["opened"] else t("f_no")
+    o = tl(site, office(site, x))
+    if x["office"]["id"]:
+        o = f'<a href="{up}o/{x["office"]["id"]}.html">{o}</a>'
+    rec = (SRC["url_ne"] if site.lang == "ne" else SRC["url"]) + "/" + x["sdoc"]
+    none = lambda s: f'<span class="oc-none">{s}</span>'
+    rows = [("r_for", t("v_" + x["for"])), ("r_free", free if x["free"] else none(free)), ("r_acc", t("a_" + x["account"]) if x["account"] in ("own", "staff") else none(t("a_" + x["account"]))),
+            ("r_off", o), ("r_by", tl(site, (x["by"], "en")) if x["by"] else none(t("x_by"))), ("r_url", ext(x["url"], e(host)) if x["url"] else none(t("x_url"))),
+            ("r_src", f'<span>{ext(rec, t("reg"))}, {e(t("src").format(d=site.date(SRC["read_on"])))}</span>')]
+    dl = "".join(f"<div><dt>{t(k)}</dt><dd>{v}</dd></div>" for k, v in rows)
+    acts = ext(x["url"], icon("ext") + t("go"), f' class="btn {"primary" if x["for"] == "public" else "line"}"') if x["url"] else ""
+    if x["service"]:
+        acts += f'<a class="btn line" href="{up}{site.link("services", "svc-" + x["service"])}">{icon("list")}{t("steps")}</a>'
+    acts += f'<button type="button" class="btn line" data-sy-share data-copied="{t("copied")}" hidden>{icon("share")}<span>{t("share")}</span></button>'
+    return (f'<article class="oc oc-page sy-card" data-sy-card><div class="oc-static"><p class="oc-kind">{t("k_" + x["for"])}</p>'
+            f'<h1{f""" lang="{a[1]}" """.rstrip() if a[1] != site.lang else ""}>{e(a[0])}</h1>' + (f'<p class="oc-alt" lang="{b[1]}">{e(b[0])}</p>' if b[0] else "")
+            + f'<p class="sy-what">{e(site.pick(x["what"]))}</p><div class="oc-acts">{acts}</div><dl class="oc-dl">{dl}</dl></div></article>')
+
+
+def pages(site, outdir, icon, asset_v, canon, live):
+    """systems/<slug>.html for every system, with its own title, description and preview tags."""
+    import hashlib
+    s, t = site.s, words(site)
+    od = outdir / "systems"
+    od.mkdir(exist_ok=True)
+    up, ab = "../", "../" + site.base
+    v = lambda f: ("?v=" + asset_v(f)) if live else ""
+    tv = "?v=" + hashlib.sha1((outdir / "o" / "t.js").read_bytes()).hexdigest()[:8]
+    keep = set()
+    for x in SYS:
+        name = x["slug"] + ".html"
+        a, b = names(site, x)
+        title = f'{a[0]} · {s("title_site")}'
+        desc = t("desc").format(name=a[0], what=site.pick(x["what"]), office=office(site, x)[0], d=site.date(SRC["read_on"]))
+        url_en, url_ne = f"{canon}systems/{name}", f"{canon}ne/systems/{name}"
+        url = url_en if site.lang == "en" else url_ne
+        ld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "WebPage", "@id": url, "url": url, "name": a[0], "description": desc, "inLanguage": site.lang, "isPartOf": {"@id": canon + "#site"}, "dateModified": SRC["read_on"]},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": s("sy_title"), "item": canon + ("" if site.lang == "en" else "ne/") + "systems.html"}, {"@type": "ListItem", "position": 2, "name": a[0], "item": url}]}]}
+        ld = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        other = ("../ne/systems/" if site.lang == "en" else "../../systems/") + name + (("?lang=" + site.other) if live else "")
+        doc = f'''<!DOCTYPE html>
+<html lang="{site.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{site.lang_js("../ne/systems/" + name)}<title>{e(title)}</title>
+{site.social(title, desc, url, url_en, url_ne, site.og_img("systems"), "article") if live else '<meta name="robots" content="noindex">'}
+<meta name="description" content="{e(desc)}">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="{ab}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{ab}assets/apple-touch-icon.png">
+<link rel="stylesheet" href="{ab}home.css{v("home.css")}">
+<link rel="stylesheet" href="{ab}systems.css{v("systems.css")}">
+<script type="application/ld+json">{ld}</script>
+<script>try{{if(localStorage.getItem('gtn-mode')==='dark')document.documentElement.setAttribute('data-gtn-theme','dark')}}catch(e){{}}</script>
+</head>
+<body data-mode="multi" data-page="system">
+<a class="skip" href="#main">{s("skip")}</a>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="{up}" aria-label="GovTech Nepal"><img class="logo l-light" src="{ab}assets/logo-wide-colour.svg" width="156" height="36" alt="GovTech Nepal"><img class="logo l-dark" src="{ab}assets/logo-wide-reversed.svg" width="156" height="36" alt="" aria-hidden="true"></a>
+  <div class="tools"><a class="home-btn" href="{up}" aria-label="{s("nav_home")}" title="{s("nav_home")}">{icon("home")}<span>{s("nav_home")}</span></a>
+  <a class="lang" href="{other}" lang="{site.other}">{s("other_lang")}</a></div>
+</div></header>
+<main id="main"><div class="wrap op">
+<p class="crumbs"><a href="{up}">{icon("home")}{s("nav_home")}</a><span aria-hidden="true">/</span><a href="{up}systems.html">{s("sy_title")}</a></p>
+{card(site, x, icon, up)}
+<p class="op-more"><a class="btn line" href="{up}systems.html">{icon("server")}{t("every")}</a><a class="btn line" href="{up}">{icon("search")}{t("search")}</a></p>
+<p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
+</div></main>
+<footer class="foot"><div class="wrap"><p class="f-line">GovTech Nepal · Gati <span class="sep">|</span> Niraj Bhusal</p><p class="muted">{s("foot_tag")}</p></div></footer>
+<script src="../o/t.js{tv}"></script>
+<script src="{ab}home.js{v("home.js")}" defer></script>
+<script src="{ab}systems.js{v("systems.js")}" defer></script>
+</body>
+</html>
+'''
+        assert "\u2014" not in doc[doc.index("<main"):], x["slug"]
+        (od / name).write_text(doc, encoding="utf-8")
+        keep.add(name)
+    for f in od.glob("*.html"):
+        if f.name not in keep:
+            f.unlink()
+    return len(keep)

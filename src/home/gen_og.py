@@ -62,6 +62,7 @@ TEXT = {
     "home": ("Find any government office", "सरकारी कार्यालय|खोज्नुहोस्", "{o} offices", "{o} कार्यालय"),
     "services": ("Government|services,|step by step", "सरकारी सेवा,|चरण चरणमा", "Passport, licence, PAN", "राहदानी, लाइसेन्स, PAN"),
     "forms": ("Fill in and print official forms", "निवेदन फाराम|यहीँ भर्नुहोस्", "{n} forms", "{n} फाराम"),
+    "systems": ("The government's own systems", "सरकारका आफ्नै|प्रणाली", "{n} official systems", "{n} आधिकारिक प्रणाली"),
     "directory": ("Government directory of Nepal", "नेपालको सरकारी|निर्देशिका", "{l} local levels", "{l} स्थानीय तह"),
     "websites": ("Government websites", "सरकारी वेबसाइट|र सम्पर्क", "{o} offices", "{o} कार्यालय"),
     "organisations": ("Who runs government tech", "प्रविधि हेर्ने|सरकारी निकाय", "{n} bodies", "{n} निकाय"),
@@ -91,7 +92,7 @@ def docs(site):
     L = site.L
     num = lambda n: site.num(f"{n:,}")
     c = site.meta["counts"]
-    ids = B.PAGE_IDS + [p for p in ("forms",) if p not in B.PAGE_IDS]
+    ids = B.PAGE_IDS + [p for p in ("forms", "systems") if p not in B.PAGE_IDS]
     assert set(ids) == set(TEXT), set(ids) ^ set(TEXT)
     out = {}
     for pid in ids:

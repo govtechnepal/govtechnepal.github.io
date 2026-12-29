@@ -169,6 +169,38 @@
    "k": "digital payment, digital payments, qr transactions, qr payments, wallet users, mobile banking users, payment statistics, payment indicators, payment data, डिजिटल भुक्तानी, क्यूआर कारोबार, क्यूआर भुक्तानी, वालेट प्रयोगकर्ता, मोबाइल बैंकिङ प्रयोगकर्ता, भुक्तानी तथ्याङ्क"
   },
   {
+   "id": "data-connectips",
+   "t": [
+    "connectIPS figures",
+    "कनेक्ट आईपीएसको तथ्याङ्क"
+   ],
+   "to": {
+    "data": "nchl"
+   },
+   "basis": "read",
+   "sub": [
+    "Transactions by fiscal year, from Nepal Clearing House",
+    "आर्थिक वर्षअनुसार कारोबार, नेपाल क्लियरिङ हाउसबाट"
+   ],
+   "k": "connectips, connect ips, nchl, nepalpay, interbank transfer, कनेक्ट आईपीएस, एनसीएचएल, नेपालपे"
+  },
+  {
+   "id": "data-shares",
+   "t": [
+    "Share account figures",
+    "सेयर खाताको तथ्याङ्क"
+   ],
+   "to": {
+    "data": "shares"
+   },
+   "basis": "read",
+   "sub": [
+    "Demat accounts and MeroShare users, from CDSC",
+    "डिम्याट खाता र मेरो सेयरका प्रयोगकर्ता, सिडिएससीबाट"
+   ],
+   "k": "demat account, demat accounts, meroshare, mero share, cdsc, डिम्याट खाता, मेरो सेयर"
+  },
+  {
    "id": "data",
    "t": [
     "Public data and figures",

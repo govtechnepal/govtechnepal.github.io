@@ -546,6 +546,13 @@
       "ne": "सर्वेक्षणको पीडीएफ"
      },
      "u": "https://giwmscdnone.gov.np/media/pdf_upload/Economic%20Survey%202082%2083%20(1)_cimkjjb.pdf"
+    },
+    {
+     "t": {
+      "en": "Nepal Telecom annual report 2081/82",
+      "ne": "नेपाल टेलिकमको वार्षिक प्रतिवेदन २०८१/८२"
+     },
+     "u": "https://cms.ntc.net.np/storage/media/dhFtN6ixvsUBdst7WcBwbkuxylIXdNM0HDlPyW2W.pdf"
     }
    ],
    "tiles": [
@@ -555,6 +562,13 @@
       "ne": "ब्रोडब्यान्ड पुगेका स्थानीय तहका केन्द्र, ७५३ मध्ये"
      },
      "v": 753
+    },
+    {
+     "t": {
+      "en": "Local levels with Nepal Telecom 4G, out of 753 (2081/82)",
+      "ne": "नेपाल टेलिकमको फोरजी पुगेका स्थानीय तह, ७५३ मध्ये (२०८१/८२)"
+     },
+     "v": 749
     }
    ],
    "notes": [
@@ -563,7 +577,7 @@
      "ne": "फोरजीको पहुँच भनेको सिग्नल पुगेको ठाउँमा बस्ने मानिसको हिस्सा हो, चलाउनेको होइन। विद्यालयका अङ्क २७,०१० सामुदायिक विद्यालयमध्येका हुन्।"
     }
    ],
-   "kw": "4g coverage optical fibre fiber km schools internet ict lab local level broadband फोरजी पहुँच अप्टिकल फाइबर विद्यालय इन्टरनेट प्रविधि ल्याब स्थानीय तह ब्रोडब्यान्ड",
+   "kw": "4g coverage optical fibre fiber km schools internet ict lab local level broadband फोरजी पहुँच अप्टिकल फाइबर विद्यालय इन्टरनेट प्रविधि ल्याब स्थानीय तह ब्रोडब्यान्ड nepal telecom ntc नेपाल टेलिकम",
    "charts": [
     {
      "k": "meter",
@@ -666,6 +680,416 @@
        "part": {
         "en": "Falgun",
         "ne": "फागुन"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "payments",
+   "icon": "budget",
+   "title": {
+    "en": "Digital payments",
+    "ne": "डिजिटल भुक्तानी"
+   },
+   "office": {
+    "en": "Nepal Rastra Bank, Payment Systems Department",
+    "ne": "नेपाल राष्ट्र बैंक, भुक्तानी प्रणाली विभाग"
+   },
+   "office_id": "nrb",
+   "when": {
+    "en": "Kartik 2083 (mid-November 2026)",
+    "ne": "कात्तिक २०८३ (सन् २०२६ मध्य नोभेम्बर)"
+   },
+   "doc": {
+    "en": "Monthly Payment Systems Indicators: Kartik, 2083 (Mid-Nov 2026)",
+    "ne": "मासिक भुक्तानी प्रणाली सूचक: कात्तिक २०८३ (सन् २०२६ मध्य नोभेम्बर)"
+   },
+   "src": "https://www.nrb.org.np/psd/payment-systems-indicators-of-2083-katik/",
+   "published": "2026-12-18",
+   "links": [
+    {
+     "t": {
+      "en": "The same sheet for Asar 2081",
+      "ne": "२०८१ असारको सोही तालिका"
+     },
+     "u": "https://www.nrb.org.np/contents/uploads/2024/09/2081_03_PS-Updated-Format-Indicators-of-Asar.pdf"
+    },
+    {
+     "t": {
+      "en": "Payment Systems Oversight Report 2081/82",
+      "ne": "भुक्तानी प्रणाली सुपरिवेक्षण प्रतिवेदन २०८१/८२"
+     },
+     "u": "https://www.nrb.org.np/psd/payment-systems-oversight-report-2081-82-2024-2025/"
+    },
+    {
+     "t": {
+      "en": "Payment Systems Department",
+      "ne": "भुक्तानी प्रणाली विभाग"
+     },
+     "u": "https://www.nrb.org.np/departments/psd/"
+    }
+   ],
+   "tiles_h": {
+    "en": "Access to payment systems, numbers at mid-November 2026",
+    "ne": "भुक्तानी प्रणालीमा पहुँच, सन् २०२६ मध्य नोभेम्बरको संख्या"
+   },
+   "tiles": [
+    {
+     "t": {
+      "en": "Mobile banking",
+      "ne": "मोबाइल बैंकिङ"
+     },
+     "v": 30892667
+    },
+    {
+     "t": {
+      "en": "Wallet",
+      "ne": "वालेट"
+     },
+     "v": 28668243
+    },
+    {
+     "t": {
+      "en": "Debit cards",
+      "ne": "डेबिट कार्ड"
+     },
+     "v": 13778277
+    },
+    {
+     "t": {
+      "en": "connectIPS users",
+      "ne": "कनेक्ट आईपीएस प्रयोगकर्ता"
+     },
+     "v": 1636577
+    }
+   ],
+   "notes": [
+    {
+     "en": "Faster payment systems covers connectIPS, Fonepay-IBFT, InstaFund and SCT-IBFT, as the sheet's own note says.",
+     "ne": "द्रुत भुक्तानी प्रणालीमा कनेक्ट आईपीएस, फोनपे-आईबीएफटी, इन्स्टाफन्ड र एससीटी-आईबीएफटी पर्छन्, तालिकाकै टिप्पणीअनुसार।"
+    },
+    {
+     "en": "The QR figure is the central bank's count for the whole country. The connectIPS amount is for its whole switch, which also carries NEPALPAY QR payments.",
+     "ne": "क्यूआरको संख्या राष्ट्र बैंकले देशभरिको गनेको हो। कनेक्ट आईपीएसको रकम त्यसको पूरै स्विचको हो, जसबाट नेपालपे क्यूआरको भुक्तानी पनि हुन्छ।"
+    }
+   ],
+   "kw": "digital payments qr wallet mobile banking connectips transactions debit cards atm fonepay esewa khalti nrb rastra bank data statistics डिजिटल भुक्तानी क्यूआर वालेट मोबाइल बैंकिङ कारोबार डेबिट कार्ड एटीएम राष्ट्र बैंक तथ्याङ्क",
+   "charts": [
+    {
+     "k": "cols",
+     "id": "qr",
+     "t": {
+      "en": "QR payments in the month of Asar",
+      "ne": "असार महिनामा भएका क्यूआर भुक्तानी"
+     },
+     "tab": "B",
+     "rows": [
+      {
+       "t": {
+        "en": "Asar 2079",
+        "ne": "२०७९ असार"
+       },
+       "v": 4281994,
+       "s": {
+        "en": "2079",
+        "ne": "२०७९"
+       }
+      },
+      {
+       "t": {
+        "en": "Asar 2080",
+        "ne": "२०८० असार"
+       },
+       "v": 9766216,
+       "s": {
+        "en": "2080",
+        "ne": "२०८०"
+       }
+      },
+      {
+       "t": {
+        "en": "Asar 2081",
+        "ne": "२०८१ असार"
+       },
+       "v": 20825615,
+       "s": {
+        "en": "2081",
+        "ne": "२०८१"
+       }
+      },
+      {
+       "t": {
+        "en": "Asar 2082",
+        "ne": "२०८२ असार"
+       },
+       "v": 40236413,
+       "s": {
+        "en": "2082",
+        "ne": "२०८२"
+       }
+      },
+      {
+       "t": {
+        "en": "Asar 2083",
+        "ne": "२०८३ असार"
+       },
+       "v": 69589977,
+       "s": {
+        "en": "2083",
+        "ne": "२०८३"
+       }
+      }
+     ]
+    },
+    {
+     "k": "rows",
+     "id": "ibft",
+     "t": {
+      "en": "Instant bank transfers by network, 2081/82, NPR million",
+      "ne": "नेटवर्कअनुसार तत्काल बैंक रकमान्तर, २०८१/८२, रु. दश लाखमा"
+     },
+     "tab": {
+      "en": "Oversight Report, page 21",
+      "ne": "सुपरिवेक्षण प्रतिवेदन, पृष्ठ २१"
+     },
+     "rows": [
+      {
+       "t": {
+        "en": "connectIPS",
+        "ne": "कनेक्ट आईपीएस"
+       },
+       "v": 7553337
+      },
+      {
+       "t": {
+        "en": "Fonepay IBFT",
+        "ne": "फोनपे आईबीएफटी"
+       },
+       "v": 2836470
+      },
+      {
+       "t": {
+        "en": "SCT Smart IBFT",
+        "ne": "एससीटी स्मार्ट आईबीएफटी"
+       },
+       "v": 14890
+      },
+      {
+       "t": {
+        "en": "InstaFund",
+        "ne": "इन्स्टाफन्ड"
+       },
+       "v": 13560
+      }
+     ]
+    },
+    {
+     "k": "pair",
+     "t": {
+      "en": "Transactions in the month of Kartik, last year and this year",
+      "ne": "कात्तिक महिनाको कारोबार संख्या, गत वर्ष र यस वर्ष"
+     },
+     "tab": "B",
+     "wide": true,
+     "names": [
+      {
+       "en": "Kartik 2082",
+       "ne": "२०८२ कात्तिक"
+      },
+      {
+       "en": "Kartik 2083",
+       "ne": "२०८३ कात्तिक"
+      }
+     ],
+     "rows": [
+      {
+       "t": {
+        "en": "Mobile banking",
+        "ne": "मोबाइल बैंकिङ"
+       },
+       "v": [
+        58875367,
+        69580696
+       ]
+      },
+      {
+       "t": {
+        "en": "QR-based payments",
+        "ne": "क्यूआरमा आधारित भुक्तानी"
+       },
+       "v": [
+        36492296,
+        58776931
+       ]
+      },
+      {
+       "t": {
+        "en": "Wallet",
+        "ne": "वालेट"
+       },
+       "v": [
+        37852538,
+        46749688
+       ]
+      },
+      {
+       "t": {
+        "en": "Faster payment systems",
+        "ne": "द्रुत भुक्तानी प्रणाली"
+       },
+       "v": [
+        15868888,
+        18613742
+       ]
+      },
+      {
+       "t": {
+        "en": "ATM cash withdrawal",
+        "ne": "एटीएमबाट नगद झिकेको"
+       },
+       "v": [
+        9413274,
+        8251941
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nchl",
+   "icon": "swatch",
+   "title": {
+    "en": "connectIPS and NEPALPAY",
+    "ne": "कनेक्ट आईपीएस र नेपालपे"
+   },
+   "office": {
+    "en": "Nepal Clearing House Limited (NCHL)",
+    "ne": "नेपाल क्लियरिङ हाउस लिमिटेड (एनसीएचएल)"
+   },
+   "office_id": null,
+   "when": {
+    "en": "Fiscal year 2082/83 (to mid-July 2026)",
+    "ne": "आर्थिक वर्ष २०८२/८३ (सन् २०२६ मध्य जुलाईसम्म)"
+   },
+   "doc": {
+    "en": "NCHL System Transactions, as of Shrawan end 2083, page 1",
+    "ne": "एनसीएचएल प्रणालीको कारोबार, २०८३ साउन मसान्तसम्म, पृष्ठ १"
+   },
+   "src": "https://nchl.com.np/wp-content/uploads/2026/09/Monthly-transaction-Shrawan-End-2083.pdf",
+   "links": [
+    {
+     "t": {
+      "en": "NCHL newsletter, 15 August 2026",
+      "ne": "एनसीएचएलको न्युजलेटर, सन् २०२६ अगस्ट १५"
+     },
+     "u": "https://nchl.com.np/wp-content/uploads/2026/08/Newsletter_NCHL-Connect_-Vol-2_Issue-I_15-August-2026.pdf"
+    }
+   ],
+   "tiles_h": {
+    "en": "Transactions in 2082/83",
+    "ne": "२०८२/८३ मा भएका कारोबार"
+   },
+   "tiles": [
+    {
+     "t": {
+      "en": "All NCHL systems",
+      "ne": "एनसीएचएलका सबै प्रणाली"
+     },
+     "v": 238215226
+    },
+    {
+     "t": {
+      "en": "NEPALPAY QR",
+      "ne": "नेपालपे क्यूआर"
+     },
+     "v": 35635526
+    }
+   ],
+   "notes": [
+    {
+     "en": "These are the company's own figures. The central bank's totals in Digital payments already cover connectIPS, so the two are not added.",
+     "ne": "यी कम्पनीकै तथ्याङ्क हुन्। डिजिटल भुक्तानीमा दिइएको राष्ट्र बैंकको जम्मामा कनेक्ट आईपीएस पनि पर्छ, त्यसैले दुवै जोडिँदैनन्।"
+    }
+   ],
+   "kw": "nchl nepal clearing house connectips nepalpay qr rps npi interbank transfer transactions yearly एनसीएचएल नेपाल क्लियरिङ हाउस कनेक्ट आईपीएस नेपालपे क्यूआर कारोबार रकमान्तर",
+   "charts": [
+    {
+     "k": "cols",
+     "id": "cips",
+     "wide": true,
+     "t": {
+      "en": "connectIPS transactions, by fiscal year",
+      "ne": "कनेक्ट आईपीएस कारोबार, आर्थिक वर्षअनुसार"
+     },
+     "tab": null,
+     "rows": [
+      {
+       "t": {
+        "en": "2077/78",
+        "ne": "२०७७/७८"
+       },
+       "v": 18980725,
+       "s": {
+        "en": "2077/78",
+        "ne": "२०७७/७८"
+       }
+      },
+      {
+       "t": {
+        "en": "2078/79",
+        "ne": "२०७८/७९"
+       },
+       "v": 39601971,
+       "s": {
+        "en": "2078/79",
+        "ne": "२०७८/७९"
+       }
+      },
+      {
+       "t": {
+        "en": "2079/80",
+        "ne": "२०७९/८०"
+       },
+       "v": 50578760,
+       "s": {
+        "en": "2079/80",
+        "ne": "२०७९/८०"
+       }
+      },
+      {
+       "t": {
+        "en": "2080/81",
+        "ne": "२०८०/८१"
+       },
+       "v": 75597308,
+       "s": {
+        "en": "2080/81",
+        "ne": "२०८०/८१"
+       }
+      },
+      {
+       "t": {
+        "en": "2081/82",
+        "ne": "२०८१/८२"
+       },
+       "v": 112358707,
+       "s": {
+        "en": "2081/82",
+        "ne": "२०८१/८२"
+       }
+      },
+      {
+       "t": {
+        "en": "2082/83",
+        "ne": "२०८२/८३"
+       },
+       "v": 144724832,
+       "s": {
+        "en": "2082/83",
+        "ne": "२०८२/८३"
        }
       }
      ]
@@ -959,152 +1383,6 @@
    ]
   },
   {
-   "id": "payments",
-   "icon": "budget",
-   "title": {
-    "en": "Digital payments",
-    "ne": "डिजिटल भुक्तानी"
-   },
-   "office": {
-    "en": "Nepal Rastra Bank, Payment Systems Department",
-    "ne": "नेपाल राष्ट्र बैंक, भुक्तानी प्रणाली विभाग"
-   },
-   "office_id": "nrb",
-   "when": {
-    "en": "Kartik 2083 (mid-November 2026)",
-    "ne": "कात्तिक २०८३ (सन् २०२६ मध्य नोभेम्बर)"
-   },
-   "doc": {
-    "en": "Monthly Payment Systems Indicators: Kartik, 2083 (Mid-Nov 2026)",
-    "ne": "मासिक भुक्तानी प्रणाली सूचक: कात्तिक २०८३ (सन् २०२६ मध्य नोभेम्बर)"
-   },
-   "src": "https://www.nrb.org.np/psd/payment-systems-indicators-of-2083-katik/",
-   "published": "2026-12-18",
-   "links": [
-    {
-     "t": {
-      "en": "Payment Systems Department",
-      "ne": "भुक्तानी प्रणाली विभाग"
-     },
-     "u": "https://www.nrb.org.np/departments/psd/"
-    }
-   ],
-   "tiles_h": {
-    "en": "Access to payment systems, numbers at mid-November 2026",
-    "ne": "भुक्तानी प्रणालीमा पहुँच, सन् २०२६ मध्य नोभेम्बरको संख्या"
-   },
-   "tiles": [
-    {
-     "t": {
-      "en": "Mobile banking",
-      "ne": "मोबाइल बैंकिङ"
-     },
-     "v": 30892667
-    },
-    {
-     "t": {
-      "en": "Wallet",
-      "ne": "वालेट"
-     },
-     "v": 28668243
-    },
-    {
-     "t": {
-      "en": "Debit cards",
-      "ne": "डेबिट कार्ड"
-     },
-     "v": 13778277
-    },
-    {
-     "t": {
-      "en": "connectIPS users",
-      "ne": "कनेक्ट आईपीएस प्रयोगकर्ता"
-     },
-     "v": 1636577
-    }
-   ],
-   "notes": [
-    {
-     "en": "Faster payment systems covers connectIPS, Fonepay-IBFT, InstaFund and SCT-IBFT, as the sheet's own note says.",
-     "ne": "द्रुत भुक्तानी प्रणालीमा कनेक्ट आईपीएस, फोनपे-आईबीएफटी, इन्स्टाफन्ड र एससीटी-आईबीएफटी पर्छन्, तालिकाकै टिप्पणीअनुसार।"
-    }
-   ],
-   "kw": "digital payments qr wallet mobile banking connectips transactions debit cards atm fonepay esewa khalti nrb rastra bank data statistics डिजिटल भुक्तानी क्यूआर वालेट मोबाइल बैंकिङ कारोबार डेबिट कार्ड एटीएम राष्ट्र बैंक तथ्याङ्क",
-   "charts": [
-    {
-     "k": "pair",
-     "t": {
-      "en": "Transactions in the month of Kartik, last year and this year",
-      "ne": "कात्तिक महिनाको कारोबार संख्या, गत वर्ष र यस वर्ष"
-     },
-     "tab": "B",
-     "wide": true,
-     "names": [
-      {
-       "en": "Kartik 2082",
-       "ne": "२०८२ कात्तिक"
-      },
-      {
-       "en": "Kartik 2083",
-       "ne": "२०८३ कात्तिक"
-      }
-     ],
-     "rows": [
-      {
-       "t": {
-        "en": "Mobile banking",
-        "ne": "मोबाइल बैंकिङ"
-       },
-       "v": [
-        58875367,
-        69580696
-       ]
-      },
-      {
-       "t": {
-        "en": "QR-based payments",
-        "ne": "क्यूआरमा आधारित भुक्तानी"
-       },
-       "v": [
-        36492296,
-        58776931
-       ]
-      },
-      {
-       "t": {
-        "en": "Wallet",
-        "ne": "वालेट"
-       },
-       "v": [
-        37852538,
-        46749688
-       ]
-      },
-      {
-       "t": {
-        "en": "Faster payment systems",
-        "ne": "द्रुत भुक्तानी प्रणाली"
-       },
-       "v": [
-        15868888,
-        18613742
-       ]
-      },
-      {
-       "t": {
-        "en": "ATM cash withdrawal",
-        "ne": "एटीएमबाट नगद झिकेको"
-       },
-       "v": [
-        9413274,
-        8251941
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "civil",
    "icon": "doc",
    "title": {
@@ -1201,6 +1479,86 @@
         "ne": "सम्बन्ध विच्छेद"
        },
        "v": 136477
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shares",
+   "icon": "chart",
+   "title": {
+    "en": "Share accounts online",
+    "ne": "अनलाइन सेयर खाता"
+   },
+   "office": {
+    "en": "CDS and Clearing Limited (CDSC)",
+    "ne": "सिडिएस एण्ड क्लियरिङ लिमिटेड"
+   },
+   "office_id": null,
+   "when": {
+    "en": "As shown on its site on 29 December 2026",
+    "ne": "सन् २०२६ डिसेम्बर २९ मा यसको साइटमा देखिएको"
+   },
+   "doc": {
+    "en": "CDSC Updates, on the company's home page",
+    "ne": "कम्पनीको गृहपृष्ठको सिडिएससी अपडेट्स"
+   },
+   "src": "https://cdsc.com.np/",
+   "links": [],
+   "tiles": [],
+   "notes": [
+    {
+     "en": "The company puts no date beside these counts and does not say what makes a user active.",
+     "ne": "कम्पनीले यी संख्याको मिति दिएको छैन र सक्रिय प्रयोगकर्ता कसलाई मानिएको हो भन्ने पनि खुलाएको छैन।"
+    }
+   ],
+   "kw": "cdsc meroshare mero share demat account share market ipo investors nepse सिडिएससी मेरो सेयर डिम्याट खाता सेयर बजार लगानीकर्ता आईपीओ",
+   "charts": [
+    {
+     "k": "steps",
+     "wide": true,
+     "t": {
+      "en": "From demat account to MeroShare",
+      "ne": "डिम्याट खातादेखि मेरो सेयरसम्म"
+     },
+     "tab": null,
+     "rows": [
+      {
+       "t": {
+        "en": "Demat accounts",
+        "ne": "डिम्याट खाता"
+       },
+       "v": 8171155,
+       "s": {
+        "en": "Demat accounts",
+        "ne": "डिम्याट खाता"
+       },
+       "c": 3
+      },
+      {
+       "t": {
+        "en": "Registered MeroShare users",
+        "ne": "मेरो सेयरका दर्ता प्रयोगकर्ता"
+       },
+       "v": 7262614,
+       "s": {
+        "en": "Registered",
+        "ne": "दर्ता"
+       },
+       "c": 2
+      },
+      {
+       "t": {
+        "en": "Active MeroShare users",
+        "ne": "मेरो सेयरका सक्रिय प्रयोगकर्ता"
+       },
+       "v": 5089267,
+       "s": {
+        "en": "Active",
+        "ne": "सक्रिय"
+       },
+       "c": 1
       }
      ]
     }

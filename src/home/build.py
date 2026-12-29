@@ -26,6 +26,7 @@ sys.path.insert(0, str(HERE))
 from strings import STR, LEVELS, TAGS, COLS, WAYS, PROVINCES, PROVINCE_NE, GROUPS, GROUP_ORDER, CAT_BLURB, MENU, BIG, PLAIN, STAGES, PDESC, FAQ, PGROUPS  # noqa: E402
 from strings import SVC_GROUPS, SVC_TILE  # noqa: E402
 import ask_kb  # noqa: E402
+import systems as SY  # noqa: E402
 import offices as OF  # noqa: E402
 from art import ART, HERO  # noqa: E402
 
@@ -62,7 +63,9 @@ e = lambda s: html.escape(str(s or ""), quote=True)
 NE_DIG = str.maketrans("0123456789", "०१२३४५६७८९")
 MON_EN = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 MON_NE = "जनवरी फेब्रुअरी मार्च अप्रिल मे जुन जुलाई अगस्ट सेप्टेम्बर अक्टोबर नोभेम्बर डिसेम्बर".split()
-PAGE_IDS = [m[0] for m in MENU if MULTI or m[0] != "forms"]  # the one-file preview leaves the forms to the site itself: they need their own files
+# the numbers of the home page and About us, in order: eight, so that four or two in a row leave no empty place; each is counted from the data
+GLANCE = ("websites", "services", "forms", "systems", "policies", "initiatives", "budget", "open-source")
+PAGE_IDS = [m[0] for m in MENU if MULTI or m[0] not in ("forms", "systems")]  # the one-file preview leaves the forms to the site itself: they need their own files
 ART.setdefault("directory", ART["websites"])
 for _p in PLAIN:
     ART.setdefault(_p, ART["get-involved"])
@@ -130,6 +133,7 @@ SYM = {
     "policy": '<path d="M7 3h8l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 15.5h6M9 8.5h3"/>',
     "star": '<path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.7l5.9-.9z"/>',
     "budget": '<rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.6v.2M17.5 14.2v.2"/>',
+    "server": '<rect x="4" y="4" width="16" height="6.5" rx="2"/><rect x="4" y="13.5" width="16" height="6.5" rx="2"/><path d="M7.5 7.25v.01M7.5 16.75v.01M11.5 7.25h5M11.5 16.75h5"/>',
     "code": '<path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5"/><path d="M13.5 5.5l-3 13"/>',
     "wrench": '<path d="M14.5 6.5a4 4 0 0 0 5 5l-8 8a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5 17 4"/>',
     "phone": '<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>',
@@ -197,13 +201,14 @@ class Site:
         self.counts["policies"] += len(self.reg)
         _sv = json.loads((DATA / "services.json").read_text(encoding="utf-8"))
         self.services, self.svc_read, self.svc_note = _sv["services"], _sv["read_on"], _sv["note"]
-        self.counts["services"] = len(self.services)
+        self.counts["services"] = len(SVC_TILE)  # what the Services page shows: the service cards, the look-ups and the postal codes
         self.stats = json.loads((DATA / "stats.json").read_text(encoding="utf-8"))
         self.counts["data"] = len(self.stats["sets"])
         self.postal = json.loads((DATA / "postal.json").read_text(encoding="utf-8"))
         self.counts["postal"] = len(self.postal["rows"])
         self.forms = [f for f in json.loads((DATA / "forms" / "forms.json").read_text(encoding="utf-8"))["forms"] if f["status"] == "ready"]
         self.counts["forms"] = len(self.forms)
+        self.counts["systems"] = len(SY.SYS)
         self.postal_towns = json.loads((DATA / "postal_towns.json").read_text(encoding="utf-8"))
         self.index = []
         self.map = load("map.json")
@@ -247,7 +252,8 @@ class Site:
 
     # ---------------------------------------------------------------- small helpers
     def s(self, k):
-        return STR[k][self.L]
+        t = STR[k][self.L]
+        return t.replace("{postal}", self.num(len(self.postal["rows"]))) if "{postal}" in t else t
 
     def sf(self, k):
         return STR[k][self.L].format(**self.f)
@@ -284,8 +290,8 @@ class Site:
     def link(self, pid, frag="", cur=None):
         """Address of a page (or of an element on it) from the page `cur`."""
         if not MULTI:
-            if pid == "forms":
-                return CANON + ("" if self.lang == "en" else "ne/") + "forms.html" + ("#" + frag if frag else "")
+            if pid in ("forms", "systems"):
+                return CANON + ("" if self.lang == "en" else "ne/") + pid + ".html" + ("#" + frag if frag else "")
             return "#" + (frag or pid)
         if cur == pid and frag:
             return "#" + frag
@@ -762,10 +768,11 @@ class Site:
     def nav(self, cur):
         """The site navigation: links for the top bar (wide screens), the main action, and the bottom bar with its Menu sheet (phones)."""
         s = self.s
-        top = [("home", "", s("nav_home"), "home"), ("services", "", s("nav_services"), "card"), ("websites", "", s("nav_dir"), "federal"),
-               ("websites", "map", s("nav_map"), "province"), ("policies", "", s("nav_pol"), "policy"), ("open-source", "", s("nav_projects"), "code")]
-        g_dir, g_about = (["forms"] if MULTI else []) + ["directory", "data", "postal", "organisations", "initiatives", "highlighted", "budget"], ["about", "impact", "contact", "brand"]
-        s_dir = ["policies"] + g_dir + ["open-source"]
+        top = [("home", "", s("nav_home"), "home"), ("services", "", s("nav_services"), "card"), ("systems", "", s("nav_systems"), "server"), ("websites", "", s("nav_dir"), "federal"),
+               ("websites", "map", s("nav_map"), "province"), ("policies", "", s("nav_pol"), "policy")]
+        tab = [x for x in top if x[0] in ("home", "services", "websites")]  # the phone's bottom bar; the systems lead its Menu sheet
+        g_dir, g_about = (["forms"] if MULTI else []) + ["directory", "data", "postal", "organisations", "initiatives", "highlighted", "budget", "open-source"], ["about", "impact", "contact", "brand"]
+        s_dir = ["systems", "policies"] + g_dir
 
         def a(cls, p, frag, t, ic=""):
             at = f' data-frag="{frag}" data-nav-of="{p}"' if frag else f' data-nav="{p}"'
@@ -787,7 +794,7 @@ class Site:
                 f'<div class="mega-side"><p class="mega-h">{s("grp_set")}</p>{seg}{install}{small}</div></div></details>')
         links = "".join(a("nl", p, frag, t, ic) for p, frag, t, ic in top) + mega
         cta = f'<a class="hcta" data-nav="get-involved" href="{self.link("get-involved", cur=cur)}"{self.cur("get-involved", cur)}>{icon("plus")}<span>{s("nav_cta")}</span></a>'
-        tabs = "".join(a("tb", p, frag, t, ic) for p, frag, t, ic in top[:4])
+        tabs = "".join(a("tb", p, frag, t, ic) for p, frag, t, ic in tab)
         sheet = (f'<details class="sheet{on(s_dir + g_about + ["get-involved"])}" data-menu data-nav-group="{" ".join(s_dir + g_about + ["get-involved"])}">'
                  f'<summary class="tb"><span class="tb-i">{icon("grid")}</span><span>{s("nav_menu")}</span></summary>'
                  f'<div class="sheet-panel"><span class="sheet-grab" aria-hidden="true"></span>'
@@ -950,7 +957,7 @@ class Site:
         s = self.s
         head = self.page_head("about", s("ab_title"), s("ab_other"), s("ab_blurb"), with_filter=False)
         stats = "".join(f'<li><a href="{self.link(c, cur="about")}" data-nav="{c}"><b>{self.num(self.counts[c])}</b><span>{s("hs_" + c)}</span>{icon("arrow", "i hs-go")}</a></li>'
-                        for c in ("websites", "organisations", "initiatives", "policies", "budget", "open-source") if self.counts[c])
+                        for c in GLANCE if self.counts[c])
         body = f'''<div class="wrap pb">
 <h2 class="sec-h">{icon("info")}{s("ab_what_h")}</h2><p class="sec-lead wide">{s("ab_what_p")}</p>
 <p class="sec-lead wide">{s("lead")} <a class="lead-how" href="#method">{s("lead_how")}</a></p>
@@ -985,7 +992,7 @@ class Site:
     # Pictures NB supplied on 29 Dec 2026, made by gen_svc_supplied.py: (what it shows in English, in Nepali, whose mark it is or None).
     # The site claims no licence for them. The Nagarik App has one logo for each language: assets/svc/nagarik-app-en.webp and -ne.webp.
     SVC_OWN = {
-        "postal": ("A Nepal Post mail truck", "नेपाल हुलाकको डाँक गाडी", ("Nepal Post", "नेपाल हुलाक")),
+        "postal": ("Hulak Sewa: an open envelope with two Nepal Post stamps", "हुलाक सेवा: दुई हुलाक टिकटसहितको खुला खाम", ("Nepal Post", "नेपाल हुलाक")),
         "passport": ("Covers of the green and the brown Nepali passport", "हरियो र खैरो नेपाली राहदानीका आवरण", None),
         "noc": ("Heading of the ministry's NOC Online page", "मन्त्रालयको NOC Online पृष्ठको शीर्षक", None),
         "traffic-fine": ("A traffic police officer writing a receipt", "रसिद लेख्दै गरेका ट्राफिक प्रहरी", None),
@@ -1279,8 +1286,12 @@ class Site:
         lines = "".join(f'<polyline class="l{r["c"]}" points="{" ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(r["v"]))}"/>' for r in c["series"])
         grid = "".join(f'<line x1="0" x2="100" y1="{y}" y2="{y}"/>' for y in (0, 50, 100))
         dots = "".join(f'<i class="d c{r["c"]}" style="left:{X(i):.1f}%;top:{Y(v):.1f}%" data-tip="{e(pk(r["t"]))}, {e(when(i))}: {self.big(v)}"></i>' for r in c["series"] for i, v in enumerate(r["v"]))
-        ends = "".join(f'<span class="cl-e" style="top:{Y(r["v"][-1]):.1f}%">{e(pk(r["t"]))}<b>{self.short(r["v"][-1])}</b></span>' for r in c["series"])
-        ticks = "".join(f'<span style="left:{X(i):.1f}%">{e(pk(t["m"]))}<br>{self.num(t["y"])}</span>' for i, t in enumerate(xs))
+        ends, low = "", -99
+        for r in sorted(c["series"], key=lambda r: -r["v"][-1]):  # names at the line ends keep apart, so no two run into each other
+            low = max(Y(r["v"][-1]), low + 22)
+            ends += f'<span class="cl-e" style="top:{low:.1f}%">{e(pk(r["t"]))}<b>{self.short(r["v"][-1])}</b></span>'
+        near = lambda i: 0 < i < len(xs) - 1 and X(i + 1) - X(i) < 20  # left out on a phone, where it would touch the last one
+        ticks = "".join(f'<span{" class=nr" if near(i) else ""} style="left:{X(i):.1f}%">{e(pk(t["m"]))}<br>{self.num(t["y"])}</span>' for i, t in enumerate(xs))
         return (f'<div class="cl"><div class="cl-p"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="g">{grid}</g>{lines}</svg>{dots}{ends}</div>'
                 f'<div class="cl-x" aria-hidden="true">{ticks}</div></div>')
 
@@ -1341,8 +1352,8 @@ class Site:
         nid, pas, lic, fib, four, vot = ch("nid", 0), ch("passport", 0), by["licence"]["tiles"], ch("telecom", 1), ch("telecom", 2), ch("voters", 1)
         use, who, cov, pan, civ = ch("internet", 0)[0]["v"], ch("internet", 1), ch("reach", 0), ch("pan", 0), ch("civil", 0)
         main = max(i for i, r in enumerate(pas) if not r.get("part"))
-        qr = next(r for r in by["payments"]["charts"][0]["rows"] if r["t"]["en"].startswith("QR"))
-        names = by["payments"]["charts"][0]["names"]
+        qr, ibf, cip, dem, acc = ch("payments", 0), ch("payments", 1), ch("nchl", 0), ch("shares", 0), by["payments"]["tiles"]
+        bn = lambda v: f"{v / 1e3:,.0f}B" if self.lang == "en" else f"{v / 1e5:.1f} खर्ब".translate(NE_DIG)  # the source counts in million rupees
         T = [("int", "internet", "hd_int", self.pct(use), s("bt_int"), shares([(s("bt_int1"), use, 1), (e(pk(who[2]["t"])), who[2]["v"], 2), (e(pk(who[3]["t"])), who[3]["v"], 3)]), "hd_nso"),
              ("nid", "nid", "hd_nid", nid[0]["v"], s("bt_nid"), bars([(r, r["v"]) for r in nid], lambda r: r["s"], nid[0]["v"]), "hd_don"),
              ("vot", "voters", "hd_vot", by["voters"]["tiles"][0]["v"], s("bt_vot"), self.pv_map(vot, own=MULTI or cur == "home"), "hd_ec"),
@@ -1353,14 +1364,19 @@ class Site:
              ("lic", "licence", "hd_lic", lic[0]["v"], s("bt_lic"), bars([(s("bt_lic1"), lic[0]["v"]), (s("bt_lic2"), lic[1]["v"])], lambda t: {"en": t, "ne": t}, lic[0]["v"], self.big), "hd_es"),
              ("pan", "pan", "hd_pan", by["pan"]["tiles"][0]["v"], s("bt_pan"), split(pan, 2), "hd_es"),
              ("civ", "civil", "hd_civ", by["civil"]["tiles"][0]["v"], s("bt_civ"), bars([(r, r["v"]) for r in civ[:3]], lambda r: r["t"], civ[0]["v"]), "hd_don"),
-             ("qr", "payments", "hd_qr", qr["v"][1], s("bt_qr"), bars([(n, v) for n, v in zip(names, qr["v"])], lambda n: n, max(qr["v"])), "hd_nrb")]
+             ("qr", "payments", "hd_qr", qr[-1]["v"], s("bt_qr"), cols(qr, len(qr) - 1), "hd_nrb3"),
+             ("cip", "nchl", "hd_cip", cip[-1]["v"], s("bt_cip"), cols(cip, len(cip) - 1), "hd_nchl"),
+             ("ibf", "payments", "hd_ibf", (("NPR " if self.lang == "en" else "रु. ") + bn(ibf[0]["v"]).rstrip("B").replace(" खर्ब", ""), "billion" if self.lang == "en" else "खर्ब"), s("bt_ibf"),
+              '<ul class="bt-bars">' + "".join(f'<li><span>{e(pk(r["t"]))}</span><b>{bn(r["v"])}</b><i><u class="c{k}" style="width:{100 * r["v"] / ibf[0]["v"]:.1f}%"></u></i></li>' for r, k in zip(ibf[:2], (1, 2))) + "</ul>", "hd_nrb2"),
+             ("mob", "payments", "hd_mob", acc[0]["v"], s("bt_mob"), bars([(r, r["v"]) for r in acc[:3]], lambda r: r["t"], acc[0]["v"]), "hd_nrb"),
+             ("dem", "shares", "hd_dem", dem[0]["v"], s("bt_dem"), bars([(r, r["v"]) for r in dem], lambda r: r["s"], dem[0]["v"]), "hd_cdsc")]
         if cur == "home":  # the home page keeps to one large row and one small one
             T = [x for x in T if x[0] in ("int", "nid", "vot", "g4", "pas", "lic", "qr")]
         li = []
         for k, (cls, sid, t, n, cap, vis, src) in enumerate(T):
-            v, unit = (n[:-1], "%") if isinstance(n, str) else self.nu(n)
+            v, unit = n if isinstance(n, tuple) else (n[:-1], "%") if isinstance(n, str) else self.nu(n)
             sp = "" if cur == "home" and MULTI else f' data-sp="pd-{sid}"'
-            li.append(f'<li class="bt bt-{cls}{" t-k" if cls in ("int", "g4") else " t-r" if cls == "pas" else ""}" style="--i:{k}"><a href="{self.link("data", "pd-" + sid, cur)}"{sp}>'
+            li.append(f'<li class="bt bt-{cls}{" t-k" if cls in ("int", "g4", "cip") else " t-r" if cls == "pas" else ""}" style="--i:{k}"><a href="{self.link("data", "pd-" + sid, cur)}"{sp}>'
                       f'<span class="bt-t">{s(t)}{icon("arrow")}</span><div class="bt-h"><b class="bt-n">{v}{(("" if unit == "%" else " ") + f"<small>{unit}</small>") if unit else ""}</b><span class="bt-c">{e(cap)}</span></div>'
                       f'<div class="bt-v">{vis}</div><span class="bt-s">{s(src)}</span></a></li>')
         return f'<ul class="bt-g{" bt-full" if cur == "data" else ""}" data-rise>{"".join(li)}</ul>'
@@ -1609,7 +1625,7 @@ class Site:
         rows.append((num(self.counts["policies"]), s("hs_policies"), self.link("policies", cur="home")))
         if len(money) > 2:
             rows.append((self.pick(money[2]["amount_text"]), self.pick(money[2]["label"]) + ", " + s("fx_budget"), self.link("budget", cur="home")))
-        rows.append((num(77), s("fx_dist"), self.link("websites", "map", "home")))
+        rows.append((num(len(self.d["districts"]) if "districts" in self.d else len(self.map["districts"])), s("fx_dist"), self.link("websites", "map", "home")))
         items = "".join(f'<a class="fx{" on" if i == 0 else ""}" href="{h}"><b>{e(a)}</b> <span>{e(b)}</span></a>' for i, (a, b, h) in enumerate(rows))
         return f'<div class="facts" data-facts role="group" aria-label="{s("fx_label")}"><i class="fx-dot" aria-hidden="true"></i>{items}</div>'
 
@@ -1623,7 +1639,7 @@ class Site:
         s, num = self.s, self.num
         tries = "".join(f'<button type="button">{e(x)}</button>' for x in self.entries["try"][self.lang])
         hero_stats = "".join(f'<li><a href="{self.link(c, cur="home")}"><b><i>{num(self.counts[c])}</i></b><span>{s("hs_" + c)}</span>{icon("arrow", "i hs-go")}</a></li>'
-                             for c in ("websites", "organisations", "initiatives", "policies", "budget", "open-source") if self.counts[c])
+                             for c in GLANCE if self.counts[c])
         more = "".join(f'<a data-nav="{p}" href="{self.link(p, cur="home")}">{icon(MEN[p][1])}{e(MEN[p][3][self.L])}</a>' for p in ("data", "about", "impact", "get-involved", "contact"))
         return self.view("home", f'''<section class="hero"><div class="wrap hero-in">
   <div class="hero-text">
@@ -1759,6 +1775,8 @@ class Site:
             for name in ("home.css", "home.js"):
                 assert tpl.count(self.base + name + '"') == 1, name
                 tpl = tpl.replace(self.base + name + '"', f'{self.base}{name}?v={asset_v(name)}"')
+        if cur == "systems":
+            tpl = tpl.replace("</head>", f'<link rel="stylesheet" href="{self.base}systems.css?v={asset_v("systems.css")}">\n</head>', 1)
         if cur == "forms":  # after home.css, which it builds on
             tpl = tpl.replace("</head>", f'<link rel="stylesheet" href="{self.base}forms.css?v={asset_v("forms.css")}">\n</head>', 1)
         return tpl
@@ -1775,6 +1793,7 @@ class Site:
         views["postal"] = self.postal_view()
         if MULTI:
             views["forms"] = self.forms_view()
+            views["systems"] = SY.view(self, icon, asset_v)
         views["directory"] = self.directory_view()
         views["home"] = self.home_view()  # last: it carries the search index of everything above
         outdir = OUT if self.lang == "en" else OUT / "ne"
@@ -1792,6 +1811,7 @@ class Site:
             sizes["index.html"] = len(doc.encode())
         if MULTI:
             sizes["office pages"] = self.office_pages(outdir)
+            sizes["system pages"] = SY.pages(self, outdir, icon, asset_v, CANON, LIVE)
         return self.counts, sizes
 
     def office_pages(self, outdir):
@@ -1950,6 +1970,8 @@ def build_ask(en, ne):
     # policies, projects, initiatives and bodies: the name, who it is by, what the page says of it and its official page
     lst = [[x["c"], x["name"], x.get("name_ne") or x["name"], x.get("by") or "", x.get("by_ne") or x.get("by") or "", x["url"], x.get("summary") or "", x.get("summary_ne") or x.get("summary") or ""] for x in raw("entries.json")["entries"] if x["c"] != "policies"]
     lst += [["policies", x["name"], x.get("name_ne") or x["name"], " \u00b7 ".join(v for v in (STAGES[x["stage"]][0], x.get("by")) if v), " \u00b7 ".join(v for v in (STAGES[x["stage"]][1], x.get("by_ne") or x.get("by")) if v), x["url"]] for x in raw("policies.json")["entries"]]
+    # the government's own systems, from the SDOC registry
+    lst += [["systems", x["name"], x["name_ne"] or x["name"], x["office"]["en"], x["office"]["ne"] or x["office"]["en"], x["url"] or SY.SRC["url"] + "/" + x["sdoc"], x["what"]["en"], x["what"]["ne"]] for x in SY.SYS]
     kb = {"faq": faq, "svc": sv, "top": top, "asp": ask_kb.ASPECTS, "noun": ask_kb.NOUN, "amb": ask_kb.AMBIG, "start": ask_kb.START, "ui": ask_kb.UI, "lst": lst}
     js = ("/* GovTech Nepal: what the helper answers from. Written by scripts/build.py, do not edit by hand. */\n"
           "window.GTN_ASK=" + json.dumps(kb, ensure_ascii=False, separators=(",", ":")) + ";\n")
@@ -1979,7 +2001,7 @@ def write_pwa(out):
     hub = [p + ".html" for p in PAGE_IDS if p != "home"]
     css = (out / "home.css").read_text(encoding="utf-8")
     fonts = sorted(set(re.findall(r"url\((assets/fonts/[^)]+?\.woff2)\)", css)))
-    core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "offices.js?v=" + asset_v("offices.js"), "forms.css?v=" + asset_v("forms.css"), "forms.js?v=" + asset_v("forms.js"), "assets/forms/forms-data.js?v=" + asset_v("assets/forms/forms-data.js"), "site.webmanifest", "assets/favicon.svg", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg", "assets/logo-live-colour.svg", "assets/logo-live-reversed.svg",
+    core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "offices.js?v=" + asset_v("offices.js"), "forms.css?v=" + asset_v("forms.css"), "forms.js?v=" + asset_v("forms.js"), "systems.css?v=" + asset_v("systems.css"), "systems.js?v=" + asset_v("systems.js"), "assets/forms/forms-data.js?v=" + asset_v("assets/forms/forms-data.js"), "site.webmanifest", "assets/favicon.svg", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg", "assets/logo-live-colour.svg", "assets/logo-live-reversed.svg",
             "assets/icon-192.png", "assets/icon-512.png"] + fonts + sorted("assets/logos/" + f.name for f in (out / "assets/logos").iterdir())
     for f in core + hub + ["ne/" + p for p in hub] + ["assets/icon-maskable-192.png", "assets/icon-maskable-512.png"]:
         assert (out / (f.split("?")[0] + "index.html" if f.endswith("/") else f.split("?")[0])).exists() or f == "site.webmanifest", "missing for the app: " + f

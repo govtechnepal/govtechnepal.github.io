@@ -417,11 +417,18 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
     cv = X["civil"]["tiles"][0]["v"]
     fig("data-civil", "civil", ["Civil registration figures", "घटना दर्ताको तथ्याङ्क"], "how many births, births registered, how many births registered, civil registration count, जन्म दर्ता संख्या, घटना दर्ता संख्या, कति जन्म दर्ता", [f"{en_n(cv)} events were registered online up to Asoj 2083 (mid-October 2026).", f"२०८३ असोजसम्म {ne_n(cv)} घटना अनलाइन दर्ता भएका छन्।"], [row(x) for x in X["civil"]["charts"][0]["rows"][:3]], o="donidcr")
     pp = X["payments"]
-    qr = next(x for x in pp["charts"][0]["rows"] if x["t"]["en"] == "QR-based payments")
+    qa = pp["charts"][0]["rows"]
+    assert [x["t"]["en"] for x in (qa[0], qa[-2], qa[-1])] == ["Asar 2079", "Asar 2082", "Asar 2083"]
     ptl = pp["tiles"]
     q = fig("data-payments", "payments", ["Digital payments", "डिजिटल भुक्तानी"], "qr payment, qr payments, qr transactions, qr, digital payment, digital payments, क्यूआर, क्यूआर भुक्तानी, डिजिटल भुक्तानी, wallet users, mobile banking users, mobile banking, wallet, वालेट, मोबाइल बैंकिङ, connectips",
-        [f"{en_n(qr['v'][1])} QR payments were made in Kartik 2083, up from {en_n(qr['v'][0])} a year before.", f"२०८३ कात्तिकमा {ne_n(qr['v'][1])} क्यूआर भुक्तानी भए, अघिल्लो वर्षको कात्तिकमा {ne_n(qr['v'][0])} थिए।"], None, o="nrb")
-    q["A"]["count"]["tb"] = [None, [[["Mobile banking users", "मोबाइल बैंकिङ प्रयोगकर्ता"], [[en_n(ptl[0]["v"]), ne_n(ptl[0]["v"])]]], [["Wallet users", "वालेट प्रयोगकर्ता"], [[en_n(ptl[1]["v"]), ne_n(ptl[1]["v"])]]]]]
+        [f"{en_n(qa[-1]['v'])} QR payments were made in Asar 2083, up from {en_n(qa[-2]['v'])} a year before.", f"२०८३ असारमा {ne_n(qa[-1]['v'])} क्यूआर भुक्तानी भए, अघिल्लो वर्षको असारमा {ne_n(qa[-2]['v'])} थिए।"], None, o="nrb")
+    q["A"]["count"]["tb"] = [None, [[["Mobile banking accounts", "मोबाइल बैंकिङ खाता"], [[en_n(ptl[0]["v"]), ne_n(ptl[0]["v"])]]], [["Wallet accounts", "वालेट खाता"], [[en_n(ptl[1]["v"]), ne_n(ptl[1]["v"])]]]]]
+    ci = X["nchl"]["charts"][0]["rows"]
+    fig("data-connectips", "nchl", ["connectIPS", "कनेक्ट आईपीएस"], "connectips, connect ips, कनेक्ट आईपीएस, nchl, एनसीएचएल, nepalpay, नेपालपे, clearing house, क्लियरिङ हाउस",
+        [f"connectIPS carried {en_n(ci[-1]['v'])} transactions in 2082/83, the company's own count.", f"२०८२/८३ मा कनेक्ट आईपीएसबाट {ne_n(ci[-1]['v'])} कारोबार भए, कम्पनीकै गणनाअनुसार।"], [row(x) for x in ci[-4:-1][::-1]], rel=["data-payments"])
+    dm = X["shares"]["charts"][0]["rows"]
+    fig("data-shares", "shares", ["Share accounts", "सेयर खाता"], "demat, demat account, डिम्याट, डिम्याट खाता, meroshare, mero share, मेरो सेयर, cdsc, सिडिएससी, share account",
+        [f"CDSC's site showed {en_n(dm[0]['v'])} demat accounts on 29 December 2026.", f"सन् २०२६ डिसेम्बर २९ मा सिडिएससीको साइटमा {ne_n(dm[0]['v'])} डिम्याट खाता देखिए।"], [row(x) for x in dm[1:]])
     t = topic("data", ["Public figures", "सार्वजनिक तथ्याङ्क"], "statistics, tathyanka, tathyank, तथ्याङ्क, तथ्यांक, dashboard, public data, data, figures")
     t["A"]["about"] = {"p": [f"The site has {len(X)} sets of public figures, each with its source and date. Which one?", f"यस साइटमा स्रोत र मितिसहित {ne_n(len(X))} विषयका सार्वजनिक तथ्याङ्क छन्। कुन हेर्ने?"], "go": ["data", "", ["Open the Data page", "तथ्याङ्क पृष्ठ खोल्नुहोस्"]]}
     t["rel"] = ["data-internet:count", "national-id:count", "voter:count", "passport:count"]
