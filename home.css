@@ -1851,3 +1851,21 @@ html:lang(en) .hero h1::after{display:none}
 /* the phone's bottom bar: six buttons, each as wide as its word needs */
 @media (max-width:1023.98px){.tabbar{display:flex;gap:0;padding-left:max(.2rem,env(safe-area-inset-left));padding-right:max(.2rem,env(safe-area-inset-right))}.tabbar>.tb,.tabbar>.sheet{flex:1 1 auto;min-width:0}.tb{min-width:0;padding:.2rem .15rem}.tb-i{width:3rem}}
 @media (max-width:430px){.tb{font-size:.76rem}.tb-i{width:2.6rem}}
+
+/* the map page: a short title, then the map at once, the provinces beside it on wide screens */
+.mp{padding-top:1rem;padding-bottom:2.4rem}
+.mp-h{font-family:var(--display);font-weight:800;color:var(--blue);font-size:1.55rem;line-height:1.3;margin:.35rem 0 .7rem}
+:root[data-gtn-theme=dark] .mp-h{color:#BFD2FF}
+html:lang(ne) .mp-h{font-weight:700;letter-spacing:0}
+.mp-g{border:1px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:var(--shadow);padding:.8rem}
+.mp-m{min-width:0}.mp-m .map-fig{padding:.5rem .2rem}.mp-m .np{display:block;width:100%;height:auto;max-height:calc(100vh - 17rem);min-height:12rem}
+.mp-m .map-hint{margin:.6rem .2rem 0}
+.mp-b{margin-top:1.3rem}.w-map{margin:1.2rem 0 0}
+@media (min-width:1024px){
+  .mp-h{font-size:1.9rem}
+  .mp-g{display:grid;grid-template-columns:minmax(0,1fr) 19.5rem;gap:1.2rem;padding:1.1rem;align-items:stretch}
+  .mp-m{display:flex;flex-direction:column}.mp-m .map-fig{flex:1;display:flex;align-items:center;padding:1rem}
+  .mp-g .picker{margin:0;flex-direction:column;flex-wrap:nowrap;align-items:stretch}.mp-g .pk-l{flex:none}
+  .mp-g .pk-row{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;overflow:visible;padding:.1rem}
+  .mp-g .pk-row .pk{flex:none;min-height:6.6rem}.mp-g .pk-row .pk:last-child{grid-column:span 2}
+}

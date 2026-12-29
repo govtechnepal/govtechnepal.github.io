@@ -259,6 +259,9 @@ STR = {
     "br_u6": ("Red is an accent: keep it small.", "रातो सहायक रङ हो: थोरै मात्र प्रयोग गर्नुहोस्।"),
     "nav_tabs": ("Quick navigation", "छिटो नेभिगेसन"),
     "nav_more": ("More", "थप"),
+    "mp_title": ("Map of government offices", "सरकारी कार्यालयको नक्सा"), "mp_other": ("सरकारी कार्यालयको नक्सा", "Map of government offices"),
+    "mp_blurb": ("Tap a district to see its offices and local levels.", "जिल्ला थिचेर त्यहाँका कार्यालय र स्थानीय तह हेर्नुहोस्।"),
+    "mp_all": ("All offices by category", "वर्गअनुसार सबै कार्यालय"),
     "nav_map": ("Map", "नक्सा"),
     "nav_pol": ("Policies", "नीति"),
     "nav_cta": ("Get involved", "सहभागी हुनुहोस्"),
@@ -636,6 +639,7 @@ MENU = [
     ("systems", "server", "", ("Government systems", "सरकारी प्रणाली"), ("Official systems registered by SDOC", "SDOC को अभिलेखका आधिकारिक प्रणाली")),
     ("directory", "grid", "", ("Directory", "निर्देशिका"), ("All sections in one place", "सबै खण्ड एकै ठाउँमा")),
     ("websites", "federal", "", ("Websites", "वेबसाइट"), ("Government offices by category", "वर्गअनुसार सरकारी कार्यालय")),
+    ("map", "province", "", ("Map", "नक्सा"), ("Offices by province, district and local level", "प्रदेश, जिल्ला र स्थानीय तहअनुसार कार्यालय")),
     ("organisations", "org", "", ("Tech organisations", "प्रविधि निकाय"), ("Who builds, runs and regulates", "बनाउने, चलाउने र नियमन गर्ने")),
     ("initiatives", "init", "", ("Government initiatives", "सरकारी पहल"), ("Portals and plans not in the registry", "अभिलेखमा नभएका पोर्टल र योजना")),
     ("policies", "policy", "", ("Policies and laws", "नीति र कानून"), ("Acts, policies and bylaws", "ऐन, नीति र विनियमावली")),
@@ -652,7 +656,7 @@ MENU = [
 ]
 
 # pages that are plain text pages, not lists: id -> (title key, other-language title key, blurb key)
-PLAIN = {"about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb"), "brand": ("br_title", "br_other", "br_blurb"), "services": ("sv_title", "sv_other", "sv_blurb"), "data": ("dt_title", "dt_other", "dt_blurb"), "postal": ("pc_title", "pc_other", "pc_blurb"), "forms": ("fm_title", "fm_other", "fm_blurb"), "systems": ("sy_title", "sy_other", "sy_blurb")}
+PLAIN = {"about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb"), "brand": ("br_title", "br_other", "br_blurb"), "services": ("sv_title", "sv_other", "sv_blurb"), "data": ("dt_title", "dt_other", "dt_blurb"), "postal": ("pc_title", "pc_other", "pc_blurb"), "forms": ("fm_title", "fm_other", "fm_blurb"), "systems": ("sy_title", "sy_other", "sy_blurb"), "map": ("mp_title", "mp_other", "mp_blurb")}
 
 # the Services page: its groups in order, and for every service its group, the short name on its tile and a few words under it
 SVC_GROUPS = ["docs", "money", "phone", "voice", "work"]
@@ -701,6 +705,8 @@ PGROUPS = {
 
 # what a search engine and a link preview say about each page; {total}, {cats}, {all_local} come from the data
 PDESC = {
+    "map": ("Map of Nepal with all 77 districts. Tap a district or pick a province to see its government offices and local levels, with phone, email and website.",
+            "७७ जिल्लासहितको नेपालको नक्सा। जिल्ला थिच्नुहोस् वा प्रदेश छान्नुहोस्, र त्यहाँका सरकारी कार्यालय र स्थानीय तहको फोन, इमेल र वेबसाइट हेर्नुहोस्।"),
     "systems": ("The Government of Nepal's own online systems in one list: company registration, tax, tenders, police clearance, jobs, right to information and more, with the office, the address and the SDOC registry record of each.",
                 "नेपाल सरकारका आफ्नै अनलाइन प्रणाली एकै सूचीमा: कम्पनी दर्ता, कर, बोलपत्र, प्रहरी चारित्रिक प्रमाणपत्र, रोजगारी, सूचनाको हक र अन्य, कार्यालय, ठेगाना र SDOC को अभिलेखसहित।"),
     "forms": ("Official application forms of Nepal to fill in online, then print or download as PDF or Word: citizenship, national ID, birth and marriage certificates, social security allowance and more. Nothing you type is sent.",

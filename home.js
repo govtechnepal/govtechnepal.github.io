@@ -597,6 +597,8 @@
   });
 
   /* ------------------------------------------------------------------ pages */
+  /* the map had an address on the Websites page before it got a page of its own */
+  if (MULTI && location.hash === '#map' && body.getAttribute('data-page') === 'websites' && PAGES.map) { location.replace(PAGES.map.u + location.search); return; }
   var views = $$('.view');
   var byId = {};
   views.forEach(function (v) { byId[v.getAttribute('data-view')] = v; });

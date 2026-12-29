@@ -61,7 +61,7 @@
     {
       "name": "District map",
       "short_name": "Map",
-      "url": "websites.html#map",
+      "url": "map.html",
       "icons": [
         {
           "src": "assets/icon-192.png",

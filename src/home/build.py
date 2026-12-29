@@ -67,6 +67,7 @@ MON_NE = "जनवरी फेब्रुअरी मार्च अप्�
 GLANCE = ("websites", "services", "forms", "systems", "policies", "initiatives", "budget", "open-source")
 PAGE_IDS = [m[0] for m in MENU if MULTI or m[0] not in ("forms", "systems")]  # the one-file preview leaves the forms to the site itself: they need their own files
 ART.setdefault("directory", ART["websites"])
+ART.setdefault("map", ART["websites"])
 for _p in PLAIN:
     ART.setdefault(_p, ART["get-involved"])
 COL = {c[0]: c for c in COLS}
@@ -593,15 +594,17 @@ class Site:
     def map_legend(self):
         return '<ul class="map-legend">' + "".join(f'<li><i class="sw pv{i + 1}" style="background:{self.PV_FILL[i]}"></i>{e(self.pname(p))}</li>' for i, p in enumerate(PROVINCES)) + "</ul>"
 
-    def map_section(self):
-        """The map comes first in its section; the steps and the province picker follow it."""
+    def map_view(self):
+        """The map page: one short line of title, then the map itself, with the provinces beside it."""
         s = self.s
-        return (f'<section class="map" id="map" data-map data-rest><h2 class="w-h">{s("pl_h")}</h2>'
-                f'<div class="map-fig">{self.map_svg()}</div>'
-                f'<p class="map-hint" data-map-hint>{icon("info")}<span>{s("pl_hint")}</span></p>'
-                f'<p class="map-p">{s("pl_step")}</p>'
-                f'<div class="picker" data-picker></div>{self.map_legend()}'
-                f'<p class="map-note">{s("map_note")}</p></section>')
+        body = (f'<div class="wrap mp"><p class="crumbs"><a href="{self.link("home", cur="map")}">{icon("home")}{s("nav_home")}</a><span aria-hidden="true">/</span><span>{s("nav_map")}</span></p>'
+                f'<h1 class="mp-h">{s("mp_title")}</h1>'
+                f'<div class="mp-g" data-map><div class="mp-m"><div class="map-fig">{self.map_svg()}</div>'
+                f'<p class="map-hint" data-map-hint>{icon("info")}<span>{s("pl_hint")}</span></p></div>'
+                f'<div class="picker" data-picker></div></div>'
+                f'<p class="mp-b"><a class="btn primary" data-nav="websites" href="{self.link("websites", cur="map")}">{icon("federal")}{s("mp_all")}</a></p>'
+                f'<p class="map-note">{s("map_note")}</p>{self.more("map")}</div>')
+        return self.view("map", body)
 
     def level_tiles(self, cur):
         c = self.meta["counts"]
@@ -669,7 +672,8 @@ class Site:
         cta = (f'<p class="cta" data-rest><a class="btn primary" data-nav="directory" href="{self.link("directory", cur="websites")}">{icon("grid")}{s("w_open")}</a>'
                f'<a class="btn line" href="{DIRECTORY_URL}?view=phones" rel="noopener" target="_blank">{icon("list")}{s("w_phone_list")}</a>'
                f'<a class="btn line" href="{DIRECTORY_URL}data/directory.json" rel="noopener" target="_blank">{icon("code")}{s("w_data")}</a></p>')
-        return (stats + f'<h2 class="w-h" data-rest>{s("w_cat_h")}</h2><div class="levels" data-rest>{self.level_tiles("websites")}</div>{self.map_section()}'
+        return (stats + f'<h2 class="w-h" data-rest>{s("w_cat_h")}</h2><div class="levels" data-rest>{self.level_tiles("websites")}</div>'
+                f'<p class="w-map" data-rest><a class="btn line" data-nav="map" href="{self.link("map", cur="websites")}">{icon("province")}{s("map_open")}</a></p>'
                 f'<div class="w-bar"><h2 class="w-h">{self.sf("w_all_h")}</h2>'
                 f'<button class="mini" type="button" data-cats-toggle data-open-label="{s("w_openall")}" data-close-label="{s("w_closeall")}" hidden>{s("w_openall")}</button></div>'
                 f'<div class="cats" data-pvs="{pvs}">{"".join(cats)}</div><ul class="legend" data-rest>{legend}</ul><p class="w-names" data-rest>{s("w_names")}</p>' + cta +
@@ -769,7 +773,7 @@ class Site:
         """The site navigation: links for the top bar (wide screens), the main action, and the bottom bar with its Menu sheet (phones)."""
         s = self.s
         top = [("home", "", s("nav_home"), "home"), ("services", "", s("nav_services"), "card"), ("systems", "", s("nav_systems"), "server"), ("websites", "", s("nav_dir"), "federal"),
-               ("websites", "map", s("nav_map"), "province"), ("policies", "", s("nav_pol"), "policy")]
+               ("map", "", s("nav_map"), "province"), ("policies", "", s("nav_pol"), "policy")]
         tab = [x for x in top if x[0] != "policies"]  # the phone's bottom bar, with the Menu sheet as its last button
         g_dir, g_about = (["forms"] if MULTI else []) + ["directory", "data", "postal", "organisations", "initiatives", "highlighted", "budget", "open-source"], ["about", "impact", "contact", "brand"]
         s_dir = ["systems", "policies"] + g_dir
@@ -1625,7 +1629,7 @@ class Site:
         rows.append((num(self.counts["policies"]), s("hs_policies"), self.link("policies", cur="home")))
         if len(money) > 2:
             rows.append((self.pick(money[2]["amount_text"]), self.pick(money[2]["label"]) + ", " + s("fx_budget"), self.link("budget", cur="home")))
-        rows.append((num(len(self.d["districts"]) if "districts" in self.d else len(self.map["districts"])), s("fx_dist"), self.link("websites", "map", "home")))
+        rows.append((num(len(self.d["districts"]) if "districts" in self.d else len(self.map["districts"])), s("fx_dist"), self.link("map", cur="home")))
         items = "".join(f'<a class="fx{" on" if i == 0 else ""}" href="{h}"><b>{e(a)}</b> <span>{e(b)}</span></a>' for i, (a, b, h) in enumerate(rows))
         return f'<div class="facts" data-facts role="group" aria-label="{s("fx_label")}"><i class="fx-dot" aria-hidden="true"></i>{items}</div>'
 
@@ -1791,6 +1795,7 @@ class Site:
         views["services"] = self.services_view()
         views["data"] = self.data_view()
         views["postal"] = self.postal_view()
+        views["map"] = self.map_view()
         if MULTI:
             views["forms"] = self.forms_view()
             views["systems"] = SY.view(self, icon, asset_v)
@@ -2018,7 +2023,7 @@ def write_pwa(out):
             {"src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml"}],
         "shortcuts": [
             {"name": "Government websites", "short_name": "Websites", "url": "websites.html", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192"}]},
-            {"name": "District map", "short_name": "Map", "url": "websites.html#map", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192"}]},
+            {"name": "District map", "short_name": "Map", "url": "map.html", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192"}]},
             {"name": "Tech budget", "short_name": "Budget", "url": "budget.html", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192"}]},
             {"name": "Open source", "short_name": "Open source", "url": "open-source.html", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192"}]}],
     }

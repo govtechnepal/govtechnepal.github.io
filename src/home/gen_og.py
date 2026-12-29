@@ -65,6 +65,7 @@ TEXT = {
     "systems": ("The government's own systems", "सरकारका आफ्नै|प्रणाली", "{n} official systems", "{n} आधिकारिक प्रणाली"),
     "directory": ("Government directory of Nepal", "नेपालको सरकारी|निर्देशिका", "{l} local levels", "{l} स्थानीय तह"),
     "websites": ("Government websites", "सरकारी वेबसाइट|र सम्पर्क", "{o} offices", "{o} कार्यालय"),
+    "map": ("Find offices on the map", "नक्सामा कार्यालय|खोज्नुहोस्", "77 districts", "७७ जिल्ला"),
     "organisations": ("Who runs government tech", "प्रविधि हेर्ने|सरकारी निकाय", "{n} bodies", "{n} निकाय"),
     "initiatives": ("Digital initiatives", "डिजिटल पहल र परियोजना", "{n} initiatives", "{n} पहल"),
     "policies": ("Tech policies and laws", "प्रविधि नीति|र कानून", "{n} in one list", "एकै सूचीमा {n}"),
