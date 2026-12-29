@@ -1197,7 +1197,7 @@ class Site:
         for i, r in enumerate(c["rows"]):
             up = f' style="bottom:calc({100 * top / r["v"]:.1f}% + .2rem)"' if small else ""  # clear of a taller neighbour
             lab = "" if small and i != main else f'<b{up}>{self.short(r["v"])}</b>'
-            cls = " ".join(k for k, y in (("on", not small or i == main), ("part", r.get("part"))) if y)
+            cls = " ".join(k for k, y in (("on", i == main), ("part", r.get("part"))) if y)
             tick = "" if small and n > 3 and i not in (0, main) else e(pk(r["s"]))
             out.append(f'<li{f' class="{cls}"' if cls else ""} data-tip="{e(pk(r["t"]))}: {self.big(r["v"])}">'
                        f'<span class="cc-p"><i style="height:{100 * r["v"] / top:.1f}%">{lab}</i></span><span class="cc-x">{tick}{f"<small>{e(pk(r["part"]))}</small>" if r.get("part") and not small else ""}</span></li>')
@@ -1297,8 +1297,8 @@ class Site:
         main = max(i for i, r in enumerate(pas) if not r.get("part"))
         qr = next(r for r in by["payments"]["charts"][0]["rows"] if r["t"]["en"].startswith("QR"))
         names = by["payments"]["charts"][0]["names"]
-        split = ('<div class="bt-split" aria-hidden="true">' + "".join(f'<i class="c{k}" style="flex-grow:{r["v"] / 1e5:.1f}"></i>' for r, k in zip(four, (1, 3))) + '</div><ul class="bt-key">'
-                 + "".join(f'<li><i class="k c{k}"></i>{e(pk(r["t"]))} <b>{self.short(r["v"])}</b></li>' for r, k in zip(four, (1, 3))) + "</ul>")
+        split = ('<div class="bt-split" aria-hidden="true">' + "".join(f'<i class="c{k}" style="flex-grow:{r["v"] / 1e5:.1f}"></i>' for r, k in zip(four, (1, 2))) + '</div><ul class="bt-key">'
+                 + "".join(f'<li><i class="k c{k}"></i>{e(pk(r["t"]))} <b>{self.short(r["v"])}</b></li>' for r, k in zip(four, (1, 2))) + "</ul>")
         T = [("nid", "nid", "hd_nid", nid[0]["v"], s("bt_nid"), bars([(r, r["v"]) for r in nid], lambda r: r["s"], nid[0]["v"]), "hd_es"),
              ("vot", "voters", "hd_vot", by["voters"]["tiles"][0]["v"], s("bt_vot"), self.pv_map(vot, own=MULTI or cur == "home"), "hd_ec"),
              ("pas", "passport", "hd_pas", pas[main]["v"], s("bt_pas").format(y=pk(pas[main]["t"])), cols(pas, main), "hd_es"),
