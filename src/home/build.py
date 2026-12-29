@@ -770,7 +770,7 @@ class Site:
         s = self.s
         top = [("home", "", s("nav_home"), "home"), ("services", "", s("nav_services"), "card"), ("systems", "", s("nav_systems"), "server"), ("websites", "", s("nav_dir"), "federal"),
                ("websites", "map", s("nav_map"), "province"), ("policies", "", s("nav_pol"), "policy")]
-        tab = [x for x in top if x[0] in ("home", "services", "websites")]  # the phone's bottom bar; the systems lead its Menu sheet
+        tab = [x for x in top if x[0] != "policies"]  # the phone's bottom bar, with the Menu sheet as its last button
         g_dir, g_about = (["forms"] if MULTI else []) + ["directory", "data", "postal", "organisations", "initiatives", "highlighted", "budget", "open-source"], ["about", "impact", "contact", "brand"]
         s_dir = ["systems", "policies"] + g_dir
 
@@ -1310,21 +1310,6 @@ class Site:
                 out.append(f'<table><caption>{e(pk(c["t"]))}</caption><tbody>{"".join(row(pk(r["t"]), r["v"]) for r in c["rows"])}</tbody></table>')
         return f'<details class="pd-x"><summary>{icon("grid")}{s("dt_exact")}{icon("chev")}</summary><div class="pd-xt">{"".join(out)}</div></details>' if out else ""
 
-    def ch_routes(self, c):
-        """A plain list of routes, each with its district. No bar and no colour that could be read as signal strength."""
-        pk = self.pick
-        return '<ul class="pd-rows pd-routes">' + "".join(f'<li><span class="pd-l">{e(pk(r["t"]))}</span><span class="pd-v">{e(pk(r["d"]))}</span></li>' for r in c["rows"]) + "</ul>"
-
-    def trek_tile(self, x):
-        """The routes tile: districts with a listed route in one flat blue (a place, never a strength of signal), and the first routes of the list."""
-        on, pk, rows = set(x["tile"]["districts"]), self.pick, x["charts"][0]["rows"]
-        assert on <= {m["name"] for m in self.map["districts"]} and len(on) == 9
-        thin = lambda p: re.sub(r"\d+\.\d+", lambda m: str(round(float(m.group()))), p)
-        svg = "".join(f'<path{" class=on" if m["name"] in on else ""} d="{thin(m["d"])}"/>' for m in self.map["districts"])
-        cap, k = e(pk(x["tile"]["caption"])), 6
-        return (f'<div class="trk-m"><svg class="trk" viewBox="0 0 {self.map["w"]} {self.map["h"]}" role="img" aria-label="{cap}">{svg}</svg><small>{cap}</small></div><ul class="trk-l">'
-                + "".join(f'<li><b>{e(pk(r["t"]))}</b><span>{e(pk(r["d"]))}</span></li>' for r in rows[:k]) + f'<li class="m">{e(self.s("bt_trk_more").format(n=self.num(len(rows) - k)))}</li></ul>')
-
     def nu(self, n):
         """A rounded figure as number and unit: ("२.६९", "करोड"), ("26.9", "million")."""
         if self.lang == "en":
@@ -1384,8 +1369,7 @@ class Site:
              ("ibf", "payments", "hd_ibf", (("NPR " if self.lang == "en" else "रु. ") + bn(ibf[0]["v"]).rstrip("B").replace(" खर्ब", ""), "billion" if self.lang == "en" else "खर्ब"), s("bt_ibf"),
               '<ul class="bt-bars">' + "".join(f'<li><span>{e(pk(r["t"]))}</span><b>{bn(r["v"])}</b><i><u class="c{k}" style="width:{100 * r["v"] / ibf[0]["v"]:.1f}%"></u></i></li>' for r, k in zip(ibf[:2], (1, 2))) + "</ul>", "hd_nrb2"),
              ("mob", "payments", "hd_mob", acc[0]["v"], s("bt_mob"), bars([(r, r["v"]) for r in acc[:3]], lambda r: r["t"], acc[0]["v"]), "hd_nrb"),
-             ("dem", "shares", "hd_dem", dem[0]["v"], s("bt_dem"), bars([(r, r["v"]) for r in dem], lambda r: r["s"], dem[0]["v"]), "hd_cdsc"),
-             ("trk", "trek", "hd_trk", by["trek"]["tiles"][0]["v"], s("bt_trk"), self.trek_tile(by["trek"]), "hd_ntc")]
+             ("dem", "shares", "hd_dem", dem[0]["v"], s("bt_dem"), bars([(r, r["v"]) for r in dem], lambda r: r["s"], dem[0]["v"]), "hd_cdsc")]
         if cur == "home":  # the home page keeps to one large row and one small one
             T = [x for x in T if x[0] in ("int", "nid", "vot", "g4", "pas", "lic", "qr")]
         li = []
@@ -1412,7 +1396,7 @@ class Site:
         def rows(g):  # voters by province: the map beside the list
             return f'<div class="pd-map">{self.pv_map(g["rows"], own=False)}{self.ch_rows(g)}</div>' if g["t"]["en"] == "Voters by province" else self.ch_rows(g)
 
-        draw = {"cols": self.ch_cols, "split": self.ch_split, "steps": self.ch_steps, "rows": rows, "pair": self.ch_pair, "line": self.ch_line, "routes": self.ch_routes, "meter": self.ch_meter}
+        draw = {"cols": self.ch_cols, "split": self.ch_split, "steps": self.ch_steps, "rows": rows, "pair": self.ch_pair, "line": self.ch_line, "meter": self.ch_meter}
         cards = []
         for x in d["sets"]:
             pick = "".join(f'<a href="#pd-{y["id"]}" data-sp="pd-{y["id"]}"{" aria-current=true" if y is x else ""}>{e(pk(y["title"]))}</a>' for y in d["sets"])
@@ -1426,7 +1410,6 @@ class Site:
                 wide = g.get("wide") or g["k"] in ("line", "steps", "rows") or x["id"] in ("passport", "voters")  # one alone in its row takes the full width
                 groups.append(f'<section class="pd-g{" wide" if wide else ""}"><h3>{e(pk(g["t"]))}{f" <small>{e(tab)}</small>" if tab else ""}</h3>{draw[g["k"]](g)}</section>')
             news = f'<p class="pd-news"><b>{icon("chat")}{e(pk(x["news"]["by"]))}</b>{e(pk(x["news"]["p"]))}</p>' if x.get("news") else ""
-            alert = f'<div class="pd-al" role="note">{icon("alert")}<div>' + "".join(f"<p>{e(pk(n))}</p>" for n in x["alert"]) + "</div></div>" if x.get("alert") else ""
             notes = "".join(f'<p class="pd-note">{e(pk(n))}</p>' for n in x.get("notes", []))
             meta = [ext(x["src"], e(pk(x["doc"])) + icon("ext"))]
             if x.get("published"):
@@ -1437,7 +1420,7 @@ class Site:
             cards.append(f"""<article class="sp pd" id="pd-{x["id"]}" data-sp-t="{e(pk(x["title"]))}">
 <nav class="pd-pick" aria-label="{s("dt_jump")}">{pick}</nav>
 <header class="pd-h"><span class="ico">{icon(x["icon"])}</span><div class="pd-ht"><h2 class="dlg-h">{e(pk(x["title"]))}</h2><p class="pd-of">{e(pk(x["office"]))}{office(x)}</p></div><span class="pd-when">{icon("clock")}{e(pk(x["when"]))}</span></header>
-{alert}{th}{tiles}
+{th}{tiles}
 {f'<div class="pd-groups">{"".join(groups)}</div>' if groups else ""}
 {news}{notes}{self.exact(x)}
 <p class="pd-src"><b>{s("dt_src")}:</b> <span>{" · ".join(meta)}</span>{more}</p>
@@ -1657,7 +1640,7 @@ class Site:
         tries = "".join(f'<button type="button">{e(x)}</button>' for x in self.entries["try"][self.lang])
         hero_stats = "".join(f'<li><a href="{self.link(c, cur="home")}"><b><i>{num(self.counts[c])}</i></b><span>{s("hs_" + c)}</span>{icon("arrow", "i hs-go")}</a></li>'
                              for c in GLANCE if self.counts[c])
-        more = "".join(f'<a data-nav="{p}" href="{self.link(p, cur="home")}">{icon(MEN[p][1])}{e(MEN[p][3][self.L])}</a>' for p in ("data", "about", "impact", "get-involved", "contact"))
+        more = "".join(f'<a data-nav="{p}" href="{self.link(p, cur="home")}">{icon(MEN[p][1])}{e(MEN[p][3][self.L])}</a>' for p in ("systems", "data", "about", "impact", "get-involved", "contact") if p in PAGE_IDS)
         return self.view("home", f'''<section class="hero"><div class="wrap hero-in">
   <div class="hero-text">
     {self.facts()}
