@@ -52,7 +52,12 @@ def ticked(o):
             and any(o.get(k) for k in ("phones", "emails", "people", "address")))
 
 
+PARENT = re.compile(r"\b[A-Z][A-Za-z.'-]*(?:[ ,&]+(?:of|and|the|for|[A-Z][A-Za-z.'-]*))*")
 GROUP_KW = {"Customs Office": "customs bhansar bhansaar karyalaya भन्सार", "Inland Revenue Office": "inland revenue tax office taxpayer service kar karyalaya antarik aantarik rajaswa rajaswo pan vat karadata sewa iro ird कर कार्यालय करदाता सेवा",
+            "Land Administration Office": "malpot malpod karyalaya maalpot bhumi prashasan jagga pass lalpurja lalpurza", "Survey Office": "napi naapi karyalaya kitta naksa", "Transport Management Office": "yatayat byabastha karyalaya license office trial bluebook naamsari",
+            "District Court": "jilla adalat mudda", "High Court": "uchcha adalat", "Government Attorney Office": "sarkari wakil vakil karyalaya", "Police Office": "prahari karyalaya thana prahari chauki", "Traffic Police Office": "traffic prahari trafik", "Prison Office": "karagar jel jail",
+            "Immigration Office": "adhyagaman karyalaya visa", "Post Office": "hulak karyalaya", "Election Office": "nirwachan nirbachan karyalaya voter card matdata", "Health Office": "swasthya karyalaya janaswasthya", "Hospital": "aspatal haspital", "Electricity Office": "bidyut bijuli karyalaya nea batti line", "Nepal Telecom Office": "telecom dursanchar ntc sim karyalaya", "Road Office": "sadak karyalaya",
+            "Water Supply and Sewerage Office": "khanepani karyalaya dhal", "Urban Development Office": "sahari bikas bhawan karyalaya", "Division Forest Office": "ban karyalaya division", "Agriculture and livestock office": "krishi pashu sewa karyalaya kisan", "Industry and commerce office": "udyog banijya karyalaya gharelu", "Statistics Office": "tathyanka karyalaya",
             "District Treasury and Controller Office": "treasury controller kolenika koleni kosh tatha lekha niyantrak dtco कोलेनिका कोष", "Office under the Financial Comptroller General Office": "treasury fcgo kumarichowk कोष लेखा"}
 
 
@@ -121,7 +126,10 @@ def compact(o, dist_slug, group_ix):
         x["lg"] = LOGO[o["id"]]
     if o.get("note"):
         x["nt"] = clean(o["note"])
-    kw = " ".join(v for v in (str(o.get("keywords") or ""), GROUP_KW.get(o.get("group"), "")) if v)
+    kw = str(o.get("keywords") or "")
+    if o["cat"] == "district" and kw:  # the parent body's name would make a search or a question for the parent lead to its offices
+        kw = PARENT.sub(" ", kw).replace(str(o.get("name_ne") or "\0"), " ")
+    kw = " ".join(dict.fromkeys(" ".join((kw, GROUP_KW.get(o.get("group"), ""))).split()))
     if kw:
         x["kw"] = kw
     return x

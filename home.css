@@ -856,6 +856,12 @@ body.dlg-on{overflow:hidden}
 .pchips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
 .pchips:empty{display:none}
 .ps-none{margin-top:1rem;color:var(--muted)}
+.pk-s{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;margin-top:.7rem;font-weight:600}
+.pk-s .sel{flex:1 1 14rem;max-width:26rem;min-width:0}
+.ps-more{margin-top:.7rem}
+.ps-more[hidden],.kd[hidden]{display:none}
+a.dc{text-decoration:none}
+a.dc:hover,a.dc:focus-visible,button.dc:hover{border-color:var(--primary);background:var(--tint)}
 @media (min-width:560px){.pg{grid-template-columns:1fr 1fr}.dg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:760px){.pr-list{grid-template-columns:1fr 1fr}}
 

@@ -658,6 +658,22 @@ class Site:
             f'<span><b>{LEVELS[k][self.L]}</b><i lang="{self.other}">{LEVELS[k][1 - self.L]}</i></span><span class="n">{self.num(c[k]["total"])}</span></a>'
             for k in LEVELS)
 
+    def district_kinds(self):
+        """The kinds of office in the districts, in the order people need them: administration first, then as the directory's data lists them."""
+        have = {o.get("group", "") for o in self.d["offices"] if o["cat"] == "district"}
+        first = [g for g in ("District Administration Office", "Area Administration Office", "Border Administration Office", "District Coordination Committee") if g in have]
+        then = [g for g in (self.meta.get("groups") or {}) if g in have and g not in first]
+        return first + then + sorted(have - set(first) - set(then))
+
+    def kind_tiles(self, rows):
+        """The offices in the districts are many, so the page carries one tile for each kind; its list opens as a pop-up (viewKind in home.js)."""
+        n = {}
+        for o in rows:
+            n[o.get("group", "")] = n.get(o.get("group", ""), 0) + 1
+        return '<div class="dg kd" data-kinds>' + "".join(
+            f'<a class="dc" data-kind="{dslug(g)}" href="{self.link("websites", cur="websites")}?kind={dslug(g)}"><b>{e(GROUPS.get(g, (g, g))[self.L])}</b><small>{e(self.s("pl_n1") if n[g] == 1 else self.s("pl_nN").format(n=self.num(n[g])))}</small></a>'
+            for g in self.district_kinds()) + "</div>"
+
     def websites_body(self):
         s, num, L, lang = self.s, self.num, self.L, self.lang
         c = self.meta["counts"]
@@ -672,7 +688,7 @@ class Site:
 
         def types(k, rows):
             """Kinds of office in a category, for its filter chips (district offices and local levels)."""
-            if k not in ("district", "local"):
+            if k != "local":
                 return ""
             seen = {}
             for o in rows:
@@ -687,7 +703,9 @@ class Site:
             if not rows:
                 continue
             subs = []
-            if k in ("province", "district", "local"):
+            if k == "district":
+                subs.append(self.kind_tiles(rows))
+            elif k in ("province", "local"):
                 for pv in PROVINCES:
                     rr = [o for o in rows if o.get("province") == pv]
                     if rr:
@@ -707,7 +725,7 @@ class Site:
                     rr = [o for o in rows if o.get("group", "") == g]
                     if rr:
                         subs.append(self.subgroup(GROUPS.get(g, (g, g))[L], rr))
-            assert sum(x.count('class="o-row"') for x in subs) == len(rows), k
+            assert k == "district" or sum(x.count('class="o-row"') for x in subs) == len(rows), k
             cats.append(
                 f'<details class="cat" id="cat-{k}"{" open" if k == "federal" else ""}{types(k, rows)}><summary><span class="ico">{icon(k)}</span>'
                 f'<span class="c-t"><b>{LEVELS[k][L]} <i lang="{self.other}">{LEVELS[k][1 - L]}</i></b><small>{e(CAT_BLURB[k][L])}</small></span>'
@@ -2152,6 +2170,9 @@ def build_data(en, ne):
         if key not in gix:
             gix[key] = len(groups)
             groups.append([en.glabel(o), ne.glabel(o), o.get("group", "")])
+            if o["cat"] == "district":  # the order people need them in, and the name in the address of the list of that kind
+                kk = en.district_kinds()
+                groups[-1] += [kk.index(o["group"]), dslug(o["group"])]
         x = en.dist_of(o)
         comp.append(OF.compact(o, dslug(x["name"]) if x else "", gix[key]))
     places = {"pv": [[p, en.pname(p), ne.pname(p)] for p in PROVINCES],

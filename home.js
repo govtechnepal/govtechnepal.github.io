@@ -512,7 +512,7 @@
     box.appendChild(t); if (LAND[i]) box.appendChild(land(i)); b.appendChild(box);
   }
   /* one office in a list: its name, kind and place, the contacts people need most, and the whole card opening right under it */
-  function rowBtn(x) {
+  function rowBtn(x, pop) {   /* pop: on a page, not in a pop-up, so the card opens as one */
     var nm = names(x), ctx = ctxOf(x), r = el('div', 'pr'); r.setAttribute('data-q', x.q);
     var h = el('button', 'pr-h'); h.type = 'button'; h.setAttribute('aria-expanded', 'false');
     h.appendChild(offIco(x, 'ico sm'));
@@ -528,6 +528,7 @@
     if (c.firstChild) r.appendChild(c); else r.classList.add('bare');
     var box = null;
     h.addEventListener('click', function () {
+      if (pop) { openCard(x.i); return; }
       var open = !r.classList.contains('open');
       $$('.pr.open', r.parentNode).forEach(function (o) { if (o !== r) { o.classList.remove('open'); var oh = $('.pr-h', o); if (oh) oh.setAttribute('aria-expanded', 'false'); } });
       if (open && !box) { box = el('div', 'pr-b'); box.appendChild(cardNode(x, ctx, false)); r.appendChild(box); }
@@ -590,10 +591,20 @@
       var chips = el('div', 'pchips'), type = '', types = [];
       loc.forEach(function (x) { if (types.indexOf(x.g) < 0) types.push(x.g); });
       b.appendChild(chips);
-      /* the administration offices first, then the others by kind; a long list opens with the first few and one button for the rest */
-      fed.sort(function (x, y) { return (/^dao/.test(x.i) ? 0 : 1) - (/^dao/.test(y.i) ? 0 : 1) || (DATA.groups[x.g][2] < DATA.groups[y.g][2] ? -1 : DATA.groups[x.g][2] > DATA.groups[y.g][2] ? 1 : 0); });
-      var fs = section(b, C.pl_fed, fed.concat(other), 'ps-fed'), FEW = 6, cut = fed.length + other.length > FEW + 2, moreB = null; section(b, C.pl_dcc, dcc, 'ps-dcc');
-      if (cut && fs) { moreB = el('button', 'btn line sm ps-more', C.pl_allof.replace('{n}', num(fed.length + other.length))); moreB.type = 'button'; moreB.addEventListener('click', function () { cut = false; apply(); }); fs.appendChild(moreB); }
+      /* the administration offices first, then the others in the order people need them; a long list opens with the first few,
+         one button for the rest and a menu of the kinds of office */
+      var gk = function (g) { return DATA.groups[g][3]; };
+      fed.sort(function (x, y) { return gk(x.g) - gk(y.g); });
+      var here = fed.concat(other), FEW = 6, cut = here.length > FEW + 2, moreB = null, kind = '', kSel = null;
+      if (cut) {
+        var kn = {}, ks = []; here.forEach(function (x) { if (!kn[x.g]) { kn[x.g] = 0; ks.push(x.g); } kn[x.g]++; });
+        var kw = el('label', 'pk-s'), kh = el('span', 'sel'); kw.appendChild(el('span', '', C.pl_kind)); kSel = el('select');
+        kSel.appendChild(new Option(C.pl_allk, '')); ks.forEach(function (g) { kSel.appendChild(new Option(DATA.groups[g][L] + ' (' + num(kn[g]) + ')', g)); });
+        kh.appendChild(kSel); kh.appendChild(icon('chev', 'i chev')); kw.appendChild(kh); b.insertBefore(kw, chips);
+        kSel.addEventListener('change', function () { kind = kSel.value; if (kind && type) { type = ''; $$('.tag', chips).forEach(function (o, j) { o.setAttribute('aria-pressed', String(!j)); }); } apply(); });
+      }
+      var fs = section(b, C.pl_fed, here, 'ps-fed'); section(b, C.pl_dcc, dcc, 'ps-dcc');
+      if (cut) { moreB = el('button', 'btn line sm ps-more', C.pl_allof.replace('{n}', num(here.length))); moreB.type = 'button'; moreB.addEventListener('click', function () { cut = false; apply(); }); fs.appendChild(moreB); }
       var ls = section(b, C.pl_local, loc, 'ps-loc');
       var none = el('p', 'ps-none', C.pl_none); none.hidden = true; b.appendChild(none);
       var pb = el('button', 'pc wide'); pb.type = 'button'; pb.appendChild(el('b', '', C.pl_prov_off + ': ' + pvName(d[3]))); pb.appendChild(el('small', '', nOffices(prov.length) + '. ' + C.pl_prov_note));
@@ -604,19 +615,20 @@
           var n = 0, isLoc = s === ls;
           $$('.pr', s).forEach(function (r, k) {
             var ok = M(r.getAttribute('data-q') || '', toks) && (!type || !isLoc || String(loc[k].g) === type);
-            r.hidden = !ok || (cut && s === fs && !toks.length && k >= FEW); if (ok) n++;
+            if (kind) ok = ok && s === fs && String(here[k].g) === kind;
+            r.hidden = !ok || (cut && s === fs && !toks.length && !kind && k >= FEW); if (ok) n++;
           });
           if (type && !isLoc) n = 0;
           s.hidden = n === 0; shown += n; var c = $('h3 .n', s); if (c) c.textContent = num(n);
         }); }
-        if (moreB) moreB.hidden = !cut || toks.length > 0;
+        if (moreB) moreB.hidden = !cut || toks.length > 0 || !!kind;
         pass(); if (toks.length && !shown) { M = hitz; pass(); }
         none.hidden = shown > 0;
       }
       if (types.length > 1) {
         var mk = function (label, val) {
           var c = el('button', 'tag', label); c.type = 'button'; c.setAttribute('aria-pressed', String(val === type));
-          c.addEventListener('click', function () { type = val; $$('.tag', chips).forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); }); apply(); });
+          c.addEventListener('click', function () { type = val; if (val && kSel) kind = kSel.value = ''; $$('.tag', chips).forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); }); apply(); });
           chips.appendChild(c);
         };
         mk(C.pl_all, '');
@@ -625,6 +637,45 @@
       f.addEventListener('input', apply); if (cut) apply();
     } };
   }
+  /* one kind of office in all the districts: a box to find a place, a menu of districts, and the offices a few at a time */
+  function viewKind(slug) {
+    var g = -1; DATA.groups.forEach(function (x, i) { if (x[4] === slug) g = i; });
+    if (g < 0) return null;
+    return { u: CL ? CL.b + 'websites?kind=' + slug : '', path: [{ t: C.pl_nepal, go: viewNepal }, { t: DATA.groups[g][L] }], render: function (b) {
+      var at = {}, all; DATA.dist.forEach(function (d, i) { at[d[0]] = i; });
+      all = DATA.offices.filter(function (x) { return x.g === g; }).map(function (x, i) { return [x.pi < 0 ? 99 : x.pi, x.d ? at[x.d] : -1, i, x]; }).sort(function (a, c) { return a[0] - c[0] || a[1] - c[1] || a[2] - c[2]; }).map(function (a) { return a[3]; });
+      var h = el('div', 'land-b'), t = el('div', 'land-t'); t.appendChild(el('h2', 'dlg-h', DATA.groups[g][L])); t.appendChild(el('p', 'dlg-sub', nOffices(all.length))); h.appendChild(t); b.appendChild(h);
+      var tools = el('div', 'pt'), f = el('input', 'pf'); f.type = 'search'; f.placeholder = C.pl_find; f.setAttribute('aria-label', C.pl_find); f.autocomplete = 'off'; tools.appendChild(f);
+      var sb = btn('mini', 'link', C.sh_link), url = (T.share || '') + (CL ? 'websites?kind=' : 'websites.html?kind=') + slug; sb.addEventListener('click', function () { copyText(url, sb); }); tools.appendChild(sb); b.appendChild(tools);
+      var dn = {}, sel = null, PAGE = 20, shown = PAGE; all.forEach(function (x) { if (x.d) dn[x.d] = (dn[x.d] || 0) + 1; });
+      if (all.length > 8) {
+        var kw = el('label', 'pk-s'), kh = el('span', 'sel'); kw.appendChild(el('span', '', C.f_dist)); sel = el('select'); sel.appendChild(new Option(C.f_alld, ''));
+        DATA.pv.forEach(function (p, i) {
+          var og = el('optgroup'); og.label = pvName(i);
+          DATA.dist.filter(function (d) { return d[3] === i && dn[d[0]]; }).sort(function (a, c) { return a[1 + L] < c[1 + L] ? -1 : 1; }).forEach(function (d) { og.appendChild(new Option(d[1 + L] + ' (' + num(dn[d[0]]) + ')', d[0])); });
+          if (og.firstChild) sel.appendChild(og);
+        });
+        kh.appendChild(sel); kh.appendChild(icon('chev', 'i chev')); kw.appendChild(kh); b.appendChild(kw);
+        sel.addEventListener('change', function () { shown = PAGE; draw(); });
+      }
+      var list = el('div', 'pr-list'), none = el('p', 'ps-none', C.pl_none), more = el('button', 'btn line sm ps-more'); more.type = 'button';
+      more.addEventListener('click', function () { shown += PAGE; draw(true); }); b.appendChild(list); b.appendChild(none); b.appendChild(more);
+      function draw(add) {
+        var toks = tokens(f.value), hits = function (M) { return all.filter(function (x) { return (!sel || !sel.value || x.d === sel.value) && (!toks.length || M(x.q, toks)); }); }, r = hits(hit);
+        if (toks.length && !r.length) r = hits(hitz);
+        if (!add) list.textContent = '';
+        r.slice(list.children.length, shown).forEach(function (x) { list.appendChild(rowBtn(x)); });
+        none.hidden = r.length > 0; more.hidden = r.length <= shown; more.textContent = C.pl_more.replace('{n}', num(r.length - shown));
+      }
+      f.addEventListener('input', function () { shown = PAGE; draw(); }); draw();
+    } };
+  }
+  function openKind(slug, how) { withData(function () { var v = viewKind(slug); if (v) openDlg(v, how); }); }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest('a[data-kind]') : null; if (!a) return;
+    e.preventDefault(); openKind(a.getAttribute('data-kind'));
+  });
   function viewCard(id) {
     var x = DATA.byId[id], path = [{ t: C.pl_nepal, go: viewNepal }];
     if (x.pi >= 0) path.push({ t: pvName(x.pi), go: function () { return viewProvince(x.pi); } });
@@ -807,6 +858,20 @@
     var cats = $$('details.cat', v), catsBtn = $('[data-cats-toggle]', v);
     var tag = '', stage = '', searching = false;
     var rows = $$('.o-row,.b-row[data-q]', v), cards = $$('.card:not(.add)', v);
+    var kd = $('[data-kinds]', v), kdC = kd && kd.closest('details.cat'), kdL = null, kdB = null, kdN = 0, kdMax = 24;   /* the offices in the districts come from the data, a few at a time */
+    function kinds(toks, M) {
+      if (!kd) return 0;
+      kdN = 0; kd.hidden = toks.length > 0; if (kdL) { kdL.textContent = ''; kdB.hidden = true; }
+      if (!toks.length) return 0;
+      if (!DATA) { withData(function () { apply(); }); return 0; }
+      if (!kdL) {
+        kdL = el('div', 'pr-list'); kdB = el('button', 'btn line sm ps-more'); kdB.type = 'button'; kd.parentNode.appendChild(kdL); kd.parentNode.appendChild(kdB);
+        kdB.addEventListener('click', function () { kdMax += 24; apply(); });
+      }
+      var r = DATA.offices.filter(function (x) { return x.c === 'district' && M(x.q, toks); }); kdN = r.length;
+      r.slice(0, kdMax).forEach(function (x) { kdL.appendChild(rowBtn(x, true)); });
+      kdB.hidden = r.length <= kdMax; kdB.textContent = C.pl_more.replace('{n}', num(r.length - kdMax)); return kdN;
+    }
     var F = {};   /* per category: chosen province, district and type */
     rows.forEach(function (r) { var c = r.closest ? r.closest('details.cat') : null; r._cat = c ? c.id : ''; });
 
@@ -825,6 +890,7 @@
           sub.hidden = n === 0; left += n;
           if (cn) { if (!cn.hasAttribute('data-all')) cn.setAttribute('data-all', cn.textContent); cn.textContent = narrowed ? num(n) : cn.getAttribute('data-all'); }
         });
+        if (c === kdC) left = kdN;
         c.hidden = active && left === 0;
         if (active) c.open = left > 0;
         else if (searching) c.open = c.getAttribute('data-was') === '1';
@@ -858,6 +924,7 @@
           if (ok && f) ok = (!f.pv || r.getAttribute('data-pv') === f.pv) && (!f.dist || r.getAttribute('data-dist') === f.dist) && (!f.g || r.getAttribute('data-g') === f.g);
           r.hidden = !ok; if (ok) n++;
         });
+        n += kinds(toks, M);
       }
       pass(); if (active && !n) { M = hitz; pass(); }
       /* groups of the policy register: open the ones that hold a match, hide the empty ones, show how many are left */
@@ -961,7 +1028,7 @@
         tagBox.appendChild(b);
       });
     }
-    input.addEventListener('input', apply);
+    input.addEventListener('input', function () { kdMax = 24; apply(); });
     v._input = input; v._apply = apply;
   });
 
@@ -1346,6 +1413,7 @@
       else if (pq && q) { q.value = pq; withData(function () { search(true); }); }
     } catch (e) {}
     if (param('d')) openDistrict(param('d'), CL && CL.p);
+    if (param('kind')) openKind(param('kind'), CL && CL.p);
     if (param('o')) openCard(param('o'), CL && CL.p);
     if (CL && param('p')) withData(function () { DATA.pv.forEach(function (x, i) { if (pvSlug(i) === param('p')) openDlg(viewProvince(i), CL.p); }); });
     if (CL && CL.p && param('type')) toSpot('cat-' + param('type'));
