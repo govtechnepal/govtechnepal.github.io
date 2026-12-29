@@ -39,8 +39,8 @@ html[lang=ne] body{{font-family:Mukta,Inter,sans-serif}}
 .c{{position:absolute;left:325px;top:0;width:550px;height:618px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}}
 .logo{{width:356px;height:82px;margin-bottom:34px}}
 h1{{width:550px;font-size:82px;line-height:1.06;font-weight:800;letter-spacing:-2px}}
-html[lang=ne] h1{{font-family:Khand,Mukta;font-size:118px;line-height:1.06;font-weight:700;letter-spacing:0}}
-h1.m{{font-size:72px}} html[lang=ne] h1.m{{font-size:94px}}
+html[lang=ne] h1{{font-family:Khand,Mukta;font-size:118px;line-height:1.1;font-weight:700;letter-spacing:0}}
+h1.m{{font-size:72px}} html[lang=ne] h1.m{{font-size:94px;line-height:1.18}}
 .pill{{margin-top:34px;background:#DC143C;border-radius:44px;padding:13px 36px 14px;font-size:44px;line-height:1.2;font-weight:700;white-space:nowrap}}
 html[lang=ne] .pill{{font-size:46px;padding:9px 36px 7px;line-height:1.35}}
 h1 .d{{font-family:Mukta;font-size:.86em}}

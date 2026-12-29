@@ -1004,7 +1004,7 @@ class Site:
         """The picture of a service: a photo, a sample card or a logo, all in one shape. Cards are marked as samples."""
         assert sid in self.SVC_PHOTOS or sid in self.SVC_OWN, sid
         f = f"{sid}-{self.lang}" if sid == "nagarik-app" else sid
-        flat = " flat" if (sid in self.SVC_OWN and sid != "postal") or sid == "enid" else ""  # already on the pale ground; the mail truck is a full photo
+        flat = " flat" if sid in self.SVC_OWN or sid == "enid" else ""  # already on the pale ground, or a photo whose words must stay clear
         mark = f'<em class="svp-m">{self.s("sv_sample")}</em>' if sid in self.SVC_SAMPLE else ""
         v = "?v=" + asset_v(f"assets/svc/{f}.webp") if LIVE else ""  # a changed picture reaches returning readers at once
         return f'<span class="svp{flat}"><img src="{self.base}assets/svc/{f}.webp{v}" alt="" loading="lazy" decoding="async" width="480" height="300">{mark}</span>'
