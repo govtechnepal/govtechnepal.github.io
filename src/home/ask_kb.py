@@ -329,7 +329,13 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
     t["no"] = {"fee": ["Licence fees are not on the site yet. Ask the Department of Transport Management.", "अनुमतिपत्रको शुल्क यस साइटमा अझै छैन। यातायात व्यवस्था विभागमा सोध्नुहोस्।"],
                "lost": ["The site has nothing on replacing a lost licence yet. Ask the Department of Transport Management.", "हराएको लाइसेन्सको सट्टा नयाँ लिने तरिका यस साइटमा अझै छैन। यातायात व्यवस्था विभागमा सोध्नुहोस्।"]}
     t["sp"] = [{"k": "trial, ट्रायल, written, likhit, लिखित", "p": ["The portal lists the written exam as stage 5 and the trial as stage 6 of 8. The dates are not on the site.", "पोर्टलमा लिखित परीक्षा आठमध्ये पाँचौँ र ट्रायल छैटौँ चरण हो। मिति यस साइटमा छैन।"], "pv": 1}]
-    t["nx"] = ["how", "renew", "docs", "count"]
+    t["A"]["check"] = {"p": ["Look it up on your province's licence portal. It asks for your full name, licence number and date of birth in AD, then sends a code to the mobile number tied to the licence.", "आफ्नो प्रदेशको अनुमतिपत्र पोर्टलमा खोज्नुहोस्। पूरा नाम, अनुमतिपत्र नम्बर र इस्वी संवत्‌मा जन्ममिति सोधिन्छ, अनि अनुमतिपत्रसँग जोडिएको मोबाइल नम्बरमा कोड आउँछ।"], "pv": "/view-license"}
+    t["A"]["status"] = {"p": ["Use the tracking page of your province's portal. It asks for the application number, then sends a code to the mobile number and email registered for it.", "आफ्नो प्रदेशको पोर्टलमा आवेदन ट्र्याकिङ पृष्ठ खोल्नुहोस्। आवेदन नम्बर सोधिन्छ, अनि त्यसमा दर्ता भएको मोबाइल नम्बर र इमेलमा कोड आउँछ।"], "pv": "/application-tracking"}
+    t["sp"] = [{"k": "print, printed, prints, chhapiyo, chapiyo, chhapieko, chapieko, छापियो, छापिएको, छापिएका, प्रिन्ट", "p": ["The Department of Transport Management puts out lists of printed licences, office by office. They are notices, not a search by number.", "यातायात व्यवस्था विभागले छापिएका अनुमतिपत्रको सूची कार्यालयअनुसार निकाल्छ। ती सूचना हुन्, नम्बरबाट खोज्ने ठाउँ होइनन्।"],
+                "go": ["u", S["driving-licence"]["more_links"][0]["u"], S["driving-licence"]["more_links"][0]["t"] and [S["driving-licence"]["more_links"][0]["t"]["en"], S["driving-licence"]["more_links"][0]["t"]["ne"]]]}] + t["sp"] + [
+               {"k": "check, search, find, verify, khoj, khojne, khojna, खोज, खोज्ने, खोज्न, खोज्नुहोस्, हेर्ने, जाँच", "a": "check", **t["A"]["check"]}]
+    t["lb"] = {"check": ["Search my licence", "मेरो लाइसेन्स खोज्ने"], "status": ["Where is my application?", "मेरो आवेदन कहाँ पुग्यो?"]}
+    t["nx"] = ["check", "how", "status", "renew"]
 
     # ------------------------------------------------------------ national ID
     t = from_service("enid", "national-id", "national id, nid, enid, rastriya parichayapatra, rastriya parichaya patra, parichayapatra, parichaya patra, राष्ट्रिय परिचयपत्र, परिचयपत्र, nin, national identity, id card", ["National ID", "राष्ट्रिय परिचयपत्र"])
@@ -675,7 +681,7 @@ AMBIG = [
     {"k": "complaint complain gunaso ujuri गुनासो उजुरी", "q": ["What is it about?", "केको बारेमा?"], "o": ["gunaso", "corruption", "telecom", "consumer", "police"]},
     {"k": "apply application आवेदन darta दर्ता register registration", "q": ["What would you like to apply for?", "केका लागि आवेदन दिने?"], "o": ["passport:how", "driving-licence:how", "voter:how", "pan:how", "loksewa:how"]},
     {"k": "fee fees cost shulka शुल्क price kati कति paisa पैसा", "q": ["The fee for what?", "केको शुल्क?"], "o": ["passport:fee", "esim:fee", "traffic-fine"]},
-    {"k": "status स्थिति sthiti", "q": ["The status of what?", "केको स्थिति?"], "o": ["passport:status", "gunaso:status", "voter:check", "traffic-fine:status"]},
+    {"k": "status स्थिति sthiti", "q": ["The status of what?", "केको स्थिति?"], "o": ["passport:status", "gunaso:status", "driving-licence:status", "voter:check", "traffic-fine:status"]},
     {"k": "lost harayo हरायो हराएको stolen chori", "q": ["What did you lose?", "के हरायो?"], "o": ["passport:lost", "imei:lost", "driving-licence:lost", "national-id:lost"]},
 ]
 # what the helper opens with

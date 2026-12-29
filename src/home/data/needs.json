@@ -286,8 +286,8 @@
   {
    "id": "driving-licence",
    "t": [
-    "Driving licence: apply or renew",
-    "सवारी चालक अनुमतिपत्र: आवेदन वा नवीकरण"
+    "Driving licence: search, apply or renew",
+    "सवारी चालक अनुमतिपत्र: खोजी, आवेदन वा नवीकरण"
    ],
    "to": {
     "svc": "driving-licence"

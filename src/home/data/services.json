@@ -223,8 +223,8 @@
    "id": "driving-licence",
    "confirmed": "partly",
    "title": {
-    "en": "Driving licence: apply or renew",
-    "ne": "सवारी चालक अनुमतिपत्र: आवेदन वा नवीकरण"
+    "en": "Driving licence: search, apply or renew",
+    "ne": "सवारी चालक अनुमतिपत्र: खोजी, आवेदन वा नवीकरण"
    },
    "short": {
     "en": "Province licence portals",
@@ -235,8 +235,8 @@
     "ne": "प्रदेश सवारी चालक अनुमतिपत्र पोर्टल"
    },
    "sum": {
-    "en": "Each province runs a driving licence portal for new licences, renewal and other licence services.",
-    "ne": "नयाँ अनुमतिपत्र, नवीकरण र अन्य सेवाका लागि प्रत्येक प्रदेशको आफ्नै सवारी चालक अनुमतिपत्र पोर्टल छ।"
+    "en": "Each province runs a driving licence portal. There you can look up your licence, apply, renew and follow an application.",
+    "ne": "प्रत्येक प्रदेशको आफ्नै सवारी चालक अनुमतिपत्र पोर्टल छ। त्यहाँ अनुमतिपत्र खोज्न, आवेदन दिन, नवीकरण गर्न र आवेदनको स्थिति हेर्न मिल्छ।"
    },
    "start": "",
    "src": "https://edlvrs.bagamati.gov.np/edl",
@@ -317,15 +317,69 @@
    ],
    "notes": [
     {
-     "en": "The steps were read on Bagmati Province's portal. The other six portals opened under their province's name; their pages were not read.",
-     "ne": "चरणहरू बागमती प्रदेशको पोर्टलमा पढिएका हुन्। अरू छ पोर्टल आफ्नो प्रदेशको नाममा खुले; तिनका पृष्ठ पढिएका छैनन्।"
+     "en": "The steps were read on Bagmati Province's portal. The search and tracking pages opened on all seven portals on 29 December 2026.",
+     "ne": "चरणहरू बागमती प्रदेशको पोर्टलमा पढिएका हुन्। खोज्ने र स्थिति हेर्ने पृष्ठ २०२६ डिसेम्बर २९ मा सातै प्रदेशका पोर्टलमा खुले।"
     }
    ],
    "gap": {
-    "en": "Fees, the renewal steps, and what the Department of Transport Management says: its site did not open.",
-    "ne": "शुल्क, नवीकरणका चरण, र यातायात व्यवस्था विभागले के भन्छ: त्यसको साइट खुलेन।"
+    "en": "Fees and the renewal steps.",
+    "ne": "शुल्क र नवीकरणका चरण।"
    },
-   "kw": "driving licence license lisence renew sawari chalak anumati patra लाइसेन्स नवीकरण edlvrs"
+   "kw": "driving licence license lisence renew sawari chalak anumati patra लाइसेन्स नवीकरण edlvrs license check license search license print check license khojne license herne smart license status track application लाइसेन्स खोज्ने लाइसेन्स छापियो लाइसेन्स हेर्ने अनुमतिपत्र खोज्ने छापिएको अनुमतिपत्र",
+   "tabs": [
+    {
+     "id": "find",
+     "icon": "search",
+     "path": "/view-license",
+     "t": {
+      "en": "Search your licence",
+      "ne": "अनुमतिपत्र खोज्नुहोस्"
+     },
+     "p": {
+      "en": "You need your full name, the licence number as printed on the card and your date of birth in AD. A one-time code goes to the mobile number tied to the licence. Details can be viewed at most 2 times a day.",
+      "ne": "पूरा नाम, कार्डमा छापिएकै अनुमतिपत्र नम्बर र इस्वी संवत्‌मा जन्ममिति चाहिन्छ। अनुमतिपत्रसँग जोडिएको मोबाइल नम्बरमा एकपटके कोड आउँछ। दिनमा बढीमा २ पटक विवरण हेर्न मिल्छ।"
+     }
+    },
+    {
+     "id": "apply",
+     "icon": "doc",
+     "path": "",
+     "t": {
+      "en": "Apply or renew",
+      "ne": "आवेदन वा नवीकरण"
+     },
+     "p": {
+      "en": "Start with your national ID number or a QR code from the Nagarik App.",
+      "ne": "राष्ट्रिय परिचयपत्र नम्बर वा नागरिक एपको QR कोडबाट सुरु गर्नुहोस्।"
+     }
+    },
+    {
+     "id": "track",
+     "icon": "clock",
+     "path": "/application-tracking",
+     "t": {
+      "en": "Where is my application?",
+      "ne": "आवेदन कहाँ पुग्यो हेर्नुहोस्"
+     },
+     "p": {
+      "en": "You need the application number. A code goes to the mobile number and email registered for that application.",
+      "ne": "आवेदन नम्बर चाहिन्छ। त्यस आवेदनमा दर्ता भएको मोबाइल नम्बर र इमेलमा कोड आउँछ।"
+     }
+    }
+   ],
+   "more_links": [
+    {
+     "t": {
+      "en": "Printed licence lists",
+      "ne": "छापिएका अनुमतिपत्रको सूची"
+     },
+     "u": "https://dotm.gov.np/category/details-of-printed-licenses/",
+     "p": {
+      "en": "Notices of the Department of Transport Management, office by office.",
+      "ne": "यातायात व्यवस्था विभागका कार्यालयअनुसारका सूचना।"
+     }
+    }
+   ]
   },
   {
    "id": "voter",

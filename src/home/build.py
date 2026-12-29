@@ -1129,7 +1129,13 @@ class Site:
             if x.get("start"):
                 parts.append(f'<p class="svc-go"><a class="btn primary" href="{e(x["start"])}" rel="noopener" target="_blank">{icon("ext")}{e(pk(x["start_t"]) if x.get("start_t") else s("sv_open"))}'
                              f'</a><span class="svc-host">{e(host(x["start"]))}</span></p>')
-            if x.get("links"):
+            if x.get("tabs"):  # what to do first, then the province; plain radio buttons, so it works without scripts
+                parts.append(f'<div class="pvt"><div class="pvt-t" role="radiogroup" aria-label="{s("sv_what")}">'
+                             + "".join(f'<label><input type="radio" name="pvt-{x["id"]}" value="{t["id"]}"{" checked" if i == 0 else ""}><span>{icon(t["icon"])}{e(pk(t["t"]))}</span></label>' for i, t in enumerate(x["tabs"])) + "</div>"
+                             + "".join(f'<div class="pvt-p" data-p="{t["id"]}"><h3 class="pvt-n">{e(pk(t["t"]))}</h3><p>{e(pk(t["p"]))}</p><h4>{s("sv_pick_pv")}</h4><p class="svc-links">'
+                                       + "".join(ext(l["u"] + t["path"], pk(l["t"]), ' class="btn line sm"') for l in x["links"]) + "</p></div>" for t in x["tabs"])
+                             + "".join(f'<p class="pvt-m">{ext(m["u"], pk(m["t"]))}<small>{e(pk(m["p"]))}</small></p>' for m in x.get("more_links", [])) + "</div>")
+            elif x.get("links"):
                 parts.append(f'<h3>{s("sv_links")}</h3><p class="svc-links">' + "".join(ext(l["u"], pk(l["t"]) + " · " + host(l["u"]), ' class="btn line sm"') for l in x["links"]) + "</p>")
             if x["steps"]:
                 parts.append(f'<h3>{s("sv_steps")}</h3><ol class="svc-steps">' + "".join(f"<li>{e(pk(t))}</li>" for t in x["steps"]) + "</ol>")
@@ -1215,7 +1221,7 @@ class Site:
                       for k, h in (("br_c1", "#003893"), ("br_c2", "#DC143C"), ("br_c6", "#FF5C77"), ("br_c3", "#0B1530"), ("br_c4", "#FFFFFF"), ("br_c5", "#EEF2FA")))
         types = (f'<div><small>Inter · {s("br_t1")}</small><p class="bp-inter" lang="en">GovTech Nepal</p></div>'
                  f'<div><small>Khand · {s("br_t2")}</small><p class="bp-khand" lang="ne">गभटेक नेपाल</p></div>'
-                 f'<div><small>Mukta · {s("br_t3")}</small><p class="bp-mukta" lang="ne">सरकारी कार्यालय १३१०</p></div>')
+                 f'<div><small>Mukta · {s("br_t3")}</small><p class="bp-mukta" lang="ne">सरकारी कार्यालय १३०७</p></div>')
         rules = "".join(f'<li>{s("br_u%d" % i)}</li>' for i in range(1, 7))
         body = f'''<div class="wrap pb">
 <h2 class="sec-h">{icon("star")}{s("br_logo_h")}</h2><p class="sec-lead wide">{s("br_logo_p")}</p><div class="bp-grid">{logo}</div>

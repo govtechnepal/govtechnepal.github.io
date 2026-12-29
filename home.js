@@ -1725,7 +1725,7 @@
       if (t.slot === 'embassy') { embassy(b, t, keys); done(); return; }
       var office = t.o && DATA.byId[t.o], a = '', ans = null, sp = null;
       (t.sp || []).forEach(function (s) { if (!sp && s.ph.some(function (ph) { return fits(ph, toks) || (ph.length === 1 && toks.some(function (k) { return nMatch(k, ph[0]) === 1; })); })) sp = s; });
-      if (sp) ans = sp;
+      if (sp) { ans = sp; a = sp.a || ''; }
       else {
         as.some(function (x) { if (t.A[x]) { a = x; ans = t.A[x]; } else if (t.no && t.no[x]) { a = x; ans = { p: t.no[x], no: 1 }; } else if (LIKE_OFFICE[x] && office) { a = x; } else return false; return true; });
         if (!a && as.length && as[0] !== 'how' && !LIKE_OFFICE[as[0]]) { a = as[0]; ans = { t: noAns(a, office), no: 1 }; }
@@ -1758,8 +1758,8 @@
       if (ans.ol) fold(b, say('steps', { n: dg(ans.ol.length) }), function (i) { var o = el('ol'); ans.ol.forEach(function (x2) { o.appendChild(el('li', '', P(x2))); }); i.appendChild(o); if (t.nt) i.appendChild(el('p', 'ask-src', P(t.nt))); });
       if (ans.more) fold(b, P(ans.more[0]), function (i) { part(i, ans.more[1]); });
       if (ans.pv && t.pv) {
-        if (pv != null) acts(b).appendChild(link('btn sm primary', 'ext', say('pvgo', { p: DATA.pv[pv][1 + lang] }), t.pv[pv], true));
-        else { b.appendChild(el('p', 'ask-h', P(U.pv))); var box = el('div', 'ask-n pv'); t.pv.forEach(function (u, i) { box.appendChild(link('tag', null, DATA.pv[i][1 + lang].replace(/ Province$| \u092A\u094D\u0930\u0926\u0947\u0936$/, ''), u, true)); }); b.appendChild(box); }
+        if (pv != null) acts(b).appendChild(link('btn sm primary', 'ext', say('pvgo', { p: DATA.pv[pv][1 + lang] }), t.pv[pv] + (ans.pv === 1 ? '' : ans.pv), true));
+        else { b.appendChild(el('p', 'ask-h', P(U.pv))); var box = el('div', 'ask-n pv'); t.pv.forEach(function (u, i) { u += ans.pv === 1 ? '' : ans.pv; box.appendChild(link('tag', null, DATA.pv[i][1 + lang].replace(/ Province$| \u092A\u094D\u0930\u0926\u0947\u0936$/, ''), u, true)); }); b.appendChild(box); }
       }
       if (ans.no || ans.ct || ans.of) { var ox = ans.of ? DATA.byId[ans.of] : office; if (ans.go) go(b, ans.go); if (ox && !ans.nc) officeCard(b, ox); else if (t.go && !ans.nc) go(b, t.go); }
       else {
