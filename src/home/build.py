@@ -192,6 +192,7 @@ class Site:
         self.counts["data"] = len(self.stats["sets"])
         self.postal = json.loads((DATA / "postal.json").read_text(encoding="utf-8"))
         self.counts["postal"] = len(self.postal["rows"])
+        self.postal_towns = json.loads((DATA / "postal_towns.json").read_text(encoding="utf-8"))
         self.index = []
         self.map = load("map.json")
         self.map_names = {x["name"] for x in self.map["districts"]}
@@ -1191,8 +1192,12 @@ class Site:
         slug = lambda n: re.sub(r"[^a-z0-9]+", "-", n.lower()).strip("-")
         KIND = {"po": ("Post Office", "हुलाक कार्यालय"), "dpo": ("District Post Office", "जिल्ला हुलाक कार्यालय"),
                 "dir": ("Postal Directorate", "हुलाक निर्देशनालय"), "gpo": ("General Post Office", "गोश्वारा हुलाक कार्यालय")}
-        TYPE = {"rm": ("Rural Municipality", "गाउँपालिका"), "m": ("Municipality", "नगरपालिका"), "sm": ("Sub-Metropolitan City", "उपमहानगरपालिका")}
+        TYPE = {"rm": ("Rural Municipality", "गाउँपालिका"), "m": ("Municipality", "नगरपालिका"), "sm": ("Sub-Metropolitan City", "उपमहानगरपालिका"),
+                "mm": ("Metropolitan City", "महानगरपालिका")}
         rows = pd["rows"]
+        # worked out by us, not printed in the list: the local level behind an office named by district only
+        towns = {t["lcode"]: t for t in self.postal_towns["towns"]}
+        assert all(x["kind"] != "po" for x in rows if x["lcode"] in towns) and len(towns) == sum(x["lcode"] in towns for x in rows)
 
         def card(x):
             kind, where = KIND[x["kind"]][self.L], f'{dn(x["district"])}, {pvn(x["prov"])}'
@@ -1202,9 +1207,14 @@ class Site:
                 title, sub = kind, where
             key = " ".join([x["name"], x["place"], TYPE[x["type"]][0] if x["type"] else "", TYPE[x["type"]][1] if x["type"] else "", KIND[x["kind"]][0], KIND[x["kind"]][1],
                             x["district"], dmap[x["district"]]["ne"], x["prov"], PROVINCE_NE[x["prov"]], x["lcode"], x["pcode"]]).lower()
+            town, t = "", towns.get(x["lcode"])
+            if t:
+                name = f'{t["en"] if en else t["ne"]} {TYPE[t["type"]][self.L]}'
+                town = f'<p class="pc-town">{icon("map")}<span><b>{e(name)}</b> <small>{s("pc_worked")}</small></span></p>'
+                key += " " + " ".join([t["en"], t["ne"], *TYPE[t["type"]]]).lower()
             flag = f'<p class="pc-flag">{icon("info")}<span>{s("pc_flag")}</span></p>' if x.get("flag") else ""
             return (f'<article class="pzc" data-pc="{x["pcode"]}" data-d="{slug(x["district"])}" data-k="{e(key)}">'
-                    f'<div class="pc-t"><b>{e(title)}</b><span>{e(sub)}</span></div>'
+                    f'<div class="pc-t"><b>{e(title)}</b><span>{e(sub)}</span></div>{town}'
                     f'<p class="pc-code"><span class="pc-num" aria-label="{s("pc_code")} {x["pcode"]}">{x["pcode"][:5]}<i>{x["pcode"][5:]}</i></span>'
                     f'<button type="button" class="pc-copy" data-copy="{x["pcode"]}" aria-label="{s("pc_copy")} {x["pcode"]}">{icon("copy")}<span>{s("pc_copy")}</span></button></p>'
                     f'<p class="pc-meta">{s("pc_lcode")} <b>{x["lcode"]}</b> · {s("pc_ward")} <b>{x["ward"]}</b></p>{flag}</article>')
@@ -1246,6 +1256,7 @@ class Site:
 <div class="pc-store" data-pc-store>{"".join(store)}</div><script>(function(r){{r.querySelector('[data-pc-store]').hidden=true;r.querySelector('[data-pc-browse]').hidden=false}})(document.currentScript.parentNode)</script>
 {how}
 <p class="pd-src"><b>{s("c_source")}:</b> <span>{src}</span>{dept}</p>
+<p class="sg-note">{icon("info")}<span>{s("pc_town_note").format(n=self.num(len(towns)))}</span></p>
 {note_en}
 <p class="cta"><a class="btn line" data-nav="contact" href="{self.link("contact", cur="postal")}">{icon("chat")}{s("pc_tell")}</a></p>
 {self.more("postal")}</div>'''

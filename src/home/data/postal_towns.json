@@ -1,0 +1,697 @@
+{
+ "note": "Worked out by GovTech Nepal on 29 Dec 2026, not printed in the postal list. The list uses each of the 753 local level codes once and names 676 local levels; 77 offices are named by district only, one in each district. Each district has as many rows in the list as it has local levels in GovTech Nepal's directory, so the one local level a district's other rows do not name is the one behind this code. English spellings follow the local level's own web address or usual spelling.",
+ "left_out": [
+  {
+   "district": "Pyuthan",
+   "sn": 497,
+   "why": "By elimination the office's local level code is Mallarani Rural Municipality's, but the list gives Pyuthan Municipality, which carries the district's name, an office of its own, so where the district office stands could not be settled."
+  }
+ ],
+ "seen_in_the_list": "S.N. 244 prints 'Lalbandi Mun., Bara' with code 20701; the directory has no Lalbandi in Bara (it is in Sarlahi, where the list has it too) and Bara's Nijgadh Municipality is not named. Shown as printed.",
+ "towns": [
+  {
+   "sn": 6,
+   "lcode": "10106",
+   "district": "Taplejung",
+   "en": "Phungling",
+   "ne": "फुङलिङ",
+   "type": "m",
+   "office_id": "lg-phunglingmun"
+  },
+  {
+   "sn": 15,
+   "lcode": "10206",
+   "district": "Sankhuwasabha",
+   "en": "Khandbari",
+   "ne": "खाँदबारी",
+   "type": "m",
+   "office_id": "lg-khandbarimun"
+  },
+  {
+   "sn": 26,
+   "lcode": "10307",
+   "district": "Solukhumbu",
+   "en": "Solududhkunda",
+   "ne": "सोलुदुधकुण्ड",
+   "type": "m",
+   "office_id": "lg-solududhkundamun"
+  },
+  {
+   "sn": 29,
+   "lcode": "10402",
+   "district": "Okhaldhunga",
+   "en": "Siddhicharan",
+   "ne": "सिद्धिचरण",
+   "type": "m",
+   "office_id": "lg-siddhicharanmun"
+  },
+  {
+   "sn": 40,
+   "lcode": "10505",
+   "district": "Khotang",
+   "en": "Diktel Rupakot Majhuwagadhi",
+   "ne": "दिक्तेल रुपाकोट मझुवागढी",
+   "type": "m",
+   "office_id": "lg-rupakotmajhuwagadhimun"
+  },
+  {
+   "sn": 49,
+   "lcode": "10604",
+   "district": "Bhojpur",
+   "en": "Bhojpur",
+   "ne": "भोजपुर",
+   "type": "m",
+   "office_id": "lg-bhojpurmun"
+  },
+  {
+   "sn": 58,
+   "lcode": "10704",
+   "district": "Dhankuta",
+   "en": "Dhankuta",
+   "ne": "धनकुटा",
+   "type": "m",
+   "office_id": "lg-dhankutamun"
+  },
+  {
+   "sn": 65,
+   "lcode": "10804",
+   "district": "Terhathum",
+   "en": "Myanglung",
+   "ne": "म्याङलुङ",
+   "type": "m",
+   "office_id": "lg-myanglungmun"
+  },
+  {
+   "sn": 71,
+   "lcode": "10904",
+   "district": "Panchthar",
+   "en": "Phidim",
+   "ne": "फिदिम",
+   "type": "m",
+   "office_id": "lg-phidimmun"
+  },
+  {
+   "sn": 78,
+   "lcode": "11003",
+   "district": "Ilam",
+   "en": "Ilam",
+   "ne": "इलाम",
+   "type": "m",
+   "office_id": "lg-ilammun"
+  },
+  {
+   "sn": 99,
+   "lcode": "11114",
+   "district": "Jhapa",
+   "en": "Bhadrapur",
+   "ne": "भद्रपुर",
+   "type": "m",
+   "office_id": "lg-bhadrapurmun"
+  },
+  {
+   "sn": 114,
+   "lcode": "11214",
+   "district": "Morang",
+   "en": "Biratnagar",
+   "ne": "विराटनगर",
+   "type": "mm",
+   "office_id": "biratnagar"
+  },
+  {
+   "sn": 118,
+   "lcode": "11301",
+   "district": "Sunsari",
+   "en": "Dharan",
+   "ne": "धरान",
+   "type": "sm",
+   "office_id": "dharan"
+  },
+  {
+   "sn": 132,
+   "lcode": "11403",
+   "district": "Udayapur",
+   "en": "Triyuga",
+   "ne": "त्रियुगा",
+   "type": "m",
+   "office_id": "lg-triyugamun"
+  },
+  {
+   "sn": 150,
+   "lcode": "20113",
+   "district": "Saptari",
+   "en": "Rajbiraj",
+   "ne": "राजविराज",
+   "type": "m",
+   "office_id": "lg-rajbirajmun"
+  },
+  {
+   "sn": 172,
+   "lcode": "20217",
+   "district": "Siraha",
+   "en": "Siraha",
+   "ne": "सिरहा",
+   "type": "m",
+   "office_id": "lg-sirahamun"
+  },
+  {
+   "sn": 187,
+   "lcode": "20315",
+   "district": "Dhanusha",
+   "en": "Janakpurdham",
+   "ne": "जनकपुर",
+   "type": "sm",
+   "office_id": "janakpurdham"
+  },
+  {
+   "sn": 205,
+   "lcode": "20415",
+   "district": "Mahottari",
+   "en": "Jaleshwar",
+   "ne": "जलेश्वर",
+   "type": "m",
+   "office_id": "lg-jaleshwarmun"
+  },
+  {
+   "sn": 225,
+   "lcode": "20520",
+   "district": "Sarlahi",
+   "en": "Malangwa",
+   "ne": "मलंगवा",
+   "type": "m",
+   "office_id": "lg-malangwamun"
+  },
+  {
+   "sn": 242,
+   "lcode": "20617",
+   "district": "Rautahat",
+   "en": "Gaur",
+   "ne": "गौर",
+   "type": "m",
+   "office_id": "lg-gaurmun"
+  },
+  {
+   "sn": 251,
+   "lcode": "20708",
+   "district": "Bara",
+   "en": "Kalaiya",
+   "ne": "कलैया",
+   "type": "sm",
+   "office_id": "kalaiya"
+  },
+  {
+   "sn": 266,
+   "lcode": "20807",
+   "district": "Parsa",
+   "en": "Birgunj",
+   "ne": "वीरगंज",
+   "type": "mm",
+   "office_id": "birgunj"
+  },
+  {
+   "sn": 282,
+   "lcode": "30109",
+   "district": "Dolakha",
+   "en": "Bhimeshwor",
+   "ne": "भिमेश्वर",
+   "type": "m",
+   "office_id": "lg-bhimeshwormun"
+  },
+  {
+   "sn": 289,
+   "lcode": "30207",
+   "district": "Sindhupalchok",
+   "en": "Chautara Sangachowkgadhi",
+   "ne": "चौतारा साँगाचोकगढी",
+   "type": "m",
+   "office_id": "lg-chautarasangachowkgadhimun"
+  },
+  {
+   "sn": 295,
+   "lcode": "30301",
+   "district": "Rasuwa",
+   "en": "Gosaikunda",
+   "ne": "गोसाईकुण्ड",
+   "type": "rm",
+   "office_id": "lg-gosaikundamun"
+  },
+  {
+   "sn": 305,
+   "lcode": "30406",
+   "district": "Dhading",
+   "en": "Neelakantha",
+   "ne": "नीलकण्ठ",
+   "type": "m",
+   "office_id": "lg-neelakanthamun"
+  },
+  {
+   "sn": 316,
+   "lcode": "30504",
+   "district": "Nuwakot",
+   "en": "Bidur",
+   "ne": "विदुर",
+   "type": "m",
+   "office_id": "lg-bidurmun"
+  },
+  {
+   "sn": 332,
+   "lcode": "30608",
+   "district": "Kathmandu",
+   "en": "Kathmandu",
+   "ne": "काठमाडौं",
+   "type": "mm",
+   "office_id": "kathmandu"
+  },
+  {
+   "sn": 337,
+   "lcode": "30702",
+   "district": "Bhaktapur",
+   "en": "Bhaktapur",
+   "ne": "भक्तपुर",
+   "type": "m",
+   "office_id": "lg-bhaktapurmun"
+  },
+  {
+   "sn": 341,
+   "lcode": "30802",
+   "district": "Lalitpur",
+   "en": "Lalitpur",
+   "ne": "ललितपुर",
+   "type": "mm",
+   "office_id": "lalitpur"
+  },
+  {
+   "sn": 350,
+   "lcode": "30905",
+   "district": "Kavrepalanchok",
+   "en": "Dhulikhel",
+   "ne": "धुलिखेल",
+   "type": "m",
+   "office_id": "lg-dhulikhelmun"
+  },
+  {
+   "sn": 363,
+   "lcode": "31005",
+   "district": "Ramechhap",
+   "en": "Manthali",
+   "ne": "मन्थली",
+   "type": "m",
+   "office_id": "lg-manthalimun"
+  },
+  {
+   "sn": 371,
+   "lcode": "31105",
+   "district": "Sindhuli",
+   "en": "Kamalamai",
+   "ne": "कमलामाई",
+   "type": "m",
+   "office_id": "lg-kamalamaimun"
+  },
+  {
+   "sn": 381,
+   "lcode": "31206",
+   "district": "Makwanpur",
+   "en": "Hetauda",
+   "ne": "हेटौंडा",
+   "type": "sm",
+   "office_id": "hetauda"
+  },
+  {
+   "sn": 389,
+   "lcode": "31304",
+   "district": "Chitwan",
+   "en": "Bharatpur",
+   "ne": "भरतपुर",
+   "type": "mm",
+   "office_id": "bharatpur"
+  },
+  {
+   "sn": 401,
+   "lcode": "40109",
+   "district": "Gorkha",
+   "en": "Gorkha",
+   "ne": "गोरखा",
+   "type": "m",
+   "office_id": "lg-gorkhamun"
+  },
+  {
+   "sn": 406,
+   "lcode": "40203",
+   "district": "Manang",
+   "en": "Chame",
+   "ne": "चामे",
+   "type": "rm",
+   "office_id": "lg-chamemun"
+  },
+  {
+   "sn": 409,
+   "lcode": "40302",
+   "district": "Mustang",
+   "en": "Gharapjhong",
+   "ne": "घरपझोङ",
+   "type": "rm",
+   "office_id": "lg-gharapjhongmun"
+  },
+  {
+   "sn": 418,
+   "lcode": "40406",
+   "district": "Myagdi",
+   "en": "Beni",
+   "ne": "बेनी",
+   "type": "m",
+   "office_id": "lg-benimun"
+  },
+  {
+   "sn": 422,
+   "lcode": "40504",
+   "district": "Kaski",
+   "en": "Pokhara",
+   "ne": "पोखरा",
+   "type": "mm",
+   "office_id": "pokhara"
+  },
+  {
+   "sn": 428,
+   "lcode": "40605",
+   "district": "Lamjung",
+   "en": "Besishahar",
+   "ne": "बेसीशहर",
+   "type": "m",
+   "office_id": "lg-besishaharmun"
+  },
+  {
+   "sn": 433,
+   "lcode": "40702",
+   "district": "Tanahun",
+   "en": "Vyas",
+   "ne": "व्यास",
+   "type": "m",
+   "office_id": "lg-vyasmun"
+  },
+  {
+   "sn": 447,
+   "lcode": "40806",
+   "district": "Nawalparasi (Bardaghat Susta East)",
+   "en": "Kawasoti",
+   "ne": "कावासोती",
+   "type": "m",
+   "office_id": "lg-kawasotimun"
+  },
+  {
+   "sn": 450,
+   "lcode": "40901",
+   "district": "Syangja",
+   "en": "Putalibazar",
+   "ne": "पुतलीबजार",
+   "type": "m",
+   "office_id": "lg-putalibazarmun"
+  },
+  {
+   "sn": 463,
+   "lcode": "41003",
+   "district": "Parbat",
+   "en": "Kushma",
+   "ne": "कुश्मा",
+   "type": "m",
+   "office_id": "lg-kushmamun"
+  },
+  {
+   "sn": 468,
+   "lcode": "41101",
+   "district": "Baglung",
+   "en": "Baglung",
+   "ne": "बागलुङ",
+   "type": "m",
+   "office_id": "lg-baglungmun"
+  },
+  {
+   "sn": 479,
+   "lcode": "50102",
+   "district": "Rukum East",
+   "en": "Sisne",
+   "ne": "सिस्ने",
+   "type": "rm",
+   "office_id": "lg-sisnemun"
+  },
+  {
+   "sn": 487,
+   "lcode": "50207",
+   "district": "Rolpa",
+   "en": "Rolpa",
+   "ne": "रोल्पा",
+   "type": "m",
+   "office_id": "lg-rolpamun"
+  },
+  {
+   "sn": 508,
+   "lcode": "50409",
+   "district": "Gulmi",
+   "en": "Resunga",
+   "ne": "रेसुंगा",
+   "type": "m",
+   "office_id": "lg-resungamun"
+  },
+  {
+   "sn": 515,
+   "lcode": "50504",
+   "district": "Arghakhanchi",
+   "en": "Sandhikharka",
+   "ne": "सन्धिखर्क",
+   "type": "m",
+   "office_id": "lg-arghakhanchi-1"
+  },
+  {
+   "sn": 522,
+   "lcode": "50605",
+   "district": "Palpa",
+   "en": "Tansen",
+   "ne": "तानसेन",
+   "type": "m",
+   "office_id": "lg-tansenmun"
+  },
+  {
+   "sn": 530,
+   "lcode": "50703",
+   "district": "Nawalparasi (Bardaghat Susta West)",
+   "en": "Ramgram",
+   "ne": "रामग्राम",
+   "type": "m",
+   "office_id": "lg-ramgrammun"
+  },
+  {
+   "sn": 545,
+   "lcode": "50811",
+   "district": "Rupandehi",
+   "en": "Siddharthanagar",
+   "ne": "सिद्धार्थनगर",
+   "type": "m",
+   "office_id": "lg-siddharthanagarmun"
+  },
+  {
+   "sn": 557,
+   "lcode": "50907",
+   "district": "Kapilvastu",
+   "en": "Kapilvastu",
+   "ne": "कपिलवस्तु",
+   "type": "m",
+   "office_id": "lg-kapilvastu-1"
+  },
+  {
+   "sn": 562,
+   "lcode": "51002",
+   "district": "Dang",
+   "en": "Ghorahi",
+   "ne": "घोराही",
+   "type": "sm",
+   "office_id": "ghorahi"
+  },
+  {
+   "sn": 576,
+   "lcode": "51106",
+   "district": "Banke",
+   "en": "Nepalgunj",
+   "ne": "नेपालगञ्ज",
+   "type": "sm",
+   "office_id": "nepalgunj"
+  },
+  {
+   "sn": 585,
+   "lcode": "51207",
+   "district": "Bardiya",
+   "en": "Gulariya",
+   "ne": "गुलरिया",
+   "type": "m",
+   "office_id": "lg-gulariyamun"
+  },
+  {
+   "sn": 592,
+   "lcode": "60106",
+   "district": "Dolpa",
+   "en": "Thuli Bheri",
+   "ne": "ठुली भेरी",
+   "type": "m",
+   "office_id": "lg-thulibherimun"
+  },
+  {
+   "sn": 596,
+   "lcode": "60202",
+   "district": "Mugu",
+   "en": "Chhayanath Rara",
+   "ne": "छायाँनाथ रारा",
+   "type": "m",
+   "office_id": "lg-chhayanathraramun"
+  },
+  {
+   "sn": 601,
+   "lcode": "60303",
+   "district": "Humla",
+   "en": "Simkot",
+   "ne": "सिमकोट",
+   "type": "rm",
+   "office_id": "lg-simkotmun"
+  },
+  {
+   "sn": 609,
+   "lcode": "60404",
+   "district": "Jumla",
+   "en": "Chandannath",
+   "ne": "चन्दननाथ",
+   "type": "m",
+   "office_id": "lg-chandannathmun"
+  },
+  {
+   "sn": 619,
+   "lcode": "60506",
+   "district": "Kalikot",
+   "en": "Khandachakra",
+   "ne": "खाँडाचक्र",
+   "type": "m",
+   "office_id": "lg-khandachakramun"
+  },
+  {
+   "sn": 630,
+   "lcode": "60608",
+   "district": "Dailekh",
+   "en": "Narayan",
+   "ne": "नारायण",
+   "type": "m",
+   "office_id": "lg-narayanmun"
+  },
+  {
+   "sn": 639,
+   "lcode": "60706",
+   "district": "Jajarkot",
+   "en": "Bheri",
+   "ne": "भेरी",
+   "type": "m",
+   "office_id": "lg-bherimun"
+  },
+  {
+   "sn": 644,
+   "lcode": "60804",
+   "district": "Rukum West",
+   "en": "Musikot",
+   "ne": "मुसिकोट",
+   "type": "m",
+   "office_id": "lg-musikotmunrukum"
+  },
+  {
+   "sn": 653,
+   "lcode": "60907",
+   "district": "Salyan",
+   "en": "Sharada",
+   "ne": "शारदा",
+   "type": "m",
+   "office_id": "lg-shaaradamun"
+  },
+  {
+   "sn": 662,
+   "lcode": "61006",
+   "district": "Surkhet",
+   "en": "Birendranagar",
+   "ne": "बीरेन्द्रनगर",
+   "type": "m",
+   "office_id": "lg-birendranagarmun"
+  },
+  {
+   "sn": 671,
+   "lcode": "70106",
+   "district": "Bajura",
+   "en": "Badimalika",
+   "ne": "बडिमालिका",
+   "type": "m",
+   "office_id": "lg-badimalikamun"
+  },
+  {
+   "sn": 680,
+   "lcode": "70206",
+   "district": "Bajhang",
+   "en": "Jayaprithvi",
+   "ne": "जयपृथ्वी",
+   "type": "m",
+   "office_id": "lg-bajhang-1"
+  },
+  {
+   "sn": 689,
+   "lcode": "70303",
+   "district": "Darchula",
+   "en": "Mahakali",
+   "ne": "महाकाली",
+   "type": "m",
+   "office_id": "lg-mahakalimun"
+  },
+  {
+   "sn": 700,
+   "lcode": "70405",
+   "district": "Baitadi",
+   "en": "Dasharathchand",
+   "ne": "दशरथचन्द",
+   "type": "m",
+   "office_id": "lg-dasharathchandmun"
+  },
+  {
+   "sn": 707,
+   "lcode": "70502",
+   "district": "Dadeldhura",
+   "en": "Amargadhi",
+   "ne": "अमरगढी",
+   "type": "m",
+   "office_id": "lg-amargadhimun"
+  },
+  {
+   "sn": 717,
+   "lcode": "70605",
+   "district": "Doti",
+   "en": "Dipayal Silgadhi",
+   "ne": "दिपायल सिलगढी",
+   "type": "m",
+   "office_id": "lg-dipayalsilgadhimun"
+  },
+  {
+   "sn": 727,
+   "lcode": "70706",
+   "district": "Achham",
+   "en": "Mangalsen",
+   "ne": "मंगलसेन",
+   "type": "m",
+   "office_id": "lg-mangalsenmun"
+  },
+  {
+   "sn": 744,
+   "lcode": "70813",
+   "district": "Kailali",
+   "en": "Dhangadhi",
+   "ne": "धनगढी",
+   "type": "sm",
+   "office_id": "dhangadhi"
+  },
+  {
+   "sn": 748,
+   "lcode": "70904",
+   "district": "Kanchanpur",
+   "en": "Bhimdatta",
+   "ne": "भीमदत्त",
+   "type": "m",
+   "office_id": "lg-bheemdattamun"
+  }
+ ]
+}
