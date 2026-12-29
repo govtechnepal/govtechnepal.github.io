@@ -68,3 +68,7 @@
  .hl-top{display:block}.hl-m{margin-top:.6rem;break-inside:avoid}.hl-m ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem}.hl-i{border-radius:6px;padding:.3rem .5rem;break-inside:avoid}
  .hl-d{width:3rem;padding:.1rem}.hl-d b{font-size:1.1rem}body{font-size:10pt}
 }
+/* no empty places: a last card with nothing beside it takes the whole row, the label on the home card keeps its own width, the hours card spreads its lines */
+.s-hl .hl-f{justify-self:start}
+.hl-rule{justify-content:space-between}
+@media (min-width:760px){.hl-m .hl-i:nth-last-child(1 of :not([hidden])):nth-child(odd of :not([hidden])){grid-column:1/-1}}
