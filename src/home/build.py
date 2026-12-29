@@ -1283,7 +1283,7 @@ class Site:
             body = f'<g id="pvm">{paths}</g>'
         else:
             at = PV_AT
-            body = '<use href="#pvm"/>' + "".join(f'<text x="{at[n][0]}" y="{at[n][1]}"{" class=hi" if step(n) > .5 else ""}>{e(pk(by[n]["t"]))}</text>' for n in by)
+            body = '<use href="#pvm"/>' + "".join(f'<text x="{at[n][0]}" y="{at[n][1]}"{" class=top" if by[n]["v"] == top else " class=hi" if step(n) > .5 else ""}>{e(pk(by[n]["t"]))}</text>' for n in by)
         return f'<svg class="pvm" viewBox="0 0 {self.map["w"]} {self.map["h"]}" role="img" aria-label="{self.s("dt_map")}">{body}</svg>'
 
     def bento(self, cur):
