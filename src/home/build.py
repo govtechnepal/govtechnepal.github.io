@@ -1183,7 +1183,8 @@ class Site:
         pk, top, n = self.pick, max(r["v"] for r in c["rows"]), len(c["rows"])
         out, main = [], max(i for i, r in enumerate(c["rows"]) if not r.get("part"))
         for i, r in enumerate(c["rows"]):
-            lab = "" if small and i != main else f'<b>{self.short(r["v"])}</b>'
+            up = f' style="bottom:calc({100 * top / r["v"]:.1f}% + .2rem)"' if small else ""  # clear of a taller neighbour
+            lab = "" if small and i != main else f'<b{up}>{self.short(r["v"])}</b>'
             cls = " ".join(k for k, y in (("on", not small or i == main), ("part", r.get("part"))) if y)
             tick = "" if small and n > 3 and i not in (0, main) else e(pk(r["s"]))
             out.append(f'<li{f' class="{cls}"' if cls else ""} data-tip="{e(pk(r["t"]))}: {self.big(r["v"])}">'
