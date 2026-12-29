@@ -112,7 +112,8 @@
   },
   "caan": {
    "for": [
-    "caan"
+    "caan",
+    "o-tiairport"
    ],
    "w": 201,
    "h": 49,
@@ -977,6 +978,17 @@
    "ne": "Embassy of Nepal, Myanmar",
    "ground": "own"
   },
+  "o-doaa": {
+   "for": [
+    "o-doaa"
+   ],
+   "w": 360,
+   "h": 95,
+   "src": "https://www.doaa.gov.np/",
+   "en": "Department of Ayurveda and Alternative Medicine",
+   "ne": "आयुर्वेद तथा वैकल्पिक चिकित्सा विभाग",
+   "ground": "own"
+  },
   "mofa": {
    "for": [
     "mofa"
@@ -1350,6 +1362,528 @@
    "en": "Embassy of Nepal, Canada",
    "ne": "Embassy of Nepal, Canada",
    "ground": "own"
+  },
+  "koshi-assembly": {
+   "for": [
+    "koshi-assembly"
+   ],
+   "w": 324,
+   "h": 96,
+   "src": "https://pradeshsabha.koshi.gov.np/",
+   "en": "Provincial Assembly, Koshi Province",
+   "ne": "प्रदेश सभा सचिवालय (कोशी प्रदेश)",
+   "ground": "own"
+  },
+  "madhesh-psc": {
+   "for": [
+    "madhesh-psc"
+   ],
+   "w": 335,
+   "h": 82,
+   "src": "https://ppsc.madhesh.gov.np/",
+   "en": "Province Public Service Commission, Janakpurdham, Madhesh",
+   "ne": "प्रदेश लोक सेवा आयोग, मधेश प्रदेश",
+   "ground": "own"
+  },
+  "gandaki-psc": {
+   "for": [
+    "gandaki-psc"
+   ],
+   "w": 98,
+   "h": 97,
+   "src": "https://ppsc.gandaki.gov.np/",
+   "en": "Province Public Service Commission (Gandaki Province)",
+   "ne": "प्रदेश लोक सेवा आयोग, गण्डकी प्रदेश"
+  },
+  "karnali-assembly": {
+   "for": [
+    "karnali-assembly"
+   ],
+   "w": 123,
+   "h": 118,
+   "src": "https://assembly.karnali.gov.np/np/",
+   "en": "Provincial Assembly, Karnali Province",
+   "ne": "कर्णाली प्रदेशसभा सचिवालय",
+   "ground": "own"
+  },
+  "sudurpashchim-psc": {
+   "for": [
+    "sudurpashchim-psc"
+   ],
+   "w": 77,
+   "h": 78,
+   "src": "https://psc.sudurpashchim.gov.np/",
+   "en": "Provincial Public Service Commission, Sudurpashchim Province",
+   "ne": "प्रदेश लोक सेवा आयोग, सुदूरपश्चिम प्रदेश"
+  },
+  "o-ucil": {
+   "for": [
+    "o-ucil"
+   ],
+   "w": 174,
+   "h": 56,
+   "src": "https://www.ucil.org.np/",
+   "en": "Udayapur Cement Industries Limited",
+   "ne": "उदयपुर सिमेण्ट उद्योग लिमिटेड"
+  },
+  "o-nepaltransit": {
+   "for": [
+    "o-nepaltransit"
+   ],
+   "w": 82,
+   "h": 62,
+   "src": "https://www.nepaltransit.gov.np/contact-us",
+   "en": "NEPAL TRANSIT & WAREHOUSING COMPANY LIMITED",
+   "ne": "नेपाल पारवहन तथा गोदाम व्यवस्था कम्पनी लिमिटेड",
+   "ground": "own"
+  },
+  "o-languagecommission": {
+   "for": [
+    "o-languagecommission"
+   ],
+   "w": 205,
+   "h": 83,
+   "src": "https://www.languagecommission.gov.np/",
+   "en": "Language Commission",
+   "ne": "भाषा आयोग",
+   "ground": "own"
+  },
+  "o-nafanepal": {
+   "for": [
+    "o-nafanepal"
+   ],
+   "w": 161,
+   "h": 54,
+   "src": "https://nafanepal.org/",
+   "en": "Nepal Academy of Fine Arts",
+   "ne": "नेपाल ललितकला प्रज्ञा-प्रतिष्ठान"
+  },
+  "o-pashupati": {
+   "for": [
+    "o-pashupati"
+   ],
+   "w": 80,
+   "h": 80,
+   "src": "https://www.pashupati.gov.np/",
+   "en": "PASHUPATI AREA DEVELOPMENT TRUST",
+   "ne": "पशुपति क्षेत्र विकास कोष"
+  },
+  "o-taragaon": {
+   "for": [
+    "o-taragaon"
+   ],
+   "w": 301,
+   "h": 83,
+   "src": "https://taragaon.gov.np/",
+   "en": "Tara Gaun Development Committee",
+   "ne": "तारा गाउँ विकास समिति",
+   "ground": "own"
+  },
+  "o-leosurkhet": {
+   "for": [
+    "o-leosurkhet"
+   ],
+   "w": 325,
+   "h": 83,
+   "src": "https://leosurkhet.gov.np/",
+   "en": "Labour and Employment Office Birendranagar surkhet Karnali",
+   "ne": "श्रम तथा रोजगार कार्यालय , सुर्खेत",
+   "ground": "own"
+  },
+  "o-nscsec": {
+   "for": [
+    "o-nscsec"
+   ],
+   "w": 323,
+   "h": 85,
+   "src": "https://nscsec.gov.np/",
+   "en": "National Security Council Secretariat",
+   "ne": "राष्ट्रिय सुरक्षा परिषद्को सचिवालय",
+   "ground": "own"
+  },
+  "o-rpgcl": {
+   "for": [
+    "o-rpgcl"
+   ],
+   "w": 93,
+   "h": 93,
+   "src": "https://www.rpgcl.com/",
+   "en": "Rastriya Prasaran Grid Company Limited",
+   "ne": "राष्ट्रिय प्रसारण ग्रिड कम्पनी लिमिटेड"
+  },
+  "o-njanepal": {
+   "for": [
+    "o-njanepal"
+   ],
+   "w": 87,
+   "h": 87,
+   "src": "https://njanepal.org.np/",
+   "en": "National Judicial Academy, Nepal",
+   "ne": "राष्ट्रिय न्यायिक प्रतिष्ठान नेपाल",
+   "ground": "own"
+  },
+  "koshi-psc": {
+   "for": [
+    "koshi-psc"
+   ],
+   "w": 252,
+   "h": 79,
+   "src": "https://psc.koshi.gov.np/",
+   "en": "Province Public Service Commission Koshi",
+   "ne": "प्रदेश लोक सेवा आयोग (कोशी प्रदेश)",
+   "ground": "own"
+  },
+  "bagmati-assembly": {
+   "for": [
+    "bagmati-assembly"
+   ],
+   "w": 76,
+   "h": 79,
+   "src": "https://provincialassembly.bagamati.gov.np/contactus",
+   "en": "Bagamati Province Assembly (Bagmati Province)",
+   "ne": "बागमती प्रदेश सभा, प्रदेश सभा सचिवालय"
+  },
+  "lumbini-assembly": {
+   "for": [
+    "lumbini-assembly"
+   ],
+   "w": 194,
+   "h": 87,
+   "src": "https://assembly.lumbini.gov.np/",
+   "en": "Provincial Assembly, Lumbini Province",
+   "ne": "प्रदेश सभा सचिवालय, लुम्बिनी प्रदेश",
+   "ground": "own"
+  },
+  "karnali-psc": {
+   "for": [
+    "karnali-psc"
+   ],
+   "w": 265,
+   "h": 79,
+   "src": "https://ppsc.karnali.gov.np/",
+   "en": "Provincial Public Service Commission Karnali",
+   "ne": "प्रदेश लोक सेवा आयोग (कर्णाली प्रदेश)",
+   "ground": "own"
+  },
+  "o-ifa": {
+   "for": [
+    "o-ifa"
+   ],
+   "w": 360,
+   "h": 68,
+   "src": "https://ifa.gov.np/en/",
+   "en": "Institute of Foreign Affairs",
+   "ne": "Institute of Foreign Affairs"
+  },
+  "o-gorkhapatra": {
+   "for": [
+    "o-gorkhapatra"
+   ],
+   "w": 83,
+   "h": 92,
+   "src": "https://www.gorkhapatra.org.np/",
+   "en": "Gorkhapatra Co-operation",
+   "ne": "गोरखापत्र संस्थान",
+   "ground": "own"
+  },
+  "o-dicl": {
+   "for": [
+    "o-dicl"
+   ],
+   "w": 70,
+   "h": 71,
+   "src": "https://dicl.org.np/contacts",
+   "en": "Dhaubadi Iron Company Limited",
+   "ne": "धौवादी फलाम कम्पनी लिमिटेड"
+  },
+  "o-hanumandhokamuseum": {
+   "for": [
+    "o-hanumandhokamuseum"
+   ],
+   "w": 360,
+   "h": 87,
+   "src": "https://hanumandhokamuseum.gov.np/contacts",
+   "en": "Hanuman Dhoka Palace Museum",
+   "ne": "हनुमान्‌ढोका दरबार संग्रहालय विकास समिति"
+  },
+  "o-oshc": {
+   "for": [
+    "o-oshc"
+   ],
+   "w": 353,
+   "h": 95,
+   "src": "https://www.oshc.gov.np/",
+   "en": "Occupational Safety and Health Center Bhaisipathi Lalitpur",
+   "ne": "व्यवसायजन्य सुरक्षा तथा स्वास्थ्य केन्द्र",
+   "ground": "own"
+  },
+  "o-nddb": {
+   "for": [
+    "o-nddb"
+   ],
+   "w": 258,
+   "h": 79,
+   "src": "https://nddb.gov.np/",
+   "en": "National Dairy Development Board",
+   "ne": "राष्ट्रिय दुग्ध विकास बोर्ड",
+   "ground": "own"
+  },
+  "o-hidcl": {
+   "for": [
+    "o-hidcl"
+   ],
+   "w": 103,
+   "h": 76,
+   "src": "https://hidcl.org.np/",
+   "en": "Hydroelectricity Investment and Development Company Limited (HIDCL)",
+   "ne": "हाइड्रोइलेक्ट्रिसिटी इन्भेष्टमेन्ट एण्ड डेभलपमेन्ट कम्पनी लि"
+  },
+  "o-tourismdepartment": {
+   "for": [
+    "o-tourismdepartment"
+   ],
+   "w": 333,
+   "h": 80,
+   "src": "https://www.tourismdepartment.gov.np/",
+   "en": "Department of Tourism",
+   "ne": "पर्यटन विभाग",
+   "ground": "own"
+  },
+  "madhesh-assembly": {
+   "for": [
+    "madhesh-assembly"
+   ],
+   "w": 246,
+   "h": 93,
+   "src": "https://provincialassembly.madhesh.gov.np/contact-us",
+   "en": "Provincial Assembly, Madhesh Province",
+   "ne": "मधेश प्रदेश सभा"
+  },
+  "gandaki-assembly": {
+   "for": [
+    "gandaki-assembly"
+   ],
+   "w": 86,
+   "h": 87,
+   "src": "https://pradeshsabha.gandaki.gov.np/",
+   "en": "Provincial Assembly, Gandaki Province",
+   "ne": "गण्डकी प्रदेश सभा प्रदेश सभा सचिवालय"
+  },
+  "lumbini-psc": {
+   "for": [
+    "lumbini-psc"
+   ],
+   "w": 77,
+   "h": 77,
+   "src": "https://ppsc.lumbini.gov.np/pages/faq",
+   "en": "Provincial Public Service Commission, Lumbini Province",
+   "ne": "प्रदेश लोक सेवा आयोग, लुम्बिनी प्रदेश"
+  },
+  "sudurpashchim-assembly": {
+   "for": [
+    "sudurpashchim-assembly"
+   ],
+   "w": 100,
+   "h": 100,
+   "src": "https://assembly.sudurpashchim.gov.np/",
+   "en": "Provincial Assembly, Sudurpashchim Province",
+   "ne": "प्रदेश सभा सचिवालय, सुदूरपश्‍चिम प्रदेश (सुदूरपश्चिम प्रदेश)",
+   "ground": "own"
+  },
+  "o-spc": {
+   "for": [
+    "o-spc"
+   ],
+   "w": 244,
+   "h": 96,
+   "src": "https://www.spc.gov.np/",
+   "en": "Security Printing Center",
+   "ne": "सुरक्षण मुद्रण केन्द्र",
+   "ground": "own"
+  },
+  "o-utkhpl": {
+   "for": [
+    "o-utkhpl"
+   ],
+   "w": 360,
+   "h": 61,
+   "src": "https://utkhpl.org.np/",
+   "en": "Upper Tamakoshi Hydropower Limited",
+   "ne": "अपर तामाकोशी हाईड्रोपावर लिमिटेड"
+  },
+  "o-tepc": {
+   "for": [
+    "o-tepc"
+   ],
+   "w": 316,
+   "h": 100,
+   "src": "https://www.tepc.gov.np/",
+   "en": "Trade and Export Promotion Centre",
+   "ne": "व्यापार तथा निकासी प्रवर्द्धन केन्द्र",
+   "ground": "own"
+  },
+  "o-leonepalgunj": {
+   "for": [
+    "o-leonepalgunj"
+   ],
+   "w": 331,
+   "h": 120,
+   "src": "https://leonepalgunj.gov.np/",
+   "en": "Labour and Employment Office, Nepalgunj, Banke",
+   "ne": "श्रम तथा रोजगार कार्यालय, नेपालगंज, बाँके",
+   "ground": "own"
+  },
+  "o-aljc-moha": {
+   "for": [
+    "o-aljc-moha"
+   ],
+   "w": 360,
+   "h": 47,
+   "src": "https://aljc.moha.gov.np/",
+   "en": "Inquiry Commission on Unfair Transactions (Meter Interest), 2079",
+   "ne": "अनुचित लेनदेन (मिटर ब्याज) सम्बन्धी जाँचबुझ आयोग, २०७९"
+  },
+  "kathmandu": {
+   "for": [
+    "kathmandu"
+   ],
+   "w": 74,
+   "h": 74,
+   "src": "https://kathmandu.gov.np/np",
+   "en": "Kathmandu Metropolitan City",
+   "ne": "काठमाडौं महानगरपालिका"
+  },
+  "pokhara": {
+   "for": [
+    "pokhara"
+   ],
+   "w": 73,
+   "h": 68,
+   "src": "https://pokharamun.gov.np/",
+   "en": "Pokhara Metropolitan",
+   "ne": "पोखरा महानगरपालिका"
+  },
+  "lalitpur": {
+   "for": [
+    "lalitpur"
+   ],
+   "w": 360,
+   "h": 66,
+   "src": "https://lmc.gov.np/",
+   "en": "Lalitpur (city government)",
+   "ne": "ललितपुर महानगरपालिका"
+  },
+  "birgunj": {
+   "for": [
+    "birgunj"
+   ],
+   "w": 360,
+   "h": 83,
+   "src": "https://birgunjmun.gov.np/",
+   "en": "Birgunj Metropolitan City",
+   "ne": "वीरगंज महानगरपालिका"
+  },
+  "dharan": {
+   "for": [
+    "dharan"
+   ],
+   "w": 71,
+   "h": 71,
+   "src": "https://dharan.gov.np/",
+   "en": "Dharan SubMetropolitan",
+   "ne": "धरान उपमहानगरपालिका"
+  },
+  "itahari": {
+   "for": [
+    "itahari"
+   ],
+   "w": 360,
+   "h": 65,
+   "src": "https://itaharimun.gov.np/",
+   "en": "Itahari Upamahanagarpalika",
+   "ne": "इटहरी उपमहानगरपालिका"
+  },
+  "kalaiya": {
+   "for": [
+    "kalaiya"
+   ],
+   "w": 360,
+   "h": 95,
+   "src": "https://kalaiyamun.gov.np/",
+   "en": "Kalaiya Sub Metropolitan",
+   "ne": "कलैया उपमहानगरपालिका"
+  },
+  "jeetpursimara": {
+   "for": [
+    "jeetpursimara"
+   ],
+   "w": 360,
+   "h": 81,
+   "src": "https://jeetpursimaramun.gov.np/",
+   "en": "Jeetpursimara Submetropolition",
+   "ne": "जीतपुरसिमरा उपमहानगरपालिका",
+   "ground": "own"
+  },
+  "hetauda": {
+   "for": [
+    "hetauda"
+   ],
+   "w": 69,
+   "h": 69,
+   "src": "https://hetaudamun.gov.np/",
+   "en": "Hetauda Sub-Metropolitan CIty",
+   "ne": "हेटौंडा उपमहानगरपालिका"
+  },
+  "butwal": {
+   "for": [
+    "butwal"
+   ],
+   "w": 66,
+   "h": 74,
+   "src": "https://butwalmun.gov.np/",
+   "en": "Butwal Sub Metropolitan",
+   "ne": "बुटवल उपमहानगरपालिका"
+  },
+  "ghorahi": {
+   "for": [
+    "ghorahi"
+   ],
+   "w": 360,
+   "h": 41,
+   "src": "https://ghorahimun.gov.np/",
+   "en": "Ghorahi Upamahanagarpalika",
+   "ne": "घोराही उप-महानगरपालिका, नगर कार्यपालिकाको कार्यालय",
+   "ground": "own"
+  },
+  "tulsipur": {
+   "for": [
+    "tulsipur"
+   ],
+   "w": 71,
+   "h": 70,
+   "src": "https://tulsipurmun.gov.np/",
+   "en": "Tulsipur Upamahanagarpalika",
+   "ne": "तुलसीपुर उपमहानगरपालिका"
+  },
+  "nepalgunj": {
+   "for": [
+    "nepalgunj"
+   ],
+   "w": 73,
+   "h": 61,
+   "src": "https://nepalgunjmun.gov.np/",
+   "en": "Nepalgunj Upamahanagarpalika",
+   "ne": "नेपालगञ्‍ज उपमहानगरपालिका"
+  },
+  "dhangadhi": {
+   "for": [
+    "dhangadhi"
+   ],
+   "w": 72,
+   "h": 70,
+   "src": "https://dhangadhimun.gov.np/",
+   "en": "Dhangadhi Sub-Metro",
+   "ne": "धनगढी उपमहानगरपालिका"
   },
   "immigration": {
    "for": [
@@ -2275,15 +2809,16 @@
    "ne": "सार्वजनिक ऋण व्यवस्थापन कार्यालय",
    "ground": 1
   },
-  "o-tourismdepartment": {
+  "o-doinepal": {
    "for": [
-    "o-tourismdepartment"
+    "o-doinepal"
    ],
-   "w": 360,
-   "h": 85,
-   "src": "https://cetmis.tourism.gov.np/",
-   "en": "Department of Tourism",
-   "ne": "पर्यटन विभाग"
+   "w": 218,
+   "h": 120,
+   "src": "https://brlms.doib.gov.np/",
+   "en": "Department of Information and Broadcasting",
+   "ne": "सुचना तथा प्रसारण विभाग",
+   "ground": 1
   },
   "dnpwc": {
    "for": [
@@ -2518,22 +3053,8 @@
     "daorukumwest",
     "d-aaochaurjahari-moha",
     "d-ddcrukum",
-    "kathmandu",
-    "pokhara",
-    "lalitpur",
     "bharatpur",
-    "birgunj",
-    "dharan",
-    "itahari",
     "janakpurdham",
-    "kalaiya",
-    "jeetpursimara",
-    "hetauda",
-    "butwal",
-    "ghorahi",
-    "tulsipur",
-    "nepalgunj",
-    "dhangadhi",
     "lg-maiwakholamun",
     "lg-phaktanglungmun",
     "lg-sirijanghamun",
@@ -3349,11 +3870,24 @@
     "o-ccu-nepalconsulate",
     "o-lxa-nepalconsulate",
     "o-nyc-nepalconsulate",
+    "o-heoc",
+    "o-postalservice",
     "o-nso",
     "o-doli",
+    "o-nbsm",
     "o-seznepal",
     "o-ncra",
+    "o-doa",
+    "o-nationalmuseum",
+    "o-monastery",
+    "o-dol",
+    "o-vsdta",
+    "o-feo",
+    "o-leojhapa",
+    "o-janakpur-leo",
+    "o-leopokhara",
     "o-leobutwal",
+    "o-vsdtaitahari",
     "o-ncrc",
     "d-aaorabi",
     "d-aaodamak",
@@ -3430,6 +3964,9 @@
     "o-lawcommission",
     "o-klib",
     "o-dls",
+    "o-cjcc",
+    "o-jcs",
+    "o-mediationcouncil",
     "o-dmpc-moha",
     "d-dcclalitpur",
     "d-dcckavre",

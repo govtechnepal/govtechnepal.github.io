@@ -90,6 +90,7 @@
   if (history.state && history.state.sy) history.replaceState(null, '', home);
   if (!q) return;
   /* words searched on another page come in the browser's own memory, never in the address */
+  try { q.value = new URLSearchParams(location.search).get('q') || ''; } catch (e) {}      /* a shared address with ?q=word opens the list with that search */
   try { var g = JSON.parse(sessionStorage.getItem('gtn-q') || 'null'); if (g && g.p === 'systems') { sessionStorage.removeItem('gtn-q'); q.value = g.q || ''; } } catch (e) {}
   list();
 })();
