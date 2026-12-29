@@ -157,6 +157,9 @@ STR = {
     "disc_b": ("GovTech Nepal is an independent, open-source community project.", "गभटेक नेपाल स्वतन्त्र, ओपन सोर्स सामुदायिक परियोजना हो।"),
     "disc_p": ("It is not a Government of Nepal office and does not speak for the government. Entries link to official sources; always check the official page before you act on a contact, a rule or an amount.",
                "यो नेपाल सरकारको कार्यालय होइन र सरकारको तर्फबाट बोल्दैन। प्रविष्टिहरू आधिकारिक स्रोतमा जोडिएका छन्; सम्पर्क, नियम वा रकमका आधारमा काम गर्नुअघि आधिकारिक पृष्ठ नै हेर्नुहोस्।"),
+    "foot_note": ("An independent, open-source community project, not a Government of Nepal office. Always check the official page before you act.",
+                  "स्वतन्त्र, ओपन सोर्स सामुदायिक परियोजना, नेपाल सरकारको कार्यालय होइन। काम गर्नुअघि आधिकारिक पृष्ठ नै हेर्नुहोस्।"),
+    "f_nav": ("All pages", "सबै पृष्ठ"), "f_svc": ("Services", "सेवा"), "f_dir": ("Directory", "निर्देशिका"), "f_pol": ("Policy and data", "नीति र तथ्याङ्क"), "f_gtn": ("GovTech Nepal", "गभटेक नेपाल"),
     "foot_tag": ("Open technology for public service.", "सार्वजनिक सेवाका लागि ओपन सोर्स प्रविधि।"),
     "foot_read": ("Sources read on {date}.", "स्रोत पढिएको मिति: {date}।"),
     # multi-page design

@@ -199,9 +199,8 @@ def pages(site, outdir, icon, asset_v, canon, live):
 <p class="crumbs"><a href="{up}">{icon("home")}{s("nav_home")}</a><span aria-hidden="true">/</span><a href="{up}systems.html">{s("sy_title")}</a></p>
 {card(site, x, icon, up)}
 <p class="op-more"><a class="btn line" href="{up}systems.html">{icon("server")}{t("every")}</a><a class="btn line" href="{up}">{icon("search")}{t("search")}</a></p>
-<p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
 </div></main>
-<footer class="foot"><div class="wrap"><p class="f-line">GovTech Nepal · Gati <span class="sep">|</span> Niraj Bhusal</p><p class="muted">{s("foot_tag")}</p></div></footer>
+{site.footer(up, ab)}
 <script src="../o/t.js{tv}"></script>
 {APP.js(ab, v)}
 <script src="{ab}home.js{v("home.js")}" defer></script>

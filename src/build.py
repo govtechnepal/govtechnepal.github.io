@@ -74,7 +74,7 @@ def page(lang,key,path,title,desc,body,extra_js=''):
     <p class="notice small"><strong>{T('Open source, community-led.','खुला स्रोत, समुदायद्वारा सञ्चालित।')}</strong> {T('GovTech Nepal is an independent community project. It is not an office of the Government of Nepal and does not speak for it.','गभटेक नेपाल एक स्वतन्त्र सामुदायिक परियोजना हो। यो नेपाल सरकारको कार्यालय होइन, र सरकारको तर्फबाट बोल्दैन।')}</p>
     <nav aria-label="{T('Footer','फुटर')}"><ul>{nav}<li><a href="{GITHUB}"{EXT}>GitHub</a></li></ul></nav>
   </div>
-  <div class="fine"><span>© 2026 GovTech Nepal · govtechnepal.org</span><span>{T('Code: Apache-2.0 · Fonts: SIL OFL 1.1','कोड: Apache-2.0 · फन्ट: SIL OFL 1.1')}</span></div>
+  <div class="fine"><span>© 2026 GovTech Nepal · govtechnepal.com</span><span>{T('Code: Apache-2.0 · Fonts: SIL OFL 1.1','कोड: Apache-2.0 · फन्ट: SIL OFL 1.1')}</span></div>
 </div></footer>
 <script src="/assets/js/site.js" defer></script>{extra_js}
 </body>

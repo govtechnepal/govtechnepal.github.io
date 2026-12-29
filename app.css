@@ -60,7 +60,7 @@
   :root[data-app] .top{position:sticky;top:0;border-bottom-color:transparent;transition:border-color .2s}
   :root[data-app] .top.sc{border-bottom-color:var(--line)}
   :root[data-app] .bar{min-height:3.5rem;gap:.35rem}
-  :root[data-app] :is(.crumbs,.foot .fbar,.top .home-btn){display:none}
+  :root[data-app] :is(.crumbs,.foot .f-cols,.foot .logo,.top .home-btn){display:none}
   :root[data-app] .foot{border-top:0}
   .ab-back{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-.7rem;border:0;border-radius:50%;background:none;color:var(--primary);cursor:pointer}
   .ab-back:active{background:var(--tint)}

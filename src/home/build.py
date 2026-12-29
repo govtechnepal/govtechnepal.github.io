@@ -301,6 +301,22 @@ class Site:
             return "#" + frag
         return self.file(pid) + ("#" + frag if frag else "")
 
+    FOOT = (("f_svc", ("services", "forms", "systems", "postal")), ("f_dir", ("directory", "websites", "map", "organisations")),
+            ("f_pol", ("policies", "budget", "data", "initiatives", "highlighted")),
+            ("f_gtn", ("about", "get-involved", "contact", "open-source", "impact", "brand", "how-search-works")))
+
+    def footer(self, up="", ab=None):
+        """The one footer of every page. `up` leads from the page to the pages of its language, `ab` to the site's root. A new page must be given a group in FOOT.
+        The date stands alone in p.muted: feed/ reads it there."""
+        s, ab = self.s, self.base if ab is None else ab
+        assert set(PAGE_IDS) - {"home"} <= {p for _, g in self.FOOT for p in g}, set(PAGE_IDS) - {"home"} - {p for _, g in self.FOOT for p in g}
+        cols = "".join(f'<div><h2 class="f-h">{e(s(k))}</h2><ul>' + "".join(f'<li><a href="{up + self.link(p)}">{e(MEN[p][3][self.L])}</a></li>' for p in g if p in PAGE_IDS or not MULTI)
+                       + ('<li><a href="https://github.com/nirajbhusal/GovTech" rel="noopener" target="_blank">GitHub</a></li>' if k == "f_gtn" else "") + "</ul></div>" for k, g in self.FOOT)
+        logo = lambda c, f, t: f'<img class="logo {c}" src="{ab}assets/logo-wide-{f}.svg" width="156" height="36" alt="{t}"' + (' aria-hidden="true">' if not t else ">")
+        return (f'<footer class="foot"><div class="wrap"><div class="f-top"><div class="f-who">{logo("l-light", "colour", "GovTech Nepal")}{logo("l-dark", "reversed", "")}<p class="f-disc">{s("foot_note")}</p></div>'
+                f'<nav class="f-cols" aria-label="{s("f_nav")}">{cols}</nav></div>'
+                f'<div class="f-end"><p class="f-line">GovTech Nepal · Gati <span class="sep">|</span> Niraj Bhusal</p><p class="muted">{e(s("foot_read").format(date=self.date(self.meta["read_on"])))}</p></div></div></footer>')
+
     def lang_link(self, cur):
         if not MULTI:
             return self.other_url
@@ -871,7 +887,6 @@ class Site:
 <p class="cn-cta"><a class="btn line" href="{gen}" rel="noopener" target="_blank">{icon("plus")}{s("cn_cta")}</a></p></section>
 <h2 class="sec-h">{icon("check")}{s("hw_kicker")}</h2>
 <ul class="hw"><li><b>{s("hw1_b")}</b><span>{s("hw1_p")}</span></li><li><b>{s("hw2_b")}</b><span>{s("hw2_p")}</span></li><li><b>{s("hw3_b")}</b><span>{s("hw3_p")}</span></li></ul>
-<p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
 {self.more("get-involved")}</div>'''
         return self.view("get-involved", head + body)
 
@@ -1229,7 +1244,6 @@ class Site:
 <h2 class="sec-h">{icon("doc")}{s("br_type_h")}</h2><p class="sec-lead wide">{s("br_type_p")}</p><div class="bp-type">{types}</div>
 <h2 class="sec-h">{icon("info")}{s("br_name_h")}</h2><p class="sec-lead wide">{s("br_name_p")}</p>
 <h2 class="sec-h">{icon("check")}{s("br_use_h")}</h2><ul class="bp-rules">{rules}</ul>
-<p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
 {self.more("brand")}</div>'''
         return self.view("brand", head + body)
 
@@ -1454,7 +1468,6 @@ class Site:
 <details class="pd-gapx" id="pd-gaps"><summary>{icon("clock")}<span>{s("dt_gap_h")}</span><i class="n">{self.num(len(d["gaps"]))}</i>{icon("chev", "i chev")}</summary>
 <p>{s("dt_gap_p")}</p><ul class="pd-gaps">{gaps}</ul>
 <p class="cta"><a class="btn line" data-nav="contact" href="{self.link("contact", cur="data")}">{icon("chat")}{s("dt_tell")}</a></p></details>
-<p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
 {self.more("data")}</div>"""
         return self.view("data", head + body)
 
@@ -1608,7 +1621,6 @@ class Site:
 <h2 class="sec-h">{icon("chat")}{s("ct_h")}</h2>
 <ul class="ways">{ways}</ul>
 <p class="how-note">{s("ct_note")}</p>
-<p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
 {self.more("contact")}</div>'''
         return self.view("contact", head + body)
 
@@ -1782,14 +1794,13 @@ class Site:
         index = ""
         if with_index:
             index = '<script type="application/json" id="gtn-index">' + json.dumps(self.index, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
-        foot_links = "".join(f'<a href="{self.link(p, cur=cur)}">{e(MEN[p][3][self.L])}</a>' for p in PAGE_IDS if p != "home")
         rep = {
             "LANG": self.lang, "BASE": self.base, "SITE": self.site, "OTHER_URL": e(self.lang_link(cur) + (("?lang=" + self.other) if LIVE and MULTI else "")), "OTHER_LANG": self.other, "LANGJS": self.lang_js(self.lang_link(cur)),
             "TITLE": e(self.title(cur)), "DESC": e(desc), "META": meta, "MODE": "multi" if MULTI else "single", "PAGE": cur,
             "VIEWPORT": APP.VIEWPORT, "APPHEAD": APP.head(LIVE and cur == "home" and self.lang == "ne"), "ICONS": sprite(), "HOME": self.link("home", cur=cur), "HOME_ICON": icon("home"), "HOME_CUR": ' aria-current="page"' if cur == "home" else "", "NAV": nav, "CTA": cta, "TABBAR": tabbar, "VIEWS": "\n".join(views),
             "INVOLVED": self.link("get-involved", cur=cur),
             "PREVIEW_BAR": "" if LIVE else f'<p class="preview">{e(s("preview").format(date=self.date(read_on)))}</p>',
-            "FOOT_LINKS": foot_links, "FOOT_READ": e(s("foot_read").format(date=self.date(read_on))), "INDEX": index,
+            "FOOT": self.footer(), "INDEX": index,
             "JS_STRINGS": json.dumps(js, ensure_ascii=False).replace("</", "<\\/"),
         }
         tpl = (HERE / "template.html").read_text(encoding="utf-8")
@@ -1919,9 +1930,8 @@ class Site:
 <div class="oc-static"><p class="oc-kind">{e(kind)}</p><h1{(' lang="' + fl + '"') if fl != self.lang else ""}>{e(first)}</h1>{('<p class="oc-alt">' + e(second) + "</p>") if second else ""}
 <dl class="oc-dl">{dl}</dl></div></article>
 <p class="op-more">{more}</p>
-<p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
 </div></main>
-<footer class="foot"><div class="wrap"><p class="f-line">GovTech Nepal · Gati <span class="sep">|</span> Niraj Bhusal</p><p class="muted">{s("foot_tag")} {e(s("foot_read").format(date=self.date(self.meta["read_on"])))}</p></div></footer>
+{self.footer(up, ab)}
 <script src="t.js{tv}"></script>
 {APP.js(ab, av)}
 <script src="{ab}home.js{hjs}" defer></script>
