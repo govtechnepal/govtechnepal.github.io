@@ -1910,9 +1910,10 @@ def write_pwa(out):
 const CACHE = 'gtn-%s';
 const CORE = %s;
 const PAGES = { '': %s, 'ne/': %s };
+const fresh = (u) => new Request(u, { cache: 'no-cache' });
 const put = (req, res) => { if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; };
-const warm = (lang) => caches.open(CACHE).then((c) => Promise.all(PAGES[lang].map((u) => c.match(u).then((m) => m || c.add(u).catch(() => {})))));
-self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
+const warm = (lang) => caches.open(CACHE).then((c) => Promise.all(PAGES[lang].map((u) => c.match(u).then((m) => m || c.add(fresh(u)).catch(() => {})))));
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map(fresh))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.indexOf('gtn-') === 0 && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });

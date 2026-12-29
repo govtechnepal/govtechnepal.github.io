@@ -1714,7 +1714,7 @@ i.c1,.k.c1{background:var(--c1)}i.c2,.k.c2{background:var(--c2)}i.c3,.k.c3{backg
 }
 /* Data page, wide: two tall tiles beside three rows of small ones */
 @media (min-width:900px){
-  .bt-full{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(12rem,auto);gap:1rem}
+  .bt-full{margin-top:1.6rem;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(12rem,auto);gap:1rem}
   .bt-full .bt-nid,.bt-full .bt-vot{grid-column:span 1;grid-row:span 2}
   .bt-full .bt-nid>a{display:flex}
   .bt-full .bt-nid .bt-n,.bt-full .bt-vot .bt-n{font-size:3.5rem}

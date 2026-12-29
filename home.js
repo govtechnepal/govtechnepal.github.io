@@ -1080,7 +1080,7 @@
 
   /* installable app, on the live site only: an offline copy, and an Install button in the menu when the browser offers one */
   if (T.sw && 'serviceWorker' in navigator) {
-    window.addEventListener('load', function () { try { navigator.serviceWorker.register(T.sw).catch(function () {}); } catch (e) {} });
+    window.addEventListener('load', function () { try { navigator.serviceWorker.register(T.sw, { updateViaCache: 'none' }).catch(function () {}); } catch (e) {} });
   }
   var offer = null, ibs = $$('[data-install]');
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); offer = e; ibs.forEach(function (b) { b.hidden = false; }); });
