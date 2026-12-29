@@ -1,0 +1,182 @@
+{
+ "note": "Logos of the government systems, as their own pages show them. Written by designs/govtech-nepal-systems/source/make_logos.py.",
+ "read_on": "2026-12-29",
+ "logos": {
+  "nagarik-app": {
+   "en": "Nagarik App",
+   "ne": "नागरिक एप",
+   "src": "https://nagarikapp.gov.np/",
+   "w": 219,
+   "h": 220,
+   "for": [
+    "nagarik-app"
+   ]
+  },
+  "police": {
+   "en": "Nepal Police",
+   "ne": "नेपाल प्रहरी",
+   "src": "https://opcr.nepalpolice.gov.np/",
+   "w": 232,
+   "h": 220,
+   "for": [
+    "police-clearance",
+    "police-recruitment",
+    "police-app",
+    "tvrs"
+   ]
+  },
+  "ird": {
+   "en": "Inland Revenue Department",
+   "ne": "आन्तरिक राजस्व विभाग",
+   "src": "https://play.google.com/store/apps/details?id=com.prixa.irdnepal",
+   "w": 282,
+   "h": 220,
+   "for": [
+    "taxpayer-portal",
+    "ird-app",
+    "cbms",
+    "eims",
+    "ras"
+   ]
+  },
+  "ocr": {
+   "en": "Office of the Company Registrar",
+   "ne": "कम्पनी रजिष्ट्रारको कार्यालय",
+   "src": "https://camis.ocr.gov.np/",
+   "w": 440,
+   "h": 130,
+   "for": [
+    "camis"
+   ]
+  },
+  "ssf": {
+   "en": "Social Security Fund",
+   "ne": "सामाजिक सुरक्षा कोष",
+   "src": "https://sosys.ssf.gov.np/",
+   "w": 219,
+   "h": 220,
+   "for": [
+    "sosys",
+    "ssf-app",
+    "video-kyc",
+    "fincloud",
+    "ssf-hris",
+    "imis-ssf",
+    "ssf-reconciliation"
+   ]
+  },
+  "shram-sansar": {
+   "en": "Shram Sansar",
+   "ne": "श्रम संसार",
+   "src": "https://play.google.com/store/apps/details?id=np.gov.shramsansar",
+   "w": 222,
+   "h": 220,
+   "for": [
+    "shram-sansar"
+   ]
+  },
+  "job-fair": {
+   "en": "Skill and Employment Fair",
+   "ne": "सीप तथा रोजगार मेला",
+   "src": "https://jobfair.shramsansar.gov.np/",
+   "w": 221,
+   "h": 220,
+   "for": [
+    "job-fair"
+   ]
+  },
+  "nic": {
+   "en": "National Information Commission",
+   "ne": "राष्ट्रिय सूचना आयोग",
+   "src": "https://rtims.gov.np/",
+   "w": 440,
+   "h": 95,
+   "for": [
+    "rtims"
+   ]
+  },
+  "iedi": {
+   "en": "Industrial Enterprise Development Institute",
+   "ne": "औद्योगिक व्यवसाय विकास प्रतिष्ठान",
+   "src": "https://sams.iedi.gov.np/",
+   "w": 290,
+   "h": 220,
+   "for": [
+    "sams",
+    "bams"
+   ]
+  },
+  "neffils": {
+   "en": "NeFFILS",
+   "ne": "NeFFILS",
+   "src": "https://neffils.dftqc.gov.np/",
+   "w": 259,
+   "h": 104,
+   "for": [
+    "neffils"
+   ]
+  },
+  "dda": {
+   "en": "Department of Drug Administration",
+   "ne": "औषधि व्यवस्था विभाग",
+   "src": "https://dams.dda.gov.np/",
+   "w": 349,
+   "h": 79,
+   "for": [
+    "dams"
+   ]
+  },
+  "film": {
+   "en": "Film Development Board",
+   "ne": "चलचित्र विकास बोर्ड",
+   "src": "https://boxoffice.gov.np/",
+   "w": 345,
+   "h": 68,
+   "for": [
+    "box-office",
+    "film-fee"
+   ]
+  },
+  "sims": {
+   "en": "SIMS",
+   "ne": "SIMS",
+   "src": "https://sims.gov.np/",
+   "w": 191,
+   "h": 173,
+   "for": [
+    "sims"
+   ]
+  },
+  "swc": {
+   "en": "Social Welfare Council",
+   "ne": "समाज कल्याण परिषद",
+   "src": "https://www.swc.org.np/",
+   "w": 183,
+   "h": 220,
+   "for": [
+    "swc-billing",
+    "swc-accounts"
+   ]
+  },
+  "ecn": {
+   "en": "Election Commission, Nepal",
+   "ne": "निर्वाचन आयोग नेपाल",
+   "src": "https://election.gov.np/np/",
+   "w": 342,
+   "h": 76,
+   "for": [
+    "election-imis"
+   ]
+  },
+  "primero": {
+   "en": "Primero",
+   "ne": "Primero",
+   "src": "https://nepal.primero.org/",
+   "w": 201,
+   "h": 201,
+   "for": [
+    "cpims"
+   ]
+  }
+ }
+}

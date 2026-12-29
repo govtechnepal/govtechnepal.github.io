@@ -73,6 +73,8 @@ for _p in PLAIN:
 COL = {c[0]: c for c in COLS}
 # office ids that were merged into another record (the directory's data/changes.json): old id -> the id that is kept
 MOVED = {"o-deoc": "o-ocor", "o-ctrc": "o-ocor", "d-iscsirdibs": "d-iscsirdibas-moha", "d-offices-moha": "d-iscgotikhel", "d-daobaglung-moha": "d-iscburtiwang"}
+# offices that closed or were merged into a body with no record here: their old address opens the list they stood in
+CLOSED = {"o-nitdb": "cat-office", "o-sf-nepalconsulate": "cat-office", "o-za-nepalembassy": "cat-office"}
 MEN = {m[0]: m for m in MENU}
 CARD_ART = {"Rasuwa Flood Bulletin": "flood", "Gati": "gati", "Bijak": "bijak", "NepType": "neptype"}
 # district names that some offices carry in Nepali in the directory data
@@ -672,8 +674,8 @@ class Site:
         cta = (f'<p class="cta" data-rest><a class="btn primary" data-nav="directory" href="{self.link("directory", cur="websites")}">{icon("grid")}{s("w_open")}</a>'
                f'<a class="btn line" href="{DIRECTORY_URL}?view=phones" rel="noopener" target="_blank">{icon("list")}{s("w_phone_list")}</a>'
                f'<a class="btn line" href="{DIRECTORY_URL}data/directory.json" rel="noopener" target="_blank">{icon("code")}{s("w_data")}</a></p>')
-        return (stats + f'<h2 class="w-h" data-rest>{s("w_cat_h")}</h2><div class="levels" data-rest>{self.level_tiles("websites")}</div>'
-                f'<p class="w-map" data-rest><a class="btn line" data-nav="map" href="{self.link("map", cur="websites")}">{icon("province")}{s("map_open")}</a></p>'
+        return (stats + f'<h2 class="w-h" data-rest>{s("w_cat_h")}</h2><div class="levels" data-rest>{self.level_tiles("websites")}'
+                f'<a class="lv lv-map" data-nav="map" href="{self.link("map", cur="websites")}"><span class="ico">{icon("province")}</span><span><b>{MEN["map"][3][L]}</b><i>{e(s("mp_tile"))}</i></span><span class="n">{icon("arrow")}</span></a></div>'
                 f'<div class="w-bar"><h2 class="w-h">{self.sf("w_all_h")}</h2>'
                 f'<button class="mini" type="button" data-cats-toggle data-open-label="{s("w_openall")}" data-close-label="{s("w_closeall")}" hidden>{s("w_openall")}</button></div>'
                 f'<div class="cats" data-pvs="{pvs}">{"".join(cats)}</div><ul class="legend" data-rest>{legend}</ul><p class="w-names" data-rest>{s("w_names")}</p>' + cta +
@@ -974,7 +976,7 @@ class Site:
 <h2 class="sec-h">{icon("alert")}{s("ab_not_h")}</h2><p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
 {self.faq_html("about", "faq-in", only="site")}
 <div class="people"><h2 class="sec-h">{icon("users")}{s("ab_who_h")}</h2><ul>{self.people_list()}</ul></div>
-<h2 class="sec-h" id="photos">{icon("info")}{s("ab_photo_h")}</h2><p class="sec-lead wide">{s("ab_photo_p")}</p><ul class="credits">{self.photo_credits()}</ul><p class="sec-lead wide">{s("ab_photo_svc")}</p><ul class="credits">{self.svc_credits()}</ul><p class="sec-lead wide">{s("ab_photo_own")}</p><ul class="credits">{self.svc_own_credits()}</ul>
+<h2 class="sec-h" id="photos">{icon("info")}{s("ab_photo_h")}</h2><p class="sec-lead wide">{s("ab_photo_p")}</p><ul class="credits">{self.photo_credits()}</ul><p class="sec-lead wide">{s("ab_photo_svc")}</p><ul class="credits">{self.svc_credits()}</ul><p class="sec-lead wide">{s("ab_photo_own")}</p><ul class="credits">{self.svc_own_credits()}</ul><p class="sec-lead wide">{s("ab_photo_sys").format(d=self.date(SY.LG["read_on"]))}</p><ul class="credits">{SY.credits(self)}</ul>
 <p class="cta"><a class="btn primary" data-nav="get-involved" href="{self.link("get-involved", cur="about")}">{icon("plus")}{s("ab_join")}</a>
 <a class="btn line" href="{self.site}about/">{s("ab_more")}{icon("arrow")}</a></p>
 {self.more("about")}</div>'''
@@ -1354,7 +1356,9 @@ class Site:
             return ('<div class="bt-split" aria-hidden="true">' + "".join(f'<i class="c{k}" style="flex-grow:{r["v"] / 1e5:.1f}"></i>' for r, k in zip(rows, (1, 2, 3))) + '</div><ul class="bt-key">'
                     + "".join(f'<li><i class="k c{k}"></i>{e(pk(r["t"]))} <b>{self.short(r["v"])}</b></li>' for r, k in zip(rows[:key], (1, 2))) + "</ul>")
         nid, pas, lic, fib, four, vot = ch("nid", 0), ch("passport", 0), by["licence"]["tiles"], ch("telecom", 1), ch("telecom", 2), ch("voters", 1)
-        use, who, cov, pan, civ = ch("internet", 0)[0]["v"], ch("internet", 1), ch("reach", 0), ch("pan", 0), ch("civil", 0)
+        use, who, pan, civ = ch("internet", 0)[0]["v"], ch("internet", 1), ch("pan", 0), ch("civil", 0)
+        tw = ch("coverage", 1)
+        towers = '<ul class="bt-bars">' + "".join(f'<li><span>{s("bt_tower").format(o=e(pk(r["t"])))}</span><b>{self.big(r["v"])}</b><i><u class="c{k}" style="width:{100 * r["v"] / tw[0]["v"]:.1f}%"></u></i></li>' for r, k in zip(tw, (1, 2))) + "</ul>"
         main = max(i for i, r in enumerate(pas) if not r.get("part"))
         qr, ibf, cip, dem, acc = ch("payments", 0), ch("payments", 1), ch("nchl", 0), ch("shares", 0), by["payments"]["tiles"]
         bn = lambda v: f"{v / 1e3:,.0f}B" if self.lang == "en" else f"{v / 1e5:.1f} खर्ब".translate(NE_DIG)  # the source counts in million rupees
@@ -1363,7 +1367,7 @@ class Site:
              ("vot", "voters", "hd_vot", by["voters"]["tiles"][0]["v"], s("bt_vot"), self.pv_map(vot, own=MULTI or cur == "home"), "hd_ec"),
              ("g4", "telecom", "hd_4g", by["telecom"]["tiles"][1]["v"], s("bt_sub"), split(four, 2), "hd_nta"),
              ("fib", "telecom", "hd_ftth", fib[-1]["v"], s("bt_sub"), cols(fib, len(fib) - 1), "hd_nta"),
-             ("rea", "reach", "hd_rea", self.pct(cov[0]["v"]), s("bt_rea"), shares([(s(f"bt_rea{i + 1}"), r["v"], (1, 2, 3)[i]) for i, r in enumerate(cov)]), "hd_es"),
+             ("cov", "coverage", "hd_cov", by["coverage"]["tiles"][0]["v"], s("bt_cov"), towers, "hd_ntc"),
              ("pas", "passport", "hd_pas", pas[main]["v"], s("bt_pas").format(y=pk(pas[main]["t"])), cols(pas, main), "hd_es"),
              ("lic", "licence", "hd_lic", lic[0]["v"], s("bt_lic"), bars([(s("bt_lic1"), lic[0]["v"]), (s("bt_lic2"), lic[1]["v"])], lambda t: {"en": t, "ne": t}, lic[0]["v"], self.big), "hd_es"),
              ("pan", "pan", "hd_pan", by["pan"]["tiles"][0]["v"], s("bt_pan"), split(pan, 2), "hd_es"),
@@ -1665,6 +1669,7 @@ class Site:
 <section class="sec s-stats"><div class="wrap"><h2 class="sv-h hs-h">{s("hs_h")}</h2><ul class="h-stats">{hero_stats}</ul>{self.home_data()}</div></section>
 {self.forms_box()}
 {self.svc_row()}
+{SY.home_box(self, icon, asset_v) if MULTI else ""}
 <section class="sec s-stats"><div class="wrap"><p class="home-go"><a class="btn line" data-nav="directory" href="{self.link("directory", cur="home")}">{icon("grid")}{s("explore_h")}{icon("arrow")}</a></p>
   <nav class="home-links" aria-label="{s("home_links")}">{more}</nav>
 </div></section>
@@ -1779,7 +1784,7 @@ class Site:
             for name in ("home.css", "home.js"):
                 assert tpl.count(self.base + name + '"') == 1, name
                 tpl = tpl.replace(self.base + name + '"', f'{self.base}{name}?v={asset_v(name)}"')
-        if cur == "systems":
+        if cur in ("systems", "home"):
             tpl = tpl.replace("</head>", f'<link rel="stylesheet" href="{self.base}systems.css?v={asset_v("systems.css")}">\n</head>', 1)
         if cur == "forms":  # after home.css, which it builds on
             tpl = tpl.replace("</head>", f'<link rel="stylesheet" href="{self.base}forms.css?v={asset_v("forms.css")}">\n</head>', 1)
@@ -1912,6 +1917,14 @@ class Site:
                     (od / (old + ".html")).write_text(f'<!DOCTYPE html><html lang="{self.lang}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
                                                       f'<link rel="canonical" href="{to}"><meta http-equiv="refresh" content="0; url={new}.html"><title>GovTech Nepal</title></head>'
                                                       f'<body><p><a href="{new}.html">{e(s("c_page"))}</a></p></body></html>\n', encoding="utf-8")
+                    keep.add(old + ".html")
+        if not sample:
+            for old, frag in CLOSED.items():
+                if old + ".html" not in keep:
+                    to = f"{CANON}{'' if self.lang == 'en' else 'ne/'}websites.html"
+                    (od / (old + ".html")).write_text(f'<!DOCTYPE html><html lang="{self.lang}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+                                                      f'<link rel="canonical" href="{to}"><meta http-equiv="refresh" content="0; url=../websites.html#{frag}"><title>GovTech Nepal</title></head>'
+                                                      f'<body><p><a href="../websites.html#{frag}">{e(MEN["websites"][3][self.L])}</a></p></body></html>\n', encoding="utf-8")
                     keep.add(old + ".html")
         for f in od.iterdir():  # pages of offices that are no longer in the data
             if f.name not in keep and f.suffix == ".html":

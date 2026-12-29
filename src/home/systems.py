@@ -11,6 +11,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 D = json.loads(next(p for p in (HERE / "data" / "systems.json", HERE.parent / "data" / "systems.json") if p.exists()).read_text(encoding="utf-8"))
 SYS, SRC = D["systems"], D["source"]
+LG = json.loads(next(p for p in (HERE / "data" / "system-logos.json", HERE.parent / "data" / "system-logos.json") if p.exists()).read_text(encoding="utf-8"))
+LOGO = {s: k for k, v in LG["logos"].items() for s in v["for"]}
+# the systems on the home page: slug, what it is for in a word or two, and its own name
+HOME = [("nagarik-app", ("Nagarik App", "नागरिक एप"), ("Services on your phone", "मोबाइलमै सरकारी सेवा")), ("camis", ("Company registration", "कम्पनी दर्ता"), ("CAMIS", "CAMIS")),
+        ("taxpayer-portal", ("Tax services", "कर सेवा"), ("Taxpayer Portal", "करदाता पोर्टल")), ("shram-sansar", ("Jobs and labour", "रोजगारी र श्रम"), ("Shram Sansar", "श्रम संसार")),
+        ("sosys", ("Social security", "सामाजिक सुरक्षा"), ("SOSYS", "SOSYS")), ("police-recruitment", ("Police recruitment", "प्रहरी भर्ना"), ("Nepal Police", "नेपाल प्रहरी")),
+        ("rtims", ("Right to information", "सूचनाको हक"), ("RTIMS", "RTIMS")), ("sams", ("Startup loans", "स्टार्टअप कर्जा"), ("SAMS", "SAMS"))]
 KINDS = ["public", "office", "open"]
 e = lambda s: html.escape(str(s or ""), quote=True)
 W = {
@@ -41,6 +48,31 @@ def words(site):
     return lambda k: W[k][site.L]
 
 
+def logo(site, slug, icon, cls, up="", named=False):
+    """The system's own logo, or its office's, as its page shows it; a plain icon where there is only the national emblem or nothing."""
+    k = LOGO.get(slug)
+    if not k:
+        return f'<span class="{cls} no">{icon("server")}</span>'
+    v = LG["logos"][k]
+    return f'<span class="{cls}"><img src="{up}{site.base}assets/sys/{k}.webp" alt="{e(v[site.lang]) if named else ""}" width="{v["w"]}" height="{v["h"]}" loading="lazy" decoding="async"></span>'
+
+
+def home_box(site, icon, asset_v):
+    """The systems on the home page: eight that people use most, each with its logo; a tile opens the system's card in the pop-up."""
+    t, known = words(site), {x["slug"] for x in SYS}
+    assert all(s in known and s in LOGO for s, *_ in HOME)
+    tiles = "".join(f'<a class="sv syh" data-sy-tile href="systems/{s}.html">{logo(site, s, icon, "svp flat syh-l")}<span class="sv-t"><b>{e(a[site.L])}</b><small>{e(b[site.L])}</small></span></a>' for s, a, b in HOME)
+    return (f'<section class="sec s-sy" id="systems-home"><div class="wrap" data-sy data-close="{t("close")}" data-title="{site.s("sy_title")}"><div class="sv-head"><h2 class="sv-h">{site.s("sy_title")}</h2></div>'
+            f'<div class="syh-row">{tiles}</div>'
+            f'<p class="sv-more"><a class="btn line" data-nav="systems" href="{site.link("systems", cur="home")}">{icon("server")}{site.s("sy_all").format(n=site.num(len(SYS)))}{icon("arrow")}</a></p></div>'
+            f'<script src="{site.base}systems.js?v={asset_v("systems.js")}" defer></script></section>')
+
+
+def credits(site):
+    """Where each logo was taken from, for the picture credits on the About page."""
+    return "".join(f'<li><b>{e(v[site.lang])}</b>: <a href="{e(v["src"])}" target="_blank" rel="noopener">{e(v["src"].split("//")[-1].split("/")[0].replace("www.", ""))}</a></li>' for v in LG["logos"].values())
+
+
 def names(site, x):
     """Name to show first and the other one, each with its language. The registry keeps names in English only."""
     if site.lang == "ne" and x["name_ne"]:
@@ -69,7 +101,7 @@ def view(site, icon, asset_v):
         o = office(site, x)
         kw = " ".join([x["name"], x["name_ne"], x["what"]["en"], x["what"]["ne"], x["office"]["en"], x["office"]["ne"], x["kw"], x["url"].split("//")[-1]])
         kw = " ".join([kw, x["name"].replace("-", " "), x["name"].replace("-", "")]).lower() if "-" in x["name"] else kw.lower()
-        tiles.append(f'<a class="sy-tile" data-for="{x["for"]}" data-s="{e(kw)}" href="systems/{x["slug"]}.html"><b>{tl(site, a)}</b><small>{e(site.pick(x["what"]))}</small><i>{tl(site, o)}</i></a>')
+        tiles.append(f'<a class="sy-tile" data-for="{x["for"]}" data-s="{e(kw)}" href="systems/{x["slug"]}.html">{logo(site, x["slug"], icon, "sy-l")}<b>{tl(site, a)}</b><small>{e(site.pick(x["what"]))}</small><i>{tl(site, o)}</i></a>')
         site.index.append(["systems", a[0], o[0], x["slug"], kw])
     note = t("note").format(d=site.date(SRC["read_on"]))
     src = SRC["url_ne"] if site.lang == "ne" else SRC["url"]
@@ -106,7 +138,7 @@ def card(site, x, icon, up):
     if x["service"]:
         acts += f'<a class="btn line" href="{up}{site.link("services", "svc-" + x["service"])}">{icon("list")}{t("steps")}</a>'
     acts += f'<button type="button" class="btn line" data-sy-share data-copied="{t("copied")}" hidden>{icon("share")}<span>{t("share")}</span></button>'
-    return (f'<article class="oc oc-page sy-card" data-sy-card><div class="oc-static"><p class="oc-kind">{t("k_" + x["for"])}</p>'
+    return (f'<article class="oc oc-page sy-card" data-sy-card><div class="oc-static">{logo(site, x["slug"], icon, "sy-l", up, True)}<p class="oc-kind">{t("k_" + x["for"])}</p>'
             f'<h1{f""" lang="{a[1]}" """.rstrip() if a[1] != site.lang else ""}>{e(a[0])}</h1>' + (f'<p class="oc-alt" lang="{b[1]}">{e(b[0])}</p>' if b[0] else "")
             + f'<p class="sy-what">{e(site.pick(x["what"]))}</p><div class="oc-acts">{acts}</div><dl class="oc-dl">{dl}</dl></div></article>')
 

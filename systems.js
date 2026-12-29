@@ -1,4 +1,4 @@
-/* GovTech Nepal, government systems: search and filter of the list, the card as a pop-up at the system's own address, sharing. */
+/* GovTech Nepal, government systems: search and filter of the list, the card as a pop-up (from the list and from the home page) at the system's own address, sharing. */
 (function () {
   'use strict';
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); }, $ = function (s, r) { return (r || document).querySelector(s); };
@@ -21,6 +21,7 @@
   var num = function (n) { return ne ? String(n).replace(/\d/g, function (d) { return '\u0966\u0967\u0968\u0969\u096A\u096B\u096C\u096D\u096E\u096F'.charAt(+d); }) : String(n); };
   var norm = function (s) { return String(s).toLowerCase().normalize('NFC').replace(/[\u200B-\u200D]/g, '').replace(/[.,;:()\/-]+/g, ' ').replace(/\s+/g, ' ').trim(); };
   tiles.forEach(function (t) { t._s = norm(t.getAttribute('data-s')); });
+  if (!q) tiles = $$('[data-sy-tile]', root);                      /* the home page has the tiles alone */
   function list() {
     var w = norm(q.value).split(' ').filter(Boolean), n = 0;
     root.setAttribute('data-pick', w.length ? '' : pick);          /* a search looks through every system */
@@ -31,7 +32,7 @@
     chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-sy-pick') === (w.length ? '' : pick))); });
     count.textContent = n === 1 ? root.getAttribute('data-n1') : root.getAttribute('data-n').replace('{n}', num(n)); none.hidden = n > 0;
   }
-  q.addEventListener('input', list);
+  if (q) q.addEventListener('input', list);
   chips.forEach(function (c) { c.addEventListener('click', function () { pick = c.getAttribute('data-sy-pick'); q.value = ''; list(); }); });
 
   /* the card: read from the system's own page, so there is one copy of it; if that fails the link simply opens */
@@ -40,6 +41,7 @@
     if (!kept[u]) kept[u] = fetch(u).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
       var d = new DOMParser().parseFromString(h, 'text/html'), c = d.querySelector('[data-sy-card]'); if (!c) throw 0;
       $$('a[href]', c).forEach(function (a) { a.setAttribute('href', new URL(a.getAttribute('href'), u).href); });
+      $$('img[src]', c).forEach(function (i) { i.setAttribute('src', new URL(i.getAttribute('src'), u).href); });
       return { card: c, title: d.title };
     });
     kept[u].catch(function () { delete kept[u]; });
@@ -49,7 +51,7 @@
     if (dlg) return;
     dlg = document.createElement('dialog'); dlg.className = 'dlg'; dlg.setAttribute('aria-modal', 'true');
     var bar = document.createElement('div'), p = document.createElement('p'), x = document.createElement('button');
-    bar.className = 'dlg-bar'; p.className = 'dlg-crumbs'; p.textContent = ($('.ph .crumbs span:last-child') || {}).textContent || '';
+    bar.className = 'dlg-bar'; p.className = 'dlg-crumbs'; p.textContent = root.getAttribute('data-title') || ($('.ph .crumbs span:last-child') || {}).textContent || '';
     x.type = 'button'; x.className = 'dlg-x'; x.setAttribute('aria-label', root.getAttribute('data-close'));
     x.innerHTML = '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>';
     box = document.createElement('div'); box.className = 'dlg-body';
@@ -85,6 +87,7 @@
     if (u) get(u).then(function (o) { open(u, o); }, function () { location.href = u; }); else shut();
   });
   if (history.state && history.state.sy) history.replaceState(null, '', home);
+  if (!q) return;
   try { q.value = new URLSearchParams(location.search).get('q') || ''; } catch (e) {}
   list();
 })();

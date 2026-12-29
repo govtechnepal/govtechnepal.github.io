@@ -89,20 +89,36 @@
    "k": "internet users, internet use, internet penetration, internet access, internet usage, how many people use internet, इन्टरनेट प्रयोगकर्ता, इन्टरनेट प्रयोग, इन्टरनेटको पहुँच, इन्टरनेट पहुँच"
   },
   {
+   "id": "data-coverage",
+   "t": [
+    "Mobile coverage",
+    "मोबाइल सेवाको पहुँच"
+   ],
+   "to": {
+    "data": "coverage"
+   },
+   "basis": "read",
+   "sub": [
+    "Local levels and districts with mobile service, from Nepal Telecom's report",
+    "मोबाइल सेवा पुगेका स्थानीय तह र जिल्ला, नेपाल टेलिकमको प्रतिवेदनबाट"
+   ],
+   "k": "mobile coverage, 4g coverage, network coverage, 4g reach, mobile network, base station, mobile tower, bts, फोरजी पहुँच, नेटवर्कको पहुँच, मोबाइल नेटवर्क, मोबाइल टावर, बीटीएस, सिग्नल"
+  },
+  {
    "id": "data-reach",
    "t": [
-    "Network reach and schools online",
-    "नेटवर्कको पहुँच र इन्टरनेट भएका विद्यालय"
+    "Fibre and schools online",
+    "फाइबर र इन्टरनेट भएका विद्यालय"
    ],
    "to": {
     "data": "reach"
    },
    "basis": "read",
    "sub": [
-    "4G reach, optical fibre and schools, from the Economic Survey",
-    "फोरजीको पहुँच, अप्टिकल फाइबर र विद्यालय, आर्थिक सर्वेक्षणबाट"
+    "Optical fibre and schools, from the Economic Survey",
+    "अप्टिकल फाइबर र विद्यालय, आर्थिक सर्वेक्षणबाट"
    ],
-   "k": "4g coverage, network coverage, 4g reach, schools with internet, school internet, ict lab, optical fibre, optical fiber, फोरजी पहुँच, नेटवर्कको पहुँच, विद्यालयमा इन्टरनेट, अप्टिकल फाइबर"
+   "k": "schools with internet, school internet, ict lab, optical fibre, optical fiber, विद्यालयमा इन्टरनेट, अप्टिकल फाइबर"
   },
   {
    "id": "data-pan",

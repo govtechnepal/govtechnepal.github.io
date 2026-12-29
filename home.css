@@ -1860,7 +1860,7 @@ html:lang(ne) .mp-h{font-weight:700;letter-spacing:0}
 .mp-g{border:1px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:var(--shadow);padding:.8rem}
 .mp-m{min-width:0}.mp-m .map-fig{padding:.5rem .2rem}.mp-m .np{display:block;width:100%;height:auto;max-height:calc(100vh - 17rem);min-height:12rem}
 .mp-m .map-hint{margin:.6rem .2rem 0}
-.mp-b{margin-top:1.3rem}.w-map{margin:1.2rem 0 0}
+.mp-b{margin-top:1.3rem}.lv-map .n .i{width:1.4rem;height:1.4rem}.wrap.pb{padding-top:1.8rem;padding-bottom:2.6rem}
 @media (min-width:1024px){
   .mp-h{font-size:1.9rem}
   .mp-g{display:grid;grid-template-columns:minmax(0,1fr) 19.5rem;gap:1.2rem;padding:1.1rem;align-items:stretch}

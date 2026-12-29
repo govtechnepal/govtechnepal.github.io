@@ -518,11 +518,231 @@
    ]
   },
   {
+   "id": "coverage",
+   "icon": "phone",
+   "title": {
+    "en": "Mobile coverage",
+    "ne": "मोबाइल सेवाको पहुँच"
+   },
+   "office": {
+    "en": "Nepal Telecom",
+    "ne": "नेपाल टेलिकम"
+   },
+   "office_id": "ntc",
+   "when": {
+    "en": "Up to October 2025",
+    "ne": "सन् २०२५ अक्टोबरसम्म"
+   },
+   "doc": {
+    "en": "Nepal Telecom annual report 2024/25, page 30",
+    "ne": "नेपाल टेलिकमको वार्षिक प्रतिवेदन २०८१/८२, पृष्ठ ३०"
+   },
+   "src": "https://cms.ntc.net.np/storage/media/dhFtN6ixvsUBdst7WcBwbkuxylIXdNM0HDlPyW2W.pdf",
+   "links": [
+    {
+     "t": {
+      "en": "Telecommunications authority, annual report 2082/83",
+      "ne": "दूरसञ्चार प्राधिकरण, वार्षिक प्रतिवेदन २०८२/८३"
+     },
+     "u": "https://nta.gov.np/annualreport"
+    },
+    {
+     "t": {
+      "en": "Ncell press release on its 4G",
+      "ne": "एनसेलको फोरजीबारे प्रेस विज्ञप्ति"
+     },
+     "u": "https://www.ncell.com.np/en/about/media-room/press-release/ncell-boosts-4g-network-with-250-new-towers-and-capacity-upgrade-on-2200-sites"
+    }
+   ],
+   "tiles": [
+    {
+     "t": {
+      "en": "Local levels with Nepal Telecom 4G, out of 753",
+      "ne": "नेपाल टेलिकमको फोरजी पुगेका स्थानीय तह, ७५३ मध्ये"
+     },
+     "s": {
+      "en": "Local levels with Nepal Telecom 4G, out of 753",
+      "ne": "नेपाल टेलिकमको फोरजी पुगेका स्थानीय तह, ७५३ मध्ये"
+     },
+     "v": 749,
+     "c": 1
+    },
+    {
+     "t": {
+      "en": "Districts with Nepal Telecom 4G, out of 77",
+      "ne": "नेपाल टेलिकमको फोरजी पुगेका जिल्ला, ७७ मध्ये"
+     },
+     "s": {
+      "en": "Districts with Nepal Telecom 4G, out of 77",
+      "ne": "नेपाल टेलिकमको फोरजी पुगेका जिल्ला, ७७ मध्ये"
+     },
+     "v": 77,
+     "c": 1
+    },
+    {
+     "t": {
+      "en": "Districts with Ncell 4G, out of 77, by its own account",
+      "ne": "एनसेलको फोरजी पुगेका जिल्ला, ७७ मध्ये, कम्पनीकै भनाइ"
+     },
+     "s": {
+      "en": "Districts with Ncell 4G, out of 77, by its own account",
+      "ne": "एनसेलको फोरजी पुगेका जिल्ला, ७७ मध्ये, कम्पनीकै भनाइ"
+     },
+     "v": 77,
+     "c": 1
+    }
+   ],
+   "notes": [
+    {
+     "en": "A local level counts once service has reached it. It does not mean a signal in every ward or settlement.",
+     "ne": "सेवा पुगेको स्थानीय तह गनिएको हो। हरेक वडा वा बस्तीमा सिग्नल छ भन्ने होइन।"
+    },
+    {
+     "en": "Ncell says its 4G reaches more than 95 percent of the population. That is the company's own claim, with no date on its page.",
+     "ne": "एनसेलले आफ्नो फोरजी ९५ प्रतिशतभन्दा बढी जनसङ्ख्यामा पुगेको बताएको छ। यो कम्पनीकै दाबी हो, पृष्ठमा मिति छैन।"
+    },
+    {
+     "en": "The authority's 4G percentage of the population counts subscriptions, so it is not shown here as coverage.",
+     "ne": "प्राधिकरणले दिएको फोरजीको जनसङ्ख्या प्रतिशत ग्राहक संख्यामा आधारित छ, त्यसैले यहाँ पहुँचका रूपमा राखिएको छैन।"
+    }
+   ],
+   "kw": "mobile network coverage reach 2g 3g 4g lte signal bts base station tower local level district nepal telecom ntc ncell nta मोबाइल नेटवर्क पहुँच कभरेज सिग्नल टुजी थ्रीजी फोरजी टावर बीटीएस स्थानीय तह जिल्ला नेपाल टेलिकम एनसेल दूरसञ्चार",
+   "charts": [
+    {
+     "k": "steps",
+     "id": "levels",
+     "t": {
+      "en": "Local levels Nepal Telecom reaches, out of 753",
+      "ne": "नेपाल टेलिकम पुगेका स्थानीय तह, ७५३ मध्ये"
+     },
+     "tab": {
+      "en": "Its annual report, page 30",
+      "ne": "कम्पनीको वार्षिक प्रतिवेदन, पृष्ठ ३०"
+     },
+     "rows": [
+      {
+       "t": {
+        "en": "2G",
+        "ne": "टुजी"
+       },
+       "s": {
+        "en": "2G",
+        "ne": "टुजी"
+       },
+       "v": 753,
+       "c": 2
+      },
+      {
+       "t": {
+        "en": "4G",
+        "ne": "फोरजी"
+       },
+       "s": {
+        "en": "4G",
+        "ne": "फोरजी"
+       },
+       "v": 749,
+       "c": 1
+      }
+     ]
+    },
+    {
+     "k": "steps",
+     "id": "bts",
+     "t": {
+      "en": "Base station towers by operator, 2082/83",
+      "ne": "अपरेटरअनुसार बीटीएस टावर, २०८२/८३"
+     },
+     "tab": {
+      "en": "Authority's annual report 2082/83, page 25",
+      "ne": "प्राधिकरणको वार्षिक प्रतिवेदन २०८२/८३, पृष्ठ २५"
+     },
+     "rows": [
+      {
+       "t": {
+        "en": "Nepal Telecom",
+        "ne": "नेपाल टेलिकम"
+       },
+       "s": {
+        "en": "Nepal Telecom",
+        "ne": "नेपाल टेलिकम"
+       },
+       "v": 4894,
+       "c": 1
+      },
+      {
+       "t": {
+        "en": "Ncell",
+        "ne": "एनसेल"
+       },
+       "s": {
+        "en": "Ncell",
+        "ne": "एनसेल"
+       },
+       "v": 4704,
+       "c": 2
+      }
+     ]
+    },
+    {
+     "k": "steps",
+     "id": "ntcbts",
+     "wide": true,
+     "t": {
+      "en": "Nepal Telecom base stations in operation, by technology",
+      "ne": "नेपाल टेलिकमका चालु बीटीएस, प्रविधिअनुसार"
+     },
+     "tab": {
+      "en": "Its annual report, page 30",
+      "ne": "कम्पनीको वार्षिक प्रतिवेदन, पृष्ठ ३०"
+     },
+     "rows": [
+      {
+       "t": {
+        "en": "2G",
+        "ne": "टुजी"
+       },
+       "s": {
+        "en": "2G",
+        "ne": "टुजी"
+       },
+       "v": 4518,
+       "c": 2
+      },
+      {
+       "t": {
+        "en": "3G",
+        "ne": "थ्रीजी"
+       },
+       "s": {
+        "en": "3G",
+        "ne": "थ्रीजी"
+       },
+       "v": 2982,
+       "c": 3
+      },
+      {
+       "t": {
+        "en": "4G",
+        "ne": "फोरजी"
+       },
+       "s": {
+        "en": "4G",
+        "ne": "फोरजी"
+       },
+       "v": 4402,
+       "c": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "reach",
    "icon": "district",
    "title": {
-    "en": "Network and schools",
-    "ne": "सञ्जाल र विद्यालय"
+    "en": "Fibre and schools",
+    "ne": "फाइबर र विद्यालय"
    },
    "office": {
     "en": "Ministry of Finance",
@@ -534,8 +754,8 @@
     "ne": "२०८२ फागुनसम्म (सन् २०२६ मध्य मार्च)"
    },
    "doc": {
-    "en": "Economic Survey 2082/83, paragraph 10.35, table 10(ja) and box 11(ka), pages 157, 158 and 181",
-    "ne": "आर्थिक सर्वेक्षण २०८२/८३, बुँदा १०.३५, तालिका १०(ज) र मञ्जुषा ११(क), पृष्ठ १५७, १५८ र १८१"
+    "en": "Economic Survey 2082/83, table 10(ja) and box 11(ka), pages 158 and 181",
+    "ne": "आर्थिक सर्वेक्षण २०८२/८३, तालिका १०(ज) र मञ्जुषा ११(क), पृष्ठ १५८ र १८१"
    },
    "src": "https://mof.gov.np/content/1738/economic-survey-2082-83/",
    "published": "2026-05-27",
@@ -546,13 +766,6 @@
       "ne": "सर्वेक्षणको पीडीएफ"
      },
      "u": "https://giwmscdnone.gov.np/media/pdf_upload/Economic%20Survey%202082%2083%20(1)_cimkjjb.pdf"
-    },
-    {
-     "t": {
-      "en": "Nepal Telecom annual report 2081/82",
-      "ne": "नेपाल टेलिकमको वार्षिक प्रतिवेदन २०८१/८२"
-     },
-     "u": "https://cms.ntc.net.np/storage/media/dhFtN6ixvsUBdst7WcBwbkuxylIXdNM0HDlPyW2W.pdf"
     }
    ],
    "tiles": [
@@ -562,39 +775,25 @@
       "ne": "ब्रोडब्यान्ड पुगेका स्थानीय तहका केन्द्र, ७५३ मध्ये"
      },
      "v": 753
-    },
-    {
-     "t": {
-      "en": "Local levels with Nepal Telecom 4G, out of 753 (2081/82)",
-      "ne": "नेपाल टेलिकमको फोरजी पुगेका स्थानीय तह, ७५३ मध्ये (२०८१/८२)"
-     },
-     "v": 749
     }
    ],
    "notes": [
     {
-     "en": "4G coverage means the share of people living where a 4G signal reaches, not the share who use it. The school figures are out of 27,010 community schools.",
-     "ne": "फोरजीको पहुँच भनेको सिग्नल पुगेको ठाउँमा बस्ने मानिसको हिस्सा हो, चलाउनेको होइन। विद्यालयका अङ्क २७,०१० सामुदायिक विद्यालयमध्येका हुन्।"
+     "en": "The school figures are out of 27,010 community schools.",
+     "ne": "विद्यालयका अङ्क २७,०१० सामुदायिक विद्यालयमध्येका हुन्।"
     }
    ],
-   "kw": "4g coverage optical fibre fiber km schools internet ict lab local level broadband फोरजी पहुँच अप्टिकल फाइबर विद्यालय इन्टरनेट प्रविधि ल्याब स्थानीय तह ब्रोडब्यान्ड nepal telecom ntc नेपाल टेलिकम",
+   "kw": "optical fibre fiber km schools internet ict lab local level broadband अप्टिकल फाइबर विद्यालय इन्टरनेट प्रविधि ल्याब स्थानीय तह ब्रोडब्यान्ड",
    "charts": [
     {
      "k": "meter",
      "id": "cover",
      "t": {
-      "en": "How far it reaches",
-      "ne": "कहाँसम्म पुग्यो"
+      "en": "Community schools",
+      "ne": "सामुदायिक विद्यालय"
      },
      "tab": null,
      "rows": [
-      {
-       "t": {
-        "en": "People within 4G coverage",
-        "ne": "फोरजी पुगेको जनसङ्ख्या"
-       },
-       "v": 89.6
-      },
       {
        "t": {
         "en": "Community schools with internet",
