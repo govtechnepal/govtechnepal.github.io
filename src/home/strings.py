@@ -205,7 +205,7 @@ STR = {
     "dt_gap_p": ("Figures we looked for at the source and could not read. They go in when an official page gives them.",
                  "स्रोतमा खोजिएका तर पढ्न नसकिएका तथ्याङ्क। आधिकारिक पृष्ठले दिएपछि यहाँ राखिनेछन्।"),
     "dt_tell": ("Know the official page? Tell us", "आधिकारिक पृष्ठ थाहा छ? हामीलाई भन्नुहोस्"),
-    "nav_services": ("Services", "सेवा"),
+    "nav_services": ("Services", "सेवा"), "nav_forms": ("Forms", "निवेदन"),
     "sv_title": ("Most-asked services", "धेरै सोधिने सेवा"), "sv_other": ("धेरै सोधिने सेवा", "Most-asked services"),
     "sv_blurb": ("Pick a service. Its card gives the official link and the steps, with the price and time where the office states them.",
                  "सेवा छान्नुहोस्। कार्डमा आधिकारिक लिङ्क र चरण छन्, र कार्यालयले भनेको भए शुल्क र समय पनि।"),

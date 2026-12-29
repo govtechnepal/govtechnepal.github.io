@@ -1982,3 +1982,13 @@ button.tk:focus-visible{outline:3px solid var(--focus,#F5A524);outline-offset:2p
 .ico.lgo img{display:block;width:100%;height:100%;object-fit:contain}
 .ico.sm.lgo{padding:.12rem}
 .oc-static>.ico.lgo{margin-bottom:.5rem}
+
+/* eight items in the main menu (forms beside services): less room around each, so that the row fits in both languages */
+@media (min-width:1140px) and (max-width:1215.98px){.nl{padding:0 .5rem}.nl[aria-current]::after,.mega.on>.nl::after{left:.5rem;right:.5rem}.pn{margin-left:.4rem}}
+@media (min-width:1024px) and (max-width:1099.98px){html:lang(en) .nl{padding:0 .3rem}html:lang(en) .nl[aria-current]::after,html:lang(en) .mega.on>.nl::after{left:.3rem;right:.3rem}}
+@media (min-width:1216px){
+  .brand{margin-right:.7rem}
+  .nl{gap:.28rem;padding:0 .24rem}
+  .nl[aria-current]::after,.mega.on>.nl::after{left:.24rem;right:.24rem}
+  .hcta{padding:0 .85rem}
+}

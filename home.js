@@ -512,13 +512,13 @@
     box.appendChild(t); if (LAND[i]) box.appendChild(land(i)); b.appendChild(box);
   }
   /* one office in a list: its name, kind and place, the contacts people need most, and the whole card opening right under it */
-  function rowBtn(x, pop) {   /* pop: on a page, not in a pop-up, so the card opens as one */
+  function rowBtn(x, pop, place) {   /* pop: on a page, not in a pop-up, so the card opens as one */
     var nm = names(x), ctx = ctxOf(x), r = el('div', 'pr'); r.setAttribute('data-q', x.q);
     var h = el('button', 'pr-h'); h.type = 'button'; h.setAttribute('aria-expanded', 'false');
     h.appendChild(offIco(x, 'ico sm'));
     var t = el('span', 'pr-t'), tb = el('b', '', nm[0]); addTick(tb, x, true); t.appendChild(tb);
     if (nm[1]) t.appendChild(el('span', 'pr-alt', nm[1]));
-    var line = [kindOf(x, ctx.gl), x.a].filter(Boolean).join(' \u00B7 '); if (line) t.appendChild(el('small', '', line));
+    var line = [place ? placeOf(x) : kindOf(x, ctx.gl), x.a].filter(Boolean).join(' \u00B7 '); if (line) t.appendChild(el('small', '', line));
     h.appendChild(t); h.appendChild(icon('chev', 'i go')); r.appendChild(h);
     var c = el('div', 'pr-c'), tel = null;
     phoneLines(x).forEach(function (p) { if (!tel && p.href) tel = p; });
@@ -664,7 +664,7 @@
         var toks = tokens(f.value), hits = function (M) { return all.filter(function (x) { return (!sel || !sel.value || x.d === sel.value) && (!toks.length || M(x.q, toks)); }); }, r = hits(hit);
         if (toks.length && !r.length) r = hits(hitz);
         if (!add) list.textContent = '';
-        r.slice(list.children.length, shown).forEach(function (x) { list.appendChild(rowBtn(x)); });
+        r.slice(list.children.length, shown).forEach(function (x) { list.appendChild(rowBtn(x, false, true)); });
         none.hidden = r.length > 0; more.hidden = r.length <= shown; more.textContent = C.pl_more.replace('{n}', num(r.length - shown));
       }
       f.addEventListener('input', function () { shown = PAGE; draw(); }); draw();
