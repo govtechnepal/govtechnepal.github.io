@@ -1,0 +1,41 @@
+/* GovTech Nepal, public notices: the list and the three on the home page. Uses the site's own tokens and classes (home.css, holidays.css). */
+.nt-bar{display:grid;gap:.4rem}
+.nt-list{display:grid;gap:.8rem;margin-top:1.2rem;grid-template-columns:minmax(0,1fr)}
+.nt-i{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:1.15rem 1.2rem 1rem;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:flex-start}
+.nt-i[hidden]{display:none}
+.nt-i.at{border-color:var(--primary);box-shadow:0 0 0 3px var(--tint)}
+.nt-o{color:var(--muted);font-size:.95rem;font-weight:600;line-height:1.4}
+.nt-o span{font-weight:500}
+.nt-o span::before{content:"·";margin:0 .4rem}
+.nt-t{font-family:inherit;font-size:1.22rem;font-weight:700;line-height:1.38;margin-top:.2rem;color:var(--text)}
+.nt-due{display:inline-block;margin-top:.5rem;font-size:.92rem;font-weight:600;line-height:1.45;border-radius:12px;padding:.16rem .7rem;background:var(--tint);color:var(--primary)}
+.nt-due i{font-style:normal}
+.nt-due i:not(:empty)::before{content:"·";margin:0 .35rem}
+.nt-due.soon{background:var(--red-tint);color:#A50E2D}
+.nt-due.over{background:var(--bg-alt);color:var(--muted)}
+.nt-s{margin-top:.55rem;line-height:1.6}
+.nt-acts{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;margin-top:auto;padding-top:.9rem}
+.nt-sh{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.4rem .7rem;border:0;border-radius:12px;background:transparent;color:var(--primary);font:inherit;font-weight:600;cursor:pointer}
+.nt-sh[hidden]{display:none}
+.nt-sh:hover{background:var(--tint)}
+.nt-more{margin-top:1.2rem}
+.nt-more .btn[hidden]{display:none}
+.s-nt{padding-bottom:0}
+.s-nt .sv-head{justify-content:space-between}
+.nt-all{display:inline-flex;align-items:center;gap:.35rem;font-weight:600;min-height:44px}
+.nt-home{border:1px solid var(--line);border-radius:20px;background:var(--surface);overflow:hidden;margin-top:.4rem}
+.nt-home li[hidden]{display:none}
+.nt-home li:not([hidden])~li{border-top:1px solid var(--line)}
+.nt-home a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .8rem;align-items:center;padding:.85rem 1.1rem;color:var(--text);text-decoration:none}
+.nt-home a:hover{background:var(--tint)}
+.nt-home .i{color:var(--primary);grid-column:2;grid-row:1/span 2}
+.nt-ht{min-width:0}
+.nt-ht b,.nt-ht small{display:block}
+.nt-ht b{font-size:1.08rem;line-height:1.4}
+.nt-ht small{color:var(--muted);font-size:.94rem}
+.nt-home .nt-due{grid-column:1;justify-self:start;margin-top:.25rem}
+@media (min-width:760px){.nt-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nt-home a{grid-template-columns:minmax(0,1fr) auto auto}.nt-home .i{grid-column:3;grid-row:1}.nt-home .nt-due{grid-column:2;margin:0}}
+:root[data-gtn-theme=dark] .nt-due.soon{color:#FF9DB0}
+/* a last card with nothing beside it takes the whole row */
+@media (min-width:760px){.nt-i:nth-last-child(1 of :not([hidden])):nth-child(odd of :not([hidden])){grid-column:1/-1}}

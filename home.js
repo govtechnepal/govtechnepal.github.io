@@ -1278,7 +1278,7 @@
   if (MULTI) {
     try {
       var saved = JSON.parse(sessionStorage.getItem('gtn-q') || 'null');
-      if (!saved || (saved.p !== 'systems' && saved.p !== 'holidays')) sessionStorage.removeItem('gtn-q');   /* those two pages have a script of their own that takes it */
+      if (!saved || (saved.p !== 'systems' && saved.p !== 'holidays' && saved.p !== 'notices')) sessionStorage.removeItem('gtn-q');   /* those two pages have a script of their own that takes it */
       handed = saved;
       var cur = byId[body.getAttribute('data-page')], pq = param('q');
       if (saved && cur && saved.p === body.getAttribute('data-page') && cur._input) { cur._input.value = saved.q; cur._apply(); }

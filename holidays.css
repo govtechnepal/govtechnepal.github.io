@@ -14,13 +14,13 @@
 .hl-go{display:inline-flex;align-items:center;gap:.4rem;margin-top:.8rem;font-weight:600;color:#fff;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 .s-hl{padding-bottom:0}
 .hl-top{display:grid;gap:.9rem;grid-template-columns:minmax(0,1fr)}
-.hl-rule{margin:0;border:1px solid var(--line);border-radius:22px;padding:1.1rem 1.2rem;background:var(--surface);display:flex;flex-direction:column;gap:.9rem}
+.hl-rule{margin:0;border:1px solid var(--line);border-radius:22px;padding:1.1rem 1.2rem;background:var(--surface);display:flex;flex-direction:column;justify-content:space-evenly;gap:.9rem}
 .hl-rule dt{display:flex;align-items:center;gap:.45rem;color:var(--muted);font-weight:600;font-size:.97rem}
 .hl-rule dt .i{color:var(--primary)}
 .hl-rule dd{margin:.1rem 0 0}
 .hl-rule dd b{display:block;font-size:1.13rem;line-height:1.4}
 .hl-rule dd small{display:block;color:var(--muted);font-size:.94rem;line-height:1.45}
-.hl-src{font-size:.92rem;color:var(--muted);margin-top:auto}
+.hl-src{font-size:.92rem;color:var(--muted)}
 .hl-bar{margin-top:1.5rem;display:grid;gap:.8rem}
 .hl-bar .pc-chips{margin:0}
 .hl-sels{display:grid;gap:.6rem;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -60,7 +60,7 @@
 .hl-svc li::before{content:"";position:absolute;left:0;top:.8em;width:.35rem;height:.35rem;border-radius:50%;background:var(--primary)}
 @media (min-width:760px){.hl-m ul{grid-template-columns:repeat(2,minmax(0,1fr))}.hl-m li:only-child{grid-column:1/-1}.hl-und ul{grid-template-columns:repeat(2,minmax(0,1fr))}.hl-svc ul{columns:3}}
 @media (min-width:900px){.hl-top{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.hl-next{padding:1.8rem 1.9rem 1.6rem}.hl-bar{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end}.hl-bar .sg-find{margin:0}
- .s-hl .hl-next{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:2rem;align-items:center;padding:1.3rem 1.7rem}.s-hl .hl-next>*{grid-column:1}.s-hl .hl-go{grid-column:2;grid-row:1/span 5;margin:0}}
+ .s-hl .hl-next{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:2rem;align-items:center;padding:1.3rem 1.7rem}.s-hl .hl-next>*{grid-column:1}.s-hl .hl-f{justify-self:start;display:block}.s-hl .hl-go{grid-column:2;grid-row:1/span 5;margin:0}}
 :root[data-gtn-theme=dark] .hl-next{background:#0A2C74}
 :root[data-gtn-theme=dark] .hl-who.some{color:#FF9DB0}
 @media print{
@@ -68,7 +68,5 @@
  .hl-top{display:block}.hl-m{margin-top:.6rem;break-inside:avoid}.hl-m ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem}.hl-i{border-radius:6px;padding:.3rem .5rem;break-inside:avoid}
  .hl-d{width:3rem;padding:.1rem}.hl-d b{font-size:1.1rem}body{font-size:10pt}
 }
-/* no empty places: a last card with nothing beside it takes the whole row, the label on the home card keeps its own width, the hours card spreads its lines */
-.s-hl .hl-f{justify-self:start}
-.hl-rule{justify-content:space-between}
+/* a last card with nothing beside it takes the whole row */
 @media (min-width:760px){.hl-m .hl-i:nth-last-child(1 of :not([hidden])):nth-child(odd of :not([hidden])){grid-column:1/-1}}
