@@ -732,7 +732,7 @@
   function route() {
     var id = '';
     try { id = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
-    var target = id ? document.getElementById(id) : null;
+    var target = id ? document.getElementById(id.split('/')[0]) : null;   /* svc-passport/renewal: a card and one of its kinds */
     if (id && window.GTN_sp && window.GTN_sp(id)) return;   /* a service's card opens in the pop-up */
     if (id && addrOf(id)) { if (!target) { if (body.getAttribute('data-page') === 'home') location.replace(addrOf(id)); else setUrl(CL.p); } return; }   /* the cards' own block, further down, opens it */
     if (MULTI) {
@@ -1031,6 +1031,21 @@
       return n;
     });
   }
+  /* the kinds of a service (first, renewal, lost ...): the one the typed words name, or none. Each kind is [id, title, key words, weight, ...];
+     a key word also finds the words that start with it, except a short Latin one. When two kinds are named, the weightier one wins. */
+  function optOf(op, text) {
+    var c = ' ' + norm(String(text || '').replace(/[?!.,;:"'()\/\-+\u0964\u2019\u2018]/g, ' ')) + ' ', best = null, words = {};
+    (op || []).forEach(function (o) {
+      var got = false;
+      o[2].split(',').forEach(function (p) {
+        p = norm(p); if (!p) return;
+        var i = c.indexOf(' ' + p + (p.length <= 4 && !/[\u0900-\u097F]/.test(p) ? ' ' : '')); if (i < 0) return;
+        got = true; c.slice(i + 1).split(' ').slice(0, p.split(' ').length).forEach(function (w) { words['_' + w] = 1; });
+      });
+      if (got && (!best || o[3] > best[3])) best = o;
+    });
+    return best && { o: best, words: words };
+  }
   function needsFor(text) {
     if (!DATA || !DATA.needs || !DATA.needs.length) return [];
     var toks = nTokens(text); if (!toks.length || toks.length > 12) return [];
@@ -1063,7 +1078,8 @@
         used.forEach(function (j, x) { cov[j] = Math.max(cov[j] || 0, qual[x]); });
         bonus = Math.max(bonus, (ph.length - 1) * 0.5);
       });
-      var o = n.to.o ? DATA.byId[n.to.o] : null;
+      var o = n.to.o ? DATA.byId[n.to.o] : null, kind = null;
+      if (n.op && Object.keys(cov).length) { kind = optOf(n.op, text); if (kind) toks.forEach(function (t, j) { if (!cov[j] && (kind.words['_' + t.w] || Object.keys(kind.words).some(function (w) { return nStem(w.slice(1)) === t.w; }))) cov[j] = 0.9; }); }
       if (n.to.dao && place && Object.keys(cov).length) { o = DATA.byId['dao' + place[0]] || null; if (o) cov[pi] = 1; }
       var got = 0, score = bonus, q = 0;
       content.forEach(function (j) { if (cov[j]) { got++; score += cov[j]; if (cov[j] > q) q = cov[j]; } });
@@ -1072,7 +1088,7 @@
       var c = got / content.length;
       if (c < 0.5) return;
       if (n.to.o && !o) return;
-      out.push({ n: n, o: o, cov: c, score: score, q: q, left: content.filter(function (j) { return !cov[j]; }).map(function (j) { return toks[j].w; }) });
+      out.push({ n: n, o: o, op: kind && kind.o, cov: c, score: score, q: q, left: content.filter(function (j) { return !cov[j]; }).map(function (j) { return toks[j].w; }) });
     });
     out.sort(function (a, b) { return b.cov - a.cov || b.score - a.score; });
     if (out.length && out[0].cov >= 1) out = out.filter(function (r) { return r.cov >= 1 || r.score >= out[0].score * 0.5; });
@@ -1090,7 +1106,10 @@
     if (to.page) { var gp = PAGES[to.page]; return { sub: C.s_need_page, href: gp ? gp.u : '#', ic: gp ? gp.i : 'info' }; }
     if (to.u) return { sub: to.site[T.ne ? 1 : 0] + ' \u00B7 ' + host(to.u), href: to.u, ic: 'globe', ext: 1 };
     if (to.ask) return { sub: C.s_need_ask, href: '#', ic: 'chat', ask: to.ask };
-    if (to.svc) { var sp = PAGES.services; return { sub: C.s_need_svc, href: sp ? (MULTI ? cardUrl(sp.u, 'svc-' + to.svc) : sp.u) : '#', ic: 'card' }; }
+    if (to.svc) {
+      var sp = PAGES.services, W = T.ne ? 1 : 0, op = r.op, ln = op ? op[4][W] : r.n.ln ? r.n.ln[W] : '';
+      return { t: op ? r.n.n[W] + ': ' + op[1][W] : '', sub: ln || C.s_need_svc, href: sp ? (MULTI ? cardUrl(sp.u, 'svc-' + to.svc + (op ? '/' + op[0] : '')) : sp.u) : '#', ic: 'card' };
+    }
     if (to.dao || to.find) { var wp = PAGES.websites || { u: '#' }; return { sub: to.dao ? C.s_need_dao : C.s_need_find, href: wp.u, ic: 'district', find: to.find || 'District Administration Office' }; }
     var mp = PAGES.map || PAGES.websites || { u: '#' }; return { sub: C.s_need_local, href: mp.u, ic: 'district' };
   }
@@ -1107,11 +1126,11 @@
     });
   }
   function needItem(r, text) {
-    var g = needGo(r), a = item(g.ic, r.n.t[T.ne ? 1 : 0], g.sub, '', g.href);
+    var g = needGo(r), a = item(g.ic, g.t || r.n.t[T.ne ? 1 : 0], g.sub, '', g.href);
     a.className += ' s-need'; if (g.ext) { a.target = '_blank'; a.rel = 'noopener'; }
     needClick(a, g, text); return a;
   }
-  window.GTN_needs = function (text) { return needsFor(text).map(function (r) { return [r.n.id, r.o ? r.o.i : '', r.cov, r.score]; }); };
+  window.GTN_needs = function (text) { return needsFor(text).map(function (r) { return [r.n.id, r.o ? r.o.i : '', r.cov, r.score, r.op ? r.op[0] : '']; }); };
   /* the nearest results: when nothing holds every word typed, what holds the words that tell most. A word found in many entries counts
      little, one found in few counts much; a word in a name counts more than one in a description. */
   var NEAR = null;
@@ -1576,8 +1595,8 @@
 
     /* ---- the pieces of an answer */
     function acts(b) { var x = $('.ask-l', b); if (!x) { x = el('div', 'ask-l'); b.appendChild(x); } return x; }
-    function chips(b, list) {
-      list = list.filter(Boolean).slice(0, 4); if (!list.length) return;
+    function chips(b, list, max) {
+      list = list.filter(Boolean).slice(0, max || 4); if (!list.length) return;
       var box = el('div', 'ask-n'); list.forEach(function (c) { var n = el('button', 'tag', c.t); n.type = 'button'; n.addEventListener('click', function () { if (c.f) c.f(); else ask(c.t, c.go, c.pl); }); box.appendChild(n); }); b.appendChild(box);
     }
     function table(b, tb) {
@@ -1715,20 +1734,52 @@
       if (got.length === 1) { sayOffice(b, got[0], [], true); return; }
       eyebrow(b, P(t.n)); lead(b, say('many', { n: dg(got.length) })); got.slice(0, 4).forEach(function (x) { officeCard(b, x, true); });
     }
+    /* one kind of a service: price and time first, as the office states them, then what is special about it */
+    var KIND = { renew: 'renewal', lost: 'lost', child: 'child' }, NOKIND = { status: 1, check: 1, password: 1, download: 1, docs: 1, child_docs: 1, count: 1, contact: 1, who: 1, hours: 1, website: 1, source: 1, offline: 1, banks: 1, limit: 1 };
+    function kindOfT(t, as, r, was) {
+      if (!t.op) return null;
+      var by = function (id) { return t.op.filter(function (o) { return o[0] === id; })[0] || null; }, a = as[0] || '';
+      if (a.charAt(0) === '@') return by(a.slice(1));
+      if (NOKIND[a]) return null;
+      var f = r ? optOf(t.op, ctx.q) : null; if (f) return f.o;
+      for (var i = 0; i < as.length; i++) if (KIND[as[i]] && by(KIND[as[i]])) return by(KIND[as[i]]);
+      return was && (a === 'fee' || a === 'time' || a === 'how') ? by(was) : null;
+    }
+    function kindChips(t, not) { return (t.op || []).filter(function (o) { return o !== not; }).map(function (o) { return { t: P(o[1]), go: t.id + ':@' + o[0] }; }); }
+    function sayKind(b, t, o, pl) {
+      var x = o[5]; ctx.op = o[0]; ctx.a = 'kind';
+      eyebrow(b, P(t.n) + ': ' + P(o[1]));
+      if (x.f) {
+        lead(b, P(U.price) + ': ' + P(x.f[0]) + (lang ? '\u0964 ' : '. ') + P(U.takes) + ': ' + P(x.f[2]) + (lang ? '\u0964' : '.'));
+        [x.f[1], x.f[3]].forEach(function (y) { if (y) b.appendChild(el('p', '', P(y))); });
+      }
+      if (x.li.length) { var ul = el('ul'); x.li.forEach(function (y) { ul.appendChild(el('li', '', P(y))); }); b.appendChild(ul); }
+      if (x.fm) formCard(b, x.fm);
+      if (x.st && t.A.how && t.A.how.ol) fold(b, say('steps', { n: dg(t.A.how.ol.length) }), function (i) { var l = el('ol'); t.A.how.ol.forEach(function (y) { l.appendChild(el('li', '', P(y))); }); i.appendChild(l); });
+      var pv = x.pv != null && t.pv ? province(pl || {}) : null;
+      if (pv != null) acts(b).appendChild(link('btn sm primary', 'ext', say('pvgo', { p: DATA.pv[pv][1 + lang] }), t.pv[pv] + x.pv, true));
+      acts(b).appendChild(pageLink('btn sm ' + (pv != null ? 'line' : 'primary'), 'card', P(U.card), 'services', 'svc-' + t.svc + '/' + o[0]));
+      if (x.go) go(b, x.go, true); else if (x.st && t.go && t.go[0] === 'u') go(b, t.go, true);
+      source(b, x.src, x.on);
+      chips(b, kindChips(t, o), 6);
+    }
     function saySubject(b, t, as, r, pl, done) {
       done = done || function () {}; as = as.slice(); pl = pl || {};
       if (t.fg && r && FM.test(ctx.q)) t = TOP[t.fg];
+      if (t.kd && r && !FM.test(ctx.q) && !NOKIND[as[0]]) { as = [t.kd[1]]; t = TOP[t.kd[0]]; }
       var toks = r ? r.toks : [], keys = r ? r.key.filter(function (k) { return !(r.used || []).some(function (u) { return u === k; }); }) : [];
       /* after "if it is lost", "how much?" is the price of a new one */
       if ((ctx.a === 'lost' || ctx.a === 'child') && ctx.t === t && as[0] !== ctx.a && t.A[ctx.a + '_' + as[0]]) as.unshift(ctx.a + '_' + as[0]);
       if (as.indexOf('child') >= 0 && ctx.t === t && ctx.a && t.A['child_' + ctx.a]) as.unshift('child_' + ctx.a);
+      if (t.op && as.indexOf('docs') > 0 && t.A.docs && as.indexOf('child') < 0) as.unshift('docs');
       if (as.length > 1 && t.A[as[0] + '_' + as[1]]) as.unshift(as[0] + '_' + as[1]);
-      ctx.t = t; ctx.o = null; ctx.slot = '';
+      var was = ctx.t === t ? ctx.op : ''; ctx.t = t; ctx.o = null; ctx.slot = ''; ctx.op = '';
       if (t.live) { sayRates(b, t, done); return; }
       if (t.slot === 'postal') { var w = toks.filter(function (k) { return (pl.used || []).indexOf(k) >= 0; }); if (!w.length) w = keys; if (w.length) { sayPostal(b, t, w, done); return; } }
       if (t.slot === 'embassy') { embassy(b, t, keys); done(); return; }
       var office = t.o && DATA.byId[t.o], a = '', ans = null, sp = null;
       (t.sp || []).forEach(function (s) { if (!sp && s.ph.some(function (ph) { return fits(ph, toks) || (ph.length === 1 && toks.some(function (k) { return nMatch(k, ph[0]) === 1; })); })) sp = s; });
+      var kd = sp && !sp.no ? null : kindOfT(t, as, r, was); if (kd) { ctx.t0 = t; sayKind(b, t, kd, pl); done(); return; }
       if (sp) { ans = sp; a = sp.a || ''; }
       else {
         as.some(function (x) { if (t.A[x]) { a = x; ans = t.A[x]; } else if (t.no && t.no[x]) { a = x; ans = { p: t.no[x], no: 1 }; } else if (LIKE_OFFICE[x] && office) { a = x; } else return false; return true; });
@@ -1774,7 +1825,8 @@
         source(b, ans.src || (t.slot ? null : t.src), ans.pub || (ans.on != null ? ans.on : t.on), ans.ol ? null : t.nt, ans.pub);
       }
       var more = (r && r.other ? [topicChip(r.other)] : []).map(function (c) { return c && { t: say('also', { t: c.t }), go: c.go }; });
-      chips(b, more.concat(nextOf(t, a, null))); done();
+      if (t.op && (a === 'about' || a === 'fee' || a === 'time' || a === 'how')) chips(b, more.concat(kindChips(t)), 6); else chips(b, more.concat(nextOf(t, a, null)));
+      done();
     }
     function distBtn(d) { var p = btn('btn sm primary', 'district', P(U.distgo)); p.addEventListener('click', function () { openDistrict(d[0]); }); return p; }
     function sayDistrict(b, d) {
@@ -1847,12 +1899,13 @@
       /* nothing new named: a question about what we were talking of */
       var byPv = ctx.t && pl.p != null && !rest.length && !(top && top.key) && (ctx.t.pv || (ctx.t.A.count && ctx.t.A.count.pvn));
       if (!keys.length && FM.test(text) && !(ctx.t && (ctx.t.fg || ctx.t.A.how))) { saySubject(b, TOP.forms, ['about'], r, pl, done); return; }
+      if (ctx.t && ctx.t.op && r.toks.length < 5 && !(top && (top.key || top.t.kd)) && optOf(ctx.t.op, text)) { saySubject(b, ctx.t, as.length ? as : ['about'], r, pl, done); return; }   /* another kind of the same service: "and for a child?" */
       if (!keys.length || byPv) {
         var amb = A.amb.filter(function (m) { var ks = m.k.split(' '); return r.toks.some(function (t) { return ks.some(function (k) { return nMatch(t, nWord(k)) === 1 || t.w === nStem(k); }); }); })[0];
         var has = ctx.t && as.some(function (x) { return ctx.t.A[x] || (ctx.t.no && ctx.t.no[x]) || LIKE_OFFICE[x]; });
         if (top && !top.key && top.used.length > 1) { saySubject(b, top.t, as, r, pl, done); return; }
         if (ctx.o && as.length && (LIKE_OFFICE[as[0]] || !ctx.t)) { sayOffice(b, ctx.o, as, !!ctx.t); done(); return; }
-        if (ctx.t && (has || (as.length && r.toks.length + as.length > 1 && !(amb && r.toks.length <= 1)) || byPv)) { saySubject(b, ctx.t, as.length ? as : [ctx.t.pv ? ctx.a : 'count'], r, pl, done); return; }
+        if (ctx.t && (has || (as.length && r.toks.length + as.length > 1 && !(amb && r.toks.length <= 1)) || byPv)) { saySubject(b, ctx.t, as.length ? as : [ctx.t.pv ? (ctx.op ? '@' + ctx.op : ctx.a) : 'count'], r, pl, done); return; }
         if (amb) { askBack(b, amb); done(); return; }
         if (!pl.d && !pl.lg && as[0] === 'contact') { saySubject(b, TOP.site, ['contact'], null, {}); done(); return; }
         if (!pl.d && !pl.lg) { sayNone(b); done(); return; }
@@ -2125,13 +2178,21 @@
       $$('.sp', st).forEach(function (n) { SV[n.id] = n; AT[n.id] = { store: st, view: v, crumb: st.getAttribute('data-sp-store') || C.s_sp_crumb }; });
       if (st.parentNode) st.parentNode.removeChild(st);
     });
-    function openSvc(id, how) {
-      var n = SV[id];
+    /* one kind of the service (…/renewal): its price, time and own points show, and the parts that do not belong to it step back */
+    function setOpt(n, o) {
+      $$('[data-o]', n).forEach(function (x) { var l = x.getAttribute('data-o'); x.hidden = o ? l !== '*' && l.split(' ').indexOf(o) < 0 : !x.hasAttribute('data-b'); });
+      $$('.op-a', n).forEach(function (a) { if (o && a.getAttribute('data-sp') === n.id + '/' + o) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      var g = $('.op', n); if (g) g.classList.toggle('on', !!o);
+    }
+    function openSvc(full, how) {
+      var id = full.split('/')[0], o = full.slice(id.length + 1), n = SV[id], pan = null;
       if (!n) return false;
+      if (o) pan = $$('.op-p', n).filter(function (x) { return x.getAttribute('data-o') === o; })[0];
+      if (!pan) o = '';
       if (dlg && dlg.hasAttribute('open')) stack = [];   /* from one card to the next: in its place, not on top of it */
-      openDlg({ u: addrOf(id), path: [{ t: AT[id].crumb }, { t: n.getAttribute('data-sp-t') }], render: function (b) {
+      openDlg({ u: addrOf(id + (o ? '/' + o : '')), path: [{ t: AT[id].crumb }, { t: pan ? pan.getAttribute('data-op-t') : n.getAttribute('data-sp-t') }], render: function (b) {
         if (last && last !== n && !last.parentNode) AT[last.id].store.appendChild(last);
-        last = n; b.appendChild(n);
+        last = n; setOpt(n, o); b.appendChild(n);
         var cur = $('.pd-pick [aria-current]', n), row = cur && cur.parentNode;
         if (row) row.scrollLeft = Math.max(0, cur.offsetLeft - row.offsetLeft - 40);
       } }, how);
@@ -2148,8 +2209,8 @@
       if (openSvc(a.getAttribute('data-sp'))) e.preventDefault();
     });
     if (navigator.share) Object.keys(SV).forEach(function (k) { $$('[data-share-link]', SV[k]).forEach(function (b) { b.hidden = false; }); });
-    window.GTN_sp = function (id) { if (!SV[id]) return false; if (!MULTI && AT[id].view) show(AT[id].view.getAttribute('data-view')); openSvc(id); return true; };
-    window.GTN_svc = { ids: Object.keys(SV), node: function (id) { return SV[id]; }, open: openSvc };
+    window.GTN_sp = function (full) { var id = full.split('/')[0]; if (!SV[id]) return false; if (!MULTI && AT[id].view) show(AT[id].view.getAttribute('data-view')); openSvc(full); return true; };
+    window.GTN_svc = { ids: Object.keys(SV), node: function (id) { return SV[String(id).split('/')[0]]; }, open: openSvc };
     /* the box above the tiles: plain words first, then by sound for a typo or Roman spelling */
     function applyF() {
       var toks = tokens(fi.value), n = 0, M = hit;
@@ -2170,10 +2231,10 @@
     /* arriving with a card's address, or from a search result on another page */
     var h = '';
     try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
-    var here = CL && Object.keys(SV).filter(function (k) { return addrOf(k) === location.pathname; })[0];
-    if (here) openSvc(here, CL.p);   /* the page was opened at the card's own address */
-    else if (CL && SV[h]) openSvc(h, CL.p);
-    else if (SV[h]) window.GTN_sp(h);
+    var here = CL && Object.keys(SV).filter(function (k) { return (location.pathname + '/').indexOf(addrOf(k) + '/') === 0; })[0];
+    if (here) openSvc(here + location.pathname.slice(addrOf(here).length), CL.p);   /* the page was opened at the card's own address */
+    else if (CL && SV[h.split('/')[0]]) openSvc(h, CL.p);
+    else if (SV[h.split('/')[0]]) window.GTN_sp(h);
     else if (handed && (handed.p === 'services' || handed.p === 'data')) {
       var one = Object.keys(SV).filter(function (k) { return SV[k].getAttribute('data-sp-t') === handed.q; })[0];
       if (one) openSvc(one); else if (fi) { fi.value = handed.q; applyF(); }

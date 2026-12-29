@@ -363,7 +363,7 @@ def add_forms(out, topic, forms):
     t["A"]["child"] = {"p": ["A child under 16 gets an identity card for minors. Its form can be filled in here.", "१६ वर्ष नपुगेका बालबालिकाले नाबालक परिचयपत्र पाउँछन्। त्यसको फाराम यहीँ भर्न मिल्छ।"], "fl": [card("nabalak-parichayapatra")], "ct": 1, "nc": 1}
     t = out["national-id"]
     t["fg"] = "f-nid"
-    t["no"].pop("lost")
+    t["no"].pop("lost", None)
     s = F["nid-pratilipi"]
     t["A"]["lost"] = {"p": ["Fill in the form for a replacement copy and take it to the District Administration Office. If you were enrolled, you can still download the eNID.", "प्रतिलिपि लिने फाराम भरेर जिल्ला प्रशासन कार्यालयमा दिनुहोस्। विवरण दर्ता भएको भए eNID डाउनलोड गर्न अझै मिल्छ।"], "go": go("nid-pratilipi"), "src": [[s["official"]["host"]["en"], s["official"]["host"]["ne"], s["official"]["url"].replace(" ", "%20")]], "on": s["read"]}
     t["rel"] = (t.get("rel") or []) + ["f-nid"]
@@ -380,7 +380,7 @@ def add_forms(out, topic, forms):
         out["local"]["rel"] = ["f-samajik-suraksha"]
 
 
-def build(services, direct, stats, budget, needs, faq, offices_n, forms):
+def build(services, direct, stats, budget, needs, faq, offices_n, forms, options):
     S = {s["id"]: s for s in services}
     D = {c["id"]: c for c in direct}
     X = {s["id"]: s for s in stats}
@@ -421,26 +421,32 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
         return ("NPR " + en_n(r[i][0]), "NPR " + en_n(r[i][1]), "रु. " + ne_n(r[i][0]), "रु. " + ne_n(r[i][1]))
     t = from_service("passport", "passport", "passport, pasport, rahadani, rahdani, raahdani, राहदानी, पासपोर्ट, epassport", ["Passport", "राहदानी"])
     t["o"] = "passports"
-    a = two(0)
-    t["A"]["fee"] = {"p": [f"A new or renewed passport costs {a[0]} for 34 pages and {a[1]} for 66 pages.", f"नयाँ वा नवीकरण राहदानीको शुल्क ३४ पृष्ठको {a[2]} र ६६ पृष्ठको {a[3]} हो।"],
-                     "more": [["Child, lost or damaged passport", "बालबालिका, हराएको वा बिग्रिएको राहदानी"], {"tb": tb([1, 2, 3])}], "src": fs}
+    fs = srcs(("Department of Passports, fee page", "राहदानी विभाग, शुल्कको पृष्ठ", f["src"]), ("Passport Rules 2077", "राहदानी नियमावली २०७७", f["src2"]))
+    a, u = two(0), two(3)
+    DO = ["at the district office", "जिल्ला प्रशासनमा"]
+    t["A"]["fee"] = {"p": [f"A new or renewed passport costs {a[0]} for 34 pages and {a[1]} for 66 pages {DO[0]}. The urgent one, at the Department of Passports, is {u[0]} and {u[1]}.", f"{DO[1]} नयाँ वा नवीकरण राहदानी ३४ पृष्ठको {a[2]} र ६६ पृष्ठको {a[3]} हो। राहदानी विभागको द्रुत सेवा {u[2]} र {u[3]} हो।"],
+                     "more": [["Child, lost or damaged passport", "बालबालिका, हराएको वा बिग्रिएको राहदानी"], {"tb": tb([1, 2, 4, 5, 6])}], "src": fs}
     a = two(1)
-    t["A"]["child"] = {"p": [f"For a child under 10, a new or renewed passport costs {a[0]} for 34 pages and {a[1]} for 66 pages.", f"१० वर्षमुनिका बालबालिकाको नयाँ वा नवीकरण राहदानी ३४ पृष्ठको {a[2]} र ६६ पृष्ठको {a[3]} हो।"], "src": fs}
+    t["A"]["child"] = {"p": [f"For a child under 10, a new or renewed passport costs {a[0]} for 34 pages and {a[1]} for 66 pages {DO[0]}.", f"१० वर्षमुनिका बालबालिकाको नयाँ वा नवीकरण राहदानी {DO[1]} ३४ पृष्ठको {a[2]} र ६६ पृष्ठको {a[3]} हो।"], "src": fs}
     t["A"]["child_docs"] = {"p": ["For a child, take the original minor identity card or the citizenship certificate, with the papers below.", "बालबालिकाका लागि नाबालक परिचयपत्रको सक्कल वा नागरिकता, र तलका कागजात लैजानुहोस्।"], "li": t["A"]["docs"]["li"]}
     a = two(2)
-    t["A"]["lost"] = {"p": [f"Choose replacement for a lost, stolen or damaged passport in the online form. It costs {a[0]} for 34 pages and {a[1]} for 66 pages.",
-                            f"अनलाइन फाराममा हराएको, चोरी भएको वा बिग्रिएको राहदानीको सट्टा नयाँ लिने विकल्प छान्नुहोस्। शुल्क ३४ पृष्ठको {a[2]} र ६६ पृष्ठको {a[3]} हो।"],
-                      "more": [["Child under 10", "१० वर्षमुनिका बालबालिका"], {"tb": tb([3])}], "src": fs}
-    t["A"]["lost_fee"] = {"p": [f"Replacing a lost or damaged passport costs {a[0]} for 34 pages and {a[1]} for 66 pages.", f"हराएको वा बिग्रिएको राहदानीको सट्टा नयाँ लिने शुल्क ३४ पृष्ठको {a[2]} र ६६ पृष्ठको {a[3]} हो।"], "tb": tb([2, 3]), "src": fs}
-    a = two(3)
+    t["A"]["lost"] = {"p": [f"Choose replacement for a lost, stolen or damaged passport in the online form. It costs {a[0]} for 34 pages and {a[1]} for 66 pages {DO[0]}.",
+                            f"अनलाइन फाराममा हराएको, चोरी भएको वा बिग्रिएको राहदानीको सट्टा नयाँ लिने विकल्प छान्नुहोस्। {DO[1]} ३४ पृष्ठको {a[2]} र ६६ पृष्ठको {a[3]} लाग्छ।"],
+                      "more": [["Urgent, at the department", "द्रुत सेवा, विभागमा"], {"tb": tb([5, 6])}], "src": fs}
+    t["A"]["lost_fee"] = {"p": [f"Replacing a lost or damaged passport costs {a[0]} for 34 pages and {a[1]} for 66 pages.", f"हराएको वा बिग्रिएको राहदानीको सट्टा नयाँ लिने शुल्क ३४ पृष्ठको {a[2]} र ६६ पृष्ठको {a[3]} हो।"], "tb": tb([2, 5, 6]), "src": fs}
     t["A"]["renew"] = {"p": ["Fill the same online form and choose Renewal, then book your appointment.", "त्यही अनलाइन फाराममा नवीकरण (Renewal) छान्नुहोस् र अपोइन्टमेन्ट लिनुहोस्।"], "ol": t["A"]["how"]["ol"]}
     ps = D["passport-status"]
     t["A"]["status"] = {"p": ["Enter your reference number or bar code in the status box on the Department of Passports' home page.", "राहदानी विभागको गृहपृष्ठमा रहेको स्थितिको बाकसमा आफ्नो Reference No. वा Bar Code राख्नुहोस्।"],
                         "go": ["pair", [ps["go"]["u"]["en"], ps["go"]["u"]["ne"]], ["Check the status", "स्थिति हेर्नुहोस्"]], "src": srcs(("Department of Passports", "राहदानी विभाग", ps["src"][0])), "on": "2026-12-29"}
     t["A"]["hours"] = {"p": ["The Department of Passports shows Monday to Friday, 9 AM to 4 PM, on its site.", "राहदानी विभागको साइटमा सोमबारदेखि शुक्रबार, बिहान ९ देखि दिउँसो ४ बजेसम्म लेखिएको छ।"], "src": srcs(("Department of Passports", "राहदानी विभाग", ps["src"][0])), "on": "2026-12-29", "ct": 1}
-    t["no"] = {"time": ["The site does not have how many days a passport takes yet. Ask the Department of Passports.", "राहदानी बन्न कति दिन लाग्छ भन्ने यस साइटमा अझै छैन। राहदानी विभागमा सोध्नुहोस्।"]}
-    t["sp"] = [{"k": "fast track, fasttrack, urgent, druta, द्रुत, chado, chito, छिटो, तत्काल", "no": 1, "p": ["Fast-track fees are not on the site yet. Ask the Department of Passports.", "द्रुत सेवाको शुल्क यस साइटमा अझै छैन। राहदानी विभागमा सोध्नुहोस्।"]},
-               {"k": "abroad, bidesh, विदेश, embassy, दूतावास", "no": 1, "p": ["Fees at Nepal's missions abroad are not on the site yet. Ask the Department of Passports or the embassy.", "विदेशस्थित नेपाली नियोगमा लाग्ने शुल्क यस साइटमा अझै छैन। राहदानी विभाग वा दूतावासमा सोध्नुहोस्।"]}]
+    t["A"]["where"] = {"p": ["At the District or Area Administration Office that gave your citizenship or minor card. The urgent service is only at the Department of Passports, Tripureshwar, Kathmandu.", "नागरिकता वा नाबालक परिचयपत्र दिने जिल्ला वा इलाका प्रशासन कार्यालयमा। द्रुत सेवा काठमाडौं, त्रिपुरेश्वरको राहदानी विभागमा मात्र पाइन्छ।"],
+                       "src": srcs(("Department of Passports, services", "राहदानी विभाग, सेवा", "https://nepalpassport.gov.np/en/process/process-20")), "on": "2026-12-29", "of": "passports"}
+    t["A"]["time"] = {"p": ["15 to 45 days at a district office, 2 working days for the urgent service at the Department of Passports, and 15 days to 2 months at a mission abroad, as the department states.", "विभागले भनेअनुसार जिल्ला प्रशासनमा १५ देखि ४५ दिन, राहदानी विभागको द्रुत सेवामा २ कार्य दिन, र विदेशस्थित नियोगमा १५ दिनदेखि २ महिना।"],
+                      "src": srcs(("Department of Passports, questions and answers", "राहदानी विभाग, प्रश्नोत्तर", "https://nepalpassport.gov.np/en/process/process-26")), "on": "2026-12-29"}
+    OP = {o["id"]: o for o in options["passport"]["opts"]}
+    as_p = lambda o: [f'{o["price"]["en"]}. {o["price_s"]["en"]} {o["time"]["en"]}.', f'{o["price"]["ne"]}। {o["price_s"]["ne"]} {o["time"]["ne"]}।']
+    t["sp"] = [{"k": "fast track, fasttrack, urgent, druta, द्रुत, chado, chito, छिटो, तत्काल", "no": 1, "nc": 1, "p": as_p(OP["urgent"])},
+               {"k": "abroad, bidesh, विदेश, embassy, दूतावास", "no": 1, "nc": 1, "p": as_p(OP["abroad"])}]
     t["nx"] = ["fee", "docs", "how", "status", "lost"]
 
     # ------------------------------------------------------------ driving licence
@@ -450,11 +456,12 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
     t["on"] = "2026-12-28"
     t["A"]["about"] = {"p": ["You apply on the licence portal of your province. A new licence starts with your national ID number or a QR code from the Nagarik App.", "आफ्नो प्रदेशको अनुमतिपत्र पोर्टलमा आवेदन दिनुहोस्। नयाँ अनुमतिपत्र राष्ट्रिय परिचयपत्र नम्बर वा नागरिक एपको QR कोडबाट सुरु हुन्छ।"], "pv": 1}
     t["A"]["how"] = {**t["A"]["about"], "ol": t["A"]["how"]["ol"]}
-    t["A"]["renew"] = {"p": ["Open your province's portal and choose licence renewal. The later steps and the fee are not on the site yet.", "आफ्नो प्रदेशको पोर्टल खोलेर अनुमतिपत्र नवीकरण छान्नुहोस्। त्यसपछिका चरण र शुल्क यस साइटमा अझै छैनन्।"], "pv": 1}
+    t["A"]["renew"] = {"p": ["Open your province's portal and choose licence renewal. The Kalanki office counts 30 minutes at the office.", "आफ्नो प्रदेशको पोर्टल खोलेर अनुमतिपत्र नवीकरण छान्नुहोस्। कलंकी कार्यालयले कार्यालयमा ३० मिनेट भनेको छ।"], "pv": 1}
     t["A"]["docs"] = {"p": ["Your national ID. The portal says it is mandatory for every licence service.", "राष्ट्रिय परिचयपत्र। सबै अनुमतिपत्र सेवाका लागि यो अनिवार्य भनी पोर्टलमा लेखिएको छ।"]}
     t["A"]["where"] = t["A"]["about"]
-    t["no"] = {"fee": ["Licence fees are not on the site yet. Ask the Department of Transport Management.", "अनुमतिपत्रको शुल्क यस साइटमा अझै छैन। यातायात व्यवस्था विभागमा सोध्नुहोस्।"],
-               "lost": ["The site has nothing on replacing a lost licence yet. Ask the Department of Transport Management.", "हराएको लाइसेन्सको सट्टा नयाँ लिने तरिका यस साइटमा अझै छैन। यातायात व्यवस्था विभागमा सोध्नुहोस्।"]}
+    t["A"]["fee"] = {"p": ["In Koshi Province a licence or its renewal is NPR 3,000 for a motorcycle and NPR 4,000 for a car, up to NPR 6,000. A copy is NPR 1,000. Other provinces set their own fee.", "कोशी प्रदेशमा अनुमतिपत्र वा नवीकरण मोटरसाइकलको रु. ३,०००, कारको रु. ४,०००, बढीमा रु. ६,०००। प्रतिलिपिको रु. १,०००। अरू प्रदेशले आफ्नै दस्तुर तोक्छन्।"],
+                     "src": srcs(("Koshi Province Finance Act 2083", "कोशी प्रदेश आर्थिक ऐन २०८३", options["driving-licence"]["opts"][0]["src"][0][1])), "on": "2026-12-29", "pv": 1}
+    t["A"]["lost"] = {"p": ["Go to the office that issued the licence. A copy is NPR 1,000 in Koshi Province; other provinces set their own fee.", "अनुमतिपत्र जारी गर्ने कार्यालयमै जानुहोस्। कोशी प्रदेशमा प्रतिलिपिको रु. १,०००; अरू प्रदेशले आफ्नै दस्तुर तोक्छन्।"], "pv": 1}
     t["sp"] = [{"k": "trial, ट्रायल, written, likhit, लिखित", "p": ["The portal lists the written exam as stage 5 and the trial as stage 6 of 8. The dates are not on the site.", "पोर्टलमा लिखित परीक्षा आठमध्ये पाँचौँ र ट्रायल छैटौँ चरण हो। मिति यस साइटमा छैन।"], "pv": 1}]
     t["A"]["check"] = {"p": ["Look it up on your province's licence portal. It asks for your full name, licence number and date of birth in AD, then sends a code to the mobile number tied to the licence.", "आफ्नो प्रदेशको अनुमतिपत्र पोर्टलमा खोज्नुहोस्। पूरा नाम, अनुमतिपत्र नम्बर र इस्वी संवत्‌मा जन्ममिति सोधिन्छ, अनि अनुमतिपत्रसँग जोडिएको मोबाइल नम्बरमा कोड आउँछ।"], "pv": "/view-license"}
     t["A"]["status"] = {"p": ["Use the tracking page of your province's portal. It asks for the application number, then sends a code to the mobile number and email registered for it.", "आफ्नो प्रदेशको पोर्टलमा आवेदन ट्र्याकिङ पृष्ठ खोल्नुहोस्। आवेदन नम्बर सोधिन्छ, अनि त्यसमा दर्ता भएको मोबाइल नम्बर र इमेलमा कोड आउँछ।"], "pv": "/application-tracking"}
@@ -474,7 +481,8 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
     t["A"]["password"] = {"p": ["The first four letters of your English full name in capitals, then the first four digits of your birth date in BS.", "अङ्ग्रेजी पूरा नामका पहिला चार अक्षर ठूला अक्षरमा, त्यसपछि वि.सं. जन्म मितिका पहिला चार अङ्क।"]}
     t["A"]["docs_download"] = t["A"].pop("docs")
     t["no"] = {"docs": ["The papers for a new national ID are not on the site yet. The pre-enrolment page or the department can tell you.", "नयाँ राष्ट्रिय परिचयपत्रका लागि चाहिने कागजात यस साइटमा अझै छैन। पूर्व-दर्ताको पृष्ठ हेर्नुहोस् वा विभागमा सोध्नुहोस्।"],
-               "lost": ["The site has nothing on replacing a lost card yet. If you were enrolled, you can still download the eNID. For a new card, ask the department.", "हराएको कार्डको सट्टा नयाँ लिने तरिका यस साइटमा अझै छैन। विवरण दर्ता भएको भए eNID डाउनलोड गर्न सकिन्छ। नयाँ कार्डबारे विभागमा सोध्नुहोस्।"]}
+               }
+    t["A"]["lost"] = {"p": ["Pay NPR 500 on the copy page of the Citizen Portal. How long the new card takes is not stated there.", "Citizen Portal को प्रतिलिपि पृष्ठमा रु. ५०० तिर्नुहोस्। नयाँ कार्ड कति दिनमा आउँछ भनी त्यहाँ लेखिएको छैन।"], "go": ["u", "https://citizenportal.donidcr.gov.np/ne/nid-card-reprint", ["Open the copy page", "प्रतिलिपिको पृष्ठ खोल्नुहोस्"]]}
     t["sp"] = [{"k": "mobile number, no mobile, sms, otp, code, कोड, मोबाइल नम्बर", "p": ["The code goes to the mobile number given at enrolment. If none is on record, update it at the nearest national ID registration unit.", "कोड दर्ता गर्दा दिएको मोबाइल नम्बरमा आउँछ। नम्बर दर्ता नभए नजिकको राष्ट्रिय परिचयपत्र दर्ता इकाइमा अद्यावधिक गर्नुहोस्।"]}]
     t["nx"] = ["download", "how", "password", "count"]
 
@@ -492,10 +500,10 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
     # ------------------------------------------------------------ eSIM
     t = from_service("ntc-esim", "esim", "esim, e sim, sim, सिम, इसिम, ntc, namaste, nepal telecom, नेपाल टेलिकम, sim card", ["Nepal Telecom eSIM", "नेपाल टेलिकम eSIM"])
     t["o"] = "ntc"
-    t["A"]["fee"] = {"p": ["A new prepaid eSIM has an application fee of NPR 90. The charge for turning a SIM into an eSIM is not on the site yet.", "नयाँ प्रिपेड eSIM को आवेदन शुल्क रु. ९० हो। SIM बाट eSIM बदल्दा लाग्ने शुल्क यस साइटमा अझै छैन।"]}
+    t["A"]["fee"] = {"p": ["A new prepaid eSIM is NPR 90. Turning a SIM into an eSIM is NPR 50, Nepal Telecom's SIM change charge.", "नयाँ प्रिपेड eSIM को रु. ९० हो। SIM बाट eSIM बदल्दा नेपाल टेलिकमको SIM फेर्ने शुल्क रु. ५० लाग्छ।"]}
     t["sp"] = [{"k": "ncell, एनसेल", "no": 1, "nc": 1, "p": ["The site has steps only for Nepal Telecom's eSIM, nothing on Ncell yet.", "यस साइटमा नेपाल टेलिकमको eSIM का चरण मात्र छन्, एनसेलको अझै छैन।"]},
-               {"k": "support, phone support, compatible, compatible phone, device, फोनमा चल्छ", "no": 1, "p": ["Which phones take an eSIM is not on the site yet. Nepal Telecom's mobile support is 1498.", "कुन फोनमा eSIM चल्छ भन्ने यस साइटमा अझै छैन। नेपाल टेलिकमको मोबाइल सहायता १४९८ हो।"]},
-               {"k": "convert, physical, badalne, बदल्ने", "p": ["Choose Physical SIM to eSIM on the portal. Use WiFi: the old SIM stops once the eSIM is active.", "पोर्टलमा Physical SIM to eSIM छान्नुहोस्। WiFi प्रयोग गर्नुहोस्: eSIM सक्रिय भएपछि पुरानो SIM बन्द हुन्छ।"]}]
+               {"k": "support, phone support, compatible, compatible phone, device, फोनमा चल्छ", "no": 1, "p": ["Which phones take an eSIM is not on the site yet. Nepal Telecom's mobile support is 1498.", "कुन फोनमा eSIM चल्छ भन्ने यस साइटमा अझै छैन। नेपाल टेलिकमको मोबाइल सहायता १४९८ हो।"]}
+               ]
     t["nx"] = ["how", "fee", "docs"]
     t["lb"] = {"how": ["How do I get one?", "कसरी लिने?"]}
 
@@ -511,20 +519,21 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
     t = from_service("police-report", "police-report", "police report, police clearance, clearance report, clearance, character certificate, charitrik, चारित्रिक, चालचलन, प्रहरी प्रतिवेदन, police certificate", ["Police clearance report", "प्रहरी चारित्रिक प्रमाणपत्र"])
     t["o"] = "police"
     t["A"]["time"] = {"p": ["Within 5 working days, if your details match no suspect.", "तपाईंको विवरण कुनै अभियुक्तसँग नमिलेमा ५ कार्य दिनभित्र।"]}
-    t["no"] = {"fee": ["Any fee for the police report is not on the site yet. Ask Nepal Police.", "प्रहरी प्रतिवेदनको शुल्क यस साइटमा अझै छैन। नेपाल प्रहरीमा सोध्नुहोस्।"],
+    t["no"] = {"fee": ["Nepal Police's own answers name no fee for the police report. Ask Nepal Police.", "प्रहरी प्रतिवेदनको शुल्क नेपाल प्रहरीको प्रश्नोत्तरमा छैन। नेपाल प्रहरीमा सोध्नुहोस्।"],
                "docs": ["You need an email address for the portal account. The papers the form asks for are not on the site yet.", "पोर्टलको खाताका लागि इमेल चाहिन्छ। फारामले माग्ने कागजात यस साइटमा अझै छैन।"]}
     t["A"].pop("docs", None)
     t["nx"] = ["how", "time"]
 
     t = from_service("pan", "pan", "pan, pan card, pan number, प्यान, प्यान कार्ड, sthayi lekha, स्थायी लेखा, ppan", ["Personal PAN", "व्यक्तिगत PAN"])
     t["o"] = "ird"
-    t["A"]["how"]["p"] = ["Open the Taxpayer Portal, choose Registration, then PPAN Registration. The site has the first two steps only.", "Taxpayer Portal खोलेर Registration, अनि PPAN Registration छान्नुहोस्। यस साइटमा पहिला दुई चरण मात्र छन्।"]
-    t["A"]["docs"] = {"p": ["Your national ID and the mobile number registered with it. Other papers are not on the site yet.", "राष्ट्रिय परिचयपत्र र त्यससँग दर्ता भएको मोबाइल नम्बर। अरू कागजात यस साइटमा अझै छैन।"]}
+    t["A"]["how"]["p"] = ["Open the Taxpayer Portal, choose Registration, then PPAN Registration. After the form, go to your tax office once for your fingerprints.", "Taxpayer Portal खोलेर Registration, अनि PPAN Registration छान्नुहोस्। फाराम भरेपछि औँठाछापका लागि एक पटक कर कार्यालय जानुहोस्।"]
+    t["A"]["fee"] = {"p": ["A personal PAN is free, by the tax offices' citizen charters.", "कर कार्यालयका नागरिक वडापत्रअनुसार व्यक्तिगत PAN निःशुल्क हो।"]}
+    t["A"]["time"] = {"p": ["The same day. The Inland Revenue Office Thamel counts about 1 hour.", "सोही दिन। आन्तरिक राजस्व कार्यालय ठमेलले करिब १ घण्टा भनेको छ।"]}
     t["nx"] = ["how", "docs"]
 
     t = from_service("noc", "noc", "noc, no objection, no objection certificate, study abroad, abroad study, abroad for study, विदेश अध्ययन, अनापत्ति, anapatti, bidesh padhna", ["NOC to study abroad", "विदेश अध्ययनको NOC"])
-    t["no"] = {"fee": ["The NOC fee is not on the site yet. The NOC portal shows it when you apply, or ask the ministry.", "NOC को शुल्क यस साइटमा अझै छैन। शिक्षा मन्त्रालयको NOC पोर्टलमा हेर्नुहोस्।"]}
-    t["no"]["fee"][0] = "The NOC fee is not on the site yet. Look on the Education Ministry's NOC portal."
+    t["no"] = {"fee": ["The ministry's pages give no amount for the NOC. A payment message comes after your application is checked.", "मन्त्रालयका पृष्ठमा NOC को रकम छैन। आवेदन जाँचेपछि शुल्क तिर्ने सन्देश आउँछ।"],
+               "time": ["The ministry's pages do not say how many days the NOC takes. Its NOC section: 01-6635419.", "NOC मा कति दिन लाग्छ भनी मन्त्रालयका पृष्ठमा छैन। NOC शाखा: ०१-६६३५४१९।"]}
     t["on"] = "2026-12-28"
     t["nt"] = ["Steps 2 to 6 come from the portal's manual of 2020, so screens may differ.", "चरण २ देखि ६ पोर्टलको २०२० को पुस्तिकाबाट हुन्, स्क्रिन फरक हुन सक्छन्।"]
     t["nx"] = ["how", "docs"]
@@ -532,15 +541,16 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
     t = from_service("loksewa", "loksewa", "loksewa, lok sewa, loksewa form, lok sewa form, लोक सेवा, लोकसेवा, psc, government job, sarkari jagir, सरकारी जागिर, vacancy, बिज्ञापन, विज्ञापन, darkhast, दरखास्त", ["Lok Sewa application", "लोक सेवा दरखास्त"])
     t["o"] = "psc"
     t["A"]["where"] = {"p": ["On the Public Service Commission's online application system. Read the advertisement first, then log in and apply for that post.", "लोक सेवा आयोगको अनलाइन दरखास्त प्रणालीमा। पहिले विज्ञापन पढ्नुहोस्, अनि लगइन गरी त्यो पदमा दरखास्त दिनुहोस्।"]}
+    t["A"]["fee"] = {"p": ["Each notice sets its own fee. The notice of 27 Falgun 2082 asked NPR 500, and NPR 150 for each extra inclusive group.", "दस्तुर हरेक विज्ञापनमा तोकिन्छ। २०८२ फागुन २७ को विज्ञापनमा रु. ५०० र थप प्रत्येक समावेशी समूहको रु. १५० थियो।"]}
     t["no"] = {"time": ["Closing dates are not on this site. Each advertisement of the Public Service Commission gives its own.", "अन्तिम मिति यस साइटमा छैन। लोक सेवा आयोगको प्रत्येक विज्ञापनमा त्यसको मिति हुन्छ।"],
-               "fee": ["Application fees are not on the site yet. Look in the Commission's advertisement.", "दरखास्त दस्तुर यस साइटमा अझै छैन। आयोगको विज्ञापनमा हेर्नुहोस्।"]}
+               }
     t["nx"] = ["how", "contact"]
 
     t = from_service("farmer-listing", "farmer-listing", "farmer, farmers, kisan, kishan, krishak, किसान, कृषक, farmer listing, farmer registration, farmer card, farmer id card, suchikaran, सूचीकरण, सूचिकरण, vargikaran, bargikaran, वर्गीकरण, kisan suchikaran, kisan bargikaran, kisan card, किसान परिचयपत्र", ["Farmer listing and card", "किसान सूचीकरण र परिचयपत्र"])
     t["o"] = "o-aitc"
     t["A"]["where"] = {"p": ["Online in the Farmer Listing System. Your ward office checks the application.", "किसान सूचीकरण प्रणालीमा अनलाइन। निवेदन वडा कार्यालयले जाँच्छ।"]}
     t["A"]["renew"] = {"p": ["The sample card says it is valid for three years and is then renewed every three years.", "नमुना परिचयपत्रअनुसार अवधि ३ वर्ष हुन्छ, त्यसपछि प्रत्येक ३ वर्षमा नवीकरण गर्नुपर्छ।"]}
-    t["no"] = {"time": ["How long the listing takes is not on the site yet. Call the helpline, toll free 16600195000.", "सूचीकरणमा कति समय लाग्छ भन्ने यस साइटमा अझै छैन। टोल फ्री १६६००१९५००० मा सोध्नुहोस्।"],
+    t["no"] = {"time": ["15 days at least: the ward's list stays open that long for objections. The full time is not stated. Helpline, toll free: 16600195000.", "कम्तीमा १५ दिन: वडाको सूची दाबी विरोधका लागि त्यति दिन खुला रहन्छ। पूरा समय लेखिएको छैन। टोल फ्री: १६६००१९५०००।"],
                "fee": ["The site found no fee named in the directive. Ask the helpline, toll free 16600195000.", "निर्देशिकामा शुल्कको कुरा भेटिएन। टोल फ्री १६६००१९५००० मा सोध्नुहोस्।"]}
     t["nx"] = ["how", "docs", "contact"]
 
@@ -598,6 +608,29 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
          "li": [["At a mission first: Nigeria, Ghana, Zimbabwe, Eswatini, Cameroon, Somalia, Liberia, Ethiopia, Iraq, Palestine, Afghanistan, Syria and ordinary passports of Iran", "पहिले नियोगमा: नाइजेरिया, घाना, जिम्बाब्वे, इस्वाटिनी, क्यामरुन, सोमालिया, लाइबेरिया, इथियोपिया, इराक, प्यालेस्टाइन, अफगानिस्तान, सिरिया र इरानको साधारण राहदानी"]]},
         {"k": "usa, america, us, uk, canada, australia, japan, korea, dubai, uae, qatar, europe, schengen, india, china, अमेरिका, जापान, अष्ट्रेलिया, क्यानडा, कोरिया, दुबई", "no": 1, "nc": 1, "p": ["The site covers visas for Nepal only. For another country, ask that country's embassy.", "यस साइटमा नेपालको भिसाबारे मात्र छ। अर्को देशको भिसाका लागि त्यही देशको दूतावासमा सोध्नुहोस्।"]}]
     out["visa-extension"]["A"]["limit"] = {"p": ["A tourist may stay 150 days from January to December.", "पर्यटकले जनवरीदेखि डिसेम्बरसम्म बढीमा १५० दिन बस्न पाउँछन्।"]}
+
+    # the kinds of a service, each with its price and time (data/options.json); without kinds, the price and time answer those questions
+    FM = {f["id"]: [f["id"], T(f["title"]), ["Official form, fill in and print", "आधिकारिक फाराम, भरेर छाप्ने"]] for f in forms}
+    PR, TM, NP = ["Price", "शुल्क"], ["Time", "समय"], ["not published", "प्रकाशित छैन"]
+    for t in out.values():
+        O = options.get(t.get("svc"))
+        if not O or not O.get("opts"):
+            continue
+        val = lambda o, k: T(o[k]) if o.get(k) else NP
+        sh = O.get("shared_steps", O.get("shared", "all"))
+        t["op"] = [[o["id"], T(o["t"]), o["k"], o["p"], 0,
+                    {"li": [T(y) for y in o["li"][:3]], "src": [T(y[0]) + [y[1]] for y in o["src"]], "on": "2026-12-29",
+                     **({} if o.get("online") else {"f": [val(o, "price"), T(o["price_s"]) if o["price_s"] else 0, val(o, "time"), T(o["time_s"]) if o["time_s"] else 0]}),
+                     **({"st": 1} if sh == "all" or o["id"] in sh else {}), **({"go": ["u", o["go"][0], T(o["go"][1])]} if o.get("go") else {}), **({"pv": o["pv"]} if "pv" in o else {}), **({"fm": FM[o["form"]]} if o.get("form") else {})}] for o in O["opts"]]
+        if any(o.get("price") or o.get("time") for o in O["opts"]) and t["svc"] not in ("e-visa", "arrival-visa"):
+            t["A"].setdefault("fee", {})["tb"] = [[PR, TM], [[T(o["t"]), [val(o, "price"), val(o, "time")]] for o in O["opts"] if not o.get("online")]]
+            t["A"]["fee"].setdefault("p", ["Price and time of each kind, as the office states them.", "हरेक किसिमको शुल्क र समय, कार्यालयले भनेअनुसार।"])
+            if t.get("no"):
+                t["no"].pop("fee", None)
+            t["A"]["fee"].pop("more", None)
+            if "time" not in t["A"]:
+                t["A"]["time"] = {**t["A"]["fee"], "p": ["Price and time of each kind, as the office states them.", "हरेक किसिमको शुल्क र समय, कार्यालयले भनेअनुसार।"]}
+                (t.get("no") or {}).pop("time", None)
 
     # ------------------------------------------------------------ used straight from the site
     def from_direct(did, need, k, n):
@@ -814,6 +847,10 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms):
     assert len(en_b) == len(ne_b) == N_BANK == 17, (en_b, ne_b)
     out["dollar-card"]["A"]["banks"]["li"] = [[a, b] for a, b in zip(en_b, ne_b)]
     add_forms(out, topic, forms)
+    for t in list(out.values()):  # "renew my licence" is about the service, whose answer holds the form too; the form alone answers when a form is asked for
+        for o in (options.get(t.get("svc")) or {}).get("opts", []) if t.get("svc") else []:
+            if o.get("form"):
+                out["f-" + o["form"]]["kd"] = [t["id"], "@" + o["id"]]
     rows = list(out.values())
     for t in rows:
         assert all(len(x) == 2 and x[0] and x[1] for x in [t["n"]]), t["id"]
@@ -860,7 +897,7 @@ START = [["passport:fee", ["What does a passport cost?", "राहदानी�
          ["forms:about", ["Which forms can I fill in here?", "यहाँ कुन कुन फाराम भर्न मिल्छ?"]]]
 # the helper's own words, both languages in one file so a question gets its answer in the language it was asked in
 UI = {
-    "card": ["Open the card", "कार्ड हेर्नुहोस्"], "site": ["Official website", "आधिकारिक वेबसाइट"], "off": ["Official page", "आधिकारिक पृष्ठ"], "steps": ["Show the {n} steps", "{n} चरण हेर्नुहोस्"], "all": ["All steps on one card", "सबै चरण एउटै कार्डमा"],
+    "price": ["Price", "शुल्क"], "takes": ["Time", "समय"], "card": ["Open the card", "कार्ड हेर्नुहोस्"], "site": ["Official website", "आधिकारिक वेबसाइट"], "off": ["Official page", "आधिकारिक पृष्ठ"], "steps": ["Show the {n} steps", "{n} चरण हेर्नुहोस्"], "all": ["All steps on one card", "सबै चरण एउटै कार्डमा"],
     "src": ["Source", "स्रोत"], "read": ["read {d}", "{d} मा पढिएको"], "call": ["Call {n}", "{n} मा फोन गर्नुहोस्"],
     "ofc": ["The office for this is {o}.", "यसको कार्यालय {o} हो।"],
     "ofc_no": ["The site has no steps or fees for this yet, only the office.", "यसका चरण र शुल्क यस साइटमा अझै छैनन्, कार्यालय मात्र छ।"],

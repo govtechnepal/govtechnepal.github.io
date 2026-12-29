@@ -161,6 +161,18 @@ def own_page(text, lst, addr, title, desc, crumb, up):
     return head + body
 
 
+def chosen(card, cid, o):
+    """A service's card with one of its kinds chosen, for readers without scripts: the same rule as setOpt() in home.js."""
+    def part(m):
+        l, tag = m.group(1), m.group(0).replace(" hidden", "")
+        return tag if l == "*" or o in l.split() else tag[:-1] + " hidden>"
+    card = re.sub(r'<(?:p|div|span|section)\b[^>]*? data-o="([^"]*)"[^>]*>', part, card)
+    card = card.replace('<nav class="op"', '<nav class="op on"', 1)
+    n = card.count(f'data-sp="{cid}/{o}"')
+    assert n == 1, (cid, o, n)
+    return card.replace(f'data-sp="{cid}/{o}"', f'data-sp="{cid}/{o}" aria-current="true"')
+
+
 def cards(text):
     """(id, title, the card's text) of every card in a page's store."""
     return [(m.group(1), html.unescape(m.group(2)), m.group(0)) for m in re.finditer(r'<article class="sp[^"]*" id="((?:svc|dx|pd)-[^"]+)" data-sp-t="([^"]*)".*?</article>', text, re.S)]
@@ -174,12 +186,12 @@ def item_pages(lang):
     title_of = lambda t: html.unescape(re.search(r"<title>(.*?)</title>", t, re.S).group(1)).split(" · ")[0]
 
     def write(sub, name, text):
-        (d / sub).mkdir(exist_ok=True)
+        (d / sub).mkdir(parents=True, exist_ok=True)
         (d / sub / (name + ".html")).write_text(text, encoding="utf-8")
 
     for sub in ("services", "data", "forms"):
         if (d / sub).exists():
-            for f in (d / sub).glob("*.html"):
+            for f in (d / sub).rglob("*.html"):
                 f.unlink()
     for sub in ("services", "data"):
         text = (d / (sub + ".html")).read_text(encoding="utf-8")
@@ -205,6 +217,15 @@ def item_pages(lang):
             addr = f"{base}{sub}/{name}"
             write(sub, name, own_page(t, base + sub, addr, title, cut(desc), crumb, home))
             made.append(addr)
+            for o, ot in re.findall(r'<section class="op-p" data-o="([^"]+)" data-op-t="([^"]*)"', body):  # one page for each kind of the service, opened at it
+                ot, b2 = html.unescape(ot), chosen(body, cid, o)
+                pan = re.search(rf'<section class="op-p" data-o="{re.escape(o)}".*?</section>', b2, re.S).group(0)
+                li = [words(z) for z in re.findall(r"<li\b[^>]*>(.*?)</li>", pan, re.S)]
+                f = [re.sub(r"\s+", " ", words(z)) for z in re.findall(r"<dt>(?:<svg.*?</svg>)(.*?)</dt>", pan, re.S)]
+                v = [words(z) for z in re.findall(r"<dd><b>(.*?)</b>", pan, re.S)]
+                a2 = f"{addr}/{o}"
+                write(f"{sub}/{name}", o, own_page(t.replace(body, b2, 1), base + sub, a2, ot, cut(f"{ot}. ".replace(". ", "। ") + "। ".join(f"{q}: {w}" for q, w in zip(f, v)) + "। " + " ".join(li[:2]) if ne else f"{ot}. " + ". ".join(f"{q}: {w}" for q, w in zip(f, v)) + ". " + " ".join(li[:2])), crumb, home))
+                made.append(a2)
     text = (d / "forms.html").read_text(encoding="utf-8")
     F = json.loads((ROOT / "src/home/data/forms/forms.json").read_text(encoding="utf-8"))
     crumb = title_of(text)

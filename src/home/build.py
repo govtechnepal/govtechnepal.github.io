@@ -209,6 +209,10 @@ class Site:
         self.counts["policies"] += len(self.reg)
         _sv = json.loads((DATA / "services.json").read_text(encoding="utf-8"))
         self.services, self.svc_read, self.svc_note = _sv["services"], _sv["read_on"], _sv["note"]
+        _op = json.loads((DATA / "options.json").read_text(encoding="utf-8"))  # the kinds of each service, with price and time
+        self.options, self.opt_read = _op["services"], _op["read_on"]
+        assert set(self.options) <= {x["id"] for x in self.services}
+        self.opt_forms = {f["id"]: f["title"] for f in json.loads((DATA / "forms" / "forms.json").read_text(encoding="utf-8"))["forms"]}
         self.counts["services"] = len(SVC_TILE)  # what the Services page shows: the service cards, the look-ups and the postal codes
         self.stats = json.loads((DATA / "stats.json").read_text(encoding="utf-8"))
         self.counts["data"] = len(self.stats["sets"])
@@ -1141,6 +1145,55 @@ class Site:
                         "q": x.get("kw", "") + " " + x["title"]["en"] + " " + x["title"]["ne"] + " " + x["office"]["en"] + " " + x["office"]["ne"], "html": html})
         return out
 
+    def opt_only(self, O, k):
+        """data-o: the options a part of the card belongs to. data-b: it also shows before one is chosen. The script and clean_urls.py read both."""
+        if not (O and O.get("opts")):
+            return ""
+        if k == "fees":  # the whole table stands in for a choice; a chosen option has its own price
+            return ' data-o="" data-b'
+        sh = O.get("shared_" + k, O.get("shared", "all"))
+        return "" if sh == "all" else f' data-o="{" ".join(sh)}" data-b'
+
+    def opt_what(self, O):
+        sh = O and O.get("opts") and O.get("shared_steps", O.get("shared", "all"))
+        return f': {e(self.pick(next(o["t"] for o in O["opts"] if o["id"] == sh[0])))}' if sh and sh != "all" and len(sh) == 1 else ""
+
+    def opt_facts(self, o):
+        """The price and the time as the office states them, side by side. What it does not state is said, not guessed."""
+        s, pk = self.s, self.pick
+        if o.get("online"):
+            return ""
+        box = lambda k, ic, v, small: (f'<div class="opf{"" if v else " np"}"><dt>{icon(ic)}{s(k)}</dt><dd><b>{e(pk(v)) if v else s("op_np")}</b>'
+                                       + (f'<small>{e(pk(small))}</small>' if small else "") + "</dd></div>")
+        return f'<dl class="op-f">{box("op_price", "money", o.get("price"), o.get("price_s"))}{box("op_time", "clock", o.get("time"), o.get("time_s"))}</dl>'
+
+    def opt_line(self, o):
+        """Price and time in one short line, for a search result and the picker."""
+        s, pk = self.s, self.pick
+        return "" if o.get("online") else " · ".join(pk(v) for v in (o.get("price"), o.get("time")) if v)
+
+    def opt_html(self, x, O, ext, host):
+        s, pk = self.s, self.pick
+        srcs = lambda o: f'<p class="svc-src">{e(s("sv_src").format(date=self.date(self.opt_read)))} ' + ", ".join(ext(u[1], pk(u[0])) for u in o["src"]) + "</p>"
+        if not O.get("opts"):
+            return f'<div class="op-one">{self.opt_facts(O)}{srcs(O)}</div>'
+        cid, out = "svc-" + x["id"], ""
+        for o in O["opts"]:
+            line = self.opt_line(o)
+            out += f'<a class="btn line sm op-a" href="#{cid}/{o["id"]}" data-sp="{cid}/{o["id"]}"><b>{e(pk(o["t"]))}</b>' + (f"<small>{e(line)}</small>" if line else "") + "</a>"
+        pan = ""
+        for o in O["opts"]:
+            go = f'<p class="svc-go"><a class="btn primary" href="{e(o["go"][0])}" rel="noopener" target="_blank">{icon("ext")}{e(pk(o["go"][1]))}</a><span class="svc-host">{e(host(o["go"][0]))}</span></p>' if o.get("go") else ""
+            if o.get("form"):  # the office's own form, filled in on this site
+                go += f'<p class="svc-links"><a class="btn line sm" href="{self.link("forms", "f=" + o["form"], "services")}">{icon("doc")}{s("op_form")}: {e(pk(self.opt_forms[o["form"]]))}</a></p>'
+            if "pv" in o:
+                go += f'<h4>{s("sv_pick_pv")}</h4><p class="svc-links">' + "".join(ext(l["u"] + o["pv"], pk(l["t"]), ' class="btn line sm"') for l in x["links"]) + "</p>"
+            if o.get("more"):
+                go += "".join(f'<p class="pvt-m">{ext(m["u"], pk(m["t"]))}<small>{e(pk(m["p"]))}</small></p>' for m in x.get("more_links", []))
+            pan += (f'<section class="op-p" data-o="{o["id"]}" data-op-t="{e(pk(O["n"]))}: {e(pk(o["t"]))}" hidden><h3 class="op-h">{e(pk(o["t"]))}</h3>{self.opt_facts(o)}'
+                    + (f'<ul class="svc-list">' + "".join(f"<li>{e(pk(t))}</li>" for t in o["li"]) + "</ul>" if o["li"] else "") + go + srcs(o) + "</section>")
+        return (f'<nav class="op" aria-label="{s("op_pick")}"><p class="op-q"><span data-o="" data-b>{s("op_pick")}</span><span data-o="*" hidden>{s("op_other")}</span></p><div class="svc-links op-g">{out}</div></nav>{pan}')
+
     def services_view(self):
         """The Services page: tiles in a few groups with a box to find one. A tile opens the service's card in the pop-up (home.js);
         without scripts the cards show below the tiles."""
@@ -1155,10 +1208,16 @@ class Site:
         for x in self.services:
             pk = self.pick
             parts = [f'<p class="svc-sum">{e(pk(x["sum"]))}</p>']
+            O = self.options.get(x["id"])
+            only = lambda k: self.opt_only(O, k)  # a part of the card that goes with some of its options only
+            if O:
+                parts.append(self.opt_html(x, O, ext, host))
             if x.get("start"):
-                parts.append(f'<p class="svc-go"><a class="btn primary" href="{e(x["start"])}" rel="noopener" target="_blank">{icon("ext")}{e(pk(x["start_t"]) if x.get("start_t") else s("sv_open"))}'
+                parts.append(f'<p class="svc-go"{only("start")}><a class="btn primary" href="{e(x["start"])}" rel="noopener" target="_blank">{icon("ext")}{e(pk(x["start_t"]) if x.get("start_t") else s("sv_open"))}'
                              f'</a><span class="svc-host">{e(host(x["start"]))}</span></p>')
-            if x.get("tabs"):  # what to do first, then the province; plain radio buttons, so it works without scripts
+            if O and O.get("opts") and x["id"] == "driving-licence":  # its options hold the links of the seven provinces
+                pass
+            elif x.get("tabs"):  # what to do first, then the province; plain radio buttons, so it works without scripts
                 parts.append(f'<div class="pvt"><div class="pvt-t" role="radiogroup" aria-label="{s("sv_what")}">'
                              + "".join(f'<label><input type="radio" name="pvt-{x["id"]}" value="{t["id"]}"{" checked" if i == 0 else ""}><span>{icon(t["icon"])}{e(pk(t["t"]))}</span></label>' for i, t in enumerate(x["tabs"])) + "</div>"
                              + "".join(f'<div class="pvt-p" data-p="{t["id"]}"><h3 class="pvt-n">{e(pk(t["t"]))}</h3><p>{e(pk(t["p"]))}</p><h4>{s("sv_pick_pv")}</h4><p class="svc-links">'
@@ -1167,22 +1226,23 @@ class Site:
             elif x.get("links"):
                 parts.append(f'<h3>{s("sv_links")}</h3><p class="svc-links">' + "".join(ext(l["u"], pk(l["t"]) + " · " + host(l["u"]), ' class="btn line sm"') for l in x["links"]) + "</p>")
             if x["steps"]:
-                parts.append(f'<h3>{s("sv_steps")}</h3><ol class="svc-steps">' + "".join(f"<li>{e(pk(t))}</li>" for t in x["steps"]) + "</ol>")
+                what = self.opt_what(O)
+                parts.append(f'<div{only("steps")}><h3>{s("sv_steps")}{what}</h3><ol class="svc-steps">' + "".join(f"<li>{e(pk(t))}</li>" for t in x["steps"]) + "</ol></div>")
             else:
                 parts.append(f'<h3>{s("sv_steps")}</h3><p class="muted">{s("sv_nosteps")}</p>')
             for y in x.get("lists", []):
                 parts.append(f'<h3>{e(pk(y["h"]))}</h3><ul class="svc-list">' + "".join(f"<li>{e(pk(t))}</li>" for t in y["li"]) + "</ul>")
             if x.get("needs"):
-                parts.append(f'<h3>{s("sv_needs")}</h3><ul class="svc-list">' + "".join(f"<li>{e(pk(t))}</li>" for t in x["needs"]) + "</ul>")
+                parts.append(f'<div{only("needs")}><h3>{s("sv_needs")}</h3><ul class="svc-list">' + "".join(f"<li>{e(pk(t))}</li>" for t in x["needs"]) + "</ul></div>")
             if x.get("fees"):
                 f = x["fees"]
                 rows = "".join(f'<tr><th scope="row">{e(pk(r[0]))}</th>' + "".join(f"<td>{money(v, f.get('cur', 'NPR'))}</td>" for v in r[1:]) + "</tr>" for r in f["rows"])
-                parts.append(f'<h3>{s("sv_fee")}</h3><div class="svc-tw"><table class="svc-fee"><thead><tr><td></td>' + "".join(f'<th scope="col">{e(pk(c))}</th>' for c in f["cols"])
-                             + f'</tr></thead><tbody>{rows}</tbody></table></div><p class="svc-src">{s("sv_fee_src")} {ext(f["src"], host(f["src"]))}</p>')
-            elif x.get("fee"):
+                parts.append(f'<div{only("fees")}><h3>{s("sv_fee")}</h3><div class="svc-tw"><table class="svc-fee"><thead><tr><td></td>' + "".join(f'<th scope="col">{e(pk(c))}</th>' for c in f["cols"])
+                             + f'</tr></thead><tbody>{rows}</tbody></table></div><p class="svc-src">{s("sv_fee_src")} {", ".join(ext(u, host(u)) for u in (f["src"], f.get("src2")) if u)}</p></div>')
+            elif x.get("fee") and not O:
                 parts.append(f'<h3>{s("sv_fee")}</h3><p>{e(pk(x["fee"]))}</p>')
             if x.get("notes"):
-                parts.append(f'<h3>{s("sv_notes")}</h3><ul class="svc-list">' + "".join(f"<li>{e(pk(t))}</li>" for t in x["notes"]) + "</ul>")
+                parts.append(f'<div{only("notes")}><h3>{s("sv_notes")}</h3><ul class="svc-list">' + "".join(f"<li>{e(pk(t))}</li>" for t in x["notes"]) + "</ul></div>")
             if x.get("gap"):
                 parts.append(f'<p class="svc-gap">{icon("clock")}<span><b>{s("sv_gap")}:</b> {e(pk(x["gap"]))}</span></p>')
             parts.append(f'<p class="svc-src">{e(s("sv_src").format(date=self.date(x.get("read_on") or self.svc_read)))} {ext(x["src"], host(x["src"]))}</p>')
@@ -2056,6 +2116,16 @@ def all_needs():
     return [{**n, "k": n["k"] + ", " + more["more"][n["id"]]} if n["id"] in more["more"] else n for n in base] + more["needs"]
 
 
+def opt_need(en, ne, to):
+    """For a search that leads to a service: its options as [id, title, key words, weight, line with price and time], or the line alone when it has none."""
+    O = en.options.get(to.get("svc"))
+    if not O:
+        return {}
+    if not O.get("opts"):
+        return {"ln": [en.opt_line(O), ne.opt_line(O)]}
+    return {"n": [O["n"]["en"], O["n"]["ne"]], "op": [[o["id"], [o["t"]["en"], o["t"]["ne"]], o["k"], o["p"], [en.opt_line(o), ne.opt_line(o)]] for o in O["opts"]]}
+
+
 def build_data(en, ne):
     """offices.js for the pop-up cards, once for both languages. Returns each office as the cards read it."""
     groups, gix, comp = [], {}, []
@@ -2084,7 +2154,7 @@ def build_data(en, ne):
             assert "u" not in to or (to["u"].startswith("https://") and n.get("src")), ("an official page outside the directory needs the page it was read on", n["id"])
             assert set(to) <= {"o", "svc", "direct", "data", "dao", "find", "local", "postal", "form", "page", "u", "site", "ask"}, ("need has a target the page script does not know", n["id"], to)
             assert "\u2014" not in n["t"][0] + n["t"][1], n["id"]
-            (needsx if set(to) & {"form", "page", "u", "ask"} else needs).append({"id": n["id"], "t": n["t"], "k": n["k"], "to": to, "al": [a for a in n.get("also", []) if a in ids], **({"sub": n["sub"]} if n.get("sub") else {})})
+            (needsx if set(to) & {"form", "page", "u", "ask"} else needs).append({"id": n["id"], "t": n["t"], "k": n["k"], "to": to, "al": [a for a in n.get("also", []) if a in ids], **({"sub": n["sub"]} if n.get("sub") else {}), **opt_need(en, ne, to)})
     size = OF.write_data(OUT, comp, places, groups, en.meta["read_on"] + "-" + str(len(comp)), needs, needsx)
     en.comp = ne.comp = {x["i"]: x for x in comp}
     return size
@@ -2103,7 +2173,7 @@ def build_ask(en, ne):
                     "src": [[x["label"], y["label"], x["url"]] for x, y in zip(a.get("sources") or [], b.get("sources") or [])]})
     sv = [{"id": x["id"], "t": [x["title"]["en"], x["title"]["ne"]], "s": [x["sum"]["en"], x["sum"]["ne"]], "kw": x["kw"]} for x in en.services]
     raw = lambda name: json.loads((DATA / name).read_text(encoding="utf-8"))
-    top = ask_kb.build(raw("services.json")["services"], raw("direct.json")["cards"], raw("stats.json")["sets"], raw("budget.json"), raw("needs.json")["needs"] + [n for n in all_needs() if "u" in n["to"]], raw("faq.json"), len(en.comp), json.loads((DATA / "forms" / "forms.json").read_text(encoding="utf-8"))["forms"])
+    top = ask_kb.build(raw("services.json")["services"], raw("direct.json")["cards"], raw("stats.json")["sets"], raw("budget.json"), raw("needs.json")["needs"] + [n for n in all_needs() if "u" in n["to"]], raw("faq.json"), len(en.comp), json.loads((DATA / "forms" / "forms.json").read_text(encoding="utf-8"))["forms"], en.options)
     ids = set(en.comp)
     for t in top:
         for o in [t.get("o")] + t.get("al", []) + [a.get("of") for a in t.get("A", {}).values()]:

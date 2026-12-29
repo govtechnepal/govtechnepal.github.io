@@ -31,7 +31,7 @@ def clean(url):
         path = "map"
     if not h:
         return out + path + q
-    c = re.fullmatch(r"(svc|dx|pd|cat)-([a-z0-9-]+)", h)
+    c = re.fullmatch(r"(svc|dx|pd|cat)-([a-z0-9-]+(?:/[a-z0-9-]+)?)", h)
     if c and c.group(1) in ("svc", "dx"):
         return out + "services/" + c.group(2) + q
     if c and c.group(1) == "pd":

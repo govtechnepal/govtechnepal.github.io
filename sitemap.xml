@@ -2813,20 +2813,51 @@
   <url><loc>https://govtechnepal.com/services/passport-status</loc></url>
   <url><loc>https://govtechnepal.com/services/postal</loc></url>
   <url><loc>https://govtechnepal.com/services/passport</loc></url>
+  <url><loc>https://govtechnepal.com/services/passport/first</loc></url>
+  <url><loc>https://govtechnepal.com/services/passport/renewal</loc></url>
+  <url><loc>https://govtechnepal.com/services/passport/lost</loc></url>
+  <url><loc>https://govtechnepal.com/services/passport/child</loc></url>
+  <url><loc>https://govtechnepal.com/services/passport/urgent</loc></url>
+  <url><loc>https://govtechnepal.com/services/passport/abroad</loc></url>
   <url><loc>https://govtechnepal.com/services/enid</loc></url>
+  <url><loc>https://govtechnepal.com/services/enid/download</loc></url>
+  <url><loc>https://govtechnepal.com/services/enid/new</loc></url>
+  <url><loc>https://govtechnepal.com/services/enid/lost</loc></url>
+  <url><loc>https://govtechnepal.com/services/enid/correct</loc></url>
   <url><loc>https://govtechnepal.com/services/driving-licence</loc></url>
+  <url><loc>https://govtechnepal.com/services/driving-licence/new</loc></url>
+  <url><loc>https://govtechnepal.com/services/driving-licence/renewal</loc></url>
+  <url><loc>https://govtechnepal.com/services/driving-licence/lost</loc></url>
+  <url><loc>https://govtechnepal.com/services/driving-licence/add-class</loc></url>
+  <url><loc>https://govtechnepal.com/services/driving-licence/search</loc></url>
+  <url><loc>https://govtechnepal.com/services/driving-licence/track</loc></url>
   <url><loc>https://govtechnepal.com/services/voter</loc></url>
+  <url><loc>https://govtechnepal.com/services/voter/register</loc></url>
+  <url><loc>https://govtechnepal.com/services/voter/move</loc></url>
+  <url><loc>https://govtechnepal.com/services/voter/find</loc></url>
   <url><loc>https://govtechnepal.com/services/ntc-esim</loc></url>
+  <url><loc>https://govtechnepal.com/services/ntc-esim/new</loc></url>
+  <url><loc>https://govtechnepal.com/services/ntc-esim/convert</loc></url>
   <url><loc>https://govtechnepal.com/services/nagarik-app</loc></url>
   <url><loc>https://govtechnepal.com/services/police-report</loc></url>
   <url><loc>https://govtechnepal.com/services/pan</loc></url>
   <url><loc>https://govtechnepal.com/services/noc</loc></url>
+  <url><loc>https://govtechnepal.com/services/noc/new</loc></url>
+  <url><loc>https://govtechnepal.com/services/noc/change</loc></url>
   <url><loc>https://govtechnepal.com/services/loksewa</loc></url>
   <url><loc>https://govtechnepal.com/services/traffic-fine</loc></url>
   <url><loc>https://govtechnepal.com/services/farmer-listing</loc></url>
   <url><loc>https://govtechnepal.com/services/arrival-visa</loc></url>
+  <url><loc>https://govtechnepal.com/services/arrival-visa/15-days</loc></url>
+  <url><loc>https://govtechnepal.com/services/arrival-visa/30-days</loc></url>
+  <url><loc>https://govtechnepal.com/services/arrival-visa/90-days</loc></url>
   <url><loc>https://govtechnepal.com/services/e-visa</loc></url>
+  <url><loc>https://govtechnepal.com/services/e-visa/15-days</loc></url>
+  <url><loc>https://govtechnepal.com/services/e-visa/30-days</loc></url>
+  <url><loc>https://govtechnepal.com/services/e-visa/90-days</loc></url>
   <url><loc>https://govtechnepal.com/services/visa-extension</loc></url>
+  <url><loc>https://govtechnepal.com/services/visa-extension/extend</loc></url>
+  <url><loc>https://govtechnepal.com/services/visa-extension/overstay</loc></url>
   <url><loc>https://govtechnepal.com/services/nepali-departure</loc></url>
   <url><loc>https://govtechnepal.com/services/customs-nepali</loc></url>
   <url><loc>https://govtechnepal.com/services/customs-visitor</loc></url>
@@ -3096,20 +3127,51 @@
   <url><loc>https://govtechnepal.com/ne/services/passport-status</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/postal</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/passport</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/passport/first</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/passport/renewal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/passport/lost</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/passport/child</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/passport/urgent</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/passport/abroad</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/enid</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/enid/download</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/enid/new</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/enid/lost</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/enid/correct</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/driving-licence</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/driving-licence/new</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/driving-licence/renewal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/driving-licence/lost</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/driving-licence/add-class</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/driving-licence/search</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/driving-licence/track</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/voter</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/voter/register</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/voter/move</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/voter/find</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/ntc-esim</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/ntc-esim/new</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/ntc-esim/convert</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/nagarik-app</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/police-report</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/pan</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/noc</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/noc/new</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/noc/change</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/loksewa</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/traffic-fine</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/farmer-listing</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/arrival-visa</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/arrival-visa/15-days</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/arrival-visa/30-days</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/arrival-visa/90-days</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/e-visa</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/e-visa/15-days</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/e-visa/30-days</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/e-visa/90-days</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/visa-extension</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/visa-extension/extend</loc></url>
+  <url><loc>https://govtechnepal.com/ne/services/visa-extension/overstay</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/nepali-departure</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/customs-nepali</loc></url>
   <url><loc>https://govtechnepal.com/ne/services/customs-visitor</loc></url>

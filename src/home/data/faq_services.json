@@ -35,8 +35,8 @@
    "ne": "राहदानीको शुल्क कति हो?"
   },
   "a": {
-   "en": "On the Department of Passports' fee page, a new or renewed passport is NPR 12,000 for 34 pages and NPR 20,000 for 66 pages. For a child under 10 it is NPR 9,500 and NPR 14,500. Replacing a lost or damaged passport is NPR 17,000 and NPR 25,000, or NPR 14,500 and NPR 19,500 for a child under 10. Fast-track fees and fees at missions abroad are not in yet.",
-   "ne": "राहदानी विभागको शुल्क पृष्ठअनुसार नयाँ वा नवीकरण गरिएको राहदानी ३४ पृष्ठको रु. १२,००० र ६६ पृष्ठको रु. २०,००० हो। १० वर्षमुनिका बालबालिकाका लागि रु. ९,५०० र रु. १४,५००। हराएको वा बिग्रिएको राहदानीको सट्टा रु. १७,००० र रु. २५,०००, १० वर्षमुनिका लागि रु. १४,५०० र रु. १९,५००। द्रुत सेवाको शुल्क र विदेशस्थित नियोगको शुल्क अझै राखिएको छैन।"
+   "en": "At a district or area administration office, a new or renewed passport is NPR 5,000 for 34 pages and NPR 10,000 for 66 pages. A child under 10 pays half. A lost or damaged one is NPR 10,000 and NPR 15,000. The urgent service at the Department of Passports is NPR 12,000 and NPR 20,000, and takes 2 working days. The ordinary one takes 15 to 45 days, as the department states.",
+   "ne": "जिल्ला वा इलाका प्रशासन कार्यालयमा नयाँ वा नवीकरण राहदानी ३४ पृष्ठको रु. ५,००० र ६६ पृष्ठको रु. १०,००० हो। १० वर्षमुनिकालाई आधा लाग्छ। हराएको वा बिग्रिएकोमा रु. १०,००० र रु. १५,०००। राहदानी विभागको द्रुत सेवा रु. १२,००० र रु. २०,००० हो, २ कार्य दिनमा पाइन्छ। साधारण राहदानीमा १५ देखि ४५ दिन लाग्छ भनी विभागले लेखेको छ।"
   },
   "sources": [
    {
@@ -45,6 +45,20 @@
      "ne": "राहदानी विभाग: राहदानी दस्तुर"
     },
     "url": "https://nepalpassport.gov.np/en/process/process-25"
+   },
+   {
+    "label": {
+     "en": "Passport Rules 2077, schedule 4",
+     "ne": "राहदानी नियमावली २०७७, अनुसूची ४"
+    },
+    "url": "https://verification1.nepalpassport.gov.np/uploads/_3d4c0b22b2.pdf"
+   },
+   {
+    "label": {
+     "en": "Department of Passports, questions and answers",
+     "ne": "राहदानी विभाग, प्रश्नोत्तर"
+    },
+    "url": "https://nepalpassport.gov.np/en/process/process-26"
    }
   ],
   "read_on": "2026-12-28",

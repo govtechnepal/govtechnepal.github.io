@@ -1,0 +1,1625 @@
+{
+ "note": "Kinds of each service with the price and the time the office itself states. price or time null: the office's own pages give none. Written by tools/gen_options.py.",
+ "read_on": "2026-12-29",
+ "services": {
+  "passport": {
+   "n": {
+    "en": "Passport",
+    "ne": "राहदानी"
+   },
+   "opts": [
+    {
+     "id": "first",
+     "t": {
+      "en": "First passport",
+      "ne": "पहिलो राहदानी"
+     },
+     "price": {
+      "en": "NPR 5,000",
+      "ne": "रु. ५,०००"
+     },
+     "price_s": {
+      "en": "34 pages, at the district office. 66 pages: NPR 10,000.",
+      "ne": "३४ पृष्ठ, जिल्ला प्रशासनमा। ६६ पृष्ठको रु. १०,०००।"
+     },
+     "time": {
+      "en": "15 to 45 days",
+      "ne": "१५ देखि ४५ दिन"
+     },
+     "time_s": {
+      "en": "After you apply, as the Department of Passports states for district offices. Another of its pages says 10 to 30 days.",
+      "ne": "आवेदन दिएपछि, जिल्ला प्रशासनका लागि राहदानी विभागले भनेअनुसार। विभागकै अर्को पृष्ठमा १० देखि ३० दिन लेखिएको छ।"
+     },
+     "li": [
+      {
+       "en": "In the online form choose First passport.",
+       "ne": "अनलाइन फाराममा पहिलो राहदानी छान्नुहोस्।"
+      },
+      {
+       "en": "Apply at the District or Area Administration Office that gave your citizenship or minor card. The department at Tripureshwar takes only the urgent service.",
+       "ne": "नागरिकता वा नाबालक परिचयपत्र दिने जिल्ला वा इलाका प्रशासन कार्यालयमा आवेदन दिनुहोस्। त्रिपुरेश्वरको विभागले द्रुत सेवा मात्र दिन्छ।"
+      }
+     ],
+     "k": "new, first, first time, naya, nayaa, nya, नयाँ, नया, pahilo, पहिलो",
+     "p": 1,
+     "src": [
+      [
+       {
+        "en": "Department of Passports, questions and answers",
+        "ne": "राहदानी विभाग, प्रश्नोत्तर"
+       },
+       "https://nepalpassport.gov.np/en/process/process-26"
+      ],
+      [
+       {
+        "en": "Passport Rules 2077, schedule 4",
+        "ne": "राहदानी नियमावली २०७७, अनुसूची ४"
+       },
+       "https://verification1.nepalpassport.gov.np/uploads/_3d4c0b22b2.pdf"
+      ],
+      [
+       {
+        "en": "District Administration Office Okhaldhunga, citizen charter",
+        "ne": "जिल्ला प्रशासन कार्यालय ओखलढुङ्गा, नागरिक वडापत्र"
+       },
+       "https://daookhaldhunga.moha.gov.np/upload/002a4d6d5714831f84b1f7a10e4dcbbb/files/%E0%A4%A8%E0%A4%BE%E0%A4%97%E0%A4%B0%E0%A4%BF%E0%A4%95_%E0%A4%B5%E0%A4%A1%E0%A4%BE%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0_%E0%A4%AB%E0%A4%BE%E0%A4%87%E0%A4%A8%E0%A4%B2.pdf"
+      ]
+     ]
+    },
+    {
+     "id": "renewal",
+     "t": {
+      "en": "Renewal",
+      "ne": "नवीकरण"
+     },
+     "price": {
+      "en": "NPR 5,000",
+      "ne": "रु. ५,०००"
+     },
+     "price_s": {
+      "en": "34 pages, at the district office. 66 pages: NPR 10,000.",
+      "ne": "३४ पृष्ठ, जिल्ला प्रशासनमा। ६६ पृष्ठको रु. १०,०००।"
+     },
+     "time": {
+      "en": "15 to 45 days",
+      "ne": "१५ देखि ४५ दिन"
+     },
+     "time_s": {
+      "en": "After you apply, as the Department of Passports states for district offices. Another of its pages says 10 to 30 days.",
+      "ne": "आवेदन दिएपछि, जिल्ला प्रशासनका लागि राहदानी विभागले भनेअनुसार। विभागकै अर्को पृष्ठमा १० देखि ३० दिन लेखिएको छ।"
+     },
+     "li": [
+      {
+       "en": "In the online form choose Renewal, and bring your current or expired passport.",
+       "ne": "अनलाइन फाराममा नवीकरण (Renewal) छान्नुहोस्, र चालू वा म्याद सकिएको राहदानी लैजानुहोस्।"
+      },
+      {
+       "en": "You can renew once less than one year of validity is left.",
+       "ne": "म्याद एक वर्षभन्दा कम बाँकी भएपछि नवीकरण गर्न सकिन्छ।"
+      },
+      {
+       "en": "Apply at the District or Area Administration Office that gave your citizenship or minor card. The department at Tripureshwar takes only the urgent service.",
+       "ne": "नागरिकता वा नाबालक परिचयपत्र दिने जिल्ला वा इलाका प्रशासन कार्यालयमा आवेदन दिनुहोस्। त्रिपुरेश्वरको विभागले द्रुत सेवा मात्र दिन्छ।"
+      }
+     ],
+     "k": "renew, renewal, renwal, renue, nabikaran, navikaran, nawikaran, nabikarn, nabinikaran, नवीकरण, नविकरण, नबिकरण, नवकरण, expire, expired, expiry, myad, म्याद",
+     "p": 2,
+     "src": [
+      [
+       {
+        "en": "Department of Passports, questions and answers",
+        "ne": "राहदानी विभाग, प्रश्नोत्तर"
+       },
+       "https://nepalpassport.gov.np/en/process/process-26"
+      ],
+      [
+       {
+        "en": "Passport Rules 2077, schedule 4",
+        "ne": "राहदानी नियमावली २०७७, अनुसूची ४"
+       },
+       "https://verification1.nepalpassport.gov.np/uploads/_3d4c0b22b2.pdf"
+      ],
+      [
+       {
+        "en": "District Administration Office Okhaldhunga, citizen charter",
+        "ne": "जिल्ला प्रशासन कार्यालय ओखलढुङ्गा, नागरिक वडापत्र"
+       },
+       "https://daookhaldhunga.moha.gov.np/upload/002a4d6d5714831f84b1f7a10e4dcbbb/files/%E0%A4%A8%E0%A4%BE%E0%A4%97%E0%A4%B0%E0%A4%BF%E0%A4%95_%E0%A4%B5%E0%A4%A1%E0%A4%BE%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0_%E0%A4%AB%E0%A4%BE%E0%A4%87%E0%A4%A8%E0%A4%B2.pdf"
+      ]
+     ]
+    },
+    {
+     "id": "lost",
+     "t": {
+      "en": "Lost or damaged",
+      "ne": "हराएको वा बिग्रिएको"
+     },
+     "price": {
+      "en": "NPR 10,000",
+      "ne": "रु. १०,०००"
+     },
+     "price_s": {
+      "en": "34 pages, at the district office: NPR 5,000 more than an ordinary one. 66 pages: NPR 15,000.",
+      "ne": "३४ पृष्ठ, जिल्ला प्रशासनमा: साधारणभन्दा रु. ५,००० बढी। ६६ पृष्ठको रु. १५,०००।"
+     },
+     "time": {
+      "en": "15 to 45 days",
+      "ne": "१५ देखि ४५ दिन"
+     },
+     "time_s": {
+      "en": "After you apply, as the Department of Passports states for district offices. Another of its pages says 10 to 30 days.",
+      "ne": "आवेदन दिएपछि, जिल्ला प्रशासनका लागि राहदानी विभागले भनेअनुसार। विभागकै अर्को पृष्ठमा १० देखि ३० दिन लेखिएको छ।"
+     },
+     "li": [
+      {
+       "en": "In the online form choose replacement for a lost, stolen or damaged passport.",
+       "ne": "अनलाइन फाराममा हराएको, चोरी भएको वा बिग्रिएको राहदानीको सट्टा छान्नुहोस्।"
+      },
+      {
+       "en": "No newspaper notice and no police report are needed for a lost one.",
+       "ne": "हराएकोमा पत्रिकाको सूचना र प्रहरी प्रतिवेदन चाहिँदैन।"
+      },
+      {
+       "en": "Urgent, at the department: NPR 17,000 for 34 pages and NPR 25,000 for 66.",
+       "ne": "द्रुत सेवा, विभागमा: ३४ पृष्ठको रु. १७,००० र ६६ पृष्ठको रु. २५,०००।"
+      },
+      {
+       "en": "Apply at the District or Area Administration Office that gave your citizenship or minor card. The department at Tripureshwar takes only the urgent service.",
+       "ne": "नागरिकता वा नाबालक परिचयपत्र दिने जिल्ला वा इलाका प्रशासन कार्यालयमा आवेदन दिनुहोस्। त्रिपुरेश्वरको विभागले द्रुत सेवा मात्र दिन्छ।"
+      }
+     ],
+     "k": "lost, lose, stolen, stole, damaged, damage, torn, haray, harae, harau, harako, haraeko, haraya, हरा, chori, चोरी, bigri, बिग्र, chyat, च्यात, replace, replacement, duplicate, pratilipi, प्रतिलिपि, nakkal, नक्कल, reprint, copy",
+     "p": 3,
+     "src": [
+      [
+       {
+        "en": "Department of Passports, questions and answers",
+        "ne": "राहदानी विभाग, प्रश्नोत्तर"
+       },
+       "https://nepalpassport.gov.np/en/process/process-26"
+      ],
+      [
+       {
+        "en": "Passport Rules 2077, schedule 4",
+        "ne": "राहदानी नियमावली २०७७, अनुसूची ४"
+       },
+       "https://verification1.nepalpassport.gov.np/uploads/_3d4c0b22b2.pdf"
+      ],
+      [
+       {
+        "en": "Department of Passports, fee page",
+        "ne": "राहदानी विभाग, शुल्कको पृष्ठ"
+       },
+       "https://nepalpassport.gov.np/en/process/process-25"
+      ]
+     ]
+    },
+    {
+     "id": "child",
+     "t": {
+      "en": "Child under 10",
+      "ne": "१० वर्षमुनिका बालबालिका"
+     },
+     "price": {
+      "en": "NPR 2,500",
+      "ne": "रु. २,५००"
+     },
+     "price_s": {
+      "en": "34 pages, at the district office. 66 pages: NPR 5,000.",
+      "ne": "३४ पृष्ठ, जिल्ला प्रशासनमा। ६६ पृष्ठको रु. ५,०००।"
+     },
+     "time": {
+      "en": "15 to 45 days",
+      "ne": "१५ देखि ४५ दिन"
+     },
+     "time_s": {
+      "en": "After you apply, as the Department of Passports states for district offices. Another of its pages says 10 to 30 days.",
+      "ne": "आवेदन दिएपछि, जिल्ला प्रशासनका लागि राहदानी विभागले भनेअनुसार। विभागकै अर्को पृष्ठमा १० देखि ३० दिन लेखिएको छ।"
+     },
+     "li": [
+      {
+       "en": "Take the original minor identity card. A national ID is not needed for a minor.",
+       "ne": "नाबालक परिचयपत्रको सक्कल लैजानुहोस्। नाबालकलाई राष्ट्रिय परिचयपत्र चाहिँदैन।"
+      },
+      {
+       "en": "From 10 years up, the ordinary fee applies: NPR 5,000 for 34 pages.",
+       "ne": "१० वर्ष पुगेपछि साधारण शुल्क लाग्छ: ३४ पृष्ठको रु. ५,०००।"
+      },
+      {
+       "en": "Urgent, at the department: NPR 9,500 for 34 pages and NPR 14,500 for 66. Under 16, it also asks for the district office's verification of the minor card and a parent's citizenship.",
+       "ne": "द्रुत सेवा, विभागमा: ३४ पृष्ठको रु. ९,५०० र ६६ पृष्ठको रु. १४,५००। १६ वर्षमुनिकालाई प्रशासनबाट नाबालक परिचयपत्र प्रमाणित र अभिभावकको नागरिकता पनि चाहिन्छ।"
+      }
+     ],
+     "k": "child, children, childs, kid, kids, baby, infant, minor, newborn, son, daughter, bachha, bachcha, baccha, bacha, बच्चा, बालक, बालबालिका, balbalika, nabalak, नाबालक, chhora, chhori, chora, chori ko, छोरा, छोरी",
+     "p": 4,
+     "src": [
+      [
+       {
+        "en": "Department of Passports, questions and answers",
+        "ne": "राहदानी विभाग, प्रश्नोत्तर"
+       },
+       "https://nepalpassport.gov.np/en/process/process-26"
+      ],
+      [
+       {
+        "en": "Passport Rules 2077, schedule 4",
+        "ne": "राहदानी नियमावली २०७७, अनुसूची ४"
+       },
+       "https://verification1.nepalpassport.gov.np/uploads/_3d4c0b22b2.pdf"
+      ],
+      [
+       {
+        "en": "Department of Passports, services",
+        "ne": "राहदानी विभाग, सेवा"
+       },
+       "https://nepalpassport.gov.np/en/process/process-20"
+      ]
+     ]
+    },
+    {
+     "id": "urgent",
+     "t": {
+      "en": "Urgent",
+      "ne": "द्रुत सेवा"
+     },
+     "price": {
+      "en": "NPR 12,000",
+      "ne": "रु. १२,०००"
+     },
+     "price_s": {
+      "en": "34 pages, at the Department of Passports. 66 pages: NPR 20,000.",
+      "ne": "३४ पृष्ठ, राहदानी विभागमा। ६६ पृष्ठको रु. २०,०००।"
+     },
+     "time": {
+      "en": "2 working days",
+      "ne": "२ कार्य दिन"
+     },
+     "time_s": {
+      "en": "After your details are taken at the department.",
+      "ne": "विभागमा विवरण दिएपछि।"
+     },
+     "li": [
+      {
+       "en": "Only the Department of Passports at Tripureshwar, Kathmandu gives this service. District offices and embassies do not.",
+       "ne": "यो सेवा काठमाडौं, त्रिपुरेश्वरको राहदानी विभागले मात्र दिन्छ। जिल्ला प्रशासन र दूतावासले दिँदैनन्।"
+      },
+      {
+       "en": "Under 10 years: NPR 9,500 for 34 pages and NPR 14,500 for 66.",
+       "ne": "१० वर्षमुनि: ३४ पृष्ठको रु. ९,५०० र ६६ पृष्ठको रु. १४,५००।"
+      },
+      {
+       "en": "Lost or damaged: NPR 17,000 and NPR 25,000. Under 10 years: NPR 14,500 and NPR 19,500.",
+       "ne": "हराएको वा बिग्रिएको: रु. १७,००० र रु. २५,०००। १० वर्षमुनि: रु. १४,५०० र रु. १९,५००।"
+      }
+     ],
+     "k": "urgent, urgently, fast, fast track, fasttrack, express, emergency, quick, chito, chhito, chado, छिटो, चाँडो, druta, drut, द्रुत, turunta, turuntai, तुरुन्त, tatkal, तत्काल, same day, tripureshwor, tripureswor",
+     "p": 5,
+     "src": [
+      [
+       {
+        "en": "Department of Passports, fee page",
+        "ne": "राहदानी विभाग, शुल्कको पृष्ठ"
+       },
+       "https://nepalpassport.gov.np/en/process/process-25"
+      ],
+      [
+       {
+        "en": "Department of Passports, services",
+        "ne": "राहदानी विभाग, सेवा"
+       },
+       "https://nepalpassport.gov.np/en/process/process-20"
+      ]
+     ]
+    },
+    {
+     "id": "abroad",
+     "t": {
+      "en": "From abroad",
+      "ne": "विदेशबाट"
+     },
+     "price": {
+      "en": "USD 50 to 150",
+      "ne": "५० देखि १५० अमेरिकी डलर"
+     },
+     "price_s": {
+      "en": "34 pages, by country. In Europe it is counted in euros.",
+      "ne": "३४ पृष्ठ, देशअनुसार। युरोपमा युरोमा लाग्छ।"
+     },
+     "time": {
+      "en": "15 days to 2 months",
+      "ne": "१५ दिनदेखि २ महिना"
+     },
+     "time_s": {
+      "en": "At Nepal's embassies and consulates, as the department states.",
+      "ne": "नेपाली दूतावास र महावाणिज्यदूतावासमा, विभागले भनेअनुसार।"
+     },
+     "li": [
+      {
+       "en": "USD 50: Malaysia, Qatar, Saudi Arabia, the UAE, Bahrain, Kuwait, Oman, Israel and nearby countries.",
+       "ne": "५० डलर: मलेसिया, कतार, साउदी अरब, यूएई, बहराइन, कुवेत, ओमान, इजरायल र वरपरका देश।"
+      },
+      {
+       "en": "USD 80: the other countries of Asia and Africa.",
+       "ne": "८० डलर: एसिया र अफ्रिकाका अरू देश।"
+      },
+      {
+       "en": "USD 150: the Americas, Australia, New Zealand, Japan, South Korea and Hong Kong.",
+       "ne": "१५० डलर: अमेरिकी महादेश, अष्ट्रेलिया, न्युजिल्यान्ड, जापान, दक्षिण कोरिया र हङकङ।"
+      },
+      {
+       "en": "Europe: EUR 120, but EUR 80 in Russia and Cyprus.",
+       "ne": "युरोप: १२० युरो, रुस र साइप्रसमा ८० युरो।"
+      },
+      {
+       "en": "Children under 10 pay half. No national ID is needed. Embassies give only the ordinary service.",
+       "ne": "१० वर्षमुनिकालाई आधा शुल्क। राष्ट्रिय परिचयपत्र चाहिँदैन। दूतावासले साधारण सेवा मात्र दिन्छन्।"
+      },
+      {
+       "en": "Take the form, your original citizenship or minor card, your current passport and the payment slip.",
+       "ne": "फाराम, नागरिकता वा नाबालक परिचयपत्रको सक्कल, चालू राहदानी र भुक्तानी रसिद लैजानुहोस्।"
+      }
+     ],
+     "k": "abroad, foreign, overseas, embassy, consulate, mission, bidesh, videsh, विदेश, dutabas, dutawas, rajdutabas, दूतावास, नियोग, usa, america, uk, london, qatar, dubai, uae, saudi, malaysia, kuwait, japan, korea, australia, कतार, दुबई, मलेसिया, जापान, कोरिया, अमेरिका, अष्ट्रेलिया, बेलायत",
+     "p": 6,
+     "src": [
+      [
+       {
+        "en": "Passport Rules 2077, schedule 4",
+        "ne": "राहदानी नियमावली २०७७, अनुसूची ४"
+       },
+       "https://verification1.nepalpassport.gov.np/uploads/_3d4c0b22b2.pdf"
+      ],
+      [
+       {
+        "en": "Department of Passports, questions and answers",
+        "ne": "राहदानी विभाग, प्रश्नोत्तर"
+       },
+       "https://nepalpassport.gov.np/en/process/process-26"
+      ],
+      [
+       {
+        "en": "Department of Passports, services",
+        "ne": "राहदानी विभाग, सेवा"
+       },
+       "https://nepalpassport.gov.np/en/process/process-20"
+      ]
+     ]
+    }
+   ]
+  },
+  "enid": {
+   "n": {
+    "en": "National ID",
+    "ne": "राष्ट्रिय परिचयपत्र"
+   },
+   "shared": [
+    "download"
+   ],
+   "shared_notes": [
+    "download"
+   ],
+   "opts": [
+    {
+     "id": "download",
+     "t": {
+      "en": "Download eNID",
+      "ne": "eNID डाउनलोड"
+     },
+     "price": null,
+     "price_s": {
+      "en": "The portal's manual names no fee.",
+      "ne": "पोर्टलको पुस्तिकामा शुल्कको कुरा छैन।"
+     },
+     "time": {
+      "en": "Right after the SMS code",
+      "ne": "SMS कोड राख्नेबित्तिकै"
+     },
+     "time_s": {
+      "en": "The PDF downloads on the same page.",
+      "ne": "PDF त्यही पृष्ठबाट डाउनलोड हुन्छ।"
+     },
+     "li": [
+      {
+       "en": "For people whose details are already registered.",
+       "ne": "विवरण दर्ता भइसकेकाका लागि।"
+      }
+     ],
+     "k": "download, downlod, enid, e nid, electronic, pdf, डाउनलोड, विद्युतीय, online copy, status, sthiti, स्थिति",
+     "p": 2,
+     "src": [
+      [
+       {
+        "en": "Citizen Portal manual",
+        "ne": "Citizen Portal पुस्तिका"
+       },
+       "https://giwmscdnone.gov.np/media/pdf_upload/Manual-withOTP_q4p4emt.pdf"
+      ]
+     ]
+    },
+    {
+     "id": "new",
+     "t": {
+      "en": "New enrolment",
+      "ne": "नयाँ दर्ता"
+     },
+     "price": {
+      "en": "Free",
+      "ne": "निःशुल्क"
+     },
+     "price_s": {
+      "en": "As the Okhaldhunga district office's charter states.",
+      "ne": "ओखलढुङ्गा जिल्ला प्रशासनको नागरिक वडापत्रअनुसार।"
+     },
+     "time": {
+      "en": "Same day",
+      "ne": "सोही दिन"
+     },
+     "time_s": {
+      "en": "For the enrolment, once the papers are complete, by the same charter. When the card itself comes is not stated.",
+      "ne": "कागजात पुगेपछि विवरण दर्ता, सोही वडापत्रअनुसार। कार्ड कहिले आउँछ भनी लेखिएको छैन।"
+     },
+     "li": [
+      {
+       "en": "Fill in your details in the pre-enrolment system and book a time for your photo and fingerprints.",
+       "ne": "पूर्व-दर्ता प्रणालीमा विवरण भरेर फोटो र औँठाछापका लागि समय लिनुहोस्।"
+      },
+      {
+       "en": "Then go to the district administration office with your citizenship certificate.",
+       "ne": "त्यसपछि नागरिकता लिएर जिल्ला प्रशासन कार्यालय जानुहोस्।"
+      }
+     ],
+     "k": "new, first, first time, naya, nayaa, nya, नयाँ, नया, pahilo, पहिलो, enrol, enroll, enrolment, enrollment, register, registration, pre enrollment, darta, दर्ता, banaune, banauna, banaunu, बनाउन, apply, biometric",
+     "p": 1,
+     "src": [
+      [
+       {
+        "en": "District Administration Office Okhaldhunga, citizen charter",
+        "ne": "जिल्ला प्रशासन कार्यालय ओखलढुङ्गा, नागरिक वडापत्र"
+       },
+       "https://daookhaldhunga.moha.gov.np/upload/002a4d6d5714831f84b1f7a10e4dcbbb/files/%E0%A4%A8%E0%A4%BE%E0%A4%97%E0%A4%B0%E0%A4%BF%E0%A4%95_%E0%A4%B5%E0%A4%A1%E0%A4%BE%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0_%E0%A4%AB%E0%A4%BE%E0%A4%87%E0%A4%A8%E0%A4%B2.pdf"
+      ]
+     ],
+     "go": [
+      "https://enrollment.donidcr.gov.np/PreEnrollment/",
+      {
+       "en": "Open pre-enrolment",
+       "ne": "पूर्व-दर्ता खोल्नुहोस्"
+      }
+     ]
+    },
+    {
+     "id": "lost",
+     "t": {
+      "en": "Lost or damaged card",
+      "ne": "हराएको वा बिग्रिएको कार्ड"
+     },
+     "price": {
+      "en": "NPR 500",
+      "ne": "रु. ५००"
+     },
+     "price_s": {
+      "en": "Paid online on the Citizen Portal.",
+      "ne": "Citizen Portal मा अनलाइन तिरिन्छ।"
+     },
+     "time": null,
+     "time_s": {
+      "en": "The portal does not say when the new card comes.",
+      "ne": "नयाँ कार्ड कहिले आउँछ भनी पोर्टलमा छैन।"
+     },
+     "li": [
+      {
+       "en": "Open the copy page of the Citizen Portal and fill in your national ID number, mobile number, name in English and Nepali, and the office that will check it.",
+       "ne": "Citizen Portal को प्रतिलिपि पृष्ठमा राष्ट्रिय परिचय नम्बर, मोबाइल नम्बर, अङ्ग्रेजी र नेपालीमा नाम, र रुजु गर्ने कार्यालय भर्नुहोस्।"
+      },
+      {
+       "en": "Then pay NPR 500. The fee is set by rule 13(3) of the National ID and Registration Rules 2077.",
+       "ne": "अनि रु. ५०० तिर्नुहोस्। यो दस्तुर राष्ट्रिय परिचयपत्र तथा पञ्जीकरण नियमावली २०७७ को नियम १३(३) मा तोकिएको हो।"
+      }
+     ],
+     "k": "lost, lose, stolen, stole, damaged, damage, torn, haray, harae, harau, harako, haraeko, haraya, हरा, chori, चोरी, bigri, बिग्र, chyat, च्यात, replace, replacement, duplicate, pratilipi, प्रतिलिपि, nakkal, नक्कल, reprint, copy",
+     "p": 4,
+     "src": [
+      [
+       {
+        "en": "Citizen Portal, national ID copy",
+        "ne": "Citizen Portal, परिचयपत्रको प्रतिलिपि"
+       },
+       "https://citizenportal.donidcr.gov.np/ne/nid-card-reprint"
+      ]
+     ],
+     "go": [
+      "https://citizenportal.donidcr.gov.np/ne/nid-card-reprint",
+      {
+       "en": "Open the copy page",
+       "ne": "प्रतिलिपिको पृष्ठ खोल्नुहोस्"
+      }
+     ],
+     "form": "nid-pratilipi"
+    },
+    {
+     "id": "correct",
+     "t": {
+      "en": "Correct a detail",
+      "ne": "विवरण सच्याउने"
+     },
+     "price": {
+      "en": "NPR 500",
+      "ne": "रु. ५००"
+     },
+     "price_s": {
+      "en": "As the Nuwakot district office's charter states.",
+      "ne": "नुवाकोट जिल्ला प्रशासनको नागरिक वडापत्रअनुसार।"
+     },
+     "time": null,
+     "time_s": {
+      "en": "The charter says only: after the process is complete.",
+      "ne": "वडापत्रमा प्रक्रिया पूरा भएपछि मात्र लेखिएको छ।"
+     },
+     "li": [
+      {
+       "en": "Go to the district administration office with papers that show the right detail.",
+       "ne": "सही विवरण देखिने कागजात लिएर जिल्ला प्रशासन कार्यालय जानुहोस्।"
+      }
+     ],
+     "k": "correct, correction, change, update, wrong, mistake, edit, sachyau, sacchya, sachya, सच्या, संशोधन, sansodhan, samsodhan, galti, गल्ती, galat, गलत",
+     "p": 3,
+     "src": [
+      [
+       {
+        "en": "District Administration Office Nuwakot, citizen charter",
+        "ne": "जिल्ला प्रशासन कार्यालय नुवाकोट, नागरिक वडापत्र"
+       },
+       "https://daonuwakot.moha.gov.np/upload/ef505dd19c1bea460f21e7826a49439a/files/%E0%A4%A8%E0%A4%BE%E0%A4%97%E0%A4%B0%E0%A4%BF%E0%A4%95_%E0%A4%B5%E0%A4%A1%E0%A4%BE%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0_2083%E0%A5%A403%E0%A5%A430_Final.pdf"
+      ]
+     ],
+     "form": "nid-sachyaune"
+    }
+   ]
+  },
+  "driving-licence": {
+   "n": {
+    "en": "Driving licence",
+    "ne": "सवारी चालक अनुमतिपत्र"
+   },
+   "shared": [
+    "new"
+   ],
+   "shared_needs": [
+    "new",
+    "renewal",
+    "lost",
+    "add-class"
+   ],
+   "shared_notes": [
+    "new",
+    "renewal",
+    "search",
+    "track"
+   ],
+   "opts": [
+    {
+     "id": "new",
+     "t": {
+      "en": "New licence",
+      "ne": "नयाँ अनुमतिपत्र"
+     },
+     "price": {
+      "en": "NPR 3,000 to 6,000",
+      "ne": "रु. ३,००० देखि ६,०००"
+     },
+     "price_s": {
+      "en": "In Koshi Province: motorcycle NPR 3,000, car NPR 4,000. Other provinces set their own fee: ask your transport office before you pay. Applying is NPR 1,000 more.",
+      "ne": "कोशी प्रदेशमा: मोटरसाइकल रु. ३,०००, कार रु. ४,०००। अरू प्रदेशले आफ्नै दस्तुर तोक्छन्: तिर्नुअघि आफ्नो यातायात कार्यालयमा सोध्नुहोस्। आवेदन दस्तुर रु. १,००० थप।"
+     },
+     "time": null,
+     "time_s": {
+      "en": "It rests on your exam and trial dates. The Kalanki office counts 1 hour for taking the application.",
+      "ne": "परीक्षा र ट्रायलको मितिमा भर पर्छ। कलंकी कार्यालयले आवेदन लिन १ घण्टा भनेको छ।"
+     },
+     "li": [
+      {
+       "en": "Koshi's fee by class: A and K NPR 3,000; B, C and D NPR 4,000; E and F NPR 5,000; G, H, I and J NPR 6,000.",
+       "ne": "कोशीको दस्तुर वर्गअनुसार: A र K रु. ३,०००; B, C र D रु. ४,०००; E र F रु. ५,०००; G, H, I र J रु. ६,०००।"
+      },
+      {
+       "en": "Koshi also takes NPR 500 for the written exam and trial, and NPR 300 for the medical test.",
+       "ne": "कोशीमा लिखित र ट्रायलको रु. ५०० र स्वास्थ्य परीक्षणको रु. ३०० थप लाग्छ।"
+      },
+      {
+       "en": "The list on the Kalanki office's site, in Bagmati, still shows NPR 1,500 to 3,000. News reports say Bagmati raised its fees on 1 Shrawan 2083.",
+       "ne": "बागमतीको कलंकी कार्यालयको साइटमा अझै रु. १,५०० देखि ३,००० लेखिएको छ। बागमतीले २०८३ साउन १ देखि दस्तुर बढाएको समाचार छ।"
+      }
+     ],
+     "k": "new, first, first time, naya, nayaa, nya, नयाँ, नया, pahilo, पहिलो, apply, application, banaune, banauna, banaunu, बनाउन, linu, lina, line, लिन, trial, ट्रायल, written, likhit, लिखित",
+     "p": 1,
+     "src": [
+      [
+       {
+        "en": "Koshi Province Finance Act 2083, schedule 3",
+        "ne": "कोशी प्रदेश आर्थिक ऐन २०८३, अनुसूची ३"
+       },
+       "https://pradeshsabha.koshi.gov.np/public/uploads/all/7xtarhUkhTMt9LLOHvEgLDFgjtytSEPyEgDkhBrL.pdf"
+      ],
+      [
+       {
+        "en": "Transport Management Office Kalanki, citizen charter",
+        "ne": "यातायात व्यवस्था कार्यालय कलंकी, नागरिक वडापत्र"
+       },
+       "https://tmokalanki.bagamati.gov.np/pages/citizen-charter/"
+      ]
+     ],
+     "pv": "",
+     "form": "license-darkhasta"
+    },
+    {
+     "id": "renewal",
+     "t": {
+      "en": "Renewal",
+      "ne": "नवीकरण"
+     },
+     "price": {
+      "en": "NPR 3,000 to 6,000",
+      "ne": "रु. ३,००० देखि ६,०००"
+     },
+     "price_s": {
+      "en": "In Koshi Province: motorcycle NPR 3,000, car NPR 4,000. Other provinces set their own fee: ask your transport office before you pay.",
+      "ne": "कोशी प्रदेशमा: मोटरसाइकल रु. ३,०००, कार रु. ४,०००। अरू प्रदेशले आफ्नै दस्तुर तोक्छन्: तिर्नुअघि आफ्नो यातायात कार्यालयमा सोध्नुहोस्।"
+     },
+     "time": {
+      "en": "30 minutes at the office",
+      "ne": "कार्यालयमा ३० मिनेट"
+     },
+     "time_s": {
+      "en": "By the Kalanki office's charter. It does not say when the new card is printed.",
+      "ne": "कलंकी कार्यालयको नागरिक वडापत्रअनुसार। नयाँ कार्ड कहिले छापिन्छ भनी लेखिएको छैन।"
+     },
+     "li": [
+      {
+       "en": "Start on your province's portal, or go to the office with your original citizenship and licence and a copy of each.",
+       "ne": "प्रदेशको पोर्टलबाट सुरु गर्नुहोस्, वा नागरिकता र अनुमतिपत्रको सक्कल र प्रतिलिपि लिएर कार्यालय जानुहोस्।"
+      },
+      {
+       "en": "Come yourself. The office sends you for a medical test, checks the renewal and takes the fee.",
+       "ne": "आफैँ जानुपर्छ। कार्यालयले स्वास्थ्य परीक्षण गराउँछ, नवीकरण प्रमाणित गर्छ र राजस्व लिन्छ।"
+      },
+      {
+       "en": "Hand in the old licence when you collect the new one.",
+       "ne": "नयाँ लिँदा पुरानो अनुमतिपत्र बुझाउनुहोस्।"
+      },
+      {
+       "en": "Koshi's fee by class: A and K NPR 3,000; B, C and D NPR 4,000; E and F NPR 5,000; G, H, I and J NPR 6,000.",
+       "ne": "कोशीको दस्तुर वर्गअनुसार: A र K रु. ३,०००; B, C र D रु. ४,०००; E र F रु. ५,०००; G, H, I र J रु. ६,०००।"
+      },
+      {
+       "en": "The list on the Kalanki office's site, in Bagmati, still shows NPR 1,500 to 3,000. News reports say Bagmati raised its fees on 1 Shrawan 2083.",
+       "ne": "बागमतीको कलंकी कार्यालयको साइटमा अझै रु. १,५०० देखि ३,००० लेखिएको छ। बागमतीले २०८३ साउन १ देखि दस्तुर बढाएको समाचार छ।"
+      }
+     ],
+     "k": "renew, renewal, renwal, renue, nabikaran, navikaran, nawikaran, nabikarn, nabinikaran, नवीकरण, नविकरण, नबिकरण, नवकरण, expire, expired, expiry, myad, म्याद",
+     "p": 3,
+     "src": [
+      [
+       {
+        "en": "Koshi Province Finance Act 2083, schedule 3",
+        "ne": "कोशी प्रदेश आर्थिक ऐन २०८३, अनुसूची ३"
+       },
+       "https://pradeshsabha.koshi.gov.np/public/uploads/all/7xtarhUkhTMt9LLOHvEgLDFgjtytSEPyEgDkhBrL.pdf"
+      ],
+      [
+       {
+        "en": "Transport Management Office Kalanki, citizen charter",
+        "ne": "यातायात व्यवस्था कार्यालय कलंकी, नागरिक वडापत्र"
+       },
+       "https://tmokalanki.bagamati.gov.np/pages/citizen-charter/"
+      ],
+      [
+       {
+        "en": "Transport Management Office Kalanki, renewal",
+        "ne": "यातायात व्यवस्था कार्यालय कलंकी, नवीकरण"
+       },
+       "https://tmokalanki.bagamati.gov.np/pages/renew-license/"
+      ]
+     ],
+     "pv": "",
+     "form": "license-nabikaran"
+    },
+    {
+     "id": "lost",
+     "t": {
+      "en": "Lost or damaged",
+      "ne": "हराएको वा बिग्रिएको"
+     },
+     "price": {
+      "en": "NPR 1,000",
+      "ne": "रु. १,०००"
+     },
+     "price_s": {
+      "en": "For a copy, in Koshi Province. Other provinces set their own fee: ask your transport office before you pay.",
+      "ne": "प्रतिलिपिको, कोशी प्रदेशमा। अरू प्रदेशले आफ्नै दस्तुर तोक्छन्: तिर्नुअघि आफ्नो यातायात कार्यालयमा सोध्नुहोस्।"
+     },
+     "time": {
+      "en": "30 minutes at the office",
+      "ne": "कार्यालयमा ३० मिनेट"
+     },
+     "time_s": {
+      "en": "By the Kalanki office's charter. It does not say when the card is printed.",
+      "ne": "कलंकी कार्यालयको नागरिक वडापत्रअनुसार। कार्ड कहिले छापिन्छ भनी लेखिएको छैन।"
+     },
+     "li": [
+      {
+       "en": "Go to the office that issued the licence. It alone gives the copy.",
+       "ne": "अनुमतिपत्र जारी गर्ने कार्यालयमै जानुहोस्। प्रतिलिपि त्यहीँबाट मात्र पाइन्छ।"
+      },
+      {
+       "en": "Take your original citizenship with a copy, and a traffic police letter that the licence is not held for an offence.",
+       "ne": "नागरिकताको सक्कल र प्रतिलिपि, र कारबाहीमा नपरेको ट्राफिक प्रहरीको सिफारिस लैजानुहोस्।"
+      },
+      {
+       "en": "The Kalanki office's own list still shows NPR 500.",
+       "ne": "कलंकी कार्यालयको आफ्नै सूचीमा अझै रु. ५०० लेखिएको छ।"
+      }
+     ],
+     "k": "lost, lose, stolen, stole, damaged, damage, torn, haray, harae, harau, harako, haraeko, haraya, हरा, chori, चोरी, bigri, बिग्र, chyat, च्यात, replace, replacement, duplicate, pratilipi, प्रतिलिपि, nakkal, नक्कल, reprint, copy",
+     "p": 4,
+     "src": [
+      [
+       {
+        "en": "Koshi Province Finance Act 2083, schedule 3",
+        "ne": "कोशी प्रदेश आर्थिक ऐन २०८३, अनुसूची ३"
+       },
+       "https://pradeshsabha.koshi.gov.np/public/uploads/all/7xtarhUkhTMt9LLOHvEgLDFgjtytSEPyEgDkhBrL.pdf"
+      ],
+      [
+       {
+        "en": "Transport Management Office Kalanki, citizen charter",
+        "ne": "यातायात व्यवस्था कार्यालय कलंकी, नागरिक वडापत्र"
+       },
+       "https://tmokalanki.bagamati.gov.np/pages/citizen-charter/"
+      ]
+     ],
+     "pv": "",
+     "form": "license-pratilipi"
+    },
+    {
+     "id": "add-class",
+     "t": {
+      "en": "Add a class",
+      "ne": "वर्ग थप"
+     },
+     "price": {
+      "en": "NPR 1,000 to 2,000",
+      "ne": "रु. १,००० देखि २,०००"
+     },
+     "price_s": {
+      "en": "In Koshi Province: classes A to F NPR 1,000, G to J NPR 2,000. Applying is NPR 1,000 more. Other provinces set their own fee: ask your transport office before you pay.",
+      "ne": "कोशी प्रदेशमा: A देखि F वर्ग रु. १,०००, G देखि J वर्ग रु. २,०००। आवेदन दस्तुर रु. १,००० थप। अरू प्रदेशले आफ्नै दस्तुर तोक्छन्: तिर्नुअघि आफ्नो यातायात कार्यालयमा सोध्नुहोस्।"
+     },
+     "time": null,
+     "time_s": {
+      "en": "It rests on your exam and trial dates. The Kalanki office counts 1 hour for taking the application.",
+      "ne": "परीक्षा र ट्रायलको मितिमा भर पर्छ। कलंकी कार्यालयले आवेदन लिन १ घण्टा भनेको छ।"
+     },
+     "li": [
+      {
+       "en": "Take the medical slip, your original citizenship with a copy, and the licence you hold.",
+       "ne": "स्वास्थ्य परीक्षणको निस्सा, नागरिकताको सक्कल र प्रतिलिपि, र हालको अनुमतिपत्र लैजानुहोस्।"
+      }
+     ],
+     "k": "add, add category, category, add class, class, varga, barga, warga, वर्ग, thap, थप",
+     "p": 5,
+     "src": [
+      [
+       {
+        "en": "Koshi Province Finance Act 2083, schedule 3",
+        "ne": "कोशी प्रदेश आर्थिक ऐन २०८३, अनुसूची ३"
+       },
+       "https://pradeshsabha.koshi.gov.np/public/uploads/all/7xtarhUkhTMt9LLOHvEgLDFgjtytSEPyEgDkhBrL.pdf"
+      ],
+      [
+       {
+        "en": "Transport Management Office Kalanki, citizen charter",
+        "ne": "यातायात व्यवस्था कार्यालय कलंकी, नागरिक वडापत्र"
+       },
+       "https://tmokalanki.bagamati.gov.np/pages/citizen-charter/"
+      ]
+     ],
+     "pv": ""
+    },
+    {
+     "id": "search",
+     "t": {
+      "en": "Search my licence",
+      "ne": "अनुमतिपत्र खोज्ने"
+     },
+     "price": null,
+     "price_s": null,
+     "time": null,
+     "time_s": null,
+     "li": [
+      {
+       "en": "You need your full name, the licence number as printed on the card and your date of birth in AD. A one-time code goes to the mobile number tied to the licence.",
+       "ne": "पूरा नाम, कार्डमा छापिएकै अनुमतिपत्र नम्बर र इस्वी संवत्‌मा जन्ममिति चाहिन्छ। अनुमतिपत्रसँग जोडिएको मोबाइल नम्बरमा एकपटके कोड आउँछ।"
+      },
+      {
+       "en": "Details can be viewed at most 2 times a day.",
+       "ne": "दिनमा बढीमा २ पटक विवरण हेर्न मिल्छ।"
+      }
+     ],
+     "k": "search, check, find, verify, view, khoj, खोज, herne, herna, हेर्न, jaanch, जाँच",
+     "p": 6,
+     "src": [
+      [
+       {
+        "en": "Licence portal, Bagmati",
+        "ne": "अनुमतिपत्र पोर्टल, बागमती"
+       },
+       "https://edlvrs.bagamati.gov.np/edl/view-license"
+      ]
+     ],
+     "pv": "/view-license",
+     "online": 1
+    },
+    {
+     "id": "track",
+     "t": {
+      "en": "Where is my application?",
+      "ne": "आवेदन कहाँ पुग्यो?"
+     },
+     "price": null,
+     "price_s": null,
+     "time": null,
+     "time_s": null,
+     "li": [
+      {
+       "en": "You need the application number. A code goes to the mobile number and email registered for that application.",
+       "ne": "आवेदन नम्बर चाहिन्छ। त्यस आवेदनमा दर्ता भएको मोबाइल नम्बर र इमेलमा कोड आउँछ।"
+      }
+     ],
+     "k": "track, tracking, status, print, printed, prints, sthiti, स्थिति, chhapi, chapi, छापि, प्रिन्ट, aayo, आयो, ready, tayar, तयार",
+     "p": 7,
+     "src": [
+      [
+       {
+        "en": "Licence portal, Bagmati",
+        "ne": "अनुमतिपत्र पोर्टल, बागमती"
+       },
+       "https://edlvrs.bagamati.gov.np/edl/application-tracking"
+      ]
+     ],
+     "pv": "/application-tracking",
+     "more": 1,
+     "online": 1
+    }
+   ]
+  },
+  "voter": {
+   "n": {
+    "en": "Voter list",
+    "ne": "मतदाता नामावली"
+   },
+   "shared": [
+    "register",
+    "move"
+   ],
+   "opts": [
+    {
+     "id": "register",
+     "t": {
+      "en": "Register my name",
+      "ne": "नाम दर्ता"
+     },
+     "price": null,
+     "price_s": {
+      "en": "The photo is free. The Commission names no other fee.",
+      "ne": "फोटो निःशुल्क छ। आयोगले अरू शुल्क उल्लेख गरेको छैन।"
+     },
+     "time": null,
+     "time_s": {
+      "en": "When the card is given is not stated.",
+      "ne": "परिचयपत्र कहिले पाइन्छ भनी लेखिएको छैन।"
+     },
+     "li": [],
+     "k": "new, first, first time, naya, nayaa, nya, नयाँ, नया, pahilo, पहिलो, register, registration, darta, दर्ता, banaune, banauna, बनाउन, apply, enrol, enroll",
+     "p": 1,
+     "src": [
+      [
+       {
+        "en": "Election Commission, register to vote",
+        "ne": "निर्वाचन आयोग, मतदाता दर्ता"
+       },
+       "https://election.gov.np/np/page/register-to-vote"
+      ]
+     ]
+    },
+    {
+     "id": "move",
+     "t": {
+      "en": "Move my name",
+      "ne": "ठेगाना सार्ने"
+     },
+     "price": null,
+     "price_s": {
+      "en": "The photo is free. The Commission names no other fee.",
+      "ne": "फोटो निःशुल्क छ। आयोगले अरू शुल्क उल्लेख गरेको छैन।"
+     },
+     "time": null,
+     "time_s": {
+      "en": "The Commission's page gives no time.",
+      "ne": "आयोगको पृष्ठमा समय लेखिएको छैन।"
+     },
+     "li": [
+      {
+       "en": "Take your migration certificate, or your marriage registration certificate if you moved by marriage.",
+       "ne": "बसाइँ सरी आएको प्रमाणपत्र, वा विवाह गरी आएको भए विवाह दर्ता प्रमाणपत्र लैजानुहोस्।"
+      }
+     ],
+     "k": "move, transfer, change, address, shift, sarne, sarna, सार्न, सार्ने, thegana, ठेगाना, basai, बसाइँ, correct, correction, सच्या, sachya, sachyau",
+     "p": 3,
+     "src": [
+      [
+       {
+        "en": "Election Commission, register to vote",
+        "ne": "निर्वाचन आयोग, मतदाता दर्ता"
+       },
+       "https://election.gov.np/np/page/register-to-vote"
+      ]
+     ]
+    },
+    {
+     "id": "find",
+     "t": {
+      "en": "Find my name",
+      "ne": "नाम खोज्ने"
+     },
+     "price": null,
+     "price_s": null,
+     "time": null,
+     "time_s": null,
+     "li": [
+      {
+       "en": "Search on the Election Commission's voter list page.",
+       "ne": "निर्वाचन आयोगको मतदाता नामावली पृष्ठमा खोज्नुहोस्।"
+      }
+     ],
+     "k": "find, search, check, my name, mero naam, mero nam, मेरो नाम, khoj, खोज, herne, हेर्न",
+     "p": 4,
+     "src": [
+      [
+       {
+        "en": "Election Commission, voter list",
+        "ne": "निर्वाचन आयोग, मतदाता नामावली"
+       },
+       "https://election.gov.np/np/page/voter-list-db"
+      ]
+     ],
+     "go": [
+      "https://election.gov.np/np/page/voter-list-db",
+      {
+       "en": "Open the voter list",
+       "ne": "मतदाता नामावली खोल्नुहोस्"
+      }
+     ],
+     "online": 1
+    }
+   ]
+  },
+  "ntc-esim": {
+   "n": {
+    "en": "Nepal Telecom eSIM",
+    "ne": "नेपाल टेलिकम eSIM"
+   },
+   "shared": "all",
+   "shared_steps": [
+    "new"
+   ],
+   "opts": [
+    {
+     "id": "new",
+     "t": {
+      "en": "New eSIM",
+      "ne": "नयाँ eSIM"
+     },
+     "price": {
+      "en": "NPR 90",
+      "ne": "रु. ९०"
+     },
+     "price_s": {
+      "en": "Prepaid, paid after approval.",
+      "ne": "प्रिपेड, स्वीकृत भएपछि तिर्ने।"
+     },
+     "time": null,
+     "time_s": {
+      "en": "Nepal Telecom checks the request first and gives no number of days.",
+      "ne": "नेपाल टेलिकमले पहिले अनुरोध जाँच्छ, कति दिन लाग्छ भनेको छैन।"
+     },
+     "li": [],
+     "k": "new, first, first time, naya, nayaa, nya, नयाँ, नया, pahilo, पहिलो, get, buy, kinne, किन्न, lina, line, लिन",
+     "p": 1,
+     "src": [
+      [
+       {
+        "en": "Nepal Telecom, new eSIM guide",
+        "ne": "नेपाल टेलिकम, नयाँ eSIM निर्देशिका"
+       },
+       "https://esim.ntc.net.np/new/customer_esim_guide.php"
+      ]
+     ]
+    },
+    {
+     "id": "convert",
+     "t": {
+      "en": "SIM to eSIM",
+      "ne": "SIM बाट eSIM"
+     },
+     "price": {
+      "en": "NPR 50",
+      "ne": "रु. ५०"
+     },
+     "price_s": {
+      "en": "Nepal Telecom's SIM change charge. Keep more than NPR 50 in your main balance.",
+      "ne": "नेपाल टेलिकमको SIM फेर्ने शुल्क। मुख्य ब्यालेन्समा रु. ५० भन्दा बढी राख्नुहोस्।"
+     },
+     "time": null,
+     "time_s": {
+      "en": "The guide says only that the check may take some time.",
+      "ne": "निर्देशिकामा जाँच्न केही समय लाग्न सक्छ भन्ने मात्र छ।"
+     },
+     "li": [
+      {
+       "en": "On the portal choose Physical SIM to eSIM and upload a photo of yourself holding your citizenship certificate.",
+       "ne": "पोर्टलमा Physical SIM to eSIM छानेर नागरिकता समातेको आफ्नै फोटो अपलोड गर्नुहोस्।"
+      },
+      {
+       "en": "After the message that your request is accepted, connect to WiFi, log in and download the eSIM. The old SIM stops once the eSIM is active.",
+       "ne": "अनुरोध स्वीकृत भएको सन्देश आएपछि WiFi मा जोडिएर लगइन गर्नुहोस् र eSIM डाउनलोड गर्नुहोस्। eSIM सक्रिय भएपछि पुरानो SIM बन्द हुन्छ।"
+      },
+      {
+       "en": "Dial *444*2# to turn on VoLTE, switch VoLTE on in the phone's settings and restart it.",
+       "ne": "VoLTE सक्रिय गर्न *444*2# डायल गर्नुहोस्, फोनको सेटिङमा VoLTE खोल्नुहोस् र फोन रिस्टार्ट गर्नुहोस्।"
+      }
+     ],
+     "k": "convert, conversion, change, switch, physical, sim to esim, existing, old, badal, बदल, परिवर्तन, purano, पुरानो",
+     "p": 2,
+     "src": [
+      [
+       {
+        "en": "Nepal Telecom, prepaid tariff",
+        "ne": "नेपाल टेलिकम, प्रिपेड शुल्क"
+       },
+       "https://www.ntc.net.np/tariff/gsm-prepaid-service-tariff"
+      ],
+      [
+       {
+        "en": "Nepal Telecom, eSIM guide",
+        "ne": "नेपाल टेलिकम, eSIM निर्देशिका"
+       },
+       "https://esim.ntc.net.np/esim/help_page.php"
+      ]
+     ]
+    }
+   ]
+  },
+  "police-report": {
+   "n": {
+    "en": "Police clearance report",
+    "ne": "प्रहरी चारित्रिक प्रमाणपत्र"
+   },
+   "price": null,
+   "price_s": {
+    "en": "Nepal Police's answers name no fee.",
+    "ne": "नेपाल प्रहरीको प्रश्नोत्तरमा शुल्कको कुरा छैन।"
+   },
+   "time": {
+    "en": "5 working days",
+    "ne": "५ कार्य दिन"
+   },
+   "time_s": {
+    "en": "If your details match no suspect. Public holidays are not counted.",
+    "ne": "विवरण कुनै अभियुक्तसँग नमिलेमा। सार्वजनिक बिदा गनिँदैन।"
+   },
+   "src": [
+    [
+     {
+      "en": "Nepal Police, questions and answers",
+      "ne": "नेपाल प्रहरी, प्रश्नोत्तर"
+     },
+     "https://nepalpolice.gov.np/ne/faq/6/"
+    ]
+   ]
+  },
+  "pan": {
+   "n": {
+    "en": "Personal PAN",
+    "ne": "व्यक्तिगत PAN"
+   },
+   "price": {
+    "en": "Free",
+    "ne": "निःशुल्क"
+   },
+   "price_s": {
+    "en": "By the tax offices' citizen charters.",
+    "ne": "कर कार्यालयका नागरिक वडापत्रअनुसार।"
+   },
+   "time": {
+    "en": "Same day",
+    "ne": "सोही दिन"
+   },
+   "time_s": {
+    "en": "The Thamel office counts about 1 hour. You go once in person for your fingerprints.",
+    "ne": "ठमेल कार्यालयले करिब १ घण्टा भनेको छ। औँठाछापका लागि एक पटक आफैँ जानुपर्छ।"
+   },
+   "src": [
+    [
+     {
+      "en": "Inland Revenue Office Thamel, citizen charter",
+      "ne": "आन्तरिक राजस्व कार्यालय ठमेल, नागरिक वडापत्र"
+     },
+     "https://www.ird.gov.np/public/pdf/1227564380.pdf"
+    ]
+   ]
+  },
+  "noc": {
+   "n": {
+    "en": "NOC to study abroad",
+    "ne": "विदेश अध्ययनको NOC"
+   },
+   "shared": "all",
+   "opts": [
+    {
+     "id": "new",
+     "t": {
+      "en": "First NOC",
+      "ne": "पहिलो NOC"
+     },
+     "price": null,
+     "price_s": {
+      "en": "The ministry's pages give no amount. A payment message comes after your application is checked.",
+      "ne": "मन्त्रालयका पृष्ठमा रकम छैन। आवेदन जाँचेपछि शुल्क तिर्ने सन्देश आउँछ।"
+     },
+     "time": null,
+     "time_s": {
+      "en": "The ministry's pages give no number of days.",
+      "ne": "मन्त्रालयका पृष्ठमा कति दिन लाग्छ भन्ने छैन।"
+     },
+     "li": [
+      {
+       "en": "Go to the office with your originals only if the message gives you a date and time. If not, download the NOC online.",
+       "ne": "सन्देशमा मिति र समय दिइएको भए मात्र सक्कल कागजात लिएर कार्यालय जानुहोस्। नत्र NOC अनलाइन डाउनलोड गर्नुहोस्।"
+      }
+     ],
+     "k": "new, first, first time, naya, nayaa, nya, नयाँ, नया, pahilo, पहिलो, apply",
+     "p": 1,
+     "src": [
+      [
+       {
+        "en": "Education Ministry, questions and answers",
+        "ne": "शिक्षा मन्त्रालय, प्रश्नोत्तर"
+       },
+       "https://moest.gov.np/pages/faq/"
+      ]
+     ]
+    },
+    {
+     "id": "change",
+     "t": {
+      "en": "Another country or college",
+      "ne": "देश वा कलेज फेर्ने"
+     },
+     "price": null,
+     "price_s": {
+      "en": "The ministry's pages give no amount.",
+      "ne": "मन्त्रालयका पृष्ठमा रकम छैन।"
+     },
+     "time": null,
+     "time_s": {
+      "en": "The ministry's pages give no number of days.",
+      "ne": "मन्त्रालयका पृष्ठमा कति दिन लाग्छ भन्ने छैन।"
+     },
+     "li": [
+      {
+       "en": "Cancel the old NOC first. For that you need a bank statement showing that the first college returned your fee.",
+       "ne": "पहिले पुरानो NOC रद्द गर्नुहोस्। त्यसका लागि पहिलेको कलेजले शुल्क फिर्ता गरेको देखिने बैंक स्टेटमेन्ट चाहिन्छ।"
+      },
+      {
+       "en": "Then apply again for the new country or college.",
+       "ne": "अनि नयाँ देश वा कलेजका लागि फेरि आवेदन दिनुहोस्।"
+      }
+     ],
+     "k": "change, cancel, another, second, other country, switch, pherne, ferne, फेर्न, परिवर्तन, रद्द, radda, arko, अर्को, transfer",
+     "p": 2,
+     "src": [
+      [
+       {
+        "en": "Education Ministry, questions and answers",
+        "ne": "शिक्षा मन्त्रालय, प्रश्नोत्तर"
+       },
+       "https://moest.gov.np/pages/faq/"
+      ]
+     ]
+    }
+   ]
+  },
+  "loksewa": {
+   "n": {
+    "en": "Lok Sewa application",
+    "ne": "लोक सेवा दरखास्त"
+   },
+   "price": {
+    "en": "Set by each notice",
+    "ne": "विज्ञापनअनुसार"
+   },
+   "price_s": {
+    "en": "In the notice of 27 Falgun 2082: NPR 500, NPR 150 for each extra inclusive group, and double in the late week.",
+    "ne": "२०८२ फागुन २७ को विज्ञापनमा: रु. ५००, थप प्रत्येक समावेशी समूहको रु. १५०, र म्याद नाघेको हप्तामा दोब्बर।"
+   },
+   "time": {
+    "en": "Set by each notice",
+    "ne": "विज्ञापनअनुसार"
+   },
+   "time_s": {
+    "en": "Each notice gives its own closing date.",
+    "ne": "अन्तिम मिति हरेक विज्ञापनमा हुन्छ।"
+   },
+   "src": [
+    [
+     {
+      "en": "Public Service Commission, notice of 27 Falgun 2082",
+      "ne": "लोक सेवा आयोग, २०८२ फागुन २७ को विज्ञापन"
+     },
+     "https://psc.gov.np/site_uploads/files/%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%AA%E0%A4%A8_2082-11-27.pdf"
+    ]
+   ]
+  },
+  "traffic-fine": {
+   "n": {
+    "en": "Traffic fine",
+    "ne": "ट्राफिक जरिवाना"
+   },
+   "price": {
+    "en": "The fine itself",
+    "ne": "जरिवानाको रकम"
+   },
+   "price_s": {
+    "en": "The app shows the amount before you pay. The notice names no extra charge.",
+    "ne": "तिर्नुअघि एपमा रकम देखिन्छ। सूचनामा थप शुल्कको कुरा छैन।"
+   },
+   "time": {
+    "en": "Right away, online",
+    "ne": "अनलाइन, तुरुन्तै"
+   },
+   "time_s": {
+    "en": "The app confirms the payment.",
+    "ne": "भुक्तानीको पुष्टि एपमै देखिन्छ।"
+   },
+   "src": [
+    [
+     {
+      "en": "Traffic police, notice",
+      "ne": "ट्राफिक प्रहरी, सूचना"
+     },
+     "https://traffic.nepalpolice.gov.np/notices/63/"
+    ]
+   ]
+  },
+  "farmer-listing": {
+   "n": {
+    "en": "Farmer listing and card",
+    "ne": "किसान सूचीकरण र परिचयपत्र"
+   },
+   "price": null,
+   "price_s": {
+    "en": "The directive names no fee.",
+    "ne": "निर्देशिकामा शुल्कको कुरा छैन।"
+   },
+   "time": {
+    "en": "15 days or more",
+    "ne": "१५ दिन वा बढी"
+   },
+   "time_s": {
+    "en": "The ward's list stays open 15 days for objections. The full time is not stated.",
+    "ne": "वडाको सूची दाबी विरोधका लागि १५ दिन खुला रहन्छ। पूरा समय लेखिएको छैन।"
+   },
+   "src": [
+    [
+     {
+      "en": "Ministry of Agriculture, directive",
+      "ne": "कृषि मन्त्रालय, निर्देशिका"
+     },
+     "https://farmer.moald.gov.np/notices/media/5/"
+    ]
+   ]
+  },
+  "arrival-visa": {
+   "n": {
+    "en": "Visa on arrival",
+    "ne": "अन अराइभल भिसा"
+   },
+   "shared": "all",
+   "opts": [
+    {
+     "id": "15-days",
+     "t": {
+      "en": "15 days",
+      "ne": "१५ दिन"
+     },
+     "price": {
+      "en": "USD 30",
+      "ne": "३० अमेरिकी डलर"
+     },
+     "price_s": {
+      "en": "Tourist visa, multiple entry. A card payment adds 3.5% or about USD 1.",
+      "ne": "पर्यटक भिसा, बहुप्रवेश। कार्डबाट तिर्दा ३.५% वा करिब १ डलर थपिन्छ।"
+     },
+     "time": {
+      "en": "On arrival, at the airport",
+      "ne": "आइपुग्दा, विमानस्थलमै"
+     },
+     "time_s": {
+      "en": "The department gives no waiting time.",
+      "ne": "कति बेर लाग्छ भनी विभागले लेखेको छैन।"
+     },
+     "li": [],
+     "k": "15 day, 15 days, 15days, fifteen, two week, 2 week, १५ दिन",
+     "p": 1,
+     "src": [
+      [
+       {
+        "en": "Department of Immigration, visa fees",
+        "ne": "अध्यागमन विभाग, भिसा शुल्क"
+       },
+       "https://immigration.gov.np/detail/133"
+      ]
+     ]
+    },
+    {
+     "id": "30-days",
+     "t": {
+      "en": "30 days",
+      "ne": "३० दिन"
+     },
+     "price": {
+      "en": "USD 50",
+      "ne": "५० अमेरिकी डलर"
+     },
+     "price_s": {
+      "en": "Tourist visa, multiple entry. A card payment adds 3.5% or about USD 1.",
+      "ne": "पर्यटक भिसा, बहुप्रवेश। कार्डबाट तिर्दा ३.५% वा करिब १ डलर थपिन्छ।"
+     },
+     "time": {
+      "en": "On arrival, at the airport",
+      "ne": "आइपुग्दा, विमानस्थलमै"
+     },
+     "time_s": {
+      "en": "The department gives no waiting time.",
+      "ne": "कति बेर लाग्छ भनी विभागले लेखेको छैन।"
+     },
+     "li": [],
+     "k": "30 day, 30 days, 30days, thirty, one month, 1 month, ३० दिन, एक महिना",
+     "p": 2,
+     "src": [
+      [
+       {
+        "en": "Department of Immigration, visa fees",
+        "ne": "अध्यागमन विभाग, भिसा शुल्क"
+       },
+       "https://immigration.gov.np/detail/133"
+      ]
+     ]
+    },
+    {
+     "id": "90-days",
+     "t": {
+      "en": "90 days",
+      "ne": "९० दिन"
+     },
+     "price": {
+      "en": "USD 125",
+      "ne": "१२५ अमेरिकी डलर"
+     },
+     "price_s": {
+      "en": "Tourist visa, multiple entry. A card payment adds 3.5% or about USD 1.",
+      "ne": "पर्यटक भिसा, बहुप्रवेश। कार्डबाट तिर्दा ३.५% वा करिब १ डलर थपिन्छ।"
+     },
+     "time": {
+      "en": "On arrival, at the airport",
+      "ne": "आइपुग्दा, विमानस्थलमै"
+     },
+     "time_s": {
+      "en": "The department gives no waiting time.",
+      "ne": "कति बेर लाग्छ भनी विभागले लेखेको छैन।"
+     },
+     "li": [],
+     "k": "90 day, 90 days, 90days, ninety, three month, 3 month, ९० दिन, तीन महिना",
+     "p": 3,
+     "src": [
+      [
+       {
+        "en": "Department of Immigration, visa fees",
+        "ne": "अध्यागमन विभाग, भिसा शुल्क"
+       },
+       "https://immigration.gov.np/detail/133"
+      ]
+     ]
+    }
+   ]
+  },
+  "e-visa": {
+   "n": {
+    "en": "E-visa",
+    "ne": "ई-भिसा"
+   },
+   "shared": "all",
+   "opts": [
+    {
+     "id": "15-days",
+     "t": {
+      "en": "15 days",
+      "ne": "१५ दिन"
+     },
+     "price": {
+      "en": "USD 30",
+      "ne": "३० अमेरिकी डलर"
+     },
+     "price_s": {
+      "en": "Tourist visa, multiple entry. Paid by card and not refunded.",
+      "ne": "पर्यटक भिसा, बहुप्रवेश। कार्डबाट तिरिन्छ, फिर्ता हुँदैन।"
+     },
+     "time": null,
+     "time_s": {
+      "en": "The department does not say how long approval takes.",
+      "ne": "स्वीकृति आउन कति समय लाग्छ भनी विभागले लेखेको छैन।"
+     },
+     "li": [],
+     "k": "15 day, 15 days, 15days, fifteen, two week, 2 week, १५ दिन",
+     "p": 1,
+     "src": [
+      [
+       {
+        "en": "Department of Immigration, visa fees",
+        "ne": "अध्यागमन विभाग, भिसा शुल्क"
+       },
+       "https://immigration.gov.np/detail/133"
+      ]
+     ]
+    },
+    {
+     "id": "30-days",
+     "t": {
+      "en": "30 days",
+      "ne": "३० दिन"
+     },
+     "price": {
+      "en": "USD 50",
+      "ne": "५० अमेरिकी डलर"
+     },
+     "price_s": {
+      "en": "Tourist visa, multiple entry. Paid by card and not refunded.",
+      "ne": "पर्यटक भिसा, बहुप्रवेश। कार्डबाट तिरिन्छ, फिर्ता हुँदैन।"
+     },
+     "time": null,
+     "time_s": {
+      "en": "The department does not say how long approval takes.",
+      "ne": "स्वीकृति आउन कति समय लाग्छ भनी विभागले लेखेको छैन।"
+     },
+     "li": [],
+     "k": "30 day, 30 days, 30days, thirty, one month, 1 month, ३० दिन, एक महिना",
+     "p": 2,
+     "src": [
+      [
+       {
+        "en": "Department of Immigration, visa fees",
+        "ne": "अध्यागमन विभाग, भिसा शुल्क"
+       },
+       "https://immigration.gov.np/detail/133"
+      ]
+     ]
+    },
+    {
+     "id": "90-days",
+     "t": {
+      "en": "90 days",
+      "ne": "९० दिन"
+     },
+     "price": {
+      "en": "USD 125",
+      "ne": "१२५ अमेरिकी डलर"
+     },
+     "price_s": {
+      "en": "Tourist visa, multiple entry. Paid by card and not refunded.",
+      "ne": "पर्यटक भिसा, बहुप्रवेश। कार्डबाट तिरिन्छ, फिर्ता हुँदैन।"
+     },
+     "time": null,
+     "time_s": {
+      "en": "The department does not say how long approval takes.",
+      "ne": "स्वीकृति आउन कति समय लाग्छ भनी विभागले लेखेको छैन।"
+     },
+     "li": [],
+     "k": "90 day, 90 days, 90days, ninety, three month, 3 month, ९० दिन, तीन महिना",
+     "p": 3,
+     "src": [
+      [
+       {
+        "en": "Department of Immigration, visa fees",
+        "ne": "अध्यागमन विभाग, भिसा शुल्क"
+       },
+       "https://immigration.gov.np/detail/133"
+      ]
+     ]
+    }
+   ]
+  },
+  "visa-extension": {
+   "n": {
+    "en": "Tourist visa extension",
+    "ne": "पर्यटक भिसा थप"
+   },
+   "shared": "all",
+   "opts": [
+    {
+     "id": "extend",
+     "t": {
+      "en": "Extend in time",
+      "ne": "म्यादभित्रै थप"
+     },
+     "price": {
+      "en": "USD 3 a day",
+      "ne": "दिनको ३ अमेरिकी डलर"
+     },
+     "price_s": {
+      "en": "Counted as at least 15 days, so USD 45 or more. Re-entry adds USD 25.",
+      "ne": "कम्तीमा १५ दिनको गनिन्छ, त्यसैले ४५ डलर वा बढी। पुनः प्रवेश चाहिए २५ डलर थप।"
+     },
+     "time": null,
+     "time_s": {
+      "en": "You book an hour for your visit. How long the visa takes is not stated.",
+      "ne": "कार्यालय जाने समय अनलाइन लिइन्छ। भिसा पाउन कति समय लाग्छ भनी लेखिएको छैन।"
+     },
+     "li": [],
+     "k": "extend, extension, longer, more days, thap, थप",
+     "p": 1,
+     "src": [
+      [
+       {
+        "en": "Department of Immigration",
+        "ne": "अध्यागमन विभाग"
+       },
+       "https://immigration.gov.np/eta-visa-nepal"
+      ]
+     ]
+    },
+    {
+     "id": "overstay",
+     "t": {
+      "en": "The visa has run out",
+      "ne": "म्याद नाघेको"
+     },
+     "price": {
+      "en": "USD 5 more a day",
+      "ne": "दिनको ५ डलर थप"
+     },
+     "price_s": {
+      "en": "For each late day, on top of USD 3 a day.",
+      "ne": "ढिला भएको प्रत्येक दिनको, दिनको ३ डलरमाथि थप।"
+     },
+     "time": null,
+     "time_s": {
+      "en": "The department gives no time.",
+      "ne": "विभागले समय लेखेको छैन।"
+     },
+     "li": [],
+     "k": "overstay, over stay, late, expired, run out, fine, sakiyo, सकियो, नाघ, naghyo, ओभरस्टे",
+     "p": 2,
+     "src": [
+      [
+       {
+        "en": "Department of Immigration",
+        "ne": "अध्यागमन विभाग"
+       },
+       "https://immigration.gov.np/eta-visa-nepal"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

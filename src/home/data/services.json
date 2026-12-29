@@ -92,53 +92,83 @@
        "en": "New or renewal",
        "ne": "नयाँ वा नवीकरण"
       },
-      12000,
-      20000
+      5000,
+      10000
      ],
      [
       {
        "en": "New or renewal, under 10 years",
        "ne": "नयाँ वा नवीकरण, १० वर्षमुनि"
       },
+      2500,
+      5000
+     ],
+     [
+      {
+       "en": "Lost or damaged",
+       "ne": "हराएको वा बिग्रिएको"
+      },
+      10000,
+      15000
+     ],
+     [
+      {
+       "en": "Urgent: new or renewal",
+       "ne": "द्रुत: नयाँ वा नवीकरण"
+      },
+      12000,
+      20000
+     ],
+     [
+      {
+       "en": "Urgent: under 10 years",
+       "ne": "द्रुत: १० वर्षमुनि"
+      },
       9500,
       14500
      ],
      [
       {
-       "en": "Lost, damaged or unusable",
-       "ne": "हराएको, बिग्रिएको वा प्रयोग गर्न नमिल्ने"
+       "en": "Urgent: lost or damaged",
+       "ne": "द्रुत: हराएको वा बिग्रिएको"
       },
       17000,
       25000
      ],
      [
       {
-       "en": "Lost or damaged, under 10 years",
-       "ne": "हराएको वा बिग्रिएको, १० वर्षमुनि"
+       "en": "Urgent: lost or damaged, under 10 years",
+       "ne": "द्रुत: हराएको वा बिग्रिएको, १० वर्षमुनि"
       },
       14500,
       19500
      ]
-    ]
+    ],
+    "src2": "https://verification1.nepalpassport.gov.np/uploads/_3d4c0b22b2.pdf"
    },
    "notes": [
     {
      "en": "If you held a machine-readable passport or an e-passport before, choose Renewal.",
      "ne": "पहिले मेसिन रिडेबल राहदानी वा ई-राहदानी लिएको भए Renewal छान्नुहोस्।"
+    },
+    {
+     "en": "The district office gives the ordinary service. The Department of Passports at Tripureshwar gives only the urgent one, at the higher fee.",
+     "ne": "जिल्ला प्रशासनले साधारण सेवा दिन्छ। त्रिपुरेश्वरको राहदानी विभागले बढी शुल्कमा द्रुत सेवा मात्र दिन्छ।"
     }
    ],
    "gap": {
-    "en": "Fast-track fees and fees at missions abroad.",
-    "ne": "द्रुत सेवाको शुल्क र विदेशस्थित नियोगमा लाग्ने शुल्क।"
+    "en": "The fee for a passport lost abroad, and for one lost by a child under 10 at a district office.",
+    "ne": "विदेशमा हराएको राहदानीको शुल्क, र १० वर्षमुनिकाले हराएको राहदानीको जिल्ला प्रशासनको शुल्क।"
    },
-   "kw": "passport rahadani e-passport renew राहदानी पासपोर्ट"
+   "kw": "passport rahadani e-passport renew राहदानी पासपोर्ट lost passport renew child urgent abroad embassy हराएको नवीकरण बालबालिका द्रुत दूतावास",
+   "read_on": "2026-12-29"
   },
   {
    "id": "enid",
    "confirmed": "yes",
    "title": {
-    "en": "National ID: download your eNID",
-    "ne": "राष्ट्रिय परिचयपत्र: eNID डाउनलोड"
+    "en": "National ID: card and eNID",
+    "ne": "राष्ट्रिय परिचयपत्र र eNID"
    },
    "short": {
     "en": "Electronic national ID",
@@ -149,8 +179,8 @@
     "ne": "राष्ट्रिय परिचयपत्र तथा पञ्जीकरण विभाग"
    },
    "sum": {
-    "en": "Download the electronic copy of your national ID as a PDF from the Citizen Portal.",
-    "ne": "आफ्नो राष्ट्रिय परिचयपत्रको विद्युतीय प्रति Citizen Portal बाट PDF मा डाउनलोड गर्नुहोस्।"
+    "en": "Enrol for the card, download the electronic copy (eNID), or ask for a new card if yours is lost.",
+    "ne": "परिचयपत्रका लागि विवरण दर्ता गर्नुहोस्, विद्युतीय प्रति (eNID) डाउनलोड गर्नुहोस्, वा हराए नयाँ कार्ड माग्नुहोस्।"
    },
    "start": "https://citizenportal.donidcr.gov.np/en/check-national-id-number",
    "src": "https://giwmscdnone.gov.np/media/pdf_upload/Manual-withOTP_q4p4emt.pdf",
@@ -214,10 +244,11 @@
     }
    ],
    "gap": {
-    "en": "The steps of pre-enrolment.",
-    "ne": "पूर्व-दर्ताका चरण।"
+    "en": "How long the card takes to come.",
+    "ne": "कार्ड आउन कति समय लाग्छ।"
    },
-   "kw": "nid national id enid rastriya parichaya patra राष्ट्रिय परिचयपत्र nin"
+   "kw": "nid national id enid rastriya parichaya patra राष्ट्रिय परिचयपत्र nin",
+   "read_on": "2026-12-29"
   },
   {
    "id": "driving-licence",
@@ -322,8 +353,8 @@
     }
    ],
    "gap": {
-    "en": "Fees and the renewal steps.",
-    "ne": "शुल्क र नवीकरणका चरण।"
+    "en": "The fees of the six provinces other than Koshi, and when the smart card is printed.",
+    "ne": "कोशीबाहेक छ प्रदेशको दस्तुर, र स्मार्ट कार्ड कहिले छापिन्छ।"
    },
    "kw": "driving licence license lisence renew sawari chalak anumati patra लाइसेन्स नवीकरण edlvrs license check license search license print check license khojne license herne smart license status track application लाइसेन्स खोज्ने लाइसेन्स छापियो लाइसेन्स हेर्ने अनुमतिपत्र खोज्ने छापिएको अनुमतिपत्र",
    "tabs": [
@@ -379,7 +410,8 @@
       "ne": "यातायात व्यवस्था विभागका कार्यालयअनुसारका सूचना।"
      }
     }
-   ]
+   ],
+   "read_on": "2026-12-29"
   },
   {
    "id": "voter",
@@ -534,8 +566,8 @@
     }
    ],
    "fee": {
-    "en": "New prepaid eSIM: application fee NPR 90.",
-    "ne": "नयाँ प्रिपेड eSIM: आवेदन शुल्क रु. ९०।"
+    "en": "New prepaid eSIM: NPR 90. SIM to eSIM: NPR 50, Nepal Telecom's SIM change charge.",
+    "ne": "नयाँ प्रिपेड eSIM: रु. ९०। SIM बाट eSIM: रु. ५०, नेपाल टेलिकमको SIM फेर्ने शुल्क।"
    },
    "notes": [
     {
@@ -548,10 +580,11 @@
     }
    ],
    "gap": {
-    "en": "The charge for converting a physical SIM, and which phones are supported.",
-    "ne": "SIM बाट eSIM बदल्दा लाग्ने शुल्क, र कुन फोनमा चल्छ।"
+    "en": "How many days the check takes, and which phones are supported.",
+    "ne": "जाँच्न कति दिन लाग्छ, र कुन फोनमा चल्छ।"
    },
-   "kw": "ntc esim nepal telecom namaste sim नेपाल टेलिकम इसिम"
+   "kw": "ntc esim nepal telecom namaste sim नेपाल टेलिकम इसिम",
+   "read_on": "2026-12-29"
   },
   {
    "id": "nagarik-app",
@@ -660,10 +693,11 @@
     }
    ],
    "gap": {
-    "en": "The form's steps and documents, which the official page gives only as a video, and any fee.",
-    "ne": "फारामका चरण र कागजात, जुन आधिकारिक पृष्ठले भिडियोमा मात्र दिएको छ, र शुल्क।"
+    "en": "The form's steps and documents, which the official page gives only as a video, and whether there is a fee.",
+    "ne": "फारामका चरण र कागजात, जुन आधिकारिक पृष्ठले भिडियोमा मात्र दिएको छ, र शुल्क लाग्छ कि लाग्दैन।"
    },
-   "kw": "police report clearance character certificate prahari chalchalan प्रहरी रिपोर्ट चालचलन opcr"
+   "kw": "police report clearance character certificate prahari chalchalan प्रहरी रिपोर्ट चालचलन opcr",
+   "read_on": "2026-12-29"
   },
   {
    "id": "pan",
@@ -694,20 +728,42 @@
     {
      "en": "If you have a national ID, enter the mobile number registered with it and the captcha, then press Continue.",
      "ne": "राष्ट्रिय परिचयपत्र भए त्यससँग दर्ता भएको मोबाइल नम्बर र क्याप्चा राखेर Continue थिच्नुहोस्।"
+    },
+    {
+     "en": "Fill in the form, note the submission number and print the details.",
+     "ne": "फाराम भर्नुहोस्, सबमिसन नम्बर टिप्नुहोस् र विवरण छाप्नुहोस्।"
+    },
+    {
+     "en": "Take them with your papers to the taxpayer service section of your tax office. You go yourself, for the fingerprints.",
+     "ne": "कागजातसहित आफ्नो कर कार्यालयको करदाता सेवा शाखामा जानुहोस्। औँठाछापका लागि आफैँ जानुपर्छ।"
     }
    ],
    "needs": [
     {
      "en": "National ID and the mobile number registered with it",
      "ne": "राष्ट्रिय परिचयपत्र र त्यससँग दर्ता भएको मोबाइल नम्बर"
+    },
+    {
+     "en": "A copy of your citizenship certificate and one recent passport-size photo",
+     "ne": "नागरिकताको प्रतिलिपि र हालको पासपोर्ट साइजको एउटा फोटो"
+    },
+    {
+     "en": "If you work for someone, the employer's letter. If you are not Nepali, a copy of an official identity document",
+     "ne": "रोजगारीमा भए रोजगारदाताको पत्र। नेपाली नागरिक नभए आधिकारिक परिचय खुल्ने कागजातको प्रतिलिपि"
     }
    ],
-   "notes": [],
+   "notes": [
+    {
+     "en": "The last two steps and the papers come from the citizen charter of the Inland Revenue Office Thamel.",
+     "ne": "अन्तिम दुई चरण र कागजात आन्तरिक राजस्व कार्यालय ठमेलको नागरिक वडापत्रबाट हुन्।"
+    }
+   ],
    "gap": {
-    "en": "The steps after the first screen, the documents, and what people without a national ID do. The department's main site did not open.",
-    "ne": "पहिलो स्क्रिनपछिका चरण, कागजात, र राष्ट्रिय परिचयपत्र नहुनेले के गर्ने। विभागको मुख्य साइट खुलेन।"
+    "en": "A copy of a lost PAN card.",
+    "ne": "हराएको PAN कार्डको प्रतिलिपि।"
    },
-   "kw": "pan ppan permanent account number tax ird स्थायी लेखा नम्बर प्यान कर"
+   "kw": "pan ppan permanent account number tax ird स्थायी लेखा नम्बर प्यान कर",
+   "read_on": "2026-12-29"
   },
   {
    "id": "noc",
@@ -777,10 +833,11 @@
     }
    ],
    "gap": {
-    "en": "The fee, how it is paid and how the certificate is received.",
-    "ne": "शुल्क, तिर्ने तरिका र प्रमाणपत्र कसरी पाइन्छ।"
+    "en": "The fee and how many days it takes: the ministry's pages give neither.",
+    "ne": "शुल्क र कति दिन लाग्छ: मन्त्रालयका पृष्ठमा दुवै छैन।"
    },
-   "kw": "noc no objection certificate study abroad anapatti अनापत्ति नो अब्जेक्सन विदेश अध्ययन"
+   "kw": "noc no objection certificate study abroad anapatti अनापत्ति नो अब्जेक्सन विदेश अध्ययन",
+   "read_on": "2026-12-29"
   },
   {
    "id": "loksewa",
@@ -830,10 +887,11 @@
     }
    ],
    "gap": {
-    "en": "A step-by-step guide to the form, and the fees.",
-    "ne": "फाराम भर्ने चरणबद्ध विधि र शुल्क।"
+    "en": "A step-by-step guide to the form.",
+    "ne": "फाराम भर्ने चरणबद्ध विधि।"
    },
-   "kw": "loksewa lok sewa psc public service commission vacancy लोकसेवा दरखास्त विज्ञापन"
+   "kw": "loksewa lok sewa psc public service commission vacancy लोकसेवा दरखास्त विज्ञापन",
+   "read_on": "2026-12-29"
   },
   {
    "id": "traffic-fine",
