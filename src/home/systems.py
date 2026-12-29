@@ -11,7 +11,6 @@ import re
 from pathlib import Path
 
 import app as APP
-import phone as PH
 
 HERE = Path(__file__).resolve().parent
 D = json.loads(next(p for p in (HERE / "data" / "systems.json", HERE.parent / "data" / "systems.json") if p.exists()).read_text(encoding="utf-8"))
@@ -84,7 +83,7 @@ def home_box(site, icon, asset_v):
     t, known = words(site), {x["slug"] for x in SYS}
     assert all(s in known and s in LOGO for s, *_ in HOME)
     tiles = "".join(f'<a class="sv syh" data-sy-tile href="systems/{s}.html">{logo(site, s, icon, "svp flat syh-l")}<span class="sv-t"><b>{e(a[site.L])}</b><small>{e(b[site.L])}</small></span></a>' for s, a, b in HOME)
-    return (f'<section class="sec s-sy" id="systems-home"><div class="wrap" data-sy data-close="{t("close")}" data-title="{site.s("sy_title")}"><div class="sv-head"><h2 class="sv-h">{site.s("sy_title")}</h2>{PH.every(site, icon, "systems")}</div>'
+    return (f'<section class="sec s-sy" id="systems-home"><div class="wrap" data-sy data-close="{t("close")}" data-title="{site.s("sy_title")}"><div class="sv-head"><h2 class="sv-h">{site.s("sy_title")}</h2></div>'
             f'<div class="syh-row">{tiles}</div>'
             f'<p class="sv-more"><a class="btn line" data-nav="systems" href="{site.link("systems", cur="home")}">{icon("server")}{site.s("sy_all").format(n=site.num(len(SYS)))}{icon("arrow")}</a></p></div>'
             f'<script src="{site.base}systems.js?v={asset_v("systems.js")}" defer></script></section>')
@@ -218,13 +217,12 @@ def pages(site, outdir, icon, asset_v, canon, live):
 <link rel="stylesheet" href="{ab}home.css{v("home.css")}">
 {APP.css(ab, v)}
 <link rel="stylesheet" href="{ab}systems.css{v("systems.css")}">
-{PH.css(ab, v)}
 <script type="application/ld+json">{ld}</script>
 </head>
 <body data-mode="multi" data-page="system">
 <a class="skip" href="#main">{s("skip")}</a>
 <header class="top"><div class="wrap bar">
-  {PH.bar(site.L, icon, s("nav_sys1"), f"{up}systems.html")}  <a class="brand" href="{up}" aria-label="GovTech Nepal"><img class="logo l-light" src="{ab}assets/logo-wide-colour.svg" width="156" height="36" alt="GovTech Nepal"><img class="logo l-dark" src="{ab}assets/logo-wide-reversed.svg" width="156" height="36" alt="" aria-hidden="true"></a>
+  <a class="brand" href="{up}" aria-label="GovTech Nepal"><img class="logo l-light" src="{ab}assets/logo-wide-colour.svg" width="156" height="36" alt="GovTech Nepal"><img class="logo l-dark" src="{ab}assets/logo-wide-reversed.svg" width="156" height="36" alt="" aria-hidden="true"></a>
   <div class="tools"><a class="home-btn" href="{up}" aria-label="{s("nav_home")}" title="{s("nav_home")}">{icon("home")}<span>{s("nav_home")}</span></a>
   <a class="lang" href="{other}" lang="{site.other}">{s("other_lang")}</a></div>
 </div></header>
@@ -238,7 +236,6 @@ def pages(site, outdir, icon, asset_v, canon, live):
 {APP.js(ab, v)}
 <script src="{ab}home.js{v("home.js")}" defer></script>
 <script src="{ab}systems.js{v("systems.js")}" defer></script>
-{PH.js(ab, v)}
 </body>
 </html>
 '''

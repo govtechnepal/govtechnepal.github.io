@@ -21,7 +21,6 @@
   function still() { return media('(prefers-reduced-motion: reduce)'); }
   function svg(path) { var t = mk('span'); t.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + path + '</svg>'; return t.firstChild; }
   function narrow() { return media('(max-width:1023.98px)'); }
-  function small() { return media('(max-width:759.98px)'); }   /* the phone design, phone.css */
   var pid = body.getAttribute('data-page') || '';
   /* something lies over the page, or a form is being filled in */
   function covered() { return body.classList.contains('dlg-on') || body.classList.contains('ask-on') || !!$('.ffv,details.sheet[open],dialog[open]'); }
@@ -34,7 +33,7 @@
   function tint() {
     if (!tc) return;
     var dark = root.getAttribute('data-gtn-theme') === 'dark', c = dark ? '#0B1530' : '#FFFFFF';
-    if (!dark && app === 'android') c = body.classList.contains('dlg-on') && !small() ? '#797E8D' : $('details.sheet[open]:not(.out)') ? '#989DA8' : c;   /* the page under a sheet is dimmed, so is the bar */
+    if (!dark && app === 'android') c = body.classList.contains('dlg-on') ? '#797E8D' : $('details.sheet[open]:not(.out)') ? '#989DA8' : c;   /* the page under a sheet is dimmed, so is the bar */
     if (tc.content !== c) tc.content = c;
   }
   if (w.MutationObserver) {
@@ -70,7 +69,7 @@
   }
   (function () {
     var top = $('header.top'), bar = $('header.top .bar'), brand = $('header.top .brand');
-    if (!app || !bar || !brand || small()) return;   /* a phone's bar has its own Back and name, see phone.js */
+    if (!app || !bar || !brand) return;
     var tab = $('nav.tabbar>a.tb[data-nav="' + pid + '"]');
     if (!tab) {
       var b = mk('button', 'ab-back'); b.type = 'button'; b.setAttribute('aria-label', SAY.back[L]);
@@ -109,7 +108,7 @@
       root.style.setProperty('--vvh', Math.round(v.height) + 'px');
     }
     inp.addEventListener('focus', function () {
-      if (!narrow() || small()) return;
+      if (!narrow()) return;
       fit();
       w.setTimeout(function () {   /* the keyboard is up by now: bring the box under the top bar so the answers show between the two */
         if (d.activeElement !== inp) return;
@@ -191,7 +190,7 @@
   function dlg(x) {
     if (x.nodeName !== 'DIALOG' || !x.classList.contains('dlg') || x.gtnPull) return;
     x.gtnPull = true;
-    pull(x, x, function () { return media('(max-width:559px)') && x.classList.contains('gi'); }, function () { var c = $('.dlg-x', x); if (c) c.click(); });
+    pull(x, x, function () { return media('(max-width:559px)'); }, function () { var c = $('.dlg-x', x); if (c) c.click(); });
   }
   all('dialog').forEach(dlg);
   if (w.MutationObserver) new MutationObserver(function (ms) { ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, dlg); }); }).observe(body, { childList: true });

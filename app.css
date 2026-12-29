@@ -140,6 +140,3 @@
 :root[data-go] body{visibility:hidden;animation:gtn-show 0s 2.5s both}
 @keyframes gtn-show{to{visibility:visible}}
 @media print{.intro{display:none!important}}
-
-/* ---- parts of the phone design (phone.css): a phone shows them, nothing wider does ---- */
-@media (min-width:760px){.m-only{display:none!important}}

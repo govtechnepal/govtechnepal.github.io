@@ -26,7 +26,6 @@ sys.path.insert(0, str(HERE))
 from strings import STR, LEVELS, TAGS, COLS, WAYS, PROVINCES, PROVINCE_NE, GROUPS, GROUP_ORDER, CAT_BLURB, MENU, BIG, PLAIN, STAGES, PDESC, FAQ, PGROUPS  # noqa: E402
 from strings import SVC_GROUPS, SVC_TILE  # noqa: E402
 import app as APP  # noqa: E402
-import phone as PH  # noqa: E402
 import ask_kb  # noqa: E402
 import systems as SY  # noqa: E402
 import holidays as HL  # noqa: E402
@@ -824,10 +823,6 @@ class Site:
         return (f'<nav class="more" aria-label="{self.s("more_h")}"><h2>{self.s("more_h")}</h2><div class="more-g">'
                 + "".join(self.menu_item(p, pid, "mi mc") for p in picks) + "</div></nav>")
 
-    def bar_title(self, pid):
-        """The page's name in the phone's top bar: the short one of the menu."""
-        return self.s("nav_off") if pid == "websites" else MEN[pid][3][self.L]
-
     def menu_item(self, pid, cur, cls="mi"):
         _, ic, tone, label, short = MEN[pid]
         n = self.counts.get(pid)
@@ -843,9 +838,9 @@ class Site:
         s = self.s
         top = [("home", "", s("nav_home"), "home"), ("services", "", s("nav_services"), "card"), *([("forms", "", s("nav_forms"), "doc")] if MULTI else []), ("systems", "", s("nav_systems"), "server"), ("websites", "", s("nav_dir"), "federal"),
                ("map", "", s("nav_map"), "province"), ("policies", "", s("nav_pol"), "policy")]
-        tab = [x for x in top if x[0] in ("home", "services")] + [("forms", "", s("nav_forms"), "doc")]  # the phone's bottom bar: search in the middle, the Menu sheet as its last button
+        tab = [x for x in top if x[0] not in ("policies", "forms")]  # the phone's bottom bar, with the Menu sheet as its last button
         g_dir, g_about = (["notices", "holidays"] if MULTI else []) + ["directory", "data", "postal", "organisations", "initiatives", "highlighted", "budget", "open-source"], ["about", "impact", "contact", "brand"]
-        s_dir = ["websites", "systems", "policies", "map"] + g_dir
+        s_dir = (["forms"] if MULTI else []) + ["systems", "policies"] + g_dir
 
         def a(cls, p, frag, t, ic=""):
             at = f' data-frag="{frag}" data-nav-of="{p}"' if frag else f' data-nav="{p}"'
@@ -867,15 +862,13 @@ class Site:
                 f'<div class="mega-side"><p class="mega-h">{s("grp_set")}</p>{seg}{install}{small}</div></div></details>')
         links = "".join(a("nl", p, frag, t, ic) for p, frag, t, ic in top) + mega
         cta = f'<a class="hcta" data-nav="get-involved" href="{self.link("get-involved", cur=cur)}"{self.cur("get-involved", cur)}>{icon("plus")}<span>{s("nav_cta")}</span></a>'
-        tabs = [a("tb", p, frag, t, ic) for p, frag, t, ic in tab]
-        tabs.insert(2, f'<a class="tb tb-s" data-m-search href="{self.link("home", cur=cur)}?k=1"><span class="tb-i">{icon("search")}</span><span>{s("nav_search")}</span></a>')
-        tabs = "".join(tabs)
+        tabs = "".join(a("tb", p, frag, t, ic) for p, frag, t, ic in tab)
         sheet = (f'<details class="sheet{on(s_dir + g_about + ["get-involved"])}" data-menu data-nav-group="{" ".join(s_dir + g_about + ["get-involved"])}">'
                  f'<summary class="tb"><span class="tb-i">{icon("grid")}</span><span>{s("nav_menu")}</span></summary>'
                  f'<div class="sheet-panel"><span class="sheet-grab" aria-hidden="true"></span>'
                  f'<div class="menu-top"><b class="sheet-t">{s("nav_menu")}</b>{seg}'
                  f'<button type="button" class="menu-x" data-menu-close aria-label="{s("menu_close")}" title="{s("menu_close")}">{icon("close")}</button></div>'
-                 f'<p class="mega-h">{s("grp_dir")}</p><div class="sheet-grid">{items(s_dir).replace(f"<b>{e(MEN['websites'][3][self.L])}", f"<b>{e(s('nav_off'))}")}</div>'
+                 f'<p class="mega-h">{s("grp_dir")}</p><div class="sheet-grid">{items(s_dir)}</div>'
                  f'<p class="mega-h">{s("grp_about")}</p><div class="sheet-grid">{items(g_about)}</div>'
                  f'<a class="sheet-cta" data-nav="get-involved" href="{self.link("get-involved", cur=cur)}"{self.cur("get-involved", cur)}>{icon("plus")}<span>{s("nav_cta")}</span></a>'
                  f'{install}{small}</div></details>')
@@ -1123,7 +1116,7 @@ class Site:
         own = lambda sid: (SVC_TILE[sid][1][self.L], SVC_TILE[sid][2][self.L])
         cards.insert(5, tile(self.link("postal", cur="home"), self.svc_photo("postal"), *own("postal"), ' data-sp="dx-postal"'))
         store = f'<div class="sp-store" data-sp-store hidden>{self.postal_box()}</div>' if MULTI else ""  # the one-file preview has the card on its Services page
-        return (f'<section class="sec s-svc" id="services-home"><div class="wrap"><div class="sv-head"><h2 class="sv-h">{s("sv_home_h")}</h2>{PH.every(self, icon, "services")}</div>'
+        return (f'<section class="sec s-svc" id="services-home"><div class="wrap"><div class="sv-head"><h2 class="sv-h">{s("sv_home_h")}</h2></div>'
                 f'<div class="sv-row">{"".join(cards)}</div>'
                 f'<p class="sv-more"><a class="btn line" data-nav="services" href="{self.link("services", cur="home")}">{icon("card")}{s("sv_all")}{icon("arrow")}</a></p>{store}</div></section>')
 
@@ -1866,15 +1859,13 @@ class Site:
   </div>
   {self.hero_map()}
 </div></section>
-{PH.home(self, icon, PAGE_IDS) if MULTI else ""}
 {HL.home_box(self, icon, asset_v) if MULTI else ""}
 {NT.home_box(self, icon, asset_v) if MULTI else ""}
-<section class="sec s-stats s-num"><div class="wrap"><h2 class="sv-h hs-h">{s("hs_h")}</h2><ul class="h-stats">{hero_stats}</ul>{self.home_data()}</div></section>
+<section class="sec s-stats"><div class="wrap"><h2 class="sv-h hs-h">{s("hs_h")}</h2><ul class="h-stats">{hero_stats}</ul>{self.home_data()}</div></section>
 {self.forms_box()}
 {self.svc_row()}
 {SY.home_box(self, icon, asset_v) if MULTI else ""}
-{PH.map_card(self, icon) if MULTI else ""}
-<section class="sec s-stats s-go"><div class="wrap"><p class="home-go"><a class="btn line" data-nav="directory" href="{self.link("directory", cur="home")}">{icon("grid")}{s("explore_h")}{icon("arrow")}</a></p>
+<section class="sec s-stats"><div class="wrap"><p class="home-go"><a class="btn line" data-nav="directory" href="{self.link("directory", cur="home")}">{icon("grid")}{s("explore_h")}{icon("arrow")}</a></p>
   <nav class="home-links" aria-label="{s("home_links")}">{more}</nav>
 </div></section>
 <section class="sec s-faq"><div class="wrap">{self.faq_html("home")}</div></section>''')
@@ -1968,10 +1959,8 @@ class Site:
         index = ""
         if with_index:
             index = '<script type="application/json" id="gtn-index">' + json.dumps(self.index, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
-        pv = lambda f: ("?v=" + asset_v(f)) if LIVE else ""
         rep = {
-            "LANG": self.lang, "BASE": self.base, "SITE": self.site, "OTHER_URL": e(self.lang_link(cur) + (("?lang=" + self.other) if LIVE and MULTI else "")), "PHONEJS": PH.js(self.base, pv), "PHONEBAR": "" if cur == "home" else PH.bar(self.L, icon, self.bar_title(cur), self.link("home", cur=cur)),
-            "OTHER_LANG": self.other, "LANGJS": self.lang_js(self.lang_link(cur)),
+            "LANG": self.lang, "BASE": self.base, "SITE": self.site, "OTHER_URL": e(self.lang_link(cur) + (("?lang=" + self.other) if LIVE and MULTI else "")), "OTHER_LANG": self.other, "LANGJS": self.lang_js(self.lang_link(cur)),
             "TITLE": e(self.title(cur)), "DESC": e(desc), "META": meta, "MODE": "multi" if MULTI else "single", "PAGE": cur,
             "VIEWPORT": APP.VIEWPORT, "APPHEAD": APP.head(LIVE and cur == "home" and self.lang == "ne", cur == "home"), "INTRO": APP.intro() + "\n" if cur == "home" else "", "ICONS": sprite(), "HOME": self.link("home", cur=cur), "HOME_ICON": icon("home"), "HOME_CUR": ' aria-current="page"' if cur == "home" else "", "NAV": nav, "CTA": cta, "TABBAR": tabbar, "VIEWS": "\n".join(views),
             "INVOLVED": self.link("get-involved", cur=cur),
@@ -1997,7 +1986,7 @@ class Site:
             tpl = tpl.replace("</head>", f'<link rel="stylesheet" href="{self.base}notices.css?v={asset_v("notices.css")}">\n</head>', 1)
         if cur == "forms":  # after home.css, which it builds on
             tpl = tpl.replace("</head>", f'<link rel="stylesheet" href="{self.base}forms.css?v={asset_v("forms.css")}">\n</head>', 1)
-        return tpl.replace("</head>", PH.css(self.base, pv) + "\n</head>", 1)  # last: the phone design rests on all of the others
+        return tpl
 
     def build(self):
         views = {}
@@ -2100,13 +2089,12 @@ class Site:
 <link rel="apple-touch-icon" href="{ab}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{ab}home.css{css}">
 {APP.css(ab, av)}
-{PH.css(ab, av)}
 <script type="application/ld+json">{ld}</script>
 </head>
 <body data-mode="multi" data-page="office">
 <a class="skip" href="#main">{s("skip")}</a>
 <header class="top"><div class="wrap bar">
-  {PH.bar(self.L, ic, s("nav_off1"), f"{up}websites.html")}<a class="brand" href="{up}" aria-label="GovTech Nepal"><img class="logo l-light" src="{ab}assets/logo-wide-colour.svg" width="156" height="36" alt="GovTech Nepal"><img class="logo l-dark" src="{ab}assets/logo-wide-reversed.svg" width="156" height="36" alt="" aria-hidden="true"></a>
+  <a class="brand" href="{up}" aria-label="GovTech Nepal"><img class="logo l-light" src="{ab}assets/logo-wide-colour.svg" width="156" height="36" alt="GovTech Nepal"><img class="logo l-dark" src="{ab}assets/logo-wide-reversed.svg" width="156" height="36" alt="" aria-hidden="true"></a>
   <div class="tools"><a class="home-btn" href="{up}" aria-label="{s("nav_home")}" title="{s("nav_home")}">{ic("home")}<span>{s("nav_home")}</span></a>
   <a class="lang" href="{"../ne/o/" + name if self.lang == "en" else "../../o/" + name}{("?lang=" + self.other) if LIVE and MULTI else ""}" lang="{self.other}">{s("other_lang")}</a></div>
 </div></header>
@@ -2121,7 +2109,6 @@ class Site:
 <script src="t.js{tv}"></script>
 {APP.js(ab, av)}
 <script src="{ab}home.js{hjs}" defer></script>
-{PH.js(ab, av)}
 </body>
 </html>
 '''
@@ -2271,7 +2258,7 @@ def write_pwa(out):
     hub = [p + ".html" for p in PAGE_IDS if p != "home"]
     css = (out / "home.css").read_text(encoding="utf-8")
     fonts = sorted(set(re.findall(r"url\((assets/fonts/[^)]+?\.woff2)\)", css)))
-    core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "app.css?v=" + asset_v("app.css"), "app.js?v=" + asset_v("app.js"), "offices.js?v=" + asset_v("offices.js"), "forms.css?v=" + asset_v("forms.css"), "forms.js?v=" + asset_v("forms.js"), "systems.css?v=" + asset_v("systems.css"), "systems.js?v=" + asset_v("systems.js"), "phone.css?v=" + asset_v("phone.css"), "phone.js?v=" + asset_v("phone.js"), "assets/forms/forms-data.js?v=" + asset_v("assets/forms/forms-data.js"), "site.webmanifest?v=p1", "assets/favicon.svg?v=p1", "assets/logo-wide-colour.svg?v=p1", "assets/logo-wide-reversed.svg?v=p1", "assets/logo-live-colour.svg?v=p1", "assets/logo-live-reversed.svg?v=p1",
+    core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "app.css?v=" + asset_v("app.css"), "app.js?v=" + asset_v("app.js"), "offices.js?v=" + asset_v("offices.js"), "forms.css?v=" + asset_v("forms.css"), "forms.js?v=" + asset_v("forms.js"), "systems.css?v=" + asset_v("systems.css"), "systems.js?v=" + asset_v("systems.js"), "assets/forms/forms-data.js?v=" + asset_v("assets/forms/forms-data.js"), "site.webmanifest?v=p1", "assets/favicon.svg?v=p1", "assets/logo-wide-colour.svg?v=p1", "assets/logo-wide-reversed.svg?v=p1", "assets/logo-live-colour.svg?v=p1", "assets/logo-live-reversed.svg?v=p1",
             "assets/icon-192.png?v=p1", "assets/icon-512.png?v=p1"] + fonts + sorted("assets/logos/" + f.name for f in (out / "assets/logos").iterdir())
     core += [f + "?v=" + asset_v(f) for f in ("holidays.css", "holidays.js", "notices.css", "notices.js")]
     for f in core + hub + ["ne/" + p for p in hub] + ["assets/icon-maskable-192.png", "assets/icon-maskable-512.png"]:
