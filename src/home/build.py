@@ -236,6 +236,7 @@ class Site:
         self.no_min = [p for p in PROVINCES if p not in with_min]
         names = [PROVINCE_NE[p] if lang == "ne" else p for p in self.no_min]
         joined = (", ".join(names[:-1]) + (" र " if lang == "ne" else " and ") + names[-1]) if len(names) > 1 else "".join(names)
+        GROUPS.update({k: tuple(v) for k, v in (self.meta.get("groups") or {}).items() if k not in GROUPS})  # names of newer groups come with the data
         self.ticks = sum(OF.ticked(o) for o in self.d["offices"])
         self.f = {"total": self.num(self.meta["total"]), "n": self.num(self.meta["total"]), "live": self.num(sum(v["live"] for v in c.values())),
                   "listed": self.num(sum(v["listed"] for v in c.values())), "unc": self.num(sum(v["unconfirmed"] for v in c.values())),
@@ -559,7 +560,7 @@ class Site:
         if o["cat"] in ("district", "local"):
             at += f' data-g="{dslug(o.get("group", ""))}"'
         if OF.ticked(o):  # home.js puts the tick beside the name
-            at += f' data-k="{e(o["read_on"])}"'
+            at += f' data-k="{e(o["read_on"])}"' + (' data-kp' if OF.shared_site(o) else "")
         chip = "" if st == "live" else f'<span class="st st-{st}">{icon(ST_ICON[st])}{s("st_" + st)}</span>'
         return (f'<li class="o-row" data-id="{e(o["id"])}" data-q="{e(q)}"{at}><div class="o-head">{self.office_logo(o, "ico sm")}<div class="o-name"><b{fl}>{e(first)}</b>{sec}{ex}</div></div>'
                 f'<ul class="o-facts">{"".join(facts)}</ul>'
@@ -2032,7 +2033,7 @@ class Site:
             first, second, fl = self.names(o)
             place = self.place(o)
             when = self.date(o.get("read_on") or self.meta["read_on"])
-            tt = e(s("tk_t").format(date=when))
+            tt = e(s("tk_tp" if x.get("k") == 2 else "tk_t").format(date=when))
             tk = f' <span class="tk" role="img" aria-label="{tt}" title="{tt}">{ic("tick")}</span>' if x.get("k") else ""
             rows = OF.static_fields(x, s, place, when, s("st_" + o["status"] + "_d"))
             dl = "".join(f"<div><dt>{e(k)}</dt><dd>{v or none}</dd></div>" for k, v in rows)

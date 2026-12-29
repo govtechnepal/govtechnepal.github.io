@@ -48,8 +48,17 @@ def ticked(o):
     """The blue tick: the card's details were read on the office's own website. Taken from the data: status live, the page read is on the
     office's own address, and there is something on the card to match (a contact, an address or a person)."""
     own = {host(u if isinstance(u, str) else u.get("url", "")) for u in o.get("sources") or []}
-    return (o.get("status") == "live" and o["id"] not in NOT_OWN and o.get("own_site") is not False and bool(o.get("read_on")) and host(o.get("website")) in own
+    return (o.get("status") == "live" and o["id"] not in NOT_OWN and o.get("own_site") is not False and "parent office's list" not in (o.get("note") or "") and bool(o.get("read_on")) and host(o.get("website")) in own
             and any(o.get(k) for k in ("phones", "emails", "people", "address")))
+
+
+GROUP_KW = {"Customs Office": "customs bhansar bhansaar karyalaya भन्सार", "Inland Revenue Office": "inland revenue tax office taxpayer service kar karyalaya antarik aantarik rajaswa rajaswo pan vat karadata sewa iro ird कर कार्यालय करदाता सेवा",
+            "District Treasury and Controller Office": "treasury controller kolenika koleni kosh tatha lekha niyantrak dtco कोलेनिका कोष", "Office under the Financial Comptroller General Office": "treasury fcgo kumarichowk कोष लेखा"}
+
+
+def shared_site(o):
+    """The office has a page of its own on its parent's website, not a website: the tick then says so."""
+    return host(o.get("website")) in ("ird.gov.np",) and urlparse(o["website"]).path.strip("/") != "" and o.get("group") == "Inland Revenue Office"
 
 
 def compact(o, dist_slug, group_ix):
@@ -90,7 +99,7 @@ def compact(o, dist_slug, group_ix):
     for c in o.get("complaints") or []:
         q = {}
         for k, f in (("l", "label"), ("u", "url"), ("p", "phone"), ("e", "email")):
-            if c.get(f):
+            if c.get(f) and "giwms-admin" not in c[f]:  # the address of a site's back office, not a page for people
                 q[k] = clean(c[f])
         if q:
             co.append(q)
@@ -107,13 +116,14 @@ def compact(o, dist_slug, group_ix):
     if o.get("read_on"):
         x["ro"] = o["read_on"]
     if ticked(o):
-        x["k"] = 1
+        x["k"] = 2 if shared_site(o) else 1
     if o["id"] in LOGO:
         x["lg"] = LOGO[o["id"]]
     if o.get("note"):
         x["nt"] = clean(o["note"])
-    if o.get("keywords"):
-        x["kw"] = o["keywords"]
+    kw = " ".join(v for v in (str(o.get("keywords") or ""), GROUP_KW.get(o.get("group"), "")) if v)
+    if kw:
+        x["kw"] = kw
     return x
 
 

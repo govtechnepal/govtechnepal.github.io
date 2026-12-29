@@ -362,11 +362,11 @@
   }
   /* the blue tick beside a name: the details were matched with the office's own website, and when. A button where it stands alone,
      a plain picture inside a link or a button. The words come up on tap, hover or focus (tkShow). */
-  function tick(on, plain) {
+  function tick(on, plain, page) {
     var t = el(plain ? 'span' : 'button', 'tk'); if (plain) t.setAttribute('role', 'img'); else t.type = 'button';
-    t.setAttribute('aria-label', String(C.tk_t || '').replace('{date}', date(on))); t.appendChild(icon('tick')); return t;
+    t.setAttribute('aria-label', String((page ? C.tk_tp : C.tk_t) || '').replace('{date}', date(on))); t.appendChild(icon('tick')); return t;
   }
-  function addTick(b, x, plain) { if (b && x.k) { b.appendChild(document.createTextNode(' ')); b.appendChild(tick(x.ro, plain)); } }
+  function addTick(b, x, plain) { if (b && x.k) { b.appendChild(document.createTextNode(' ')); b.appendChild(tick(x.ro, plain, x.k === 2)); } }
   var tkB = null, tkOf = null, tkPin = false;
   function tkHide() { if (tkB && tkB.parentNode) tkB.parentNode.removeChild(tkB); tkB = tkOf = null; tkPin = false; }
   function tkShow(t) {
@@ -386,7 +386,7 @@
   document.addEventListener('focusin', function (e) { var t = tkAt(e), v = false; try { v = t && t.matches(':focus-visible'); } catch (x) {} if (v) tkShow(t); else if (!t) tkHide(); });
   document.addEventListener('scroll', function () { if (tkB) tkHide(); }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tkB) { e.preventDefault(); e.stopPropagation(); tkHide(); } }, true);
-  $$('.o-row[data-k]').forEach(function (r) { var b = $('.o-name b', r); if (b) addTick(b, { k: 1, ro: r.getAttribute('data-k') }); });
+  $$('.o-row[data-k]').forEach(function (r) { var b = $('.o-name b', r); if (b) addTick(b, { k: r.hasAttribute('data-kp') ? 2 : 1, ro: r.getAttribute('data-k') }); });
 
   /* the office's own logo, or the sign of its kind where there is none; a picture that fails gives way to the sign */
   var OBASE = String(T.data || 'offices.js').replace(/offices\.js.*$/, '') + 'assets/off/';
@@ -590,7 +590,10 @@
       var chips = el('div', 'pchips'), type = '', types = [];
       loc.forEach(function (x) { if (types.indexOf(x.g) < 0) types.push(x.g); });
       b.appendChild(chips);
-      section(b, C.pl_fed, fed.concat(other), 'ps-fed'); section(b, C.pl_dcc, dcc, 'ps-dcc');
+      /* the administration offices first, then the others by kind; a long list opens with the first few and one button for the rest */
+      fed.sort(function (x, y) { return (/^dao/.test(x.i) ? 0 : 1) - (/^dao/.test(y.i) ? 0 : 1) || (DATA.groups[x.g][2] < DATA.groups[y.g][2] ? -1 : DATA.groups[x.g][2] > DATA.groups[y.g][2] ? 1 : 0); });
+      var fs = section(b, C.pl_fed, fed.concat(other), 'ps-fed'), FEW = 6, cut = fed.length + other.length > FEW + 2, moreB = null; section(b, C.pl_dcc, dcc, 'ps-dcc');
+      if (cut && fs) { moreB = el('button', 'btn line sm ps-more', C.pl_allof.replace('{n}', num(fed.length + other.length))); moreB.type = 'button'; moreB.addEventListener('click', function () { cut = false; apply(); }); fs.appendChild(moreB); }
       var ls = section(b, C.pl_local, loc, 'ps-loc');
       var none = el('p', 'ps-none', C.pl_none); none.hidden = true; b.appendChild(none);
       var pb = el('button', 'pc wide'); pb.type = 'button'; pb.appendChild(el('b', '', C.pl_prov_off + ': ' + pvName(d[3]))); pb.appendChild(el('small', '', nOffices(prov.length) + '. ' + C.pl_prov_note));
@@ -601,11 +604,12 @@
           var n = 0, isLoc = s === ls;
           $$('.pr', s).forEach(function (r, k) {
             var ok = M(r.getAttribute('data-q') || '', toks) && (!type || !isLoc || String(loc[k].g) === type);
-            r.hidden = !ok; if (ok) n++;
+            r.hidden = !ok || (cut && s === fs && !toks.length && k >= FEW); if (ok) n++;
           });
           if (type && !isLoc) n = 0;
           s.hidden = n === 0; shown += n; var c = $('h3 .n', s); if (c) c.textContent = num(n);
         }); }
+        if (moreB) moreB.hidden = !cut || toks.length > 0;
         pass(); if (toks.length && !shown) { M = hitz; pass(); }
         none.hidden = shown > 0;
       }
@@ -618,7 +622,7 @@
         mk(C.pl_all, '');
         types.forEach(function (g) { mk(DATA.groups[g][L] + ' ' + num(loc.filter(function (x) { return x.g === g; }).length), String(g)); });
       }
-      f.addEventListener('input', apply);
+      f.addEventListener('input', apply); if (cut) apply();
     } };
   }
   function viewCard(id) {
