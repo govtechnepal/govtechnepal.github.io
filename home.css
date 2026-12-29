@@ -1743,7 +1743,7 @@ u.c1{background:var(--c1)}u.c2{background:var(--c2)}u.c3{background:var(--c3)}
   .bt-n{font-size:2.3rem}
   .bt-int .bt-n,.bt-vot .bt-n,.bt-nid .bt-n{font-size:2.7rem}
 }
-@media (min-width:1080px){.bt:not(.bt-int):not(.bt-vot):not(.bt-nid){grid-column:span 3}.bt-g{gap:1rem}.bt-int .bt-n,.bt-vot .bt-n,.bt-nid .bt-n{font-size:3.1rem}.bt-int .bt-c,.bt-vot .bt-c,.bt-nid .bt-c{font-size:1.05rem}}
+@media (min-width:1080px){.bt:not(.bt-int):not(.bt-vot):not(.bt-nid):not(.bt-trk){grid-column:span 3}.bt-g{gap:1rem}.bt-int .bt-n,.bt-vot .bt-n,.bt-nid .bt-n{font-size:3.1rem}.bt-int .bt-c,.bt-vot .bt-c,.bt-nid .bt-c{font-size:1.05rem}}
 /* tiles come in one after another, then the charts grow */
 @media (prefers-reduced-motion:no-preference){
   .bt-g.pre .bt{opacity:0;transform:translateY(18px)}
@@ -1849,7 +1849,7 @@ html:lang(en) .hero h1::after{display:none}
 @media (max-width:640px){.cl-x .nr{display:none}}
 
 /* the trekking routes: a flat map of districts and a plain list, across the whole width; nothing here stands for a strength of signal */
-.bt.bt-trk.bt-trk{grid-column:1/-1}
+.bt.bt-trk{grid-column:1/-1}
 .trk{display:block;width:100%;height:auto}.trk path{fill:var(--track);stroke:var(--surface);stroke-width:2;stroke-linejoin:round}.trk path.on{fill:var(--c2)}
 .trk-m small{display:block;margin-top:.35rem;font-size:.85rem;line-height:1.35;color:var(--muted)}
 .trk-l{list-style:none;margin:.8rem 0 0;padding:0;display:grid;align-content:space-between}
@@ -1857,6 +1857,6 @@ html:lang(en) .hero h1::after{display:none}
 .trk-l b{font-weight:600}.trk-l span{color:var(--muted)}.trk-l .m{color:var(--primary);font-weight:600}
 @media (min-width:760px){.bt-trk>a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:2.2rem}.bt-trk .bt-t{grid-column:1/-1}.bt-trk .bt-v{display:contents}.trk-m{grid-column:1;margin-top:.7rem}.trk-l{grid-column:2;grid-row:2/span 3;margin-top:.5rem}.bt-trk .bt-s{grid-column:1}}
 @media (min-width:1080px){.bt-trk .bt-n{font-size:3.1rem}}
-.pd-al{display:flex;gap:.7rem;margin:0 0 1rem;padding:.85rem 1rem;border-radius:16px;border:1px solid var(--c1);background:var(--surface)}.pd-al .i{flex:none;width:1.4rem;height:1.4rem;margin-top:.15rem;color:var(--c1)}
+.pd-al{display:flex;gap:.7rem;margin:1rem 0;padding:.85rem 1rem;border-radius:16px;border:1px solid var(--c1);background:var(--surface)}.pd-al .i{flex:none;width:1.4rem;height:1.4rem;margin-top:.15rem;color:var(--c1)}
 .pd-al p{margin:0;line-height:1.5}.pd-al p+p{margin-top:.4rem}.pd-al p:first-child{font-weight:700}
 .dlg .pd-g.wide .pd-routes{gap:0}.pd-routes li{padding:.45rem 0;border-top:1px solid var(--line)}.pd-routes .pd-v{font:500 .97rem/1.4 var(--body);color:var(--muted);text-align:right}

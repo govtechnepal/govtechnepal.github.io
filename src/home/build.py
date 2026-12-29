@@ -1384,8 +1384,8 @@ class Site:
              ("ibf", "payments", "hd_ibf", (("NPR " if self.lang == "en" else "रु. ") + bn(ibf[0]["v"]).rstrip("B").replace(" खर्ब", ""), "billion" if self.lang == "en" else "खर्ब"), s("bt_ibf"),
               '<ul class="bt-bars">' + "".join(f'<li><span>{e(pk(r["t"]))}</span><b>{bn(r["v"])}</b><i><u class="c{k}" style="width:{100 * r["v"] / ibf[0]["v"]:.1f}%"></u></i></li>' for r, k in zip(ibf[:2], (1, 2))) + "</ul>", "hd_nrb2"),
              ("mob", "payments", "hd_mob", acc[0]["v"], s("bt_mob"), bars([(r, r["v"]) for r in acc[:3]], lambda r: r["t"], acc[0]["v"]), "hd_nrb"),
-             ("trk", "trek", "hd_trk", by["trek"]["tiles"][0]["v"], s("bt_trk"), self.trek_tile(by["trek"]), "hd_ntc"),
-             ("dem", "shares", "hd_dem", dem[0]["v"], s("bt_dem"), bars([(r, r["v"]) for r in dem], lambda r: r["s"], dem[0]["v"]), "hd_cdsc")]
+             ("dem", "shares", "hd_dem", dem[0]["v"], s("bt_dem"), bars([(r, r["v"]) for r in dem], lambda r: r["s"], dem[0]["v"]), "hd_cdsc"),
+             ("trk", "trek", "hd_trk", by["trek"]["tiles"][0]["v"], s("bt_trk"), self.trek_tile(by["trek"]), "hd_ntc")]
         if cur == "home":  # the home page keeps to one large row and one small one
             T = [x for x in T if x[0] in ("int", "nid", "vot", "g4", "pas", "lic", "qr")]
         li = []
