@@ -1165,7 +1165,7 @@ class Site:
             return ""
         box = lambda k, ic, v, small: (f'<div class="opf{"" if v else " np"}"><dt>{icon(ic)}{s(k)}</dt><dd><b>{e(pk(v)) if v else s("op_np")}</b>'
                                        + (f'<small>{e(pk(small))}</small>' if small else "") + "</dd></div>")
-        return f'<dl class="op-f">{box("op_price", "money", o.get("price"), o.get("price_s"))}{box("op_time", "clock", o.get("time"), o.get("time_s"))}</dl>'
+        return f'<dl class="op-f">{box("op_price", "budget", o.get("price"), o.get("price_s"))}{box("op_time", "clock", o.get("time"), o.get("time_s"))}</dl>'
 
     def opt_line(self, o):
         """Price and time in one short line, for a search result and the picker."""
@@ -1207,8 +1207,8 @@ class Site:
         cards, guides = {}, []
         for x in self.services:
             pk = self.pick
-            parts = [f'<p class="svc-sum">{e(pk(x["sum"]))}</p>']
             O = self.options.get(x["id"])
+            parts = [f'<p class="svc-sum"{self.opt_only(O, "fees")}>{e(pk(x["sum"]))}</p>']  # once a kind is chosen, its price and time come first
             only = lambda k: self.opt_only(O, k)  # a part of the card that goes with some of its options only
             if O:
                 parts.append(self.opt_html(x, O, ext, host))

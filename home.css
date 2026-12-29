@@ -1862,7 +1862,7 @@ html:lang(ne) .mp-h{font-weight:700;letter-spacing:0}
 
 /* a card with several things to do, each by province (driving licence) */
 /* the kinds of a service: which one, then its price and time before the steps */
-.op{margin-top:1rem}
+nav.op{margin-top:1rem;padding:0;max-width:none}
 .op-q{margin:0 0 .5rem;font-weight:700}
 .op .op-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr));gap:.5rem}
 .svc-links .op-a.btn{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.15rem;min-height:3.4rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:.9rem;background:var(--bg-alt);color:var(--text);text-decoration:none;line-height:1.35}
