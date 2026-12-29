@@ -1369,3 +1369,4 @@ html{scroll-padding-bottom:5rem}
 .dx-priv{color:var(--muted);font-size:.9rem;margin:.3rem 0 0;line-height:1.45}
 .dx .svc-src{margin-top:.9rem}
 .sv-more{display:flex;flex-wrap:wrap;gap:.5rem}
+@media (max-width:640px){.dx-row input{flex-basis:100%;letter-spacing:.02em}.dx-row .btn{flex:1 1 auto}}
