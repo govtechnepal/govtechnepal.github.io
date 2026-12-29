@@ -2,31 +2,709 @@
  "read_on": "2026-12-29",
  "note": "Only offices whose own page or notice says that they serve people on public holidays. `days` are the holidays (ids of holidays.json) the notice names that were still to come on read_on; `eid` 1: also Eid al-Fitr, on the day the government sets; `daily` 1: day and night, every day. A row leaves the page by itself after its last day. Add a row only after reading the office's own words.",
  "offices": [
-  {"id": "passports", "k": "id", "office": "passports", "name": ["Department of Passports", "राहदानी विभाग"], "dist": "Kathmandu", "svc": ["Passport", "राहदानी"], "days": ["tamu-lhochhar", "prithvi-jayanti", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar", "ghode-jatra"], "hours": ["9 am to 4 pm", "बिहान ९ देखि अपरान्ह ४ बजेसम्म"], "note": ["Open on other government holidays that fall from Monday to Friday, except New Year, Labour Day, Constitution Day, Dashain, Tihar, Chhath and Holi.", "सोमबारदेखि शुक्रबारसम्म पर्ने अरू सरकारी बिदामा पनि खुल्छ। नव वर्ष, मजदुर दिवस, संविधान दिवस, दशैँ, तिहार, छठ र होलीमा बन्द।"], "src": ["its page, updated on 17 April 2026", "विभागको पृष्ठ, २०२६ अप्रिल १७ मा अद्यावधिक"], "url": "https://nepalpassport.gov.np/updates/update-48"},
-  {"id": "dao-daokathmandu", "k": "id", "office": "daokathmandu", "name": ["District Administration Office, Kathmandu", "जिल्ला प्रशासन कार्यालय, काठमाडौँ"], "dist": "Kathmandu", "svc": ["Citizenship, passport and national ID", "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"], "days": ["tamu-lhochhar", "prithvi-jayanti", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar", "ghode-jatra"], "eid": 1, "notice": [1, 2], "url": "https://daokathmandu.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-va-pa-rava-ha-sama-bna-thha-sa-14"},
-  {"id": "tuth", "k": "health", "name": ["Tribhuvan University Teaching Hospital, Maharajgunj", "त्रिभुवन विश्वविद्यालय शिक्षण अस्पताल, महाराजगञ्ज"], "dist": "Kathmandu", "svc": ["All hospital services on 15 Poush, emergency day and night all year", "पुस १५ मा अस्पतालका सबै सेवा, आकस्मिक सेवा वर्षैभरि दिनरात"], "days": ["tamu-lhochhar"], "daily": 1, "note": ["Its site gives shorter outpatient hours for public holidays; ask for the time.", "बिदाका दिन ओपीडीको समय छोटो हुने अस्पतालको साइटमा छ, समय सोध्नुहोस्।"], "notice": [9, 14], "url": "https://tuth.org.np/"},
-  {"id": "licence-ekantakuna", "k": "other", "name": ["Transport Management Office (Driving Licence), Ekantakuna", "यातायात व्यवस्था कार्यालय (सवारी चालक अनुमतिपत्र), एकान्तकुना"], "dist": "Lalitpur", "svc": ["Licence renewal and the office's other transport services", "लाइसेन्स नवीकरण र कार्यालयका अरू यातायात सेवा"], "days": ["tamu-lhochhar", "prithvi-jayanti", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar", "ghode-jatra"], "eid": 1, "notice": [1, 15], "url": "https://ekantakunalicense.bagamati.gov.np/content/289/kdfkldsfkl/"},
-  {"id": "airport-immigration", "k": "other", "name": ["Immigration Office, Tribhuvan International Airport", "त्रिभुवन अन्तर्राष्ट्रिय विमानस्थल अध्यागमन कार्यालय"], "dist": "Kathmandu", "svc": ["Arrival, departure and visa on arrival", "आगमन, प्रस्थान र आगमनमा भिसा"], "days": [], "daily": 1, "src": ["its About page", "कार्यालयको परिचय पृष्ठ"], "url": "https://tia.immigration.gov.np/about-us"},
-  {"id": "bank-revenue", "k": "other", "office": "nrb", "name": ["Bank counters that collect government revenue", "सरकारी राजस्व उठाउने बैंकका काउन्टर"], "dist": "", "svc": ["Paying tax and revenue only", "कर र राजस्व बुझाउने काम मात्र"], "days": ["tamu-lhochhar", "prithvi-jayanti"], "note": ["For the month of Poush, as told by Nepal Rastra Bank.", "पुस महिनाका लागि, नेपाल राष्ट्र बैंकको निर्देशनअनुसार।"], "notice": [9, 8], "url": "https://www.nrb.org.np/contents/uploads/2026/12/Notice-13.pdf"},
-  {"id": "kanti", "k": "health", "name": ["Kanti Children's Hospital, Maharajgunj", "कान्ति बाल अस्पताल, महाराजगञ्ज"], "dist": "Kathmandu", "svc": ["Emergency, pharmacy, blood bank, X-ray and CT scan", "आकस्मिक सेवा, फार्मेसी, ब्लड बैंक, एक्सरे र सिटी स्क्यान"], "days": [], "daily": 1, "src": ["its citizen charter", "अस्पतालको नागरिक बडापत्र"], "url": "https://kantichildrenhospital.gov.np/pages/citizen-charter/"},
-  {"id": "bir", "k": "health", "name": ["Bir Hospital", "वीर अस्पताल"], "dist": "Kathmandu", "svc": ["Emergency", "आकस्मिक सेवा"], "days": [], "daily": 1, "src": ["its home page", "अस्पतालको गृहपृष्ठ"], "url": "https://www.birhospital.gov.np/en"},
-  {"id": "dao-daokavrepalanchok", "k": "id", "office": "daokavrepalanchok", "name": ["District Administration Office, Kavrepalanchok", "जिल्ला प्रशासन कार्यालय, काभ्रेपलाञ्चोक"], "dist": "Kavrepalanchok", "svc": ["Citizenship, passport and national ID", "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"], "days": ["tamu-lhochhar", "prithvi-jayanti", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar"], "eid": 1, "notice": [1, 9], "url": "https://daokavrepalanchok.moha.gov.np/post/sa-lka-sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-va-pa-rava-ha-sama-bna-thha"},
-  {"id": "dao-daonuwakot", "k": "id", "office": "daonuwakot", "name": ["District Administration Office, Nuwakot", "जिल्ला प्रशासन कार्यालय, नुवाकोट"], "dist": "Nuwakot", "svc": ["Citizenship, passport and national ID", "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"], "days": ["tamu-lhochhar", "prithvi-jayanti", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar"], "eid": 1, "notice": [1, 17], "url": "https://daonuwakot.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-va-pa-rava-ha-sama-bna-thha-sa-13"},
-  {"id": "dao-daorasuwa", "k": "id", "office": "daorasuwa", "name": ["District Administration Office, Rasuwa", "जिल्ला प्रशासन कार्यालय, रसुवा"], "dist": "Rasuwa", "svc": ["Citizenship, passport and national ID", "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"], "days": ["tamu-lhochhar", "prithvi-jayanti", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar", "sonam-lhochhar"], "eid": 1, "notice": [1, 4], "url": "https://daorasuwa.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-na-sama-ta-sa-va-pa-rava-ha-sania-ca-lna-rahana"},
-  {"id": "dao-daochitwan", "k": "id", "office": "daochitwan", "name": ["District Administration Office, Chitwan", "जिल्ला प्रशासन कार्यालय, चितवन"], "dist": "Chitwan", "svc": ["Citizenship, passport and national ID", "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"], "days": ["tamu-lhochhar", "prithvi-jayanti", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar"], "eid": 1, "notice": [1, 3], "url": "https://daochitwan.moha.gov.np/post/sama-vata-sa-lka-sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-va-pa-rava-haka"},
-  {"id": "dao-daojhapa", "k": "id", "office": "daojhapa", "name": ["District Administration Office, Jhapa", "जिल्ला प्रशासन कार्यालय, झापा"], "dist": "Jhapa", "svc": ["Citizenship, passport and national ID", "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"], "days": ["tamu-lhochhar", "prithvi-jayanti", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar"], "eid": 1, "notice": [1, 10], "url": "https://daojhapa.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-va-pa-rava-ha-ha-na-sama-bna-thha-18"},
-  {"id": "aaodamak", "k": "id", "office": "d-aaodamak", "name": ["Area Administration Office, Damak", "इलाका प्रशासन कार्यालय, दमक"], "dist": "Jhapa", "svc": ["Citizenship, passport and national ID", "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"], "days": ["tamu-lhochhar", "prithvi-jayanti", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar"], "eid": 1, "notice": [12, 30, 2082], "url": "https://aaodamak.moha.gov.np/post/sa-lma-sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-va-pa-rava-ha-ha-na-sama-2"},
-  {"id": "dao-daosolukhumbu", "k": "id", "office": "daosolukhumbu", "name": ["District Administration Office, Solukhumbu", "जिल्ला प्रशासन कार्यालय, सोलुखुम्वु"], "dist": "Solukhumbu", "svc": ["Citizenship, passport and national ID", "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"], "days": ["tamu-lhochhar", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar"], "eid": 1, "notice": [1, 16], "url": "https://daosolukhumbu.moha.gov.np/post/sa-lka-sa-ra-vajana-ka-va-tha-ma-sama-ta-sa-va-pa-rava-ha-ha-na-sama-bna-thha-sa-2"},
-  {"id": "dao-daoudayapur", "k": "id", "office": "daoudayapur", "name": ["District Administration Office, Udayapur", "जिल्ला प्रशासन कार्यालय, उदयपुर"], "dist": "Udayapur", "svc": ["Citizenship, passport and national ID", "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"], "days": ["tamu-lhochhar", "prithvi-jayanti", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar"], "eid": 1, "notice": [1, 7], "url": "https://aaokatari.moha.gov.np/post/notice-regarding-service-provision-even-on-public-holidays-in-2083-b-s"},
-  {"id": "dao-daokaski", "k": "id", "office": "daokaski", "name": ["District Administration Office, Kaski", "जिल्ला प्रशासन कार्यालय, कास्की"], "dist": "Kaski", "svc": ["Citizenship, passport and national ID", "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"], "days": ["tamu-lhochhar", "prithvi-jayanti", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar"], "eid": 1, "notice": [12, 30, 2082], "url": "https://daokaski.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-ra-vajana-ka-sa-va-pa-rava-ha-sama-12"},
-  {"id": "dao-daotanahu", "k": "id", "office": "daotanahu", "name": ["District Administration Office, Tanahu", "जिल्ला प्रशासन कार्यालय, तनहुँ"], "dist": "Tanahun", "svc": ["Citizenship, passport and national ID", "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"], "days": ["tamu-lhochhar", "prithvi-jayanti", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar"], "eid": 1, "notice": [1, 11], "url": "https://daotanahu.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-ra-vajana-ka-sa-va-pa-rava-ha-ha-10"},
-  {"id": "dao-daobaglung", "k": "id", "office": "daobaglung", "name": ["District Administration Office, Baglung", "जिल्ला प्रशासन कार्यालय, बागलुङ"], "dist": "Baglung", "svc": ["Citizenship, passport and national ID", "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"], "days": ["tamu-lhochhar", "prithvi-jayanti", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar"], "eid": 1, "notice": [12, 30, 2082], "url": "https://daobaglung.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-ra-vajana-ka-sa-va-pa-ra-vaha-ha"},
-  {"id": "dao-daonawalparasiwest", "k": "id", "office": "daonawalparasiwest", "name": ["District Administration Office, Nawalparasi (Bardaghat Susta West)", "जिल्ला प्रशासन कार्यालय, नवलपरासी (बर्दघाट सुस्ता पश्चिम)"], "dist": "Nawalparasi (Bardaghat Susta West)", "svc": ["Citizenship, passport and national ID", "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"], "days": ["tamu-lhochhar", "prithvi-jayanti", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar", "martyrs-day", "sonam-lhochhar", "maha-shivaratri"], "eid": 1, "notice": [1, 2], "url": "https://daonawalparasiwest.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-na-sa-va-pa-rava-ha-ha-na-sama-bna-thha-sa-cana-12"},
-  {"id": "aaorampur", "k": "id", "office": "d-aaorampur-moha", "name": ["Area Administration Office, Rampur", "इलाका प्रशासन कार्यालय, रामपुर"], "dist": "Palpa", "svc": ["Citizenship, passport, national ID, certified papers", "नागरिकता, राहदानी, राष्ट्रिय परिचयपत्र र प्रमाणित गर्ने काम"], "days": ["tamu-lhochhar", "prithvi-jayanti", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar", "sonam-lhochhar"], "eid": 1, "notice": [1, 11], "url": "https://aaorampur.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-nama-sa-va-pa-rava-ha-ha-na-sama-bna-thha-sa-cana-11"},
-  {"id": "dao-daobardiya", "k": "id", "office": "daobardiya", "name": ["District Administration Office, Bardiya", "जिल्ला प्रशासन कार्यालय, बर्दिया"], "dist": "Bardiya", "svc": ["Citizenship, passport and national ID", "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"], "days": ["tamu-lhochhar", "prithvi-jayanti", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar", "sonam-lhochhar"], "eid": 1, "notice": [11, 25, 2082], "url": "https://daobardiya.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-ra-vajana-ka-sa-va-pa-rava-ha-ha-7"},
-  {"id": "dao-daorukumwest", "k": "id", "office": "daorukumwest", "name": ["District Administration Office, Rukum West", "जिल्ला प्रशासन कार्यालय, रुकुम (पश्चिम भाग)"], "dist": "Rukum West", "svc": ["Citizenship, passport and national ID", "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"], "days": ["tamu-lhochhar", "prithvi-jayanti", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar", "sonam-lhochhar"], "eid": 1, "notice": [1, 17], "url": "https://daorukumwest.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-na-sama-ta-sa-va-pa-rava-ha-sania-ca-lna-rahana-2"},
-  {"id": "dao-daokalikot", "k": "id", "office": "daokalikot", "name": ["District Administration Office, Kalikot", "जिल्ला प्रशासन कार्यालय, कालीकोट"], "dist": "Kalikot", "svc": ["Citizenship, passport and national ID", "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"], "days": ["tamu-lhochhar", "prithvi-jayanti", "maghe-sankranti", "democracy-day", "womens-day", "gyalpo-lhosar"], "eid": 1, "notice": [1, 3], "url": "https://daokalikot.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-ra-vajana-ka-sa-va-pa-rava-ha-ha-8"},
-  {"id": "bhim", "k": "health", "name": ["Bhim Hospital, Bhairahawa", "भीम अस्पताल, भैरहवा"], "dist": "Rupandehi", "svc": ["Emergency and pharmacy", "आकस्मिक सेवा र फार्मेसी"], "days": [], "daily": 1, "src": ["its services page", "अस्पतालको सेवा पृष्ठ"], "url": "https://bhimhospital.lumbini.gov.np/pages/services"},
-  {"id": "seti", "k": "health", "name": ["Seti Provincial Hospital, Dhangadhi", "सेती प्रादेशिक अस्पताल, धनगढी"], "dist": "Kailali", "svc": ["Emergency, ambulance, pharmacy, laboratory and radiology", "आकस्मिक सेवा, एम्बुलेन्स, फार्मेसी, प्रयोगशाला र रेडियोलोजी"], "days": [], "daily": 1, "src": ["its emergency page", "अस्पतालको आपतकालीन सेवा पृष्ठ"], "url": "https://sph.gov.np/pages/897311086/"}
+  {
+   "id": "passports",
+   "k": "id",
+   "office": "passports",
+   "name": [
+    "Department of Passports",
+    "राहदानी विभाग"
+   ],
+   "dist": "Kathmandu",
+   "svc": [
+    "Passport",
+    "राहदानी"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar",
+    "ghode-jatra"
+   ],
+   "hours": [
+    "9 am to 4 pm",
+    "बिहान ९ देखि अपरान्ह ४ बजेसम्म"
+   ],
+   "note": [
+    "Open on other government holidays that fall from Monday to Friday, except New Year, Labour Day, Constitution Day, Dashain, Tihar, Chhath and Holi.",
+    "सोमबारदेखि शुक्रबारसम्म पर्ने अरू सरकारी बिदामा पनि खुल्छ। नव वर्ष, मजदुर दिवस, संविधान दिवस, दशैँ, तिहार, छठ र होलीमा बन्द।"
+   ],
+   "src": [
+    "its page, 17 April 2026",
+    "२०२६ अप्रिल १७"
+   ],
+   "url": "https://nepalpassport.gov.np/updates/update-48"
+  },
+  {
+   "id": "dao-daokathmandu",
+   "k": "id",
+   "office": "daokathmandu",
+   "name": [
+    "District Administration Office, Kathmandu",
+    "जिल्ला प्रशासन कार्यालय, काठमाडौँ"
+   ],
+   "dist": "Kathmandu",
+   "svc": [
+    "Citizenship, passport and national ID",
+    "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar",
+    "ghode-jatra"
+   ],
+   "eid": 1,
+   "notice": [
+    1,
+    2
+   ],
+   "url": "https://daokathmandu.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-va-pa-rava-ha-sama-bna-thha-sa-14"
+  },
+  {
+   "id": "licence-ekantakuna",
+   "k": "other",
+   "name": [
+    "Transport Management Office (Driving Licence), Ekantakuna",
+    "यातायात व्यवस्था कार्यालय (सवारी चालक अनुमतिपत्र), एकान्तकुना"
+   ],
+   "dist": "Lalitpur",
+   "svc": [
+    "Licence renewal and the office's other transport services",
+    "लाइसेन्स नवीकरण र कार्यालयका अरू यातायात सेवा"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar",
+    "ghode-jatra"
+   ],
+   "eid": 1,
+   "notice": [
+    1,
+    15
+   ],
+   "url": "https://ekantakunalicense.bagamati.gov.np/content/289/kdfkldsfkl/"
+  },
+  {
+   "id": "tuth",
+   "k": "health",
+   "name": [
+    "Tribhuvan University Teaching Hospital, Maharajgunj",
+    "त्रिभुवन विश्वविद्यालय शिक्षण अस्पताल, महाराजगञ्ज"
+   ],
+   "dist": "Kathmandu",
+   "svc": [
+    "All hospital services on 15 Poush, emergency day and night all year",
+    "पुस १५ मा अस्पतालका सबै सेवा, आकस्मिक सेवा वर्षैभरि दिनरात"
+   ],
+   "days": [
+    "tamu-lhochhar"
+   ],
+   "daily": 1,
+   "note": [
+    "Its site gives shorter outpatient hours for public holidays; ask for the time.",
+    "बिदाका दिन ओपीडीको समय छोटो हुने अस्पतालको साइटमा छ, समय सोध्नुहोस्।"
+   ],
+   "notice": [
+    9,
+    14
+   ],
+   "url": "https://tuth.org.np/"
+  },
+  {
+   "id": "airport-immigration",
+   "k": "other",
+   "name": [
+    "Immigration Office, Tribhuvan International Airport",
+    "त्रिभुवन अन्तर्राष्ट्रिय विमानस्थल अध्यागमन कार्यालय"
+   ],
+   "dist": "Kathmandu",
+   "svc": [
+    "Arrival, departure and visa on arrival",
+    "आगमन, प्रस्थान र आगमनमा भिसा"
+   ],
+   "days": [],
+   "daily": 1,
+   "src": [
+    "its About page",
+    "कार्यालयको परिचय पृष्ठ"
+   ],
+   "url": "https://tia.immigration.gov.np/about-us"
+  },
+  {
+   "id": "bank-revenue",
+   "k": "other",
+   "office": "nrb",
+   "name": [
+    "Bank counters that collect government revenue",
+    "सरकारी राजस्व उठाउने बैंकका काउन्टर"
+   ],
+   "dist": "",
+   "svc": [
+    "Paying tax and revenue only",
+    "कर र राजस्व बुझाउने काम मात्र"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti"
+   ],
+   "note": [
+    "For the month of Poush, as told by Nepal Rastra Bank.",
+    "पुस महिनाका लागि, नेपाल राष्ट्र बैंकको निर्देशनअनुसार।"
+   ],
+   "notice": [
+    9,
+    8
+   ],
+   "url": "https://www.nrb.org.np/contents/uploads/2026/12/Notice-13.pdf"
+  },
+  {
+   "id": "kanti",
+   "k": "health",
+   "name": [
+    "Kanti Children's Hospital, Maharajgunj",
+    "कान्ति बाल अस्पताल, महाराजगञ्ज"
+   ],
+   "dist": "Kathmandu",
+   "svc": [
+    "Emergency, pharmacy, blood bank, X-ray and CT scan",
+    "आकस्मिक सेवा, फार्मेसी, ब्लड बैंक, एक्सरे र सिटी स्क्यान"
+   ],
+   "days": [],
+   "daily": 1,
+   "src": [
+    "its citizen charter",
+    "अस्पतालको नागरिक बडापत्र"
+   ],
+   "url": "https://kantichildrenhospital.gov.np/pages/citizen-charter/"
+  },
+  {
+   "id": "bir",
+   "k": "health",
+   "name": [
+    "Bir Hospital",
+    "वीर अस्पताल"
+   ],
+   "dist": "Kathmandu",
+   "svc": [
+    "Emergency",
+    "आकस्मिक सेवा"
+   ],
+   "days": [],
+   "daily": 1,
+   "src": [
+    "its home page",
+    "अस्पतालको गृहपृष्ठ"
+   ],
+   "url": "https://www.birhospital.gov.np/en"
+  },
+  {
+   "id": "dao-daokavrepalanchok",
+   "k": "id",
+   "office": "daokavrepalanchok",
+   "name": [
+    "District Administration Office, Kavrepalanchok",
+    "जिल्ला प्रशासन कार्यालय, काभ्रेपलाञ्चोक"
+   ],
+   "dist": "Kavrepalanchok",
+   "svc": [
+    "Citizenship, passport and national ID",
+    "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar"
+   ],
+   "eid": 1,
+   "notice": [
+    1,
+    9
+   ],
+   "url": "https://daokavrepalanchok.moha.gov.np/post/sa-lka-sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-va-pa-rava-ha-sama-bna-thha"
+  },
+  {
+   "id": "dao-daonuwakot",
+   "k": "id",
+   "office": "daonuwakot",
+   "name": [
+    "District Administration Office, Nuwakot",
+    "जिल्ला प्रशासन कार्यालय, नुवाकोट"
+   ],
+   "dist": "Nuwakot",
+   "svc": [
+    "Citizenship, passport and national ID",
+    "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar"
+   ],
+   "eid": 1,
+   "notice": [
+    1,
+    17
+   ],
+   "url": "https://daonuwakot.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-va-pa-rava-ha-sama-bna-thha-sa-13"
+  },
+  {
+   "id": "dao-daorasuwa",
+   "k": "id",
+   "office": "daorasuwa",
+   "name": [
+    "District Administration Office, Rasuwa",
+    "जिल्ला प्रशासन कार्यालय, रसुवा"
+   ],
+   "dist": "Rasuwa",
+   "svc": [
+    "Citizenship, passport and national ID",
+    "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar",
+    "sonam-lhochhar"
+   ],
+   "eid": 1,
+   "notice": [
+    1,
+    4
+   ],
+   "url": "https://daorasuwa.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-na-sama-ta-sa-va-pa-rava-ha-sania-ca-lna-rahana"
+  },
+  {
+   "id": "dao-daochitwan",
+   "k": "id",
+   "office": "daochitwan",
+   "name": [
+    "District Administration Office, Chitwan",
+    "जिल्ला प्रशासन कार्यालय, चितवन"
+   ],
+   "dist": "Chitwan",
+   "svc": [
+    "Citizenship, passport and national ID",
+    "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar"
+   ],
+   "eid": 1,
+   "notice": [
+    1,
+    3
+   ],
+   "url": "https://daochitwan.moha.gov.np/post/sama-vata-sa-lka-sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-va-pa-rava-haka"
+  },
+  {
+   "id": "dao-daojhapa",
+   "k": "id",
+   "office": "daojhapa",
+   "name": [
+    "District Administration Office, Jhapa",
+    "जिल्ला प्रशासन कार्यालय, झापा"
+   ],
+   "dist": "Jhapa",
+   "svc": [
+    "Citizenship, passport and national ID",
+    "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar"
+   ],
+   "eid": 1,
+   "notice": [
+    1,
+    10
+   ],
+   "url": "https://daojhapa.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-va-pa-rava-ha-ha-na-sama-bna-thha-18"
+  },
+  {
+   "id": "aaodamak",
+   "k": "id",
+   "office": "d-aaodamak",
+   "name": [
+    "Area Administration Office, Damak",
+    "इलाका प्रशासन कार्यालय, दमक"
+   ],
+   "dist": "Jhapa",
+   "svc": [
+    "Citizenship, passport and national ID",
+    "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar"
+   ],
+   "eid": 1,
+   "notice": [
+    12,
+    30,
+    2082
+   ],
+   "url": "https://aaodamak.moha.gov.np/post/sa-lma-sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-va-pa-rava-ha-ha-na-sama-2"
+  },
+  {
+   "id": "dao-daosolukhumbu",
+   "k": "id",
+   "office": "daosolukhumbu",
+   "name": [
+    "District Administration Office, Solukhumbu",
+    "जिल्ला प्रशासन कार्यालय, सोलुखुम्वु"
+   ],
+   "dist": "Solukhumbu",
+   "svc": [
+    "Citizenship, passport and national ID",
+    "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar"
+   ],
+   "eid": 1,
+   "notice": [
+    1,
+    16
+   ],
+   "url": "https://daosolukhumbu.moha.gov.np/post/sa-lka-sa-ra-vajana-ka-va-tha-ma-sama-ta-sa-va-pa-rava-ha-ha-na-sama-bna-thha-sa-2"
+  },
+  {
+   "id": "dao-daoudayapur",
+   "k": "id",
+   "office": "daoudayapur",
+   "name": [
+    "District Administration Office, Udayapur",
+    "जिल्ला प्रशासन कार्यालय, उदयपुर"
+   ],
+   "dist": "Udayapur",
+   "svc": [
+    "Citizenship, passport and national ID",
+    "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar"
+   ],
+   "eid": 1,
+   "notice": [
+    1,
+    7
+   ],
+   "url": "https://aaokatari.moha.gov.np/post/notice-regarding-service-provision-even-on-public-holidays-in-2083-b-s"
+  },
+  {
+   "id": "dao-daokaski",
+   "k": "id",
+   "office": "daokaski",
+   "name": [
+    "District Administration Office, Kaski",
+    "जिल्ला प्रशासन कार्यालय, कास्की"
+   ],
+   "dist": "Kaski",
+   "svc": [
+    "Citizenship, passport and national ID",
+    "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar"
+   ],
+   "eid": 1,
+   "notice": [
+    12,
+    30,
+    2082
+   ],
+   "url": "https://daokaski.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-ra-vajana-ka-sa-va-pa-rava-ha-sama-12"
+  },
+  {
+   "id": "dao-daotanahu",
+   "k": "id",
+   "office": "daotanahu",
+   "name": [
+    "District Administration Office, Tanahu",
+    "जिल्ला प्रशासन कार्यालय, तनहुँ"
+   ],
+   "dist": "Tanahun",
+   "svc": [
+    "Citizenship, passport and national ID",
+    "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar"
+   ],
+   "eid": 1,
+   "notice": [
+    1,
+    11
+   ],
+   "url": "https://daotanahu.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-ra-vajana-ka-sa-va-pa-rava-ha-ha-10"
+  },
+  {
+   "id": "dao-daobaglung",
+   "k": "id",
+   "office": "daobaglung",
+   "name": [
+    "District Administration Office, Baglung",
+    "जिल्ला प्रशासन कार्यालय, बागलुङ"
+   ],
+   "dist": "Baglung",
+   "svc": [
+    "Citizenship, passport and national ID",
+    "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar"
+   ],
+   "eid": 1,
+   "notice": [
+    12,
+    30,
+    2082
+   ],
+   "url": "https://daobaglung.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-ra-vajana-ka-sa-va-pa-ra-vaha-ha"
+  },
+  {
+   "id": "dao-daonawalparasiwest",
+   "k": "id",
+   "office": "daonawalparasiwest",
+   "name": [
+    "District Administration Office, Nawalparasi (Bardaghat Susta West)",
+    "जिल्ला प्रशासन कार्यालय, नवलपरासी (बर्दघाट सुस्ता पश्चिम)"
+   ],
+   "dist": "Nawalparasi (Bardaghat Susta West)",
+   "svc": [
+    "Citizenship, passport and national ID",
+    "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar",
+    "martyrs-day",
+    "sonam-lhochhar",
+    "maha-shivaratri"
+   ],
+   "eid": 1,
+   "notice": [
+    1,
+    2
+   ],
+   "url": "https://daonawalparasiwest.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-na-sa-va-pa-rava-ha-ha-na-sama-bna-thha-sa-cana-12"
+  },
+  {
+   "id": "aaorampur",
+   "k": "id",
+   "office": "d-aaorampur-moha",
+   "name": [
+    "Area Administration Office, Rampur",
+    "इलाका प्रशासन कार्यालय, रामपुर"
+   ],
+   "dist": "Palpa",
+   "svc": [
+    "Citizenship, passport, national ID, certified papers",
+    "नागरिकता, राहदानी, राष्ट्रिय परिचयपत्र र प्रमाणित गर्ने काम"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar",
+    "sonam-lhochhar"
+   ],
+   "eid": 1,
+   "notice": [
+    1,
+    11
+   ],
+   "url": "https://aaorampur.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-nama-sa-va-pa-rava-ha-ha-na-sama-bna-thha-sa-cana-11"
+  },
+  {
+   "id": "dao-daobardiya",
+   "k": "id",
+   "office": "daobardiya",
+   "name": [
+    "District Administration Office, Bardiya",
+    "जिल्ला प्रशासन कार्यालय, बर्दिया"
+   ],
+   "dist": "Bardiya",
+   "svc": [
+    "Citizenship, passport and national ID",
+    "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar",
+    "sonam-lhochhar"
+   ],
+   "eid": 1,
+   "notice": [
+    11,
+    25,
+    2082
+   ],
+   "url": "https://daobardiya.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-ra-vajana-ka-sa-va-pa-rava-ha-ha-7"
+  },
+  {
+   "id": "dao-daorukumwest",
+   "k": "id",
+   "office": "daorukumwest",
+   "name": [
+    "District Administration Office, Rukum West",
+    "जिल्ला प्रशासन कार्यालय, रुकुम (पश्चिम भाग)"
+   ],
+   "dist": "Rukum West",
+   "svc": [
+    "Citizenship, passport and national ID",
+    "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar",
+    "sonam-lhochhar"
+   ],
+   "eid": 1,
+   "notice": [
+    1,
+    17
+   ],
+   "url": "https://daorukumwest.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-na-sama-ta-sa-va-pa-rava-ha-sania-ca-lna-rahana-2"
+  },
+  {
+   "id": "dao-daokalikot",
+   "k": "id",
+   "office": "daokalikot",
+   "name": [
+    "District Administration Office, Kalikot",
+    "जिल्ला प्रशासन कार्यालय, कालीकोट"
+   ],
+   "dist": "Kalikot",
+   "svc": [
+    "Citizenship, passport and national ID",
+    "नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र"
+   ],
+   "days": [
+    "tamu-lhochhar",
+    "prithvi-jayanti",
+    "maghe-sankranti",
+    "democracy-day",
+    "womens-day",
+    "gyalpo-lhosar"
+   ],
+   "eid": 1,
+   "notice": [
+    1,
+    3
+   ],
+   "url": "https://daokalikot.moha.gov.np/post/sa-ra-vajana-ka-va-tha-ka-tha-nama-sama-ta-sa-ra-vajana-ka-sa-va-pa-rava-ha-ha-8"
+  },
+  {
+   "id": "bhim",
+   "k": "health",
+   "name": [
+    "Bhim Hospital, Bhairahawa",
+    "भीम अस्पताल, भैरहवा"
+   ],
+   "dist": "Rupandehi",
+   "svc": [
+    "Emergency and pharmacy",
+    "आकस्मिक सेवा र फार्मेसी"
+   ],
+   "days": [],
+   "daily": 1,
+   "src": [
+    "its services page",
+    "अस्पतालको सेवा पृष्ठ"
+   ],
+   "url": "https://bhimhospital.lumbini.gov.np/pages/services"
+  },
+  {
+   "id": "seti",
+   "k": "health",
+   "name": [
+    "Seti Provincial Hospital, Dhangadhi",
+    "सेती प्रादेशिक अस्पताल, धनगढी"
+   ],
+   "dist": "Kailali",
+   "svc": [
+    "Emergency, ambulance, pharmacy, laboratory and radiology",
+    "आकस्मिक सेवा, एम्बुलेन्स, फार्मेसी, प्रयोगशाला र रेडियोलोजी"
+   ],
+   "days": [],
+   "daily": 1,
+   "src": [
+    "its emergency page",
+    "अस्पतालको आपतकालीन सेवा पृष्ठ"
+   ],
+   "url": "https://sph.gov.np/pages/897311086/"
+  }
  ]
 }
