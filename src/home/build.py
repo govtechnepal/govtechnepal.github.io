@@ -62,7 +62,7 @@ e = lambda s: html.escape(str(s or ""), quote=True)
 NE_DIG = str.maketrans("0123456789", "०१२३४५६७८९")
 MON_EN = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 MON_NE = "जनवरी फेब्रुअरी मार्च अप्रिल मे जुन जुलाई अगस्ट सेप्टेम्बर अक्टोबर नोभेम्बर डिसेम्बर".split()
-PAGE_IDS = [m[0] for m in MENU]
+PAGE_IDS = [m[0] for m in MENU if MULTI or m[0] != "forms"]  # the one-file preview leaves the forms to the site itself: they need their own files
 ART.setdefault("directory", ART["websites"])
 for _p in PLAIN:
     ART.setdefault(_p, ART["get-involved"])
@@ -202,6 +202,8 @@ class Site:
         self.counts["data"] = len(self.stats["sets"])
         self.postal = json.loads((DATA / "postal.json").read_text(encoding="utf-8"))
         self.counts["postal"] = len(self.postal["rows"])
+        self.forms = [f for f in json.loads((DATA / "forms" / "forms.json").read_text(encoding="utf-8"))["forms"] if f["status"] == "ready"]
+        self.counts["forms"] = len(self.forms)
         self.postal_towns = json.loads((DATA / "postal_towns.json").read_text(encoding="utf-8"))
         self.index = []
         self.map = load("map.json")
@@ -282,6 +284,8 @@ class Site:
     def link(self, pid, frag="", cur=None):
         """Address of a page (or of an element on it) from the page `cur`."""
         if not MULTI:
+            if pid == "forms":
+                return CANON + ("" if self.lang == "en" else "ne/") + "forms.html" + ("#" + frag if frag else "")
             return "#" + (frag or pid)
         if cur == pid and frag:
             return "#" + frag
@@ -757,7 +761,7 @@ class Site:
         s = self.s
         top = [("home", "", s("nav_home"), "home"), ("services", "", s("nav_services"), "card"), ("websites", "", s("nav_dir"), "federal"),
                ("websites", "map", s("nav_map"), "province"), ("policies", "", s("nav_pol"), "policy"), ("open-source", "", s("nav_projects"), "code")]
-        g_dir, g_about = ["directory", "data", "postal", "organisations", "initiatives", "highlighted", "budget"], ["about", "impact", "contact", "brand"]
+        g_dir, g_about = (["forms"] if MULTI else []) + ["directory", "data", "postal", "organisations", "initiatives", "highlighted", "budget"], ["about", "impact", "contact", "brand"]
         s_dir = ["policies"] + g_dir + ["open-source"]
 
         def a(cls, p, frag, t, ic=""):
@@ -967,10 +971,7 @@ class Site:
     # (file name on Commons, author, licence label, licence path, what the picture shows in English, in Nepali).
     # The Nagarik App has its own logo instead. To change a picture, put the new file in assets/svc/ and its source here.
     SVC_PHOTOS = {
-        "passport": ("Nepal Passport.jpg", "Ram nam", "CC0 1.0", "zero/1.0", "Cover of a Nepali passport", "नेपाली राहदानीको आवरण"),
         "enid": ("National Identity Card (Nepal).png", "Government of Nepal", "", "", "Blank format of the national identity card", "राष्ट्रिय परिचयपत्रको खाली ढाँचा"),
-        "noc": ("Education Ministry 02.jpg", "Krish Dulal", "CC BY-SA 3.0", "by-sa/3.0", "Ministry of Education", "शिक्षा मन्त्रालय"),
-        "traffic-fine": ("Traffic Police officer during Maha Shivaratri Celebrations near Jaya Bageshwori Road, Kathmandu, Nepal-070A6986.jpg", "Bijay Chaurasia", "CC BY-SA 4.0", "by-sa/4.0", "A traffic police officer in Kathmandu", "काठमाडौँमा ट्राफिक प्रहरी"),
         "rates": ("Various Two-Rupee coins from Nepal.jpg", "Billjones94", "CC BY-SA 4.0", "by-sa/4.0", "Nepali two-rupee coins", "नेपाली दुई रुपैयाँका सिक्का"),
         "imei": ("Mobile phone IMEI.jpg", "Echtner", "CC BY 3.0", "by/3.0", "The IMEI label of a phone", "फोनको IMEI लेबल"),
         "passport-status": ("Nepal Passport Office.jpg", "Sandeep Raut", "CC BY-SA 4.0", "by-sa/4.0", "Gate of the Department of Passports", "राहदानी विभागको गेट"),
@@ -982,6 +983,9 @@ class Site:
     # Pictures NB supplied on 29 Dec 2026, made by gen_svc_supplied.py: (what it shows in English, in Nepali, whose mark it is or None).
     # The site claims no licence for them. The Nagarik App has one logo for each language: assets/svc/nagarik-app-en.webp and -ne.webp.
     SVC_OWN = {
+        "passport": ("Covers of the green and the brown Nepali passport", "हरियो र खैरो नेपाली राहदानीका आवरण", None),
+        "noc": ("Heading of the ministry's NOC Online page", "मन्त्रालयको NOC Online पृष्ठको शीर्षक", None),
+        "traffic-fine": ("A traffic police officer writing a receipt", "रसिद लेख्दै गरेका ट्राफिक प्रहरी", None),
         "driving-licence": ("Sample of the driving licence card", "सवारी चालक अनुमतिपत्रको नमुना", None),
         "voter": ("Sample of the voter card", "मतदाता परिचयपत्रको नमुना", None),
         "pan": ("Sample of the PAN card", "स्थायी लेखा नम्बर परिचयपत्रको नमुना", None),
@@ -1000,7 +1004,7 @@ class Site:
         """The picture of a service: a photo, a sample card or a logo, all in one shape. Cards are marked as samples."""
         assert sid in self.SVC_PHOTOS or sid in self.SVC_OWN, sid
         f = f"{sid}-{self.lang}" if sid == "nagarik-app" else sid
-        flat = " flat" if sid in self.SVC_OWN or sid in ("enid", "passport") else ""  # already on the pale ground
+        flat = " flat" if sid in self.SVC_OWN or sid == "enid" else ""  # already on the pale ground
         mark = f'<em class="svp-m">{self.s("sv_sample")}</em>' if sid in self.SVC_SAMPLE else ""
         v = "?v=" + asset_v(f"assets/svc/{f}.webp") if LIVE else ""  # a changed picture reaches returning readers at once
         return f'<span class="svp{flat}"><img src="{self.base}assets/svc/{f}.webp{v}" alt="" loading="lazy" decoding="async" width="480" height="300">{mark}</span>'
@@ -1027,7 +1031,8 @@ class Site:
         store = f'<div class="sp-store" data-sp-store hidden>{self.postal_box()}</div>' if MULTI else ""  # the one-file preview has the card on its Services page
         return (f'<section class="sec s-svc" id="services-home"><div class="wrap"><div class="sv-head"><h2 class="sv-h">{s("sv_home_h")}</h2><p>{s("sv_home_p")}</p></div>'
                 f'<div class="sv-row">{"".join(cards)}</div>'
-                f'<p class="sv-more"><a class="btn line" data-nav="services" href="{self.link("services", cur="home")}">{icon("card")}{s("sv_all")}{icon("arrow")}</a></p>{store}</div></section>')
+                f'<p class="sv-more"><a class="btn line" data-nav="services" href="{self.link("services", cur="home")}">{icon("card")}{s("sv_all")}{icon("arrow")}</a>'
+                f'<a class="btn line" data-nav="forms" href="{self.link("forms", cur="home")}">{icon("doc")}{s("fm_home")}{icon("arrow")}</a></p>{store}</div></section>')
 
     def direct_data(self):
         if not hasattr(self, "_direct"):
@@ -1140,6 +1145,7 @@ class Site:
         head = self.page_head("services", s("sv_title"), s("sv_other"), s("sv_blurb"), with_filter=False)
         body = f'''<div class="wrap pb">
 <div class="sg-find"><label class="sr" for="sg-q">{s("sg_find")}</label>{icon("search")}<input id="sg-q" type="search" data-sp-filter autocomplete="off" spellcheck="false" placeholder="{s("sg_ph")}"></div>
+{self.menu_item("forms", "services", "mi mc sg-forms")}
 <p class="sg-none" hidden>{s("sg_none")} <a href="{self.link("home", cur="services")}">{s("sg_none_a")}</a></p>
 {"".join(groups)}
 <div class="sp-store" data-sp-store><section id="direct">{"".join(c["html"] for c in direct)}</section><section id="guides">{"".join(guides)}</section></div><script>document.currentScript.previousElementSibling.hidden=true</script>
@@ -1408,6 +1414,23 @@ class Site:
             out.append({"title": title, "sub": sub, "town": name, "key": key})
         return out
 
+    def forms_view(self):
+        """Application forms: the list and its script come from data/forms/ (made by the forms' own build), the head and the foot are the site's."""
+        s, pk = self.s, self.pick
+        t = (DATA / "forms" / f"forms-{self.lang}.html").read_text(encoding="utf-8")
+        a = t.index('<div class="wrap fm"')
+        body, tail = t[a:].rsplit("</div></section>", 1)
+        assert body.count('data-form="') == len(self.forms) + 1  # and the online registration of births and the like
+        body = re.sub(r' data-v="[0-9a-f]+"', f' data-v="{asset_v("forms.js")}"', body)
+        tail = re.sub(r'((?:\.\./)?)(forms\.js|assets/forms/forms-data\.js)\?v=[0-9a-f]+', lambda m: f"{m[1]}{m[2]}?v={asset_v(m[2])}", tail)
+        head = self.page_head("forms", s("fm_title"), s("fm_other"), s("fm_blurb"), count=len(self.forms), with_filter=False)
+        self.index.append(["forms", s("fm_title"), s("fm_idx"), "", "application form forms nibedan nivedan niwedan phaaram faram anusuchi schedule template print निवेदन फाराम फारम अनुसूची ढाँचा"])
+        words = dict(re.findall(r'data-form="([a-z0-9-]+)" data-offices="[^"]*" data-s="([^"]*)"', t))
+        for f in self.forms:
+            office = f["office_name"] if f.get("office_name") else None
+            self.index.append(["forms", pk(f["title"]), pk(office) if office else pk(f["use"]), f["id"], "form nibedan फाराम निवेदन " + html.unescape(words[f["id"]])])
+        return self.view("forms", head + body + self.more("forms") + "</div>") + tail
+
     def postal_view(self):
         """Postal code finder over the list in data/postal.json. Office names and codes stay as the list prints them."""
         s, pd = self.s, self.postal
@@ -1672,6 +1695,8 @@ class Site:
                     + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
                     + f'<link rel="manifest" href="{self.base}site.webmanifest"><meta name="mobile-web-app-capable" content="yes">'
                     f'<meta name="apple-mobile-web-app-title" content="GovTech Nepal">')
+        if cur == "forms":
+            meta += f'<link rel="stylesheet" href="{self.base}forms.css?v={asset_v("forms.css")}">'
         js = self.js_strings(cur)
         if LIVE and MULTI:
             js["sw"] = self.base + "sw.js"  # offline copy, see write_pwa()
@@ -1710,6 +1735,8 @@ class Site:
         views["services"] = self.services_view()
         views["data"] = self.data_view()
         views["postal"] = self.postal_view()
+        if MULTI:
+            views["forms"] = self.forms_view()
         views["directory"] = self.directory_view()
         views["home"] = self.home_view()  # last: it carries the search index of everything above
         outdir = OUT if self.lang == "en" else OUT / "ne"
@@ -1914,7 +1941,7 @@ def write_pwa(out):
     hub = [p + ".html" for p in PAGE_IDS if p != "home"]
     css = (out / "home.css").read_text(encoding="utf-8")
     fonts = sorted(set(re.findall(r"url\((assets/fonts/[^)]+?\.woff2)\)", css)))
-    core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "offices.js?v=" + asset_v("offices.js"), "site.webmanifest", "assets/favicon.svg", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg", "assets/logo-live-colour.svg", "assets/logo-live-reversed.svg",
+    core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "offices.js?v=" + asset_v("offices.js"), "forms.css?v=" + asset_v("forms.css"), "forms.js?v=" + asset_v("forms.js"), "assets/forms/forms-data.js?v=" + asset_v("assets/forms/forms-data.js"), "site.webmanifest", "assets/favicon.svg", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg", "assets/logo-live-colour.svg", "assets/logo-live-reversed.svg",
             "assets/icon-192.png", "assets/icon-512.png"] + fonts + sorted("assets/logos/" + f.name for f in (out / "assets/logos").iterdir())
     for f in core + hub + ["ne/" + p for p in hub] + ["assets/icon-maskable-192.png", "assets/icon-maskable-512.png"]:
         assert (out / (f.split("?")[0] + "index.html" if f.endswith("/") else f.split("?")[0])).exists() or f == "site.webmanifest", "missing for the app: " + f

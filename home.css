@@ -1808,3 +1808,5 @@ u.c1{background:var(--c1)}u.c2{background:var(--c2)}u.c3{background:var(--c3)}
 .dlg .pd-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.dlg .pd-tiles li:last-child:nth-child(odd){grid-column:1/-1}
 .dlg .pd-tiles b{font-size:clamp(1.2rem,5.4vw,1.75rem)}
 .dlg .cc-p i{max-width:4.2rem}
+/* the way to the application forms on the Services page: one line, as the other links to a page */
+.sg-forms{margin-top:.9rem;max-width:32rem}

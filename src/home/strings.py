@@ -338,6 +338,11 @@ STR = {
     "s_dx_imei_bad": ("The last digit does not fit the first fourteen. Look for a typing mistake.", "अन्तिम अङ्क अघिल्ला चौध अङ्कसँग मिलेन। टाइप गर्दा गल्ती भएको छ कि हेर्नुहोस्।"),
     "s_dx_copied": ("Copied, ready to paste.", "कपी भयो, पेस्ट गर्न तयार।"),
     "s_need_svc": ("Service card: steps, fee and official link", "सेवा कार्ड: चरण, शुल्क र आधिकारिक लिङ्क"),
+    "fm_title": ("Application forms", "निवेदन फाराम"), "fm_other": ("निवेदन फाराम", "Application forms"),
+    "fm_blurb": ("Choose a form, fill it in here, then print it or save it as PDF or Word.", "फाराम छान्नुहोस्, यहीँ भर्नुहोस्, अनि छाप्नुहोस् वा PDF वा Word मा राख्नुहोस्।"),
+    "fm_idx": ("Official application forms to fill in and print", "भरेर छाप्न मिल्ने आधिकारिक निवेदन फाराम"),
+    "fm_home": ("Fill in an application form", "निवेदन फाराम भर्नुहोस्"),
+    "c_forms": ("Application forms", "निवेदन फाराम"),
     "pc_title": ("Postal codes", "हुलाक कोड"), "pc_other": ("हुलाक कोड", "Postal codes"),
     "pc_blurb": ("The new 7-digit postal codes of 753 post offices, one for each local level. Type a place, a district or a code.",
                  "७५३ हुलाक कार्यालयका नयाँ ७ अङ्कका हुलाक कोड, हरेक स्थानीय तहका लागि एक। ठाउँ, जिल्ला वा कोड टाइप गर्नुहोस्।"),
@@ -436,10 +441,10 @@ STR = {
     "ab_photo_h": ("Photo credits", "तस्बिरको स्रोत"),
     "ab_photo_p": ("The pictures that stand for the provinces are photos from Wikimedia Commons, cropped and resized for this site. Each cropped picture is offered under the same licence as its original.",
                    "प्रदेश जनाउने तस्बिर विकिमिडिया कमन्सबाट लिइएका हुन्, यस साइटका लागि काटछाँट गरी आकार मिलाइएको। काटछाँट गरिएको हरेक तस्बिर आफ्नो मूल तस्बिरकै लाइसेन्सअन्तर्गत उपलब्ध छ।"),
-    "ab_photo_svc": ("These photos on the service cards are also from Wikimedia Commons, cropped, resized and in places brightened. In the traffic photo the number plate is blurred. Each is offered under the same licence as its original.",
-                     "सेवाका कार्डका यी तस्बिर पनि विकिमिडिया कमन्सबाटै हुन्, काटछाँट गरी आकार मिलाइएका र कतै उज्यालो पारिएका। ट्राफिक तस्बिरमा गाडीको नम्बर धमिल्याइएको छ। हरेक तस्बिर आफ्नो मूल तस्बिरकै लाइसेन्सअन्तर्गत उपलब्ध छ।"),
-    "ab_photo_own": ("These pictures were supplied by GovTech Nepal and placed on the site's own ground. The marks belong to their owners. On the sample cards, details are masked or left empty and the QR code is blurred.",
-                     "यी तस्बिर गभटेक नेपालले उपलब्ध गराएको हो र साइटकै पृष्ठभूमिमा राखिएका हुन्। चिह्न सम्बन्धित निकायकै हुन्। नमुना कार्डका विवरण ढाकिएका वा खाली छन् र QR कोड धमिल्याइएको छ।"),
+    "ab_photo_svc": ("These photos on the service cards are also from Wikimedia Commons, cropped, resized and in places brightened. Each is offered under the same licence as its original.",
+                     "सेवाका कार्डका यी तस्बिर पनि विकिमिडिया कमन्सबाटै हुन्, काटछाँट गरी आकार मिलाइएका र कतै उज्यालो पारिएका। हरेक तस्बिर आफ्नो मूल तस्बिरकै लाइसेन्सअन्तर्गत उपलब्ध छ।"),
+    "ab_photo_own": ("These pictures were supplied by GovTech Nepal and placed on the site's own ground. The marks belong to their owners. On the sample cards, details are masked or left empty and the QR code is blurred. The receipt in the traffic picture is blurred.",
+                     "यी तस्बिर गभटेक नेपालले उपलब्ध गराएको हो र साइटकै पृष्ठभूमिमा राखिएका हुन्। चिह्न सम्बन्धित निकायकै हुन्। नमुना कार्डका विवरण ढाकिएका वा खाली छन् र QR कोड धमिल्याइएको छ। ट्राफिकको तस्बिरमा रसिद धमिल्याइएको छ।"),
     "sv_sample": ("Sample", "नमुना"), "ab_photo_sup": ("Supplied by GovTech Nepal", "गभटेक नेपालले उपलब्ध गराएको"), "ab_photo_mark": ("mark of", "चिह्न:"),
     "ab_photo_pd": ("public domain, as stated there", "सार्वजनिक सम्पत्ति (त्यहाँ उल्लेख भएअनुसार)"),
     "ab_photo_by": ("by", "तस्बिर:"),
@@ -613,6 +618,7 @@ BIG = [
 MENU = [
     ("home", "home", "", ("Home", "गृहपृष्ठ"), ("Search everything in one place", "सबै कुरा एकै ठाउँमा खोज्नुहोस्")),
     ("services", "card", "red", ("Services", "सेवा"), ("Most-asked services, step by step", "धेरै सोधिने सेवा, चरण चरणमा")),
+    ("forms", "doc", "red", ("Application forms", "निवेदन फाराम"), ("Fill in, then print or download", "यहीँ भर्नुहोस्, छाप्नुहोस्")),
     ("directory", "grid", "", ("Directory", "निर्देशिका"), ("All sections in one place", "सबै खण्ड एकै ठाउँमा")),
     ("websites", "federal", "", ("Websites", "वेबसाइट"), ("Government offices by category", "वर्गअनुसार सरकारी कार्यालय")),
     ("organisations", "org", "", ("Tech organisations", "प्रविधि निकाय"), ("Who builds, runs and regulates", "बनाउने, चलाउने र नियमन गर्ने")),
@@ -631,7 +637,7 @@ MENU = [
 ]
 
 # pages that are plain text pages, not lists: id -> (title key, other-language title key, blurb key)
-PLAIN = {"about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb"), "brand": ("br_title", "br_other", "br_blurb"), "services": ("sv_title", "sv_other", "sv_blurb"), "data": ("dt_title", "dt_other", "dt_blurb"), "postal": ("pc_title", "pc_other", "pc_blurb")}
+PLAIN = {"about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb"), "brand": ("br_title", "br_other", "br_blurb"), "services": ("sv_title", "sv_other", "sv_blurb"), "data": ("dt_title", "dt_other", "dt_blurb"), "postal": ("pc_title", "pc_other", "pc_blurb"), "forms": ("fm_title", "fm_other", "fm_blurb")}
 
 # the Services page: its groups in order, and for every service its group, the short name on its tile and a few words under it
 SVC_GROUPS = ["docs", "money", "phone", "voice", "work"]
@@ -680,6 +686,8 @@ PGROUPS = {
 
 # what a search engine and a link preview say about each page; {total}, {cats}, {all_local} come from the data
 PDESC = {
+    "forms": ("Official application forms of Nepal to fill in online, then print or download as PDF or Word: citizenship, national ID, birth and marriage certificates, social security allowance and more. Nothing you type is sent.",
+              "नेपालका आधिकारिक निवेदन फाराम यहीँ भरेर छाप्नुहोस्, वा PDF वा Word मा डाउनलोड गर्नुहोस्: नागरिकता, राष्ट्रिय परिचयपत्र, जन्म र विवाह दर्ता, सामाजिक सुरक्षा भत्ता र अन्य। लेखेको कुरा कतै पठाइँदैन।"),
     "home": ("Find any government office of Nepal: {total} offices with phone, email, website, spokesperson and grievance contacts, by province, district and local level. Plus most-asked services, public data, tech policies and budget.",
              "नेपालको जुनसुकै सरकारी कार्यालय खोज्नुहोस्: {total} कार्यालयको फोन, इमेल, वेबसाइट, प्रवक्ता र गुनासो सम्पर्क, प्रदेश, जिल्ला र स्थानीय तहअनुसार। साथै धेरै सोधिने सेवा, सार्वजनिक तथ्याङ्क, प्रविधि नीति र बजेट।"),
     "directory": ("All sections of the GovTech Nepal directory: government websites, tech organisations, initiatives, policies and laws, tech budget and open source projects.",

@@ -295,6 +295,7 @@
     if (firstTel) acts.appendChild(link('btn primary', 'phone', C.c_call, firstTel.href));
     if (x.w) acts.appendChild(link('btn line', 'globe', C.c_site, x.w, true));
     if (x.em) acts.appendChild(link('btn line', 'mail', C.c_mail, 'mailto:' + x.em[0][1]));
+    var fp = (T.pages || {}).forms; if (fp && /^District Administration Office/.test(x.n[0] || '')) acts.appendChild(link('btn line', 'doc', C.c_forms, fp.u + '#o=dao'));
     if (acts.firstChild) box.appendChild(acts);
     /* the fixed fields */
     var dl = el('dl', 'oc-dl');
@@ -1021,10 +1022,11 @@
       pop.appendChild(group(p.t, rws.length));
       rws.slice(0, 3).forEach(function (r) {
         var a = item(p.i, r[1], r[2], p.tone, p.u);
-        a.addEventListener('click', function (ev) { goFiltered(pid, r[1], ev); });
+        if (pid === 'forms') a.href = p.u + (r[3] ? '#f=' + r[3] : '');  /* a form opens by its own address */
+        else a.addEventListener('click', function (ev) { goFiltered(pid, r[1], ev); });
         pop.appendChild(a);
       });
-      if (rws.length > 3) { var more = link('s-more', null, fill(T.seeAll || 'See all {n}', rws.length), p.u); more.appendChild(icon('arrow')); more.addEventListener('click', function (ev) { goFiltered(pid, text, ev); }); pop.appendChild(more); }
+      if (rws.length > 3) { var more = link('s-more', null, fill(T.seeAll || 'See all {n}', rws.length), p.u); more.appendChild(icon('arrow')); if (pid !== 'forms') more.addEventListener('click', function (ev) { goFiltered(pid, text, ev); }); pop.appendChild(more); }
     });
     if (!total && DATA && M === hit) return searchRun(keep, hitz);
     var plainN = total - (ndTop ? nd.length : 0);
