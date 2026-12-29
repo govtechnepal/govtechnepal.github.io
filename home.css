@@ -1560,3 +1560,8 @@ html{scroll-padding-bottom:5rem}
 /* home: the six numbers come straight after the hero, the services under them, then the way on */
 .hero+.sec.s-stats{padding-bottom:.9rem}
 .s-svc+.sec.s-stats .home-go{margin-top:0}
+
+/* links under a person's name */
+.p-links{display:flex;flex-wrap:wrap;gap:.4rem;margin:.35rem 0 .4rem}
+.p-links a{display:inline-flex;align-items:center;justify-content:center;min-height:2.2rem;min-width:2.75rem;padding:.15rem .8rem;border:1px solid var(--line);border-radius:99px;font-size:.92rem;font-weight:600;color:var(--primary);text-decoration:none}
+.p-links a:hover,.p-links a:focus-visible{border-color:var(--primary);background:var(--tint,transparent)}

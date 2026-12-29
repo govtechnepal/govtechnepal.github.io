@@ -899,6 +899,7 @@ class Site:
     def people_list(self):
         s = self.s
         return (f'<li class="person"><span class="av" aria-hidden="true">NB</span><span><b><a href="https://github.com/nirajbhusal" rel="noopener" target="_blank">{s("nb_name")}</a></b>'
+                '<span class="p-links"><a href="https://x.com/nirajbhusal" rel="noopener me" target="_blank">X</a><a href="https://www.linkedin.com/in/nirajbhusal" rel="noopener me" target="_blank">LinkedIn</a></span>'
                 f'<i>{s("contrib")}</i><small>{s("people_nb")}</small></span></li>'
                 f'<li class="person you"><span class="av" aria-hidden="true">{icon("plus")}</span><span><b>{s("people_you_b")}</b><small>{s("people_you_p")}</small></span></li>')
 
@@ -941,6 +942,7 @@ class Site:
                         for c in ("websites", "organisations", "initiatives", "policies", "budget", "open-source") if self.counts[c])
         body = f'''<div class="wrap pb">
 <h2 class="sec-h">{icon("info")}{s("ab_what_h")}</h2><p class="sec-lead wide">{s("ab_what_p")}</p>
+<p class="sec-lead wide">{s("lead")} <a class="lead-how" href="#method">{s("lead_how")}</a></p>
 <ul class="hw"><li><b>{s("hw1_b")}</b><span>{s("hw1_p")}</span></li><li><b>{s("hw2_b")}</b><span>{s("hw2_p")}</span></li><li><b>{s("hw3_b")}</b><span>{s("hw3_p")}</span></li></ul>
 <h2 class="sec-h">{icon("grid")}{s("ab_in_h")}</h2><ul class="h-stats flat">{stats}</ul><p class="sec-lead">{s("ab_date").format(date=self.f["date"])}</p>
 <h2 class="sec-h" id="method">{icon("check")}{s("mt_h")}</h2><p class="sec-lead wide">{s("mt_lead")}</p>
@@ -1413,7 +1415,6 @@ class Site:
       <div class="s-pop" id="s-pop" hidden></div>
     </form>
     <p class="try"><span>{s("try")}</span>{tries}</p>
-    <p class="lead">{s("lead")} <a class="lead-how" data-nav="about" href="{self.link("about", cur="home")}{"#method" if MULTI else ""}">{s("lead_how")}</a></p>
   </div>
   {self.hero_map()}
 </div></section>
