@@ -977,12 +977,12 @@ class Site:
         "passport-status": ("Nepal Passport Office.jpg", "Sandeep Raut", "CC BY-SA 4.0", "by-sa/4.0", "Gate of the Department of Passports", "राहदानी विभागको गेट"),
         "hello-sarkar": ("The Singha Durbar Western Gate (Main Gate), Nepal.jpg", "Sufe", "CC BY-SA 4.0", "by-sa/4.0", "Main gate of Singha Durbar", "सिंहदरबारको मुख्य गेट"),
         "ciaa": ("500 kW solar system at Commission for the Investigation of Abuse of Authority, Tangal headquarters.jpg", "Prabuddha Raj", "CC BY-SA 4.0", "by-sa/4.0", "Office of the CIAA, Tangal", "अख्तियार दुरुपयोग अनुसन्धान आयोग, टङ्गाल"),
-        "postal": ("Mailbox in General Post Office.jpg", "Gaurav Dhwaj Khadka", "CC BY-SA 4.0", "by-sa/4.0", "Letter box in the General Post Office, Kathmandu", "गोश्वारा हुलाक कार्यालयको पत्र मञ्जुषा, काठमाडौँ"),
     }
 
     # Pictures NB supplied on 29 Dec 2026, made by gen_svc_supplied.py: (what it shows in English, in Nepali, whose mark it is or None).
     # The site claims no licence for them. The Nagarik App has one logo for each language: assets/svc/nagarik-app-en.webp and -ne.webp.
     SVC_OWN = {
+        "postal": ("A Nepal Post mail truck", "नेपाल हुलाकको डाँक गाडी", ("Nepal Post", "नेपाल हुलाक")),
         "passport": ("Covers of the green and the brown Nepali passport", "हरियो र खैरो नेपाली राहदानीका आवरण", None),
         "noc": ("Heading of the ministry's NOC Online page", "मन्त्रालयको NOC Online पृष्ठको शीर्षक", None),
         "traffic-fine": ("A traffic police officer writing a receipt", "रसिद लेख्दै गरेका ट्राफिक प्रहरी", None),
@@ -1004,7 +1004,7 @@ class Site:
         """The picture of a service: a photo, a sample card or a logo, all in one shape. Cards are marked as samples."""
         assert sid in self.SVC_PHOTOS or sid in self.SVC_OWN, sid
         f = f"{sid}-{self.lang}" if sid == "nagarik-app" else sid
-        flat = " flat" if sid in self.SVC_OWN or sid == "enid" else ""  # already on the pale ground
+        flat = " flat" if (sid in self.SVC_OWN and sid != "postal") or sid == "enid" else ""  # already on the pale ground; the mail truck is a full photo
         mark = f'<em class="svp-m">{self.s("sv_sample")}</em>' if sid in self.SVC_SAMPLE else ""
         v = "?v=" + asset_v(f"assets/svc/{f}.webp") if LIVE else ""  # a changed picture reaches returning readers at once
         return f'<span class="svp{flat}"><img src="{self.base}assets/svc/{f}.webp{v}" alt="" loading="lazy" decoding="async" width="480" height="300">{mark}</span>'

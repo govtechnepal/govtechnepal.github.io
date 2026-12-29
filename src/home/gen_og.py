@@ -6,6 +6,7 @@
 The figures on the pictures are read from the same data as the pages, so run this after the data changes.
 Needs WeasyPrint and pdftoppm. The site itself builds without them: the pictures are plain files in assets/og/.
 """
+import re
 import subprocess
 import sys
 import tempfile
@@ -15,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.argv = sys.argv[:1]
 import build as B  # noqa: E402
-from strings import LEVELS, PLAIN, STR  # noqa: E402
+from strings import LEVELS  # noqa: E402
 from weasyprint import HTML  # noqa: E402
 
 ROOT = HERE.parent
@@ -23,102 +24,81 @@ OUT = ROOT / "assets" / "og"
 FONTS = ROOT / "assets" / "fonts"
 e = B.e
 
+# Every app shows the one picture in its own way: whole (1.91 to 1), cut to the middle square, or shrunk to the width of a chat.
+# So all that matters sits in the middle 630 x 630 with a margin, few words and large letters; the two sides carry only the map.
 CSS = f"""
-@font-face{{font-family:Mukta;src:url({FONTS}/Mukta-Regular.woff2);font-weight:400}}
 @font-face{{font-family:Mukta;src:url({FONTS}/Mukta-SemiBold.woff2);font-weight:600}}
 @font-face{{font-family:Mukta;src:url({FONTS}/Mukta-Bold.woff2);font-weight:700}}
+@font-face{{font-family:Khand;src:url({FONTS}/khand-devanagari-700-normal.woff2);font-weight:700}}
 @font-face{{font-family:Inter;src:url({FONTS}/inter-latin-wght-normal.woff2);font-weight:100 900}}
 @page{{size:1200px 630px;margin:0}}
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{width:1200px;height:630px;position:relative;overflow:hidden;background:#F4F7FD;color:#0B1530;font-family:Inter,Mukta,sans-serif}}
+body{{width:1200px;height:630px;position:relative;overflow:hidden;background:#003893;color:#fff;font-family:Inter,Mukta,sans-serif}}
 html[lang=ne] body{{font-family:Mukta,Inter,sans-serif}}
-.bg{{position:absolute;left:0;top:0;width:1200px;height:630px}}
-.logo{{position:absolute;left:64px;top:52px;height:54px}}
-.site{{position:absolute;right:64px;top:66px;font-size:24px;font-weight:600;color:#4A5468}}
-.t{{position:absolute;left:64px;top:158px;width:640px}}
-.t.full{{width:1010px}}
-.k{{font-size:26px;font-weight:700;color:#DC143C}}
-h1{{font-size:62px;line-height:1.1;font-weight:800;color:#003893;margin-top:10px;letter-spacing:-.5px}}
-html[lang=ne] h1{{font-size:60px;line-height:1.28;font-weight:700;letter-spacing:0}}
-h1.long{{font-size:50px}}
-html[lang=ne] h1.long{{font-size:48px}}
-.p{{font-size:27px;line-height:1.38;color:#27324B;margin-top:16px}}
-html[lang=ne] .p{{font-size:28px;line-height:1.5}}
-.chips{{position:absolute;left:64px;bottom:96px;width:1080px}}
-.chip{{display:inline-block;background:#fff;border:2px solid #C6D8F8;border-radius:18px;padding:8px 20px 10px;margin-right:12px}}
-.chip b{{font-family:Mukta,Inter,sans-serif;font-size:40px;font-weight:700;color:#003893;line-height:1}}
-.chip span{{font-size:22px;color:#4A5468;font-weight:600;margin-left:8px}}
-.map{{position:absolute;right:36px;top:150px;width:470px}}
-.tile{{position:absolute;right:96px;top:176px;width:260px;height:260px;border-radius:56px;background:#fff;border:2px solid #C6D8F8}}
-.tile svg{{position:absolute;left:55px;top:55px;width:150px;height:150px;color:#003893}}
-.bar{{position:absolute;left:0;bottom:0;width:1200px;height:14px;background:#003893}}
-.bar i{{position:absolute;right:0;top:0;width:420px;height:14px;background:#DC143C}}
-.foot{{position:absolute;left:64px;bottom:36px;font-size:22px;font-weight:600;color:#4A5468}}
-.foot.r{{left:auto;right:64px}}
+.map{{position:absolute;left:-70px;top:-78px;width:1340px;height:784px}}
+.c{{position:absolute;left:325px;top:0;width:550px;height:618px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}}
+.logo{{width:356px;height:82px;margin-bottom:34px}}
+h1{{width:550px;font-size:82px;line-height:1.06;font-weight:800;letter-spacing:-2px}}
+html[lang=ne] h1{{font-family:Khand,Mukta;font-size:118px;line-height:1.06;font-weight:700;letter-spacing:0}}
+h1.m{{font-size:72px}} html[lang=ne] h1.m{{font-size:94px}}
+.pill{{margin-top:34px;background:#DC143C;border-radius:44px;padding:13px 36px 14px;font-size:44px;line-height:1.2;font-weight:700;white-space:nowrap}}
+html[lang=ne] .pill{{font-size:46px;padding:9px 36px 7px;line-height:1.35}}
+h1 .d{{font-family:Mukta;font-size:.86em}}
+.pill.s{{font-size:38px;padding:14px 32px 15px}} html[lang=ne] .pill.s{{font-size:40px}}
+.bar{{position:absolute;left:0;bottom:0;width:1200px;height:12px;background:#DC143C}}
 """
 
+FILL = ("#114BAC", "#1753B6", "#0C44A2")
 
-def map_svg(site, cat=None):
-    m = site.map
+
+def map_svg(site):
     pi = {p: i for i, p in enumerate(B.PROVINCES)}
-    paths = "".join(f'<path d="{x["d"]}" fill="{site.PV_FILL[pi[x["prov"]]]}" stroke="#fff" stroke-width="1.6"/>' for x in m["districts"])
-    dots = "".join(f'<circle cx="{x["cx"]}" cy="{x["cy"]}" r="4.5" fill="#DC143C"/>' for x in m["districts"])
-    return f'<svg class="map" viewBox="0 0 {m["w"]} {m["h"]}">{paths}{dots}</svg>'
+    paths = "".join(f'<path d="{x["d"]}" fill="{FILL[pi[x["prov"]] % 3]}" stroke="#003893" stroke-width="1.6"/>' for x in site.map["districts"])
+    return f'<svg class="map" viewBox="0 0 {site.map["w"]} {site.map["h"]}">{paths}</svg>'
 
 
-def tile(name):
-    return (f'<div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#003893" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{B.SYM[name]}</svg></div>')
-
-
-def chip(n, label):
-    return f'<span class="chip"><b>{e(n)}</b><span>{e(label)}</span></span>'
-
-
-def page(site, kicker, title, para, chips, art, full=False):
-    long = len(title) > (26 if site.lang == "en" else 30)
-    return f"""<!DOCTYPE html><html lang="{site.lang}"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
-<img class="logo" src="{ROOT}/assets/logo-wide-colour.svg" alt=""><div class="site">govtechnepal.com</div>
-<div class="t{' full' if full else ''}"><div class="k">{e(kicker)}</div><h1 class="{'long' if long else ''}">{e(title)}</h1><div class="p">{e(para)}</div></div>
-{art}<div class="chips">{"".join(chips)}</div>
-<div class="foot">{e(site.s("foot_tag"))}</div><div class="foot r">GovTech Nepal · Gati</div>
-<div class="bar"><i></i></div></body></html>"""
-
-
+# page: title in English and Nepali, then the one line on red; {n} is the page's own count, {o} the offices, {l} the local levels
 TEXT = {
-    "home_t": ("Find any government office in Nepal", "नेपालको जुनसुकै सरकारी कार्यालय खोज्नुहोस्"),
-    "home_p": ("Phone, email, website, spokesperson and grievance contacts, by province, district and local level.",
-               "फोन, इमेल, वेबसाइट, प्रवक्ता र गुनासो सम्पर्क, प्रदेश, जिल्ला र स्थानीय तहअनुसार।"),
-    "kick": ("Open directory", "सार्वजनिक निर्देशिका"),
-    "home_p2": ("Office contacts, most-asked services and public data, in English and Nepali.",
-                "कार्यालयका सम्पर्क, धेरै सोधिने सेवा र सार्वजनिक तथ्याङ्क, नेपाली र अङ्ग्रेजीमा।"),
-    "offices": ("offices", "कार्यालय"), "locals": ("local levels", "स्थानीय तह"), "dists": ("districts", "जिल्ला"),
-    "card_t": ("Government office contact cards", "सरकारी कार्यालयका सम्पर्क कार्ड"),
-    "card_p": ("Name, location, phone, email, website, spokesperson, information officer and grievance contact, ready to share.",
-               "नाम, स्थान, फोन, इमेल, वेबसाइट, प्रवक्ता, सूचना अधिकारी र गुनासो सम्पर्क, सेयर गर्न तयार।"),
+    "home": ("Find any government office", "सरकारी कार्यालय|खोज्नुहोस्", "{o} offices", "{o} कार्यालय"),
+    "services": ("Government|services,|step by step", "सरकारी सेवा,|चरण चरणमा", "Passport, licence, PAN", "राहदानी, लाइसेन्स, PAN"),
+    "forms": ("Fill in and print official forms", "निवेदन फाराम|यहीँ भर्नुहोस्", "{n} forms", "{n} फाराम"),
+    "directory": ("Government directory of Nepal", "नेपालको सरकारी|निर्देशिका", "{l} local levels", "{l} स्थानीय तह"),
+    "websites": ("Government websites", "सरकारी वेबसाइट|र सम्पर्क", "{o} offices", "{o} कार्यालय"),
+    "organisations": ("Who runs government tech", "प्रविधि हेर्ने|सरकारी निकाय", "{n} bodies", "{n} निकाय"),
+    "initiatives": ("Digital initiatives", "डिजिटल पहल र परियोजना", "{n} initiatives", "{n} पहल"),
+    "policies": ("Tech policies and laws", "प्रविधि नीति|र कानून", "{n} in one list", "एकै सूचीमा {n}"),
+    "highlighted": ("Highlighted by the government", "सरकारले अघि|सारेका परियोजना", "{n} projects", "{n} परियोजना"),
+    "budget": ("Tech budget 2083/84", "प्रविधिमा बजेट २०८३/८४", "{n} budget lines", "{n} बजेट बुँदा"),
+    "data": ("Public data|of Nepal", "सार्वजनिक तथ्याङ्क", "{n} topics, with sources", "{n} विषय, स्रोतसहित"),
+    "postal": ("Postal codes of Nepal", "नेपालका हुलाक कोड", "{n} post offices", "{n} हुलाक कार्यालय"),
+    "open-source": ("Open GovTech projects", "ओपन गभटेक परियोजना", "{n} projects", "{n} परियोजना"),
+    "get-involved": ("Get involved", "सहभागी हुनुहोस्", "Community project", "सामुदायिक परियोजना"),
+    "about": ("About GovTech Nepal", "गभटेक नेपालको|बारेमा", "Community project", "सामुदायिक परियोजना"),
+    "impact": ("Impact so far", "हालसम्मको प्रभाव", "{o} offices", "{o} कार्यालय"),
+    "contact": ("Contact and feedback", "सम्पर्क र प्रतिक्रिया", "Tell us what is missing", "के छुट्यो भन्नुहोस्"),
+    "brand": ("Our brand", "हाम्रो ब्रान्ड", "Logos and colours", "लोगो र रङ"),
 }
 
 
+def page(site, title, pill):
+    big = max(len(w) for w in re.split(r"[ |]", title)) <= 11 and len(title) <= 27 if site.lang == "en" else max(len(w) for w in title.split("|")) <= 12
+    title = re.sub(r"([०-९/]{2,})", r'<span class="d">\1</span>', e(title)).replace("|", "<br>")  # Khand draws these digits in another shape
+    return f"""<!DOCTYPE html><html lang="{site.lang}"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
+{map_svg(site)}<div class="c"><img class="logo" src="{ROOT}/assets/logo-wide-reversed.svg" alt=""><h1 class="{'' if big else 'm'}">{title}</h1><div class="pill{" s" if len(pill) > 21 else ""}">{e(pill)}</div></div><div class="bar"></div></body></html>"""
+
+
 def docs(site):
-    L, s, num = site.L, site.s, site.num
+    L = site.L
+    num = lambda n: site.num(f"{n:,}")
     c = site.meta["counts"]
-    T = lambda k: TEXT[k][L]
-    big = [chip(num(site.meta["total"]), T("offices")), chip(num(c["local"]["total"]), T("locals")), chip(num(77), T("dists"))]
-    out = {"home": page(site, T("kick"), T("home_t"), T("home_p2"), big, map_svg(site))}
-    for pid in B.PAGE_IDS:
-        if pid == "home":
-            continue
-        _, ic, _, label, short = B.MEN[pid]
-        title = site.title(pid).split(" · ")[0]
-        para = site.pdesc(pid) if pid in PLAIN or pid in ("get-involved", "directory") else B.COL[pid][4][L]
-        if pid == "websites":
-            out[pid] = page(site, T("kick"), title, T("home_p"), big, map_svg(site))
-            continue
-        chips = [chip(num(site.counts[pid]), short[L])] if site.counts.get(pid) else []
-        if pid in ("directory", "about", "impact"):
-            chips = big
-        out[pid] = page(site, T("kick"), title, para, chips, tile(ic))
+    ids = B.PAGE_IDS + [p for p in ("forms",) if p not in B.PAGE_IDS]
+    assert set(ids) == set(TEXT), set(ids) ^ set(TEXT)
+    out = {}
+    for pid in ids:
+        t = TEXT[pid]
+        out[pid] = page(site, t[L], t[2 + L].format(n=num(site.counts.get(pid) or 0), o=num(site.meta["total"]), l=num(c["local"]["total"])))
     for k in LEVELS:
-        out["cat-" + k] = page(site, LEVELS[k][L], T("card_t"), T("card_p"), [chip(num(c[k]["total"]), LEVELS[k][L])], tile(k))
+        out["cat-" + k] = page(site, ("Office contact card", "कार्यालयको सम्पर्क कार्ड")[L], LEVELS[k][L])
     return out
 
 
