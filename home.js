@@ -1842,6 +1842,24 @@
     }
   })();
 
+  /* A phone can bring back a page it kept for hours. When the reader returns to one after ten minutes, the site's version is looked up,
+     and a page that is out of date loads again, unless a card, a form or typed words would be lost. Nothing of the reader's is sent. */
+  if (CL && CL.v && window.fetch) (function () {
+    var seen = Date.now(), busy = false;
+    function free() {
+      return !document.querySelector('dialog[open],.ffv,.ask-on') && !$$('input,textarea').some(function (i) { return i.type !== 'hidden' && i.type !== 'checkbox' && i.type !== 'radio' && i.value; });
+    }
+    function look() {
+      if (document.hidden || busy || Date.now() - seen < 600000) return;
+      busy = true;
+      fetch(T.sw, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+        busy = false; seen = Date.now(); var m = /CACHE = '([^']+)'/.exec(t);
+        if (m && m[1] !== CL.v && free()) location.reload();
+      }).catch(function () { busy = false; });
+    }
+    document.addEventListener('visibilitychange', look); window.addEventListener('pageshow', look); window.addEventListener('focus', look);
+  })();
+
   /* Ctrl K or Cmd K jumps to the search of the page; a page without one goes to the home page's search */
   document.addEventListener('keydown', function (e) {
     if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || String(e.key).toLowerCase() !== 'k') return;
@@ -1885,23 +1903,6 @@
     q.addEventListener('focus', stop);
     q.addEventListener('blur', function () { start(); });
     start();
-  })();
-
-  /* key figures above the greeting: the next one slides in every few seconds; it waits while the pointer or the keyboard is on it */
-  (function () {
-    var box = $('[data-facts]');
-    if (!box) return;
-    var fx = $$('.fx', box), i = 0, hold = false;
-    if (fx.length < 2 || still()) return;
-    ['mouseenter', 'focusin'].forEach(function (n) { box.addEventListener(n, function () { hold = true; }); });
-    ['mouseleave', 'focusout'].forEach(function (n) { box.addEventListener(n, function () { hold = false; }); });
-    window.setInterval(function () {
-      if (hold || document.hidden) return;
-      var a = fx[i], b = fx[i = (i + 1) % fx.length];
-      a.classList.remove('on'); a.classList.add('out');
-      b.classList.remove('out'); b.classList.add('on');
-      window.setTimeout(function () { a.classList.remove('out'); }, 600);
-    }, 3200);
   })();
 
   /* ------------------------------------------------------------------ services page: tiles that open a service's card in the pop-up

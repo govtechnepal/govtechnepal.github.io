@@ -1623,23 +1623,6 @@ class Site:
         head = self.page_head("directory", label[self.L], label[1 - self.L], self.s("dir_blurb"), with_filter=False)
         return self.view("directory", f'{head}<div class="wrap pb"><div class="xg">{self.section_cards("directory")}</div></div>')
 
-    def facts(self):
-        """Key figures for the top of the home page, each one read from the data and linked to its page."""
-        s, num, c = self.s, self.num, self.meta["counts"]
-        money = [i for i in self.budget["years"][0]["items"] if i.get("amount_npr")]
-        rows = [(num(self.counts["websites"]), s("hs_websites"), self.link("websites", cur="home"))]
-        if money:
-            rows.append((self.pick(money[0]["amount_text"]), self.pick(money[0]["label"]) + ", " + s("fx_budget"), self.link("budget", cur="home")))
-        rows.append((num(c["local"]["total"]), s("fx_local_all") if self.local_all else self.sf("fx_local"), self.link("websites", "cat-local", "home")))
-        if len(money) > 1:
-            rows.append((self.pick(money[1]["amount_text"]), self.pick(money[1]["label"]) + ", " + s("fx_budget"), self.link("budget", cur="home")))
-        rows.append((num(self.counts["policies"]), s("hs_policies"), self.link("policies", cur="home")))
-        if len(money) > 2:
-            rows.append((self.pick(money[2]["amount_text"]), self.pick(money[2]["label"]) + ", " + s("fx_budget"), self.link("budget", cur="home")))
-        rows.append((num(len(self.d["districts"]) if "districts" in self.d else len(self.map["districts"])), s("fx_dist"), self.link("map", cur="home")))
-        items = "".join(f'<a class="fx{" on" if i == 0 else ""}" href="{h}"><b>{e(a)}</b> <span>{e(b)}</span></a>' for i, (a, b, h) in enumerate(rows))
-        return f'<div class="facts" data-facts role="group" aria-label="{s("fx_label")}"><i class="fx-dot" aria-hidden="true"></i>{items}</div>'
-
     def home_data(self):
         """Public figures on the home page: the dashboard tiles of the Data page in a lighter grid."""
         s = self.s
@@ -1654,7 +1637,6 @@ class Site:
         more = "".join(f'<a data-nav="{p}" href="{self.link(p, cur="home")}">{icon(MEN[p][1])}{e(MEN[p][3][self.L])}</a>' for p in ("systems", "data", "about", "impact", "get-involved", "contact") if p in PAGE_IDS)
         return self.view("home", f'''<section class="hero"><div class="wrap hero-in">
   <div class="hero-text">
-    {self.facts()}
     <h1 data-typed>{s("h1")}</h1>
     <p class="tagline">{s("tagline")}</p>
     <form class="search" role="search" id="search-form" action="{self.link("websites", cur="home") if MULTI else "#websites"}">

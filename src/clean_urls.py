@@ -26,6 +26,12 @@ ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).reso
 SPOTS = {"about": ["method", "photos"], "get-involved": ["next"]}
 STRIP = ("<script>(function(l){try{if(/\\.html$/.test(l.pathname))history.replaceState(history.state,'',"
          "l.pathname.replace(/(index)?\\.html$/,'')+l.search+l.hash)}catch(e){}})(location)</script>\n")
+ICON = "a1"  # the icon set's tag: raise it when the pictures change, so browsers fetch them again
+ICONS = "".join(f'<link rel="{r}" href="/{p}?v={ICON}"{t}>\n' for r, p, t in (
+    ("icon", "favicon.ico", ' sizes="48x48"'),
+    *(("icon", f"assets/favicon-{n}.png", f' type="image/png" sizes="{n}x{n}"') for n in (16, 32, 48, 96)),
+    ("icon", "assets/favicon.svg", ' type="image/svg+xml" sizes="any"'),
+    ("apple-touch-icon", "assets/apple-touch-icon.png", ' sizes="180x180"')))
 esc = lambda s: html.escape(s, quote=True)
 
 
@@ -76,6 +82,15 @@ def page(text, here, own):
     return re.sub(re.escape(LIVE) + r"[^\"'<>\\\s)]*", lambda m: esc(clean(html.unescape(m.group(0)))) if "&" in m.group(0) else clean(m.group(0)), text)
 
 
+def icons(text):
+    """The same icon links on every page, before its title; pictures of the icon carry the tag too."""
+    text = re.sub(r'<link rel="(?:shortcut icon|icon|apple-touch-icon)"[^>]*>\n?', "", text)
+    assert "<title>" in text.split("</head>")[0]
+    text = text.replace("<title>", ICONS + "<title>", 1)
+    text = re.sub(r'href="/site\.webmanifest(?:\?v=\w+)?"', f'href="/site.webmanifest?v={ICON}"', text)
+    return re.sub(r'(<img src="/assets/(?:favicon\.svg|icon-192\.png))(?:\?v=\w+)?"', rf'\1?v={ICON}"', text)
+
+
 class FakeMatch:
     """The attribute's match, with the tag's name as group 1."""
 
@@ -89,7 +104,7 @@ class FakeMatch:
         return self.m.start(i)
 
 
-def config(text, own, here, base, title, spots):
+def config(text, own, here, base, title, spots, ver):
     """window.GTN of the page: its addresses, and what the scripts need to write clean ones."""
     a = "window.GTN="
     if a not in text:
@@ -103,7 +118,8 @@ def config(text, own, here, base, title, spots):
             T[k] = resolve(T[k], here)
     if T.get("o") and not T["o"].endswith("/"):
         T["o"] += "/"
-    T["cl"] = {"b": base}
+    T["askIcon"] = f"/assets/favicon.svg?v={ICON}"
+    T["cl"] = {"b": base, "v": ver}
     if own:
         T["cl"].update(p=own, t=title)
     if spots:
@@ -214,7 +230,12 @@ def main():
     skip = ("extension/", "demo/", "src/", "assets/", "downloads/", "feed/")
     files = [f for f in ROOT.rglob("*.html") if not str(f.relative_to(ROOT)).replace("\\", "/").startswith(skip) and ".git" not in f.parts]
     made_dirs = tuple(f"{l}{s}/" for l in ("", "ne/") for s in ("services", "data", "forms")) + tuple(f"{l}{p}/{x}.html" for l in ("", "ne/") for p, xs in SPOTS.items() for x in xs)
+    # the version every page carries: the offline copy's name, new with every change of the pages (see home.js)
+    old = re.search(r"const CACHE = '(gtn-[0-9a-f]+)(-c)?';", (ROOT / "sw.js").read_text(encoding="utf-8"))
+    ver = old.group(1) + "-c"
     n = 0
+    f = ROOT / "extension/privacy/index.html"  # the extension's privacy page keeps its words and address; only the icon links change
+    f.write_text(icons(f.read_text(encoding="utf-8")), encoding="utf-8")
     for f in files:
         rel = str(f.relative_to(ROOT)).replace("\\", "/")
         if rel.startswith(made_dirs):
@@ -227,7 +248,8 @@ def main():
         if "forms.html" in rel and rel in ("forms.html", "ne/forms.html"):  # a form's tile opens the form; without scripts its page has the empty PDF
             new = re.sub(r'(data-form="([a-z0-9-]+)"[^>]*? href=")/assets/forms/blank/\2\.pdf"', lambda m: f'{m.group(1)}{base}forms/{m.group(2)}"', new)
         title = html.unescape(re.search(r"<title>(.*?)</title>", new, re.S).group(1)) if "<title>" in new else ""
-        new = config(new, own, here, base, title, SPOTS.get(own[len(base):]))
+        new = config(new, own, here, base, title, SPOTS.get(own[len(base):]), ver)
+        new = icons(new)
         if STRIP.strip() not in new and "<head>" in new and rel != "404.html":
             new = new.replace("<head>\n", "<head>\n" + STRIP, 1) if "<head>\n" in new else new.replace("<head>", "<head>" + STRIP.strip(), 1)
         if new != text:
@@ -236,13 +258,16 @@ def main():
     for f, base in ((ROOT / "o/t.js", "/"), (ROOT / "ne/o/t.js", "/ne/")):
         if f.exists():
             text = f.read_text(encoding="utf-8")
-            f.write_text(config(text, "", base[1:] + "o/", base, "", None), encoding="utf-8")
+            f.write_text(config(text, "", base[1:] + "o/", base, "", None, ver), encoding="utf-8")
     items = item_pages("en") + item_pages("ne")
 
     m = ROOT / "site.webmanifest"  # the app's shortcuts
     w = json.loads(m.read_text(encoding="utf-8"))
     for s in w.get("shortcuts", []):
         s["url"] = resolve(s["url"], "")
+        for i in s.get("icons", []):
+            i["src"] = f"/assets/icon-192.png?v={ICON}"
+    w["icons"] = [{"src": f"/assets/icon-{k}{z}.png?v={ICON}", "sizes": f"{z}x{z}", "type": "image/png", "purpose": p} for k, p in (("", "any"), ("maskable-", "maskable")) for z in (192, 512)]
     m.write_text(json.dumps(w, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     p = ROOT / "sw.js"  # the offline copy keeps the pages by their clean address
@@ -260,6 +285,10 @@ def main():
                          "        .then((m) => m || caches.match(rest, { ignoreSearch: true }))                       // the page itself\n"
                          "        .then((m) => m || (/\\/(services|data|about|get-involved)\\/|^(services|data|about|get-involved)\\//.test('/' + rest) || /forms\\//.test(rest) ? caches.match(rest.replace(/\\/[^/]*$/, ''), { ignoreSearch: true }) : null))  // a card's page: its list, which opens the card\n"
                          "        .then((m) => m || caches.match(rest.indexOf('ne/') === 0 ? 'ne/' : './'))));\n")
+        for x in ("assets/favicon.svg", "assets/icon-192.png", "assets/icon-512.png"):  # the offline copy keeps what the pages ask for
+            assert s.count(f'"{x}"') == 1
+            s = s.replace(f'"{x}"', f'"{x}?v={ICON}"')
+        s = s.replace('"site.webmanifest"', f'"site.webmanifest?v={ICON}"')
         s = re.sub(r"const CACHE = '(gtn-[0-9a-f]+)';", r"const CACHE = '\1-c';", s)
         p.write_text(s, encoding="utf-8")
 
