@@ -1170,11 +1170,88 @@ class Site:
 {self.more("brand")}</div>'''
         return self.view("brand", head + body)
 
+    # ---- chart parts: drawn as plain HTML and one small SVG, in three steps of the GovTech blue (c1 strongest); the exact figures stand in a table under each set
+    def short(self, n):
+        """A rounded figure for a tight spot: 26.9M in English, २.६९ करोड in Nepali."""
+        if self.lang == "en":
+            return f"{n / 1e6:.2f}M" if n < 1e7 and n >= 1e6 else f"{n / 1e6:.1f}M" if n >= 1e6 else f"{n / 1e3:.0f}K" if n >= 1e4 else f"{n:,}"
+        v = f"{n / 1e7:.2f} करोड" if n >= 1e7 else f"{n / 1e5:.1f} लाख" if n >= 1e5 else str(n)
+        return v.translate(NE_DIG)
+
+    def ch_cols(self, c, small=False):
+        """Columns for the same count at several dates, from zero. A year that is not over is drawn lighter and says so."""
+        pk, top, n = self.pick, max(r["v"] for r in c["rows"]), len(c["rows"])
+        out, main = [], max(i for i, r in enumerate(c["rows"]) if not r.get("part"))
+        for i, r in enumerate(c["rows"]):
+            lab = "" if small and i != main else f'<b>{self.short(r["v"])}</b>'
+            cls = " ".join(k for k, y in (("on", not small or i == main), ("part", r.get("part"))) if y)
+            tick = "" if small and n > 3 and i not in (0, main) else e(pk(r["s"]))
+            out.append(f'<li{f' class="{cls}"' if cls else ""} data-tip="{e(pk(r["t"]))}: {self.big(r["v"])}">'
+                       f'<span class="cc-p"><i style="height:{100 * r["v"] / top:.1f}%">{lab}</i></span><span class="cc-x">{tick}{f"<small>{e(pk(r["part"]))}</small>" if r.get("part") and not small else ""}</span></li>')
+        return f'<ul class="cc{" sm" if small else ""}">{"".join(out)}</ul>'
+
+    def ch_split(self, c, small=False):
+        """One whole in its parts: a single bar, and under it each part with its own figure."""
+        pk, tot = self.pick, sum(r["v"] for r in c["rows"])
+        tr = (lambda v: v) if self.lang == "en" else (lambda v: v.translate(NE_DIG))
+        bar = "".join(f'<i class="c{r["c"]}" style="flex-grow:{100 * r["v"] / tot:.2f}" data-tip="{e(pk(r["t"]))}: {self.big(r["v"])}"></i>' for r in c["rows"])
+        keep = [r for r in c["rows"] if not small or r["v"] * 100 > tot]
+        li = "".join(f'<li><span class="k c{r["c"]}"></span><span class="pd-l">{e(pk(r["t"]))}</span><span class="pd-v">{self.short(r["v"]) if small else self.big(r["v"])}{f"<small>{tr(r["pct"])}%</small>" if r.get("pct") else ""}</span></li>' for r in keep)
+        return f'<div class="cs{" sm" if small else ""}"><div class="cs-b" aria-hidden="true">{bar}</div><ul>{li}</ul></div>'
+
+    def ch_steps(self, c, small=False):
+        """Steps out of one total, all on the scale of the first."""
+        pk, top = self.pick, c["rows"][0]["v"]
+        return f'<ul class="pd-rows ct{" sm" if small else ""}">' + "".join(
+            f'<li><span class="pd-l">{e(pk(r["s"] if small else r["t"]))}</span><span class="pd-v">{self.short(r["v"]) if small else self.big(r["v"])}</span>'
+            f'<span class="pd-bar" aria-hidden="true"><i class="c{r["c"]}" style="width:{100 * r["v"] / top:.1f}%"></i></span></li>' for r in c["rows"]) + "</ul>"
+
+    def ch_rows(self, c):
+        pk, top = self.pick, max(r["v"] for r in c["rows"])
+        return '<ul class="pd-rows">' + "".join(
+            f'<li><span class="pd-l">{e(pk(r["t"]))}</span><span class="pd-v">{self.big(r["v"])}</span><span class="pd-bar" aria-hidden="true"><i style="width:{100 * r["v"] / top:.1f}%"></i></span></li>' for r in c["rows"]) + "</ul>"
+
+    def ch_pair(self, c):
+        """The same month in two years, two bars to a row, all on one scale."""
+        pk, top = self.pick, max(v for r in c["rows"] for v in r["v"])
+        key = "".join(f'<span><i class="k c{k}"></i>{e(pk(n))}</span>' for n, k in zip(c["names"], (3, 1)))
+        return f'<p class="ck">{key}</p><ul class="cp">' + "".join(
+            f'<li><span class="pd-l">{e(pk(r["t"]))}</span>' + "".join(f'<span class="cp-r"><span class="cp-b"><i class="c{k}" style="width:{100 * v / top:.1f}%"></i></span><span class="pd-v">{self.big(v)}</span></span>' for v, k in zip(r["v"], (3, 1)))
+            + "</li>" for r in c["rows"]) + "</ul>"
+
+    def ch_line(self, c):
+        """Running totals over time, placed by month so that a shorter gap looks shorter; each line is named at its end."""
+        pk, xs = self.pick, c["x"]
+        end, top = xs[-1]["at"], max(v for r in c["series"] for v in r["v"]) * 1.04
+        X, Y = (lambda i: 100 * xs[i]["at"] / end), (lambda v: 100 - 100 * v / top)
+        when = lambda i: (f'{pk(xs[i]["m"])} {xs[i]["y"]}' if self.lang == "en" else f'{self.num(xs[i]["y"])} {pk(xs[i]["m"])}')
+        lines = "".join(f'<polyline class="l{r["c"]}" points="{" ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(r["v"]))}"/>' for r in c["series"])
+        grid = "".join(f'<line x1="0" x2="100" y1="{y}" y2="{y}"/>' for y in (0, 50, 100))
+        dots = "".join(f'<i class="d c{r["c"]}" style="left:{X(i):.1f}%;top:{Y(v):.1f}%" data-tip="{e(pk(r["t"]))}, {e(when(i))}: {self.big(v)}"></i>' for r in c["series"] for i, v in enumerate(r["v"]))
+        ends = "".join(f'<span class="cl-e" style="top:{Y(r["v"][-1]):.1f}%">{e(pk(r["t"]))}<b>{self.short(r["v"][-1])}</b></span>' for r in c["series"])
+        ticks = "".join(f'<span style="left:{X(i):.1f}%">{e(pk(t["m"]))}<br>{self.num(t["y"])}</span>' for i, t in enumerate(xs))
+        return (f'<div class="cl"><div class="cl-p"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="g">{grid}</g>{lines}</svg>{dots}{ends}</div>'
+                f'<div class="cl-x" aria-hidden="true">{ticks}</div></div>')
+
+    def exact(self, x):
+        """Every figure of a set, unrounded, in one closed table."""
+        s, pk = self.s, self.pick
+        row = lambda a, *v: f'<tr><th scope="row">{e(a)}</th>{"".join(f"<td>{self.big(n)}</td>" for n in v)}</tr>'
+        when = lambda t: (f'{pk(t["m"])} {t["y"]}' if self.lang == "en" else f'{self.num(t["y"])} {pk(t["m"])}')
+        out = []
+        for c in x["charts"]:
+            if c["k"] in ("line", "pair"):
+                heads = [pk(r["t"]) for r in c["series"]] if c["k"] == "line" else [pk(n) for n in c["names"]]
+                body = "".join(row(when(t), *(r["v"][i] for r in c["series"])) for i, t in enumerate(c["x"])) if c["k"] == "line" else "".join(row(pk(r["t"]), *r["v"]) for r in c["rows"])
+                out.append(f'<table><caption>{e(pk(c["t"]))}</caption><thead><tr><td></td>{"".join(f"<th scope=col>{e(h)}</th>" for h in heads)}</tr></thead><tbody>{body}</tbody></table>')
+            elif c["k"] == "cols":
+                out.append(f'<table><caption>{e(pk(c["t"]))}</caption><tbody>{"".join(row(pk(r["t"]), r["v"]) for r in c["rows"])}</tbody></table>')
+        return f'<details class="pd-x"><summary>{icon("grid")}{s("dt_exact")}{icon("chev")}</summary><div class="pd-xt">{"".join(out)}</div></details>' if out else ""
+
     def data_view(self):
         """Public figures, each from the publishing body's own document, with its date and source (data/stats.json)."""
         s, pk, d = self.s, self.pick, self.stats
         ext = lambda u, t: f'<a href="{e(u)}" rel="noopener" target="_blank">{t}</a>'
-        host = lambda u: u.split("//", 1)[-1].split("/", 1)[0].replace("www.", "")
         tr = (lambda v: v) if self.lang == "en" else (lambda v: v.translate(NE_DIG))
         known = {o["id"] for o in self.d["offices"]}
 
@@ -1183,20 +1260,18 @@ class Site:
                 return f' <a class="pd-oc" href="{self.office_href({"id": x["office_id"]})}">{icon("federal")}{s("dt_office")}</a>'
             return ""
 
+        draw = {"cols": self.ch_cols, "split": self.ch_split, "steps": self.ch_steps, "rows": self.ch_rows, "pair": self.ch_pair, "line": self.ch_line}
         cards = []
         for x in d["sets"]:
             tiles = "".join(f'<li><b>{self.big(t["v"])}</b><span>{e(pk(t["t"]))}</span></li>' for t in x["tiles"])
+            tiles = f'<ul class="pd-tiles">{tiles}</ul>' if tiles else ""
             th = f'<p class="pd-th">{e(pk(x["tiles_h"]))}</p>' if x.get("tiles_h") else ""
             groups = []
-            for g in x["bars"]:
-                top = max(r["v"] for r in g["rows"])
-                rows = "".join(
-                    f'<li><span class="pd-l">{e(pk(r["t"]))}</span><span class="pd-v">{self.big(r["v"])}'
-                    + (f'<small>{tr(r["pct"])}%</small>' if r.get("pct") else "")
-                    + f'</span><span class="pd-bar" aria-hidden="true"><i style="width:{max(0.6, 100 * r["v"] / top):.1f}%"></i></span></li>' for r in g["rows"])
+            for g in x["charts"]:
                 tab = g.get("tab")
                 tab = pk(tab) if isinstance(tab, dict) else s("dt_tab").format(n=tr(tab)) if tab else ""
-                groups.append(f'<section class="pd-g{" wide" if g.get("wide") else ""}"><h3>{e(pk(g["t"]))}{f" <small>{e(tab)}</small>" if tab else ""}</h3><ul class="pd-rows">{rows}</ul></section>')
+                groups.append(f'<section class="pd-g{" wide" if g.get("wide") else ""}"><h3>{e(pk(g["t"]))}{f" <small>{e(tab)}</small>" if tab else ""}</h3>{draw[g["k"]](g)}</section>')
+            news = f'<p class="pd-news"><b>{icon("chat")}{e(pk(x["news"]["by"]))}</b>{e(pk(x["news"]["p"]))}</p>' if x.get("news") else ""
             notes = "".join(f'<p class="pd-note">{e(pk(n))}</p>' for n in x.get("notes", []))
             meta = [ext(x["src"], e(pk(x["doc"])) + icon("ext"))]
             if x.get("published"):
@@ -1205,15 +1280,17 @@ class Site:
             more = "".join(f'<span>{ext(k["u"], e(pk(k["t"])) + icon("ext"))}</span>' for k in x.get("links", []))
             cards.append(f'''<article class="pd" id="pd-{x["id"]}">
 <header class="pd-h"><span class="ico">{icon(x["icon"])}</span><div class="pd-ht"><h2>{e(pk(x["title"]))}</h2><p class="pd-of">{e(pk(x["office"]))}{office(x)}</p></div><span class="pd-when">{icon("clock")}{e(pk(x["when"]))}</span></header>
-{th}<ul class="pd-tiles">{tiles}</ul>
+{th}{tiles}
 {f'<div class="pd-groups">{"".join(groups)}</div>' if groups else ""}
-{notes}
+{news}{notes}{self.exact(x)}
 <p class="pd-src"><b>{s("dt_src")}:</b> <span>{" · ".join(meta)}</span>{more}</p>
 </article>''')
             self.index.append(["data", pk(x["title"]), pk(x["office"]), "", x["kw"] + " " + x["title"]["en"] + " " + x["office"]["en"]])
+        jump = "".join(f'<a href="#pd-{x["id"]}">{icon(x["icon"])}{e(pk(x["title"]))}</a>' for x in d["sets"])
         gaps = "".join(f'<li><b>{e(pk(g["title"]))}</b><span>{e(pk(g["office"]))}{office(g)}</span><p>{e(pk(g["why"]))}</p></li>' for g in d["gaps"])
         head = self.page_head("data", s("dt_title"), s("dt_other"), s("dt_blurb"), with_filter=False)
         body = f'''<div class="wrap pb">
+<nav class="pd-jump" aria-label="{s("dt_jump")}">{jump}</nav>
 <p class="pd-lead">{icon("info")}<span>{s("dt_lead")}</span></p>
 <div class="pd-list">{"".join(cards)}</div>
 <h2 class="sec-h" id="pd-gaps">{icon("clock")}{s("dt_gap_h")}</h2><p class="sec-lead wide">{s("dt_gap_p")}</p>
@@ -1395,19 +1472,27 @@ class Site:
         items = "".join(f'<a class="fx{" on" if i == 0 else ""}" href="{h}"><b>{e(a)}</b> <span>{e(b)}</span></a>' for i, (a, b, h) in enumerate(rows))
         return f'<div class="facts" data-facts role="group" aria-label="{s("fx_label")}"><i class="fx-dot" aria-hidden="true"></i>{items}</div>'
 
-    HOME_DATA = [("nid", 2, "hd_nid"), ("licence", 0, "hd_lic"), ("passport", 0, "hd_pas"), ("telecom", 1, "hd_4g"), ("telecom", 2, "hd_ftth"), ("voters", 0, "hd_vot")]
-
     def home_data(self):
-        """A light strip of public figures on the home page; each opens its set on the Data page, where its date and source stand."""
+        """Public figures on the home page: six small pictures of the data, each opening its set on the Data page, where the full chart, date and source stand."""
         s, by = self.s, {x["id"]: x for x in self.stats["sets"]}
-        li = "".join(f'<li><a href="{self.link("data", "pd-" + i, "home")}"><b>{self.big(by[i]["tiles"][n]["v"])}</b><span>{s(k)}</span></a></li>' for i, n, k in self.HOME_DATA)
-        return (f'<div class="hd"><div class="hd-h"><h2>{s("dt_title")}</h2><a data-nav="data" href="{self.link("data", cur="home")}">{s("hd_all")}{icon("arrow")}</a></div>'
-                f'<ul>{li}</ul></div>')
+        ch = lambda i, n: by[i]["charts"][n]
+        last = lambda c: c["rows"][-1]["v"]
+        big = lambda n: f'<b class="hd-n">{self.short(n)}</b>'
+        card = lambda i, t, src, body, wide="": f'<li{wide}><a href="{self.link("data", "pd-" + i, "home")}"><span class="hd-t">{s(t)}</span>{body}<small class="hd-s">{s(src)}</small></a></li>'
+        w = ' class="w2"'
+        li = [card("nid", "hd_nid", "hd_es", self.ch_steps(ch("nid", 0), True), w),
+              card("passport", "hd_pas", "hd_es", self.ch_cols(ch("passport", 0), True)),
+              card("licence", "hd_lic", "hd_es", f'<span class="hd-m">{big(by["licence"]["tiles"][0]["v"])}<span>{s("hd_sofar")}</span></span>'),
+              card("telecom", "hd_4g", "hd_nta", self.ch_cols(ch("telecom", 0), True)),
+              card("telecom", "hd_ftth", "hd_nta", self.ch_cols(ch("telecom", 1), True)),
+              card("voters", "hd_vot", "hd_ec", big(by["voters"]["tiles"][0]["v"]) + self.ch_split(ch("voters", 0), True), w)]
+        return (f'<div class="hd"><div class="hd-h"><h2 class="sv-h">{s("dt_title")}</h2><a data-nav="data" href="{self.link("data", cur="home")}">{s("hd_all")}{icon("arrow")}</a></div>'
+                f'<ul class="hd-g">{"".join(li)}</ul></div>')
 
     def home_view(self):
         s, num = self.s, self.num
         tries = "".join(f'<button type="button">{e(x)}</button>' for x in self.entries["try"][self.lang])
-        hero_stats = "".join(f'<li><a href="{self.link(c, cur="home")}"><b data-count="{self.counts[c]}">{num(self.counts[c])}</b><span>{s("hs_" + c)}</span>{icon("arrow", "i hs-go")}</a></li>'
+        hero_stats = "".join(f'<li><a href="{self.link(c, cur="home")}"><b><i>{num(self.counts[c])}</i></b><span>{s("hs_" + c)}</span>{icon("arrow", "i hs-go")}</a></li>'
                              for c in ("websites", "organisations", "initiatives", "policies", "budget", "open-source") if self.counts[c])
         more = "".join(f'<a data-nav="{p}" href="{self.link(p, cur="home")}">{icon(MEN[p][1])}{e(MEN[p][3][self.L])}</a>' for p in ("data", "about", "impact", "get-involved", "contact"))
         return self.view("home", f'''<section class="hero"><div class="wrap hero-in">
@@ -1427,7 +1512,7 @@ class Site:
   </div>
   {self.hero_map()}
 </div></section>
-<section class="sec s-stats"><div class="wrap"><ul class="h-stats">{hero_stats}</ul>{self.home_data()}</div></section>
+<section class="sec s-stats"><div class="wrap"><h2 class="sv-h hs-h">{s("hs_h")}</h2><ul class="h-stats">{hero_stats}</ul>{self.home_data()}</div></section>
 {self.svc_row()}
 <section class="sec s-stats"><div class="wrap"><p class="home-go"><a class="btn line" data-nav="directory" href="{self.link("directory", cur="home")}">{icon("grid")}{s("explore_h")}{icon("arrow")}</a></p>
   <nav class="home-links" aria-label="{s("home_links")}">{more}</nav>

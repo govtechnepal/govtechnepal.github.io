@@ -1115,25 +1115,14 @@
     })();
   })();
 
-  /* home numbers: the tiles rise in one after another and count up when they come into view, unless the reader asked for less motion */
+  /* home numbers: the tiles rise in one after another and each number slides up into place when it comes into view. The number itself is
+     always the true one, never counted up to. Off when the reader asked for less motion. */
   (function () {
-    var els = $$('[data-count]'), list = $('.h-stats');
-    if (!els.length || !window.requestAnimationFrame || still()) return;
-    function fmt(n) { return num(n); }
-    var t0 = null, dur = 1100, done = false;
-    function step(ts) {
-      if (t0 === null) t0 = ts;
-      var p = Math.min(1, (ts - t0) / dur), k = 1 - Math.pow(1 - p, 3);
-      els.forEach(function (b) { b.textContent = fmt(Math.round(+b.getAttribute('data-count') * k)); });
-      if (p < 1) window.requestAnimationFrame(step);
-    }
-    function run() { if (done) return; done = true; if (list) list.classList.add('in'); window.requestAnimationFrame(step); }
-    if (list && 'IntersectionObserver' in window) {
-      list.classList.add('pre');
-      els.forEach(function (b) { b.textContent = fmt(0); });
-      var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { run(); io.disconnect(); } }); }, { threshold: 0.2 });
-      io.observe(list);
-    } else run();
+    var list = $('.h-stats:not(.flat)');
+    if (!list || still() || !('IntersectionObserver' in window)) return;
+    list.classList.add('pre');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { list.classList.add('in'); io.disconnect(); } }); }, { threshold: 0.2 });
+    io.observe(list);
   })();
 
   /* ------------------------------------------------------------------ the helper: answers only from what this site holds */

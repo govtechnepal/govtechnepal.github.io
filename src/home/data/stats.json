@@ -1,6 +1,6 @@
 {
  "read_on": "2026-12-29",
- "note": "Every figure is copied from the publishing body's own document, read in the cloud browser on 29 Dec 2026. Telecom: tables 1.1, 1.2, 1.4, 2.1, 2.2 of the NTA report. Voters: annex 1, page 1, and the press release of 30 Asoj 2083. Payments: tables A and B of the NRB sheet. Nothing is estimated or added up here; the percentages are the source's own. National ID, driving licence and passport: Economic Survey 2082/83 (Ministry of Finance, 13 Jestha 2083), printed pages 154, 191, 192, 198 and 199, read in Chrome on 29 Dec 2026; the newer figures in the notes are as two news sites report them, since the departments' own files did not open.",
+ "note": "Every figure is copied from the publishing body's own document, read in the cloud browser on 29 Dec 2026. Telecom: tables 1.1, 1.2, 1.4, 2.1, 2.2 of the NTA report. Voters: annex 1, page 1, and the press release of 30 Asoj 2083. Payments: tables A and B of the NRB sheet. Nothing is estimated or added up here; the percentages are the source's own. National ID, driving licence and passport: Economic Survey 2082/83 (Ministry of Finance, 13 Jestha 2083), printed pages 154, 191, 192, 198 and 199, read in Chrome on 29 Dec 2026; the newer figures in the notes are as two news sites report them, since the departments' own files did not open. Mangsir 2081 and 2082 telecom figures: table 2.1 of those months' own reports; Kartik 2082 payment figures: the prior-year column of the same NRB sheet, table B; both read on 29 Dec 2026.",
  "sets": [
   {
    "id": "nid",
@@ -40,180 +40,164 @@
      "u": "https://nepalkhabar.com/society/291588-2026-11-13-9-58-43"
     }
    ],
-   "tiles": [
+   "tiles": [],
+   "notes": [],
+   "kw": "national id nid enid card registered printed distributed dispatched how many rastriya parichaya patra data statistics राष्ट्रिय परिचयपत्र छापिएका वितरण दर्ता संख्या कति तथ्याङ्क",
+   "charts": [
     {
+     "k": "steps",
      "t": {
-      "en": "People whose details are collected",
-      "ne": "विवरण सङ्कलन भएका नागरिक"
+      "en": "From details collected to card in hand",
+      "ne": "विवरण सङ्कलनदेखि कार्ड हातमा पुग्नेसम्म"
      },
-     "v": 20013553
+     "tab": null,
+     "rows": [
+      {
+       "t": {
+        "en": "People whose details are collected",
+        "ne": "विवरण सङ्कलन भएका नागरिक"
+       },
+       "s": {
+        "en": "Collected",
+        "ne": "सङ्कलन"
+       },
+       "v": 20013553,
+       "c": 3
+      },
+      {
+       "t": {
+        "en": "Cards printed",
+        "ne": "छापिएका कार्ड"
+       },
+       "s": {
+        "en": "Printed",
+        "ne": "छपाइ"
+       },
+       "v": 7581183,
+       "c": 2
+      },
+      {
+       "t": {
+        "en": "Cards distributed",
+        "ne": "वितरण भएका कार्ड"
+       },
+       "s": {
+        "en": "Distributed",
+        "ne": "वितरण"
+       },
+       "v": 4033040,
+       "c": 1
+      }
+     ]
     },
     {
+     "k": "line",
      "t": {
-      "en": "Cards printed",
-      "ne": "छापिएका कार्ड"
-     },
-     "v": 7581183
-    },
-    {
-     "t": {
-      "en": "Cards distributed",
-      "ne": "वितरण भएका कार्ड"
-     },
-     "v": 4033040
-    }
-   ],
-   "bars": [
-    {
-     "t": {
-      "en": "Cards printed, running total",
-      "ne": "छापिएका कार्ड, हालसम्मको जम्मा"
+      "en": "How the totals grew",
+      "ne": "जम्मा संख्या कसरी बढ्यो"
      },
      "tab": {
       "en": "Table 11(sha)",
       "ne": "तालिका ११(श)"
      },
-     "rows": [
+     "x": [
       {
-       "t": {
-        "en": "End of Asar 2079",
-        "ne": "२०७९ असारसम्म"
+       "m": {
+        "en": "Asar",
+        "ne": "असार"
        },
-       "v": 367000
+       "y": 2079,
+       "at": 0
       },
       {
-       "t": {
-        "en": "End of Asar 2080",
-        "ne": "२०८० असारसम्म"
+       "m": {
+        "en": "Asar",
+        "ne": "असार"
        },
-       "v": 1630014
+       "y": 2080,
+       "at": 12
       },
       {
-       "t": {
-        "en": "End of Asar 2081",
-        "ne": "२०८१ असारसम्म"
+       "m": {
+        "en": "Asar",
+        "ne": "असार"
        },
-       "v": 4328373
+       "y": 2081,
+       "at": 24
       },
       {
-       "t": {
-        "en": "End of Asar 2082",
-        "ne": "२०८२ असारसम्म"
+       "m": {
+        "en": "Asar",
+        "ne": "असार"
        },
-       "v": 7208390
+       "y": 2082,
+       "at": 36
       },
       {
-       "t": {
-        "en": "End of Falgun 2082",
-        "ne": "२०८२ फागुनसम्म"
+       "m": {
+        "en": "Falgun",
+        "ne": "फागुन"
        },
-       "v": 7581183
+       "y": 2082,
+       "at": 44
       }
-     ]
-    },
-    {
-     "t": {
-      "en": "Cards distributed, running total",
-      "ne": "वितरण भएका कार्ड, हालसम्मको जम्मा"
-     },
-     "tab": {
-      "en": "Table 11(sha)",
-      "ne": "तालिका ११(श)"
-     },
-     "rows": [
+     ],
+     "series": [
       {
        "t": {
-        "en": "End of Asar 2079",
-        "ne": "२०७९ असारसम्म"
+        "en": "Collected",
+        "ne": "सङ्कलन"
        },
-       "v": 117025
+       "c": 3,
+       "v": [
+        8075046,
+        13154742,
+        15165643,
+        18112478,
+        20013553
+       ]
       },
       {
        "t": {
-        "en": "End of Asar 2080",
-        "ne": "२०८० असारसम्म"
+        "en": "Printed",
+        "ne": "छपाइ"
        },
-       "v": 173068
+       "c": 2,
+       "v": [
+        367000,
+        1630014,
+        4328373,
+        7208390,
+        7581183
+       ]
       },
       {
        "t": {
-        "en": "End of Asar 2081",
-        "ne": "२०८१ असारसम्म"
+        "en": "Distributed",
+        "ne": "वितरण"
        },
-       "v": 727340
-      },
-      {
-       "t": {
-        "en": "End of Asar 2082",
-        "ne": "२०८२ असारसम्म"
-       },
-       "v": 2906011
-      },
-      {
-       "t": {
-        "en": "End of Falgun 2082",
-        "ne": "२०८२ फागुनसम्म"
-       },
-       "v": 4033040
-      }
-     ]
-    },
-    {
-     "t": {
-      "en": "People whose details are collected, running total",
-      "ne": "विवरण सङ्कलन भएका नागरिक, हालसम्मको जम्मा"
-     },
-     "tab": {
-      "en": "Table 11(sha)",
-      "ne": "तालिका ११(श)"
-     },
-     "wide": true,
-     "rows": [
-      {
-       "t": {
-        "en": "End of Asar 2079",
-        "ne": "२०७९ असारसम्म"
-       },
-       "v": 8075046
-      },
-      {
-       "t": {
-        "en": "End of Asar 2080",
-        "ne": "२०८० असारसम्म"
-       },
-       "v": 13154742
-      },
-      {
-       "t": {
-        "en": "End of Asar 2081",
-        "ne": "२०८१ असारसम्म"
-       },
-       "v": 15165643
-      },
-      {
-       "t": {
-        "en": "End of Asar 2082",
-        "ne": "२०८२ असारसम्म"
-       },
-       "v": 18112478
-      },
-      {
-       "t": {
-        "en": "End of Falgun 2082",
-        "ne": "२०८२ फागुनसम्म"
-       },
-       "v": 20013553
+       "c": 1,
+       "v": [
+        117025,
+        173068,
+        727340,
+        2906011,
+        4033040
+       ]
       }
      ]
     }
    ],
-   "notes": [
-    {
-     "en": "Newer, as reported by the news site Nepal Khabar on 13 November 2026 from the department's report for Shrawan to Asoj 2083: details of 21,582,803 people collected, 7,906,481 cards sent to the districts and 4,802,117 distributed. We could not open the report itself.",
-     "ne": "नयाँ तथ्याङ्क, समाचार साइट नेपाल खबरले २०८३ साउनदेखि असोजसम्मको विभागीय विवरण उद्धृत गर्दै सन् २०२६ नोभेम्बर १३ मा लेखेअनुसार: २,१५,८२,८०३ नागरिकको विवरण सङ्कलन, ७९,०६,४८१ कार्ड जिल्लामा पठाइएको र ४८,०२,११७ वितरण। विभागको मूल विवरण हामीले खोल्न सकेनौँ।"
+   "news": {
+    "by": {
+     "en": "As reported by Nepal Khabar, 13 Nov 2026",
+     "ne": "नेपाल खबरले लेखेअनुसार, २०२६ नोभेम्बर १३"
+    },
+    "p": {
+     "en": "Details of 21,582,803 people collected, 7,906,481 cards sent to the districts and 4,802,117 distributed, from the department's report for Shrawan to Asoj 2083. We could not open the report itself.",
+     "ne": "२,१५,८२,८०३ नागरिकको विवरण सङ्कलन, ७९,०६,४८१ कार्ड जिल्लामा पठाइएको र ४८,०२,११७ वितरण, २०८३ साउनदेखि असोजसम्मको विभागीय विवरण उद्धृत गर्दै। विभागको मूल विवरण हामीले खोल्न सकेनौँ।"
     }
-   ],
-   "kw": "national id nid enid card registered printed distributed dispatched how many rastriya parichaya patra data statistics राष्ट्रिय परिचयपत्र छापिएका वितरण दर्ता संख्या कति तथ्याङ्क"
+   }
   },
   {
    "id": "licence",
@@ -269,14 +253,19 @@
      "v": 43750
     }
    ],
-   "bars": [],
-   "notes": [
-    {
-     "en": "Newer, as reported by the news site Online Khabar on 30 July 2026 from the department's press release: printing of the waiting licences was finished and 2,747,253 cards were sent to the transport offices. We could not open the press release itself.",
-     "ne": "नयाँ तथ्याङ्क, समाचार साइट अनलाइनखबरले विभागको विज्ञप्ति उद्धृत गर्दै सन् २०२६ जुलाई ३० मा लेखेअनुसार: बाँकी अनुमतिपत्रको छपाइ सकियो र २७,४७,२५३ थान कार्ड यातायात कार्यालयमा पठाइयो। मूल विज्ञप्ति हामीले खोल्न सकेनौँ।"
+   "notes": [],
+   "kw": "driving licence license smart card printed distributed how many sawari chalak anumati patra data statistics सवारी चालक अनुमतिपत्र लाइसेन्स स्मार्ट कार्ड छपाइ वितरण संख्या कति तथ्याङ्क",
+   "charts": [],
+   "news": {
+    "by": {
+     "en": "As reported by Online Khabar, 30 July 2026",
+     "ne": "अनलाइनखबरले लेखेअनुसार, २०२६ जुलाई ३०"
+    },
+    "p": {
+     "en": "Printing of the waiting licences was finished and 2,747,253 cards were sent to the transport offices, from the department's press release. We could not open the press release itself.",
+     "ne": "बाँकी अनुमतिपत्रको छपाइ सकियो र २७,४७,२५३ थान कार्ड यातायात कार्यालयमा पठाइयो, विभागको विज्ञप्ति उद्धृत गर्दै। मूल विज्ञप्ति हामीले खोल्न सकेनौँ।"
     }
-   ],
-   "kw": "driving licence license smart card printed distributed how many sawari chalak anumati patra data statistics सवारी चालक अनुमतिपत्र लाइसेन्स स्मार्ट कार्ड छपाइ वितरण संख्या कति तथ्याङ्क"
+   }
   },
   {
    "id": "passport",
@@ -316,24 +305,18 @@
       "ne": "२०७८ मंसिर १ देखि जारी विद्युतीय राहदानी"
      },
      "v": 5516398
-    },
-    {
-     "t": {
-      "en": "Issued in 2081/82",
-      "ne": "२०८१/८२ मा जारी"
-     },
-     "v": 1313254
-    },
-    {
-     "t": {
-      "en": "Issued in 2082/83, up to Falgun",
-      "ne": "२०८२/८३ मा फागुनसम्म जारी"
-     },
-     "v": 819434
     }
    ],
-   "bars": [
+   "notes": [
     {
+     "en": "2078/79 to 2080/81 also count machine-readable passports. The survey counts 10 people of other gender under men in 2081/82. In paragraph 13.51 the same survey gives 745,082 for 2082/83 up to Falgun, against 819,434 in this table; it does not explain the difference.",
+     "ne": "२०७८/७९ देखि २०८०/८१ सम्मको संख्यामा यन्त्रवाचक राहदानी पनि छन्। सर्वेक्षणले २०८१/८२ मा अन्य लिङ्गका १० जनालाई पुरुषको संख्यामा राखेको छ। यही सर्वेक्षणको बुँदा १३.५१ मा २०८२/८३ को फागुनसम्मको संख्या ७,४५,०८२ छ, यस तालिकामा ८,१९,४३४; फरकको कारण त्यहाँ उल्लेख छैन।"
+    }
+   ],
+   "kw": "passport epassport e-passport issued printed delivered how many rahadani data statistics राहदानी पासपोर्ट विद्युतीय जारी वितरण छापिएका संख्या कति तथ्याङ्क",
+   "charts": [
+    {
+     "k": "cols",
      "t": {
       "en": "Passports issued, by fiscal year",
       "ne": "आर्थिक वर्षअनुसार जारी राहदानी"
@@ -348,39 +331,64 @@
         "en": "2078/79",
         "ne": "२०७८/७९"
        },
-       "v": 774151
+       "v": 774151,
+       "s": {
+        "en": "2078/79",
+        "ne": "२०७८/७९"
+       }
       },
       {
        "t": {
         "en": "2079/80",
         "ne": "२०७९/८०"
        },
-       "v": 1413780
+       "v": 1413780,
+       "s": {
+        "en": "2079/80",
+        "ne": "२०७९/८०"
+       }
       },
       {
        "t": {
         "en": "2080/81",
         "ne": "२०८०/८१"
        },
-       "v": 1449918
+       "v": 1449918,
+       "s": {
+        "en": "2080/81",
+        "ne": "२०८०/८१"
+       }
       },
       {
        "t": {
         "en": "2081/82",
         "ne": "२०८१/८२"
        },
-       "v": 1313254
+       "v": 1313254,
+       "s": {
+        "en": "2081/82",
+        "ne": "२०८१/८२"
+       }
       },
       {
        "t": {
         "en": "2082/83, up to Falgun",
         "ne": "२०८२/८३, फागुनसम्म"
        },
-       "v": 819434
+       "v": 819434,
+       "s": {
+        "en": "2082/83",
+        "ne": "२०८२/८३"
+       },
+       "part": {
+        "en": "to Falgun",
+        "ne": "फागुनसम्म"
+       }
       }
      ]
     },
     {
+     "k": "split",
      "t": {
       "en": "Who received them in 2081/82",
       "ne": "२०८१/८२ मा कसले लिए"
@@ -395,25 +403,20 @@
         "en": "Men",
         "ne": "पुरुष"
        },
-       "v": 927044
+       "v": 927044,
+       "c": 2
       },
       {
        "t": {
         "en": "Women",
         "ne": "महिला"
        },
-       "v": 386210
+       "v": 386210,
+       "c": 1
       }
      ]
     }
-   ],
-   "notes": [
-    {
-     "en": "2078/79 to 2080/81 also count machine-readable passports. The survey counts 10 people of other gender under men in 2081/82. In paragraph 13.51 the same survey gives 745,082 for 2082/83 up to Falgun, against 819,434 in this table; it does not explain the difference.",
-     "ne": "२०७८/७९ देखि २०८०/८१ सम्मको संख्यामा यन्त्रवाचक राहदानी पनि छन्। सर्वेक्षणले २०८१/८२ मा अन्य लिङ्गका १० जनालाई पुरुषको संख्यामा राखेको छ। यही सर्वेक्षणको बुँदा १३.५१ मा २०८२/८३ को फागुनसम्मको संख्या ७,४५,०८२ छ, यस तालिकामा ८,१९,४३४; फरकको कारण त्यहाँ उल्लेख छैन।"
-    }
-   ],
-   "kw": "passport epassport e-passport issued printed delivered how many rahadani data statistics राहदानी पासपोर्ट विद्युतीय जारी वितरण छापिएका संख्या कति तथ्याङ्क"
+   ]
   },
   {
    "id": "telecom",
@@ -438,6 +441,20 @@
    "src": "https://www.nta.gov.np/uploads/contents/MIS%20Mangsir_2083.pdf",
    "published": "2026-12-22",
    "links": [
+    {
+     "t": {
+      "en": "Report of Mangsir 2082",
+      "ne": "२०८२ मंसिरको प्रतिवेदन"
+     },
+     "u": "https://www.nta.gov.np/uploads/contents/NTA_MIS_%202082Mangsir.pdf"
+    },
+    {
+     "t": {
+      "en": "Report of Mangsir 2081",
+      "ne": "२०८१ मंसिरको प्रतिवेदन"
+     },
+     "u": "https://www.nta.gov.np/uploads/contents/MIS_2081%20Mangsir.pdf"
+    },
     {
      "t": {
       "en": "All monthly reports",
@@ -476,8 +493,108 @@
      "v": 31243950
     }
    ],
-   "bars": [
+   "notes": [
     {
+     "en": "The report counts subscriptions, so a person with two SIMs is counted twice. By its own count, mobile subscriptions are 102.256% of the population it uses (29,164,578).",
+     "ne": "प्रतिवेदनले ग्राहक संख्या (सिम र जडान) गन्छ, त्यसैले दुई सिम भएको व्यक्ति दुई पटक गनिन्छ। प्रतिवेदनकै गणनाअनुसार मोबाइल ग्राहक उसले लिएको जनसंख्या (२,९१,६४,५७८) को १०२.२५६% छन्।"
+    },
+    {
+     "en": "Earlier years are read from the same table of the Mangsir 2081 and Mangsir 2082 reports. The report of Mangsir 2080 counts users, not subscriptions, so it is not put beside them.",
+     "ne": "अघिल्ला वर्षका संख्या २०८१ र २०८२ मंसिरका प्रतिवेदनको उही तालिकाबाट लिइएका हुन्। २०८० मंसिरको प्रतिवेदनले ग्राहक होइन, प्रयोगकर्ता गनेकाले त्यसलाई सँगै राखिएको छैन।"
+    }
+   ],
+   "kw": "4g lte ftth fiber fibre broadband internet mobile sim subscribers users telecom nta mis ntc ncell isp data dashboard statistics tathyanka फोरजी एफटीटीएच फाइबर ब्रोडब्यान्ड इन्टरनेट मोबाइल सिम ग्राहक प्रयोगकर्ता दूरसञ्चार तथ्याङ्क",
+   "charts": [
+    {
+     "k": "cols",
+     "id": "4g",
+     "t": {
+      "en": "4G subscriptions, each Mangsir",
+      "ne": "फोरजी ग्राहक, हरेक मंसिरमा"
+     },
+     "tab": "2.1",
+     "rows": [
+      {
+       "t": {
+        "en": "Mangsir 2081",
+        "ne": "२०८१ मंसिर"
+       },
+       "s": {
+        "en": "2081",
+        "ne": "२०८१"
+       },
+       "v": 25260293
+      },
+      {
+       "t": {
+        "en": "Mangsir 2082",
+        "ne": "२०८२ मंसिर"
+       },
+       "s": {
+        "en": "2082",
+        "ne": "२०८२"
+       },
+       "v": 26142180
+      },
+      {
+       "t": {
+        "en": "Mangsir 2083",
+        "ne": "२०८३ मंसिर"
+       },
+       "s": {
+        "en": "2083",
+        "ne": "२०८३"
+       },
+       "v": 26853101
+      }
+     ]
+    },
+    {
+     "k": "cols",
+     "id": "ftth",
+     "t": {
+      "en": "FTTH (fibre) subscriptions, each Mangsir",
+      "ne": "एफटीटीएच (फाइबर) ग्राहक, हरेक मंसिरमा"
+     },
+     "tab": "2.1",
+     "rows": [
+      {
+       "t": {
+        "en": "Mangsir 2081",
+        "ne": "२०८१ मंसिर"
+       },
+       "s": {
+        "en": "2081",
+        "ne": "२०८१"
+       },
+       "v": 2952379
+      },
+      {
+       "t": {
+        "en": "Mangsir 2082",
+        "ne": "२०८२ मंसिर"
+       },
+       "s": {
+        "en": "2082",
+        "ne": "२०८२"
+       },
+       "v": 3341809
+      },
+      {
+       "t": {
+        "en": "Mangsir 2083",
+        "ne": "२०८३ मंसिर"
+       },
+       "s": {
+        "en": "2083",
+        "ne": "२०८३"
+       },
+       "v": 3633759
+      }
+     ]
+    },
+    {
+     "k": "split",
      "t": {
       "en": "4G by operator",
       "ne": "अपरेटरअनुसार फोरजी"
@@ -489,18 +606,21 @@
         "en": "Nepal Telecom",
         "ne": "नेपाल टेलिकम"
        },
-       "v": 14753495
+       "v": 14753495,
+       "c": 1
       },
       {
        "t": {
         "en": "Ncell",
         "ne": "एनसेल"
        },
-       "v": 12099606
+       "v": 12099606,
+       "c": 2
       }
      ]
     },
     {
+     "k": "split",
      "t": {
       "en": "FTTH by provider",
       "ne": "प्रदायकअनुसार एफटीटीएच"
@@ -512,18 +632,47 @@
         "en": "Internet service providers",
         "ne": "इन्टरनेट सेवा प्रदायक"
        },
-       "v": 3225578
+       "v": 3225578,
+       "c": 3
       },
       {
        "t": {
         "en": "Nepal Telecom",
         "ne": "नेपाल टेलिकम"
        },
-       "v": 408181
+       "v": 408181,
+       "c": 1
       }
      ]
     },
     {
+     "k": "split",
+     "t": {
+      "en": "Mobile subscriptions by operator",
+      "ne": "अपरेटरअनुसार मोबाइल ग्राहक"
+     },
+     "tab": "1.1",
+     "rows": [
+      {
+       "t": {
+        "en": "Nepal Telecom",
+        "ne": "नेपाल टेलिकम"
+       },
+       "v": 16056830,
+       "c": 1
+      },
+      {
+       "t": {
+        "en": "Ncell",
+        "ne": "एनसेल"
+       },
+       "v": 13765667,
+       "c": 2
+      }
+     ]
+    },
+    {
+     "k": "split",
      "t": {
       "en": "Broadband by kind",
       "ne": "प्रकारअनुसार ब्रोडब्यान्ड"
@@ -536,7 +685,8 @@
         "ne": "मोबाइल ब्रोडब्यान्ड"
        },
        "v": 27581251,
-       "pct": "88.28"
+       "pct": "88.28",
+       "c": 1
       },
       {
        "t": {
@@ -544,7 +694,8 @@
         "ne": "फिक्स्ड, तारसहित"
        },
        "v": 3633949,
-       "pct": "11.63"
+       "pct": "11.63",
+       "c": 2
       },
       {
        "t": {
@@ -552,41 +703,12 @@
         "ne": "फिक्स्ड, ताररहित"
        },
        "v": 28750,
-       "pct": "0.09"
-      }
-     ]
-    },
-    {
-     "t": {
-      "en": "Mobile subscriptions by operator",
-      "ne": "अपरेटरअनुसार मोबाइल ग्राहक"
-     },
-     "tab": "1.1",
-     "rows": [
-      {
-       "t": {
-        "en": "Nepal Telecom",
-        "ne": "नेपाल टेलिकम"
-       },
-       "v": 16056830
-      },
-      {
-       "t": {
-        "en": "Ncell",
-        "ne": "एनसेल"
-       },
-       "v": 13765667
+       "pct": "0.09",
+       "c": 3
       }
      ]
     }
-   ],
-   "notes": [
-    {
-     "en": "The report counts subscriptions, so a person with two SIMs is counted twice. By its own count, mobile subscriptions are 102.256% of the population it uses (29,164,578).",
-     "ne": "प्रतिवेदनले ग्राहक संख्या (सिम र जडान) गन्छ, त्यसैले दुई सिम भएको व्यक्ति दुई पटक गनिन्छ। प्रतिवेदनकै गणनाअनुसार मोबाइल ग्राहक उसले लिएको जनसंख्या (२,९१,६४,५७८) को १०२.२५६% छन्।"
-    }
-   ],
-   "kw": "4g lte ftth fiber fibre broadband internet mobile sim subscribers users telecom nta mis ntc ncell isp data dashboard statistics tathyanka फोरजी एफटीटीएच फाइबर ब्रोडब्यान्ड इन्टरनेट मोबाइल सिम ग्राहक प्रयोगकर्ता दूरसञ्चार तथ्याङ्क"
+   ]
   },
   {
    "id": "voters",
@@ -628,35 +750,60 @@
     },
     {
      "t": {
-      "en": "Women",
-      "ne": "महिला"
-     },
-     "v": 9321336
-    },
-    {
-     "t": {
-      "en": "Men",
-      "ne": "पुरुष"
-     },
-     "v": 9769825
-    },
-    {
-     "t": {
-      "en": "Other",
-      "ne": "अन्य"
-     },
-     "v": 214
-    },
-    {
-     "t": {
       "en": "Polling locations",
       "ne": "मतदान स्थल"
      },
      "v": 10967
     }
    ],
-   "bars": [
+   "notes": [
     {
+     "en": "The roll counts people who were 18 by 15 Bhadra 2083. The Commission's release says it has 187,686 more voters than the roll kept for the House of Representatives election, 2082 (18,903,689).",
+     "ne": "नामावलीमा २०८३ भदौ १५ सम्म १८ वर्ष पूरा भएका व्यक्ति छन्। आयोगको विज्ञप्तिअनुसार प्रतिनिधि सभा सदस्य निर्वाचन, २०८२ मा कायम नामावली (१,८९,०३,६८९) भन्दा १,८७,६८६ मतदाता बढी छन्।"
+    }
+   ],
+   "kw": "voters voter roll list number how many election commission matdata namawali women men polling data statistics मतदाता नामावली संख्या कति निर्वाचन आयोग महिला पुरुष मतदान स्थल तथ्याङ्क",
+   "charts": [
+    {
+     "k": "split",
+     "id": "sex",
+     "t": {
+      "en": "Women and men on the roll",
+      "ne": "नामावलीमा महिला र पुरुष"
+     },
+     "tab": {
+      "en": "Annex 1",
+      "ne": "अनुसूची १"
+     },
+     "rows": [
+      {
+       "t": {
+        "en": "Women",
+        "ne": "महिला"
+       },
+       "v": 9321336,
+       "c": 1
+      },
+      {
+       "t": {
+        "en": "Men",
+        "ne": "पुरुष"
+       },
+       "v": 9769825,
+       "c": 2
+      },
+      {
+       "t": {
+        "en": "Other",
+        "ne": "अन्य"
+       },
+       "v": 214,
+       "c": 3
+      }
+     ]
+    },
+    {
+     "k": "rows",
      "t": {
       "en": "Voters by province",
       "ne": "प्रदेशअनुसार मतदाता"
@@ -665,7 +812,6 @@
       "en": "Annex 1",
       "ne": "अनुसूची १"
      },
-     "wide": true,
      "rows": [
       {
        "t": {
@@ -718,14 +864,7 @@
       }
      ]
     }
-   ],
-   "notes": [
-    {
-     "en": "The roll counts people who were 18 by 15 Bhadra 2083. The Commission's release says it has 187,686 more voters than the roll kept for the House of Representatives election, 2082 (18,903,689).",
-     "ne": "नामावलीमा २०८३ भदौ १५ सम्म १८ वर्ष पूरा भएका व्यक्ति छन्। आयोगको विज्ञप्तिअनुसार प्रतिनिधि सभा सदस्य निर्वाचन, २०८२ मा कायम नामावली (१,८९,०३,६८९) भन्दा १,८७,६८६ मतदाता बढी छन्।"
-    }
-   ],
-   "kw": "voters voter roll list number how many election commission matdata namawali women men polling data statistics मतदाता नामावली संख्या कति निर्वाचन आयोग महिला पुरुष मतदान स्थल तथ्याङ्क"
+   ]
   },
   {
    "id": "payments",
@@ -792,60 +931,86 @@
      "v": 1636577
     }
    ],
-   "bars": [
-    {
-     "t": {
-      "en": "Transactions in the month of Kartik 2083, by number",
-      "ne": "कात्तिक २०८३ महिनाको कारोबार, संख्यामा"
-     },
-     "tab": "B",
-     "wide": true,
-     "rows": [
-      {
-       "t": {
-        "en": "Mobile banking",
-        "ne": "मोबाइल बैंकिङ"
-       },
-       "v": 69580696
-      },
-      {
-       "t": {
-        "en": "QR-based payments",
-        "ne": "क्यूआरमा आधारित भुक्तानी"
-       },
-       "v": 58776931
-      },
-      {
-       "t": {
-        "en": "Wallet",
-        "ne": "वालेट"
-       },
-       "v": 46749688
-      },
-      {
-       "t": {
-        "en": "Faster payment systems",
-        "ne": "द्रुत भुक्तानी प्रणाली"
-       },
-       "v": 18613742
-      },
-      {
-       "t": {
-        "en": "ATM cash withdrawal",
-        "ne": "एटीएमबाट नगद झिकेको"
-       },
-       "v": 8251941
-      }
-     ]
-    }
-   ],
    "notes": [
     {
      "en": "Faster payment systems covers connectIPS, Fonepay-IBFT, InstaFund and SCT-IBFT, as the sheet's own note says.",
      "ne": "द्रुत भुक्तानी प्रणालीमा कनेक्ट आईपीएस, फोनपे-आईबीएफटी, इन्स्टाफन्ड र एससीटी-आईबीएफटी पर्छन्, तालिकाकै टिप्पणीअनुसार।"
     }
    ],
-   "kw": "digital payments qr wallet mobile banking connectips transactions debit cards atm fonepay esewa khalti nrb rastra bank data statistics डिजिटल भुक्तानी क्यूआर वालेट मोबाइल बैंकिङ कारोबार डेबिट कार्ड एटीएम राष्ट्र बैंक तथ्याङ्क"
+   "kw": "digital payments qr wallet mobile banking connectips transactions debit cards atm fonepay esewa khalti nrb rastra bank data statistics डिजिटल भुक्तानी क्यूआर वालेट मोबाइल बैंकिङ कारोबार डेबिट कार्ड एटीएम राष्ट्र बैंक तथ्याङ्क",
+   "charts": [
+    {
+     "k": "pair",
+     "t": {
+      "en": "Transactions in the month of Kartik, last year and this year",
+      "ne": "कात्तिक महिनाको कारोबार संख्या, गत वर्ष र यस वर्ष"
+     },
+     "tab": "B",
+     "wide": true,
+     "names": [
+      {
+       "en": "Kartik 2082",
+       "ne": "२०८२ कात्तिक"
+      },
+      {
+       "en": "Kartik 2083",
+       "ne": "२०८३ कात्तिक"
+      }
+     ],
+     "rows": [
+      {
+       "t": {
+        "en": "Mobile banking",
+        "ne": "मोबाइल बैंकिङ"
+       },
+       "v": [
+        58875367,
+        69580696
+       ]
+      },
+      {
+       "t": {
+        "en": "QR-based payments",
+        "ne": "क्यूआरमा आधारित भुक्तानी"
+       },
+       "v": [
+        36492296,
+        58776931
+       ]
+      },
+      {
+       "t": {
+        "en": "Wallet",
+        "ne": "वालेट"
+       },
+       "v": [
+        37852538,
+        46749688
+       ]
+      },
+      {
+       "t": {
+        "en": "Faster payment systems",
+        "ne": "द्रुत भुक्तानी प्रणाली"
+       },
+       "v": [
+        15868888,
+        18613742
+       ]
+      },
+      {
+       "t": {
+        "en": "ATM cash withdrawal",
+        "ne": "एटीएमबाट नगद झिकेको"
+       },
+       "v": [
+        9413274,
+        8251941
+       ]
+      }
+     ]
+    }
+   ]
   }
  ],
  "gaps": [
