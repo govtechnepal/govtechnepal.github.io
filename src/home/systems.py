@@ -1,6 +1,7 @@
-"""Government systems: the Government of Nepal's own systems as registered by SDOC (sdoc.gov.np/registry).
+"""Government systems: the Government of Nepal's own systems and apps, 67 as registered by SDOC (sdoc.gov.np/registry), the others
+read on the offices' own sites. A record from the registry has its number in "sdoc"; the others have the page they were read on in "src".
 
-data/systems.json is written by designs/govtech-nepal-systems/source/make_data.py. `site` below is build.Site for one language.
+data/systems.json is written by designs/govtech-nepal-systems/source/make_more.py. `site` below is build.Site for one language.
   view(site)          the list page, systems.html
   pages(site, out)    one page per system, systems/<slug>.html; the list opens the same card as a pop-up at the same address
 The registry's own checks (online, certificate) change by the minute, so they are left to the registry's page."""
@@ -13,7 +14,9 @@ import app as APP
 
 HERE = Path(__file__).resolve().parent
 D = json.loads(next(p for p in (HERE / "data" / "systems.json", HERE.parent / "data" / "systems.json") if p.exists()).read_text(encoding="utf-8"))
-SYS, SRC = D["systems"], D["source"]
+SYS, SRC, MINS = D["systems"], D["source"], D["ministries"]
+REG = sum(bool(x["sdoc"]) for x in SYS)  # how many are in SDOC's registry
+import offices as OF  # noqa: E402  the offices' logos stand in where a system has none of its own
 LG = json.loads(next(p for p in (HERE / "data" / "system-logos.json", HERE.parent / "data" / "system-logos.json") if p.exists()).read_text(encoding="utf-8"))
 LOGO = {s: k for k, v in LG["logos"].items() for s in v["for"]}
 # the systems on the home page: slug, what it is for in a word or two, and its own name
@@ -21,6 +24,7 @@ HOME = [("nagarik-app", ("Nagarik App", "नागरिक एप"), ("Services
         ("taxpayer-portal", ("Tax services", "कर सेवा"), ("Taxpayer Portal", "करदाता पोर्टल")), ("shram-sansar", ("Jobs and labour", "रोजगारी र श्रम"), ("Shram Sansar", "श्रम संसार")),
         ("sosys", ("Social security", "सामाजिक सुरक्षा"), ("SOSYS", "SOSYS")), ("police-recruitment", ("Police recruitment", "प्रहरी भर्ना"), ("Nepal Police", "नेपाल प्रहरी")),
         ("rtims", ("Right to information", "सूचनाको हक"), ("RTIMS", "RTIMS")), ("sams", ("Startup loans", "स्टार्टअप कर्जा"), ("SAMS", "SAMS"))]
+OFFICE = {x["slug"]: x["office"]["id"] for x in SYS}
 KINDS = ["public", "office", "open"]
 e = lambda s: html.escape(str(s or ""), quote=True)
 W = {
@@ -29,8 +33,15 @@ W = {
     "k_public": ("For the public", "सर्वसाधारणका लागि"), "k_office": ("For office staff", "कार्यालयका कर्मचारीका लागि"), "k_open": ("Users not stated", "प्रयोगकर्ता नखुलेको"),
     "s_public": ("Public", "सर्वसाधारण"), "s_office": ("Office staff", "कार्यालय"), "s_open": ("Not stated", "नखुलेको"),
     "n": ("{n} systems", "{n} प्रणाली"), "n1": ("1 system", "१ प्रणाली"), "none": ("No system matches. Try the office's name.", "मिल्ने प्रणाली भेटिएन। कार्यालयको नामले खोज्नुहोस्।"),
-    "note": ("These are the government's own systems, as registered by the Software Development and Operation Centre (SDOC). SDOC is still compiling the registry, so not every system is in it. Read on {d}.",
-             "यी सरकारका आफ्नै प्रणाली हुन्, सफ्टवेयर विकास तथा सञ्चालन केन्द्र (SDOC) को अभिलेखअनुसार। SDOC ले अभिलेख तयार गर्दै छ, त्यसैले सबै प्रणाली यसमा छैनन्। पढिएको {d}। नेपाली विवरण हाम्रो अनुवाद हो।"),
+    "note": ("{r} of these are in the registry of the Software Development and Operation Centre (SDOC). The other {m} were read on the offices' own websites, and each card names its source. Offices use more systems than these, so tell us what is missing. Read on {d}.",
+             "यीमध्ये {r} प्रणाली सफ्टवेयर विकास तथा सञ्चालन केन्द्र (SDOC) को अभिलेखमा छन्। अरू {m} सम्बन्धित कार्यालयकै वेबसाइटमा पढिएका हुन्, स्रोत हरेक कार्डमा छ। कार्यालयले चलाउने प्रणाली यीभन्दा धेरै छन्, छुटेको भए भन्नुहोस्। पढिएको {d}। नेपाली विवरण हाम्रो अनुवाद हो।"),
+    "s_app": ("Mobile apps", "मोबाइल एप"), "min": ("Ministry", "मन्त्रालय"), "any": ("All ministries", "सबै मन्त्रालय"),
+    "r_app": ("Mobile app", "मोबाइल एप"), "gp": ("Google Play", "Google Play"), "as": ("App Store", "App Store"),
+    "f_yet": ("Not checked yet, the office's own site leads to it", "जाँचिन बाँकी, कार्यालयकै वेबसाइटले यसमा पुर्‍याउँछ"),
+    "x_url2": ("No public address is given", "सार्वजनिक ठेगाना दिइएको छैन"), "x_by2": ("Not stated", "खुलाइएको छैन"),
+    "src2": ("read on {d}", "पढिएको {d}"),
+    "desc2": ("{name}: {what} A system of the Government of Nepal, {office}. Read on the office's own page on {d}.", "{name}: {what} नेपाल सरकारको प्रणाली, {office}। कार्यालयकै पृष्ठबाट, {d} मा पढिएको।"),
+    "v_open2": ("Its page does not say", "प्रणालीको पृष्ठमा खुलाइएको छैन"),
     "reg": ("SDOC registry", "SDOC को अभिलेख"), "tell": ("Something wrong? Tell us", "केही मिलेन? हामीलाई भन्नुहोस्"),
     "go": ("Open the system", "प्रणाली खोल्नुहोस्"), "steps": ("See the steps", "सेवाका चरण हेर्नुहोस्"), "share": ("Share", "सेयर गर्नुहोस्"), "copied": ("Link copied", "लिङ्क कपी भयो"),
     "r_for": ("For", "कसका लागि"), "r_free": ("Without signing in", "साइन इन नगरी"), "r_acc": ("Account", "खाता"), "r_off": ("Office", "कार्यालय"),
@@ -55,7 +66,10 @@ def logo(site, slug, icon, cls, up="", named=False):
     """The system's own logo, or its office's, as its page shows it; a plain icon where there is none.
     A logo cut with its page's own coloured ground gets the class g, for a small round of the corners,
     and its width in the list and on the card, so that the round sits on the picture itself."""
-    k = LOGO.get(slug)
+    k, oid = LOGO.get(slug), OFFICE.get(slug)
+    if not k and oid in OF.LOGO:
+        v = OF.LOGOS[OF.LOGO[oid]]
+        return f'<span class="{cls} of"><img src="{up}{site.base}assets/off/{OF.LOGO[oid]}.webp" alt="" width="{v["w"]}" height="{v["h"]}" loading="lazy" decoding="async"></span>'
     if not k:
         return f'<span class="{cls} no">{icon("server")}</span>'
     v = LG["logos"][k]
@@ -109,21 +123,24 @@ def view(site, icon, asset_v):
     t, num = words(site), site.num
     n = {k: sum(x["for"] == k for x in SYS) for k in KINDS}
     chip = lambda k, label, c, on: f'<button type="button" class="pc-chip" data-sy-pick="{k}" aria-pressed="{"true" if on else "false"}">{label} <small>{num(c)}</small></button>'
-    chips = chip("", t("all"), len(SYS), True) + "".join(chip(k, t("s_" + k), n[k], False) for k in KINDS)
+    chips = chip("", t("all"), len(SYS), True) + "".join(chip(k, t("s_" + k), n[k], False) for k in KINDS) + chip("app", t("s_app"), sum(bool(x["android"] or x["ios"]) for x in SYS), False)
+    of = {m: sum(x["min"] == m for x in SYS) for m in MINS}
+    pick = "".join(f'<option value="{m}">{e(site.pick(v))} ({num(of[m])})</option>' for m, v in MINS.items() if of[m])
     tiles = []
     for x in sorted(SYS, key=lambda x: KINDS.index(x["for"])):  # what people can use comes first
         a, _ = names(site, x)
         o = office(site, x)
-        kw = " ".join([x["name"], x["name_ne"], x["what"]["en"], x["what"]["ne"], x["office"]["en"], x["office"]["ne"], x["kw"], x["url"].split("//")[-1]])
+        kw = " ".join([x["name"], x["name_ne"], x["what"]["en"], x["what"]["ne"], x["office"]["en"], x["office"]["ne"], x["kw"], x.get("short", ""), x["url"].split("//")[-1]])
         kw = " ".join([kw, x["name"].replace("-", " "), x["name"].replace("-", "")]).lower() if "-" in x["name"] else kw.lower()
-        tiles.append(f'<a class="sy-tile" data-for="{x["for"]}" data-s="{e(kw)}" href="systems/{x["slug"]}.html">{logo(site, x["slug"], icon, "sy-l")}<b>{tl(site, a)}</b><small>{e(site.pick(x["what"]))}</small><i>{tl(site, o)}</i></a>')
+        tiles.append(f'<a class="sy-tile" data-for="{x["for"]}" data-min="{x["min"]}"{" data-app" if x["android"] or x["ios"] else ""} data-s="{e(kw)}" href="systems/{x["slug"]}.html">{logo(site, x["slug"], icon, "sy-l")}<b>{tl(site, a)}</b><small>{e(site.pick(x["what"]))}</small><i>{tl(site, o)}</i></a>')
         site.index.append(["systems", a[0], o[0], x["slug"], kw])
-    note = t("note").format(d=site.date(SRC["read_on"]))
+    note = t("note").format(d=site.date(SRC["read_on"]), r=num(REG), m=num(len(SYS) - REG))
     src = SRC["url_ne"] if site.lang == "ne" else SRC["url"]
     base = site.base
     body = (f'<div class="wrap pb sy" data-sy data-pick="" data-n="{e(t("n"))}" data-n1="{e(t("n1"))}" data-close="{t("close")}" data-copied="{t("copied")}">'
             f'<label class="sg-find">{icon("search")}<span class="sr">{t("find")}</span><input type="search" data-sy-q placeholder="{t("ph")}" autocomplete="off" spellcheck="false"></label>'
             f'<div class="pc-chips" role="group" aria-label="{t("who")}">{chips}</div>'
+            f'<label class="sy-min"><span>{t("min")}</span><select data-sy-min><option value="">{t("any")}</option>{pick}</select></label>'
             f'<p class="sy-n" data-sy-n role="status">{t("n").format(n=num(len(SYS)))}</p>'
             f'<div class="sy-grid">{"".join(tiles)}</div><p class="none" data-sy-none hidden>{t("none")}</p>'
             f'<p class="sg-note">{icon("info")}<span>{e(note)}</span></p>'
@@ -139,17 +156,22 @@ def card(site, x, icon, up):
     a, b = names(site, x)
     ext = lambda u, s, cls="": f'<a{cls} href="{e(u)}" target="_blank" rel="noopener">{s}</a>'
     host = x["url"].split("//")[-1].split("/")[0]
-    free = e(site.pick(x["free"])) if x["free"] else t("x_url") if not x["url"] else t("f_in") if x["opened"] else t("f_no")
+    reg, app = bool(x["sdoc"]), x["android"] or x["ios"]
+    free = e(site.pick(x["free"])) if x["free"] else (t("x_url" if reg else "x_url2") if not x["url"] else t("f_in") if x["opened"] and (reg or x["account"] == "in") else "" if x["opened"] else t("f_no" if reg else "f_yet"))
     o = tl(site, office(site, x))
     if x["office"]["id"]:
         o = f'<a href="{up}o/{x["office"]["id"]}.html">{o}</a>'
-    rec = (SRC["url_ne"] if site.lang == "ne" else SRC["url"]) + "/" + x["sdoc"]
+    rec = x["src"] if not reg else (SRC["url_ne"] if site.lang == "ne" else SRC["url"]) + "/" + x["sdoc"]
     none = lambda s: f'<span class="oc-none">{s}</span>'
-    rows = [("r_for", t("v_" + x["for"])), ("r_free", free if x["free"] else none(free)), ("r_acc", t("a_" + x["account"]) if x["account"] in ("own", "staff") else none(t("a_" + x["account"]))),
-            ("r_off", o), ("r_by", tl(site, (x["by"], "en")) if x["by"] else none(t("x_by"))), ("r_url", ext(x["url"], e(host)) if x["url"] else none(t("x_url"))),
-            ("r_src", f'<span>{ext(rec, t("reg"))}, {e(t("src").format(d=site.date(SRC["read_on"])))}</span>')]
-    dl = "".join(f"<div><dt>{t(k)}</dt><dd>{v}</dd></div>" for k, v in rows)
+    stores = " \u00b7 ".join(ext(x[k], t(n)) for k, n in (("android", "gp"), ("ios", "as")) if x[k])
+    stores = f"<span>{stores}</span>" if stores else ""
+    said = t("src") if reg else t("src2")
+    rows = [("r_for", t("v_open2" if x["for"] == "open" and not reg else "v_" + x["for"])), ("r_app", stores), ("r_free", free if x["free"] else none(free) if free and (x["url"] or not app) else ""), ("r_acc", t("a_" + x["account"]) if x["account"] in ("own", "staff") else none(t("a_" + x["account"]))),
+            ("r_off", o), ("r_by", tl(site, (x["by"], "en")) if x["by"] else none(t("x_by" if reg else "x_by2"))), ("r_url", ext(x["url"], e(host)) if x["url"] else "" if app else none(t("x_url" if reg else "x_url2"))),
+            ("r_src", f'<span>{ext(rec, t("reg") if reg else e(rec.split("//")[-1].split("/")[0].replace("www.", "")))}, {e(said.format(d=site.date(SRC["read_on"])))}</span>')]
+    dl = "".join(f"<div><dt>{t(k)}</dt><dd>{v}</dd></div>" for k, v in rows if v)
     acts = ext(x["url"], icon("ext") + t("go"), f' class="btn {"primary" if x["for"] == "public" else "line"}"') if x["url"] else ""
+    acts += "".join(ext(x[k], icon("ext") + t(n), f' class="btn {"primary" if not x["url"] else "line"}"') for k, n in (("android", "gp"), ("ios", "as")) if x[k])
     if x["service"]:
         acts += f'<a class="btn line" href="{up}{site.link("services", "svc-" + x["service"])}">{icon("list")}{t("steps")}</a>'
     acts += f'<button type="button" class="btn line" data-sy-share data-copied="{t("copied")}" hidden>{icon("share")}<span>{t("share")}</span></button>'
@@ -172,7 +194,7 @@ def pages(site, outdir, icon, asset_v, canon, live):
         name = x["slug"] + ".html"
         a, b = names(site, x)
         title = f'{a[0]} · {s("title_site")}'
-        desc = t("desc").format(name=a[0], what=site.pick(x["what"]), office=office(site, x)[0], d=site.date(SRC["read_on"]))
+        desc = t("desc" if x["sdoc"] else "desc2").format(name=a[0], what=site.pick(x["what"]), office=office(site, x)[0], d=site.date(SRC["read_on"]))
         url_en, url_ne = f"{canon}systems/{name}", f"{canon}ne/systems/{name}"
         url = url_en if site.lang == "en" else url_ne
         ld = {"@context": "https://schema.org", "@graph": [

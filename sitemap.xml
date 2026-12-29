@@ -35,73 +35,379 @@
   <url><loc>https://govtechnepal.com/holidays</loc></url>
   <url><loc>https://govtechnepal.com/notices</loc></url>
   <url><loc>https://govtechnepal.com/map</loc></url>
+  <url><loc>https://govtechnepal.com/systems/aepc-grievance</loc></url>
+  <url><loc>https://govtechnepal.com/systems/aepc-knowledge-platform</loc></url>
+  <url><loc>https://govtechnepal.com/systems/aepc-secf</loc></url>
+  <url><loc>https://govtechnepal.com/systems/agristat</loc></url>
+  <url><loc>https://govtechnepal.com/systems/air-quality</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ampis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/apf-gunaso</loc></url>
+  <url><loc>https://govtechnepal.com/systems/apf-nepal-app</loc></url>
+  <url><loc>https://govtechnepal.com/systems/apf-recruitment</loc></url>
+  <url><loc>https://govtechnepal.com/systems/asset-declaration</loc></url>
+  <url><loc>https://govtechnepal.com/systems/asycuda-necas</loc></url>
   <url><loc>https://govtechnepal.com/systems/bams</loc></url>
+  <url><loc>https://govtechnepal.com/systems/bar-council-exam</loc></url>
+  <url><loc>https://govtechnepal.com/systems/bipad-portal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/bir-appointment</loc></url>
+  <url><loc>https://govtechnepal.com/systems/bir-lab-report</loc></url>
+  <url><loc>https://govtechnepal.com/systems/blood-donor</loc></url>
+  <url><loc>https://govtechnepal.com/systems/blood-stock</loc></url>
   <url><loc>https://govtechnepal.com/systems/bmis</loc></url>
   <url><loc>https://govtechnepal.com/systems/box-office</loc></url>
   <url><loc>https://govtechnepal.com/systems/brlms</loc></url>
+  <url><loc>https://govtechnepal.com/systems/btdms</loc></url>
+  <url><loc>https://govtechnepal.com/systems/caan-drone</loc></url>
+  <url><loc>https://govtechnepal.com/systems/caan-flight-status</loc></url>
+  <url><loc>https://govtechnepal.com/systems/caan-jobs</loc></url>
+  <url><loc>https://govtechnepal.com/systems/caan-library</loc></url>
   <url><loc>https://govtechnepal.com/systems/camis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/career-guidance</loc></url>
   <url><loc>https://govtechnepal.com/systems/cbms</loc></url>
+  <url><loc>https://govtechnepal.com/systems/cdc-digital-library</loc></url>
+  <url><loc>https://govtechnepal.com/systems/cdc-library-catalogue</loc></url>
+  <url><loc>https://govtechnepal.com/systems/cdc-qr</loc></url>
+  <url><loc>https://govtechnepal.com/systems/cehrd-library</loc></url>
+  <url><loc>https://govtechnepal.com/systems/census-2021</loc></url>
+  <url><loc>https://govtechnepal.com/systems/census-results</loc></url>
   <url><loc>https://govtechnepal.com/systems/cetmis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ciaa-complaint</loc></url>
   <url><loc>https://govtechnepal.com/systems/cims</loc></url>
+  <url><loc>https://govtechnepal.com/systems/cit-eservice</loc></url>
+  <url><loc>https://govtechnepal.com/systems/clinical-trial-registry</loc></url>
+  <url><loc>https://govtechnepal.com/systems/consular-legal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/consultancy-portal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/consumer-complaint</loc></url>
+  <url><loc>https://govtechnepal.com/systems/contractor-ims</loc></url>
+  <url><loc>https://govtechnepal.com/systems/coopmc-claim</loc></url>
+  <url><loc>https://govtechnepal.com/systems/copomis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/copyright-registration</loc></url>
+  <url><loc>https://govtechnepal.com/systems/covid-vaccine-certificate</loc></url>
   <url><loc>https://govtechnepal.com/systems/cpas</loc></url>
   <url><loc>https://govtechnepal.com/systems/cpims</loc></url>
+  <url><loc>https://govtechnepal.com/systems/csgrants</loc></url>
+  <url><loc>https://govtechnepal.com/systems/csh-app</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ctevt-mapping</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ctevt-training-portal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ctrc-tms</loc></url>
+  <url><loc>https://govtechnepal.com/systems/customs-declarant</loc></url>
+  <url><loc>https://govtechnepal.com/systems/cyber-crime-report</loc></url>
+  <url><loc>https://govtechnepal.com/systems/daily-budgetary</loc></url>
   <url><loc>https://govtechnepal.com/systems/dams</loc></url>
   <url><loc>https://govtechnepal.com/systems/decorations</loc></url>
+  <url><loc>https://govtechnepal.com/systems/dfims</loc></url>
+  <url><loc>https://govtechnepal.com/systems/dftqc-lims</loc></url>
+  <url><loc>https://govtechnepal.com/systems/dhm-data-request</loc></url>
+  <url><loc>https://govtechnepal.com/systems/dhm-flood-forecast</loc></url>
+  <url><loc>https://govtechnepal.com/systems/dhm-river-watch</loc></url>
+  <url><loc>https://govtechnepal.com/systems/dhm-tourism-weather</loc></url>
+  <url><loc>https://govtechnepal.com/systems/dhm-weather-forecast</loc></url>
+  <url><loc>https://govtechnepal.com/systems/digital-parliament</loc></url>
+  <url><loc>https://govtechnepal.com/systems/dkrml-catalogue</loc></url>
+  <url><loc>https://govtechnepal.com/systems/dkrml-elibrary</loc></url>
+  <url><loc>https://govtechnepal.com/systems/dnpwc-ticketing</loc></url>
+  <url><loc>https://govtechnepal.com/systems/doed-license</loc></url>
+  <url><loc>https://govtechnepal.com/systems/dofe-ujuri</loc></url>
   <url><loc>https://govtechnepal.com/systems/doms</loc></url>
+  <url><loc>https://govtechnepal.com/systems/donidcr-app</loc></url>
+  <url><loc>https://govtechnepal.com/systems/dor-navigate</loc></url>
+  <url><loc>https://govtechnepal.com/systems/dotm-fare-search</loc></url>
+  <url><loc>https://govtechnepal.com/systems/drr-portal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/dudbc-planning</loc></url>
+  <url><loc>https://govtechnepal.com/systems/e-aip</loc></url>
   <url><loc>https://govtechnepal.com/systems/e-attendance</loc></url>
   <url><loc>https://govtechnepal.com/systems/e-gp</loc></url>
   <url><loc>https://govtechnepal.com/systems/e-pension</loc></url>
   <url><loc>https://govtechnepal.com/systems/e-shasan</loc></url>
+  <url><loc>https://govtechnepal.com/systems/earthquake-list</loc></url>
+  <url><loc>https://govtechnepal.com/systems/edcd-dashboard</loc></url>
+  <url><loc>https://govtechnepal.com/systems/edlvrs</loc></url>
   <url><loc>https://govtechnepal.com/systems/eims</loc></url>
   <url><loc>https://govtechnepal.com/systems/election-imis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/election-results</loc></url>
+  <url><loc>https://govtechnepal.com/systems/elf-lmtc</loc></url>
   <url><loc>https://govtechnepal.com/systems/employee-transfer</loc></url>
+  <url><loc>https://govtechnepal.com/systems/epf-kyc</loc></url>
+  <url><loc>https://govtechnepal.com/systems/epf-portal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/epf-vacancy</loc></url>
+  <url><loc>https://govtechnepal.com/systems/eps-app</loc></url>
+  <url><loc>https://govtechnepal.com/systems/eps-exam</loc></url>
+  <url><loc>https://govtechnepal.com/systems/eps-forms</loc></url>
+  <url><loc>https://govtechnepal.com/systems/erc-bill-calculator</loc></url>
+  <url><loc>https://govtechnepal.com/systems/erc-dms</loc></url>
+  <url><loc>https://govtechnepal.com/systems/erc-vacancy</loc></url>
   <url><loc>https://govtechnepal.com/systems/eris</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ewars</loc></url>
+  <url><loc>https://govtechnepal.com/systems/exim-code</loc></url>
+  <url><loc>https://govtechnepal.com/systems/farmer-registration</loc></url>
+  <url><loc>https://govtechnepal.com/systems/fcgo-revenue-portal</loc></url>
   <url><loc>https://govtechnepal.com/systems/fcrs</loc></url>
+  <url><loc>https://govtechnepal.com/systems/feb-status</loc></url>
+  <url><loc>https://govtechnepal.com/systems/feims</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ferms</loc></url>
+  <url><loc>https://govtechnepal.com/systems/fertilizer-fms</loc></url>
+  <url><loc>https://govtechnepal.com/systems/fewims</loc></url>
+  <url><loc>https://govtechnepal.com/systems/film-censor-form</loc></url>
   <url><loc>https://govtechnepal.com/systems/film-fee</loc></url>
+  <url><loc>https://govtechnepal.com/systems/film-locations</loc></url>
+  <url><loc>https://govtechnepal.com/systems/film-services</loc></url>
   <url><loc>https://govtechnepal.com/systems/fincloud</loc></url>
+  <url><loc>https://govtechnepal.com/systems/firm-mis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/fmtc-prices</loc></url>
+  <url><loc>https://govtechnepal.com/systems/fmtc-vacancy</loc></url>
+  <url><loc>https://govtechnepal.com/systems/fnmis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/foreign-job-search</loc></url>
+  <url><loc>https://govtechnepal.com/systems/forest-fire</loc></url>
+  <url><loc>https://govtechnepal.com/systems/free-health</loc></url>
+  <url><loc>https://govtechnepal.com/systems/fruit-plant-balance</loc></url>
   <url><loc>https://govtechnepal.com/systems/gbvims</loc></url>
   <url><loc>https://govtechnepal.com/systems/geo-portal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/gioms-public</loc></url>
   <url><loc>https://govtechnepal.com/systems/gioms</loc></url>
   <url><loc>https://govtechnepal.com/systems/giwms</loc></url>
+  <url><loc>https://govtechnepal.com/systems/goaml</loc></url>
+  <url><loc>https://govtechnepal.com/systems/gov-email</loc></url>
+  <url><loc>https://govtechnepal.com/systems/hami-app</loc></url>
+  <url><loc>https://govtechnepal.com/systems/hello-sarkar</loc></url>
+  <url><loc>https://govtechnepal.com/systems/hib-dashboard</loc></url>
+  <url><loc>https://govtechnepal.com/systems/hib-eportal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/hib-profile</loc></url>
+  <url><loc>https://govtechnepal.com/systems/hib-vacancy</loc></url>
+  <url><loc>https://govtechnepal.com/systems/highway-mis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/hmis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/hotel-registration</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ibn-oss</loc></url>
+  <url><loc>https://govtechnepal.com/systems/iemis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ilars</loc></url>
   <url><loc>https://govtechnepal.com/systems/imis-industry</loc></url>
   <url><loc>https://govtechnepal.com/systems/imis-ssf</loc></url>
+  <url><loc>https://govtechnepal.com/systems/immigration-app</loc></url>
+  <url><loc>https://govtechnepal.com/systems/immigration-work-permit</loc></url>
   <url><loc>https://govtechnepal.com/systems/ims-press</loc></url>
+  <url><loc>https://govtechnepal.com/systems/industry-number-search</loc></url>
   <url><loc>https://govtechnepal.com/systems/ipfms</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ipms-pension</loc></url>
   <url><loc>https://govtechnepal.com/systems/ird-app</loc></url>
+  <url><loc>https://govtechnepal.com/systems/irerp</loc></url>
+  <url><loc>https://govtechnepal.com/systems/issn-nepal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/itdgo-services</loc></url>
   <url><loc>https://govtechnepal.com/systems/job-fair</loc></url>
+  <url><loc>https://govtechnepal.com/systems/kalimati-prices</loc></url>
+  <url><loc>https://govtechnepal.com/systems/khabar-garau-1145</loc></url>
+  <url><loc>https://govtechnepal.com/systems/kisan-portal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/krishi-prabidhi</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ktm-public-transport</loc></url>
+  <url><loc>https://govtechnepal.com/systems/kukl-customer-app</loc></url>
+  <url><loc>https://govtechnepal.com/systems/kukl-customer-portal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/kukl-grievance</loc></url>
+  <url><loc>https://govtechnepal.com/systems/land-literacy</loc></url>
+  <url><loc>https://govtechnepal.com/systems/law-commission-app</loc></url>
+  <url><loc>https://govtechnepal.com/systems/law-feedback</loc></url>
   <url><loc>https://govtechnepal.com/systems/lgpas</loc></url>
+  <url><loc>https://govtechnepal.com/systems/lisa</loc></url>
+  <url><loc>https://govtechnepal.com/systems/llrp</loc></url>
   <url><loc>https://govtechnepal.com/systems/lmbis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/local-level-gis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/loe</loc></url>
+  <url><loc>https://govtechnepal.com/systems/lumbini-tickets</loc></url>
+  <url><loc>https://govtechnepal.com/systems/macro-dashboard</loc></url>
+  <url><loc>https://govtechnepal.com/systems/madheshi-complaint</loc></url>
+  <url><loc>https://govtechnepal.com/systems/mapchem</loc></url>
+  <url><loc>https://govtechnepal.com/systems/mcsipc-tech-transfer</loc></url>
+  <url><loc>https://govtechnepal.com/systems/mcsipc-training</loc></url>
+  <url><loc>https://govtechnepal.com/systems/mdms</loc></url>
+  <url><loc>https://govtechnepal.com/systems/mec-eligibility</loc></url>
+  <url><loc>https://govtechnepal.com/systems/mec-elog</loc></url>
+  <url><loc>https://govtechnepal.com/systems/mec-entrance</loc></url>
+  <url><loc>https://govtechnepal.com/systems/mec-self-appraisal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/meps</loc></url>
+  <url><loc>https://govtechnepal.com/systems/merokitta</loc></url>
+  <url><loc>https://govtechnepal.com/systems/meroshare</loc></url>
+  <url><loc>https://govtechnepal.com/systems/mnch</loc></url>
+  <url><loc>https://govtechnepal.com/systems/moctca-app</loc></url>
+  <url><loc>https://govtechnepal.com/systems/mofa-mitra</loc></url>
+  <url><loc>https://govtechnepal.com/systems/moic-social-complaint</loc></url>
+  <url><loc>https://govtechnepal.com/systems/moics-dashboard</loc></url>
+  <url><loc>https://govtechnepal.com/systems/molcfaga-dashboard</loc></url>
   <url><loc>https://govtechnepal.com/systems/mtef</loc></url>
   <url><loc>https://govtechnepal.com/systems/nagarik-app</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nagarik-pension-calculator</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nagarik-pension</loc></url>
   <url><loc>https://govtechnepal.com/systems/nahis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nalcis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/namaste-pay</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nasc-library</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nasc-tms</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nast-jobs</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nast-library</loc></url>
+  <url><loc>https://govtechnepal.com/systems/national-archives-repository</loc></url>
+  <url><loc>https://govtechnepal.com/systems/national-geoportal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ndc-grievance</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nea-career</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nea-charge</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nea-check-bill</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nea-complaint</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nea-new-connection</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nea-official</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nea-smart-kyc</loc></url>
+  <url><loc>https://govtechnepal.com/systems/neats</loc></url>
+  <url><loc>https://govtechnepal.com/systems/neb-exam-form</loc></url>
+  <url><loc>https://govtechnepal.com/systems/neb-ibs</loc></url>
+  <url><loc>https://govtechnepal.com/systems/neb-payment</loc></url>
+  <url><loc>https://govtechnepal.com/systems/neb-result-records</loc></url>
+  <url><loc>https://govtechnepal.com/systems/neb-results</loc></url>
+  <url><loc>https://govtechnepal.com/systems/neb-vacancy</loc></url>
   <url><loc>https://govtechnepal.com/systems/neffils</loc></url>
+  <url><loc>https://govtechnepal.com/systems/neis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nepaconnect</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nepal-airlines-booking</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nepal-airlines-domestic</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nepal-airlines-vacancy</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nepal-epassport</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nepal-kanoon-patrika</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nepal-now</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nepal-telecom-app</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nepal-weather-official</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nepali-port</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nepmed</loc></url>
   <url><loc>https://govtechnepal.com/systems/nepp-emis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nfis-forest</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nheicc-digital-library</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nhfr</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nhpc-exam</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nhrc-app</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nhrc-complaint</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nhrc-elibrary</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nhtc-elibrary</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nhtc-tims-dashboard</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nhtc-tims</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nhwr</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nia-agent-exam</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nia-alis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nia-enlistment</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nia-licence-renewal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nia-suchidarta</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nia-vacancy</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nid-pre-enrollment</loc></url>
+  <url><loc>https://govtechnepal.com/systems/niims</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nimis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nmc-cpd</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nmc-doctor-portal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nmc-doctor-search</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nmdb</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nnc-application</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nnl-catalogue</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nnl-elibrary</loc></url>
   <url><loc>https://govtechnepal.com/systems/nnrfc-performance</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nnrfc-royalty</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nnsw-tax-calculation</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nnsw</loc></url>
+  <url><loc>https://govtechnepal.com/systems/noc</loc></url>
   <url><loc>https://govtechnepal.com/systems/npbmis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/npc-registration</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nphl-booking</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nphl-report</loc></url>
   <url><loc>https://govtechnepal.com/systems/npo-portal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nrb-app</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nrb-emap</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nrb-forex</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nrb-gunaso</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nrb-jobs</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nso-data-portal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nso-microdata</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ntb-tenders</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ntc-bill</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ntc-esim</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ntc-pin-recovery</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ntc-recharge</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ntnc-epermit</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ntv-app</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ntv-vacancy</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nwash-service-provider</loc></url>
+  <url><loc>https://govtechnepal.com/systems/nwash</loc></url>
+  <url><loc>https://govtechnepal.com/systems/oag-nams</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ocr-company-data</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ofmis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/online-event-registration</loc></url>
+  <url><loc>https://govtechnepal.com/systems/online-sheetroll</loc></url>
   <url><loc>https://govtechnepal.com/systems/pam</loc></url>
   <url><loc>https://govtechnepal.com/systems/pams</loc></url>
+  <url><loc>https://govtechnepal.com/systems/pan-search</loc></url>
+  <url><loc>https://govtechnepal.com/systems/parliament-library</loc></url>
+  <url><loc>https://govtechnepal.com/systems/pemis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/pfmtc-tms</loc></url>
+  <url><loc>https://govtechnepal.com/systems/pis-eservice</loc></url>
   <url><loc>https://govtechnepal.com/systems/pmis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/pmo-monitoring</loc></url>
   <url><loc>https://govtechnepal.com/systems/police-app</loc></url>
+  <url><loc>https://govtechnepal.com/systems/police-band-booking</loc></url>
   <url><loc>https://govtechnepal.com/systems/police-clearance</loc></url>
+  <url><loc>https://govtechnepal.com/systems/police-complaint</loc></url>
+  <url><loc>https://govtechnepal.com/systems/police-lost-documents</loc></url>
+  <url><loc>https://govtechnepal.com/systems/police-lost-vehicles</loc></url>
   <url><loc>https://govtechnepal.com/systems/police-recruitment</loc></url>
+  <url><loc>https://govtechnepal.com/systems/police-report-attestation</loc></url>
+  <url><loc>https://govtechnepal.com/systems/police-unidentified</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ppmo-blacklist</loc></url>
+  <url><loc>https://govtechnepal.com/systems/pqmis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/press-complaint</loc></url>
+  <url><loc>https://govtechnepal.com/systems/press-newspapers</loc></url>
+  <url><loc>https://govtechnepal.com/systems/psc-online</loc></url>
+  <url><loc>https://govtechnepal.com/systems/radio-nepal-app</loc></url>
+  <url><loc>https://govtechnepal.com/systems/radio-nepal-career</loc></url>
+  <url><loc>https://govtechnepal.com/systems/rajpatra</loc></url>
   <url><loc>https://govtechnepal.com/systems/ras</loc></url>
+  <url><loc>https://govtechnepal.com/systems/rbb-digital-sansar</loc></url>
+  <url><loc>https://govtechnepal.com/systems/rmis</loc></url>
   <url><loc>https://govtechnepal.com/systems/rtims</loc></url>
+  <url><loc>https://govtechnepal.com/systems/safe-citizen-housing</loc></url>
   <url><loc>https://govtechnepal.com/systems/sams</loc></url>
+  <url><loc>https://govtechnepal.com/systems/sanskritik-services</loc></url>
+  <url><loc>https://govtechnepal.com/systems/sebon-grievance</loc></url>
+  <url><loc>https://govtechnepal.com/systems/see-payment</loc></url>
+  <url><loc>https://govtechnepal.com/systems/see-results</loc></url>
+  <url><loc>https://govtechnepal.com/systems/seed-information</loc></url>
+  <url><loc>https://govtechnepal.com/systems/seed-subsidy</loc></url>
+  <url><loc>https://govtechnepal.com/systems/shaikshik-suchana</loc></url>
   <url><loc>https://govtechnepal.com/systems/shram-sansar</loc></url>
+  <url><loc>https://govtechnepal.com/systems/shramadhan</loc></url>
+  <url><loc>https://govtechnepal.com/systems/sikai-chautari</loc></url>
   <url><loc>https://govtechnepal.com/systems/sims</loc></url>
+  <url><loc>https://govtechnepal.com/systems/singhadurbar-pass</loc></url>
+  <url><loc>https://govtechnepal.com/systems/sormas</loc></url>
   <url><loc>https://govtechnepal.com/systems/sosys</loc></url>
   <url><loc>https://govtechnepal.com/systems/spmis</loc></url>
   <url><loc>https://govtechnepal.com/systems/ssf-app</loc></url>
   <url><loc>https://govtechnepal.com/systems/ssf-hris</loc></url>
   <url><loc>https://govtechnepal.com/systems/ssf-reconciliation</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ssf-vacancy</loc></url>
+  <url><loc>https://govtechnepal.com/systems/sti-chautari</loc></url>
+  <url><loc>https://govtechnepal.com/systems/supreme-court-app</loc></url>
   <url><loc>https://govtechnepal.com/systems/sutra</loc></url>
   <url><loc>https://govtechnepal.com/systems/swc-accounts</loc></url>
   <url><loc>https://govtechnepal.com/systems/swc-billing</loc></url>
+  <url><loc>https://govtechnepal.com/systems/tax-clearance-search</loc></url>
   <url><loc>https://govtechnepal.com/systems/taxpayer-portal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/taxpayer-prize</loc></url>
+  <url><loc>https://govtechnepal.com/systems/tfs</loc></url>
+  <url><loc>https://govtechnepal.com/systems/tims</loc></url>
+  <url><loc>https://govtechnepal.com/systems/tiv</loc></url>
+  <url><loc>https://govtechnepal.com/systems/tourist-helpline</loc></url>
+  <url><loc>https://govtechnepal.com/systems/tsc-license</loc></url>
+  <url><loc>https://govtechnepal.com/systems/tu-results</loc></url>
+  <url><loc>https://govtechnepal.com/systems/tu-student-portal</loc></url>
+  <url><loc>https://govtechnepal.com/systems/tuth-appointment</loc></url>
+  <url><loc>https://govtechnepal.com/systems/tuth-vacancy</loc></url>
   <url><loc>https://govtechnepal.com/systems/tvrs</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ugc-equivalence</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ugc-hemis</loc></url>
+  <url><loc>https://govtechnepal.com/systems/ugc-scholarship</loc></url>
   <url><loc>https://govtechnepal.com/systems/uitrtc-archive</loc></url>
+  <url><loc>https://govtechnepal.com/systems/vcdc-app</loc></url>
   <url><loc>https://govtechnepal.com/systems/video-kyc</loc></url>
+  <url><loc>https://govtechnepal.com/systems/voter-preregistration</loc></url>
+  <url><loc>https://govtechnepal.com/systems/voter-search</loc></url>
+  <url><loc>https://govtechnepal.com/systems/wecs-dss</loc></url>
   <url><loc>https://govtechnepal.com/o/attorney-general</loc></url>
   <url><loc>https://govtechnepal.com/o/bagmati-assembly</loc></url>
   <url><loc>https://govtechnepal.com/o/bagmati-moeap</loc></url>
@@ -1601,73 +1907,379 @@
   <url><loc>https://govtechnepal.com/ne/holidays</loc></url>
   <url><loc>https://govtechnepal.com/ne/notices</loc></url>
   <url><loc>https://govtechnepal.com/ne/map</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/aepc-grievance</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/aepc-knowledge-platform</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/aepc-secf</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/agristat</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/air-quality</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ampis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/apf-gunaso</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/apf-nepal-app</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/apf-recruitment</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/asset-declaration</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/asycuda-necas</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/bams</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/bar-council-exam</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/bipad-portal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/bir-appointment</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/bir-lab-report</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/blood-donor</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/blood-stock</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/bmis</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/box-office</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/brlms</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/btdms</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/caan-drone</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/caan-flight-status</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/caan-jobs</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/caan-library</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/camis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/career-guidance</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/cbms</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/cdc-digital-library</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/cdc-library-catalogue</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/cdc-qr</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/cehrd-library</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/census-2021</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/census-results</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/cetmis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ciaa-complaint</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/cims</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/cit-eservice</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/clinical-trial-registry</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/consular-legal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/consultancy-portal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/consumer-complaint</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/contractor-ims</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/coopmc-claim</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/copomis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/copyright-registration</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/covid-vaccine-certificate</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/cpas</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/cpims</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/csgrants</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/csh-app</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ctevt-mapping</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ctevt-training-portal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ctrc-tms</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/customs-declarant</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/cyber-crime-report</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/daily-budgetary</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/dams</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/decorations</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/dfims</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/dftqc-lims</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/dhm-data-request</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/dhm-flood-forecast</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/dhm-river-watch</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/dhm-tourism-weather</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/dhm-weather-forecast</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/digital-parliament</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/dkrml-catalogue</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/dkrml-elibrary</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/dnpwc-ticketing</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/doed-license</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/dofe-ujuri</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/doms</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/donidcr-app</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/dor-navigate</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/dotm-fare-search</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/drr-portal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/dudbc-planning</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/e-aip</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/e-attendance</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/e-gp</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/e-pension</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/e-shasan</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/earthquake-list</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/edcd-dashboard</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/edlvrs</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/eims</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/election-imis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/election-results</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/elf-lmtc</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/employee-transfer</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/epf-kyc</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/epf-portal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/epf-vacancy</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/eps-app</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/eps-exam</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/eps-forms</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/erc-bill-calculator</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/erc-dms</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/erc-vacancy</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/eris</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ewars</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/exim-code</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/farmer-registration</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/fcgo-revenue-portal</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/fcrs</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/feb-status</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/feims</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ferms</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/fertilizer-fms</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/fewims</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/film-censor-form</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/film-fee</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/film-locations</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/film-services</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/fincloud</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/firm-mis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/fmtc-prices</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/fmtc-vacancy</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/fnmis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/foreign-job-search</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/forest-fire</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/free-health</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/fruit-plant-balance</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/gbvims</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/geo-portal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/gioms-public</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/gioms</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/giwms</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/goaml</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/gov-email</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/hami-app</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/hello-sarkar</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/hib-dashboard</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/hib-eportal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/hib-profile</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/hib-vacancy</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/highway-mis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/hmis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/hotel-registration</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ibn-oss</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/iemis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ilars</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/imis-industry</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/imis-ssf</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/immigration-app</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/immigration-work-permit</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/ims-press</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/industry-number-search</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/ipfms</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ipms-pension</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/ird-app</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/irerp</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/issn-nepal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/itdgo-services</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/job-fair</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/kalimati-prices</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/khabar-garau-1145</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/kisan-portal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/krishi-prabidhi</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ktm-public-transport</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/kukl-customer-app</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/kukl-customer-portal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/kukl-grievance</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/land-literacy</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/law-commission-app</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/law-feedback</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/lgpas</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/lisa</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/llrp</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/lmbis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/local-level-gis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/loe</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/lumbini-tickets</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/macro-dashboard</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/madheshi-complaint</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/mapchem</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/mcsipc-tech-transfer</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/mcsipc-training</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/mdms</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/mec-eligibility</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/mec-elog</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/mec-entrance</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/mec-self-appraisal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/meps</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/merokitta</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/meroshare</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/mnch</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/moctca-app</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/mofa-mitra</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/moic-social-complaint</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/moics-dashboard</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/molcfaga-dashboard</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/mtef</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/nagarik-app</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nagarik-pension-calculator</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nagarik-pension</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/nahis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nalcis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/namaste-pay</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nasc-library</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nasc-tms</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nast-jobs</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nast-library</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/national-archives-repository</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/national-geoportal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ndc-grievance</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nea-career</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nea-charge</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nea-check-bill</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nea-complaint</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nea-new-connection</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nea-official</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nea-smart-kyc</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/neats</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/neb-exam-form</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/neb-ibs</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/neb-payment</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/neb-result-records</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/neb-results</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/neb-vacancy</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/neffils</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/neis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nepaconnect</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nepal-airlines-booking</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nepal-airlines-domestic</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nepal-airlines-vacancy</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nepal-epassport</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nepal-kanoon-patrika</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nepal-now</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nepal-telecom-app</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nepal-weather-official</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nepali-port</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nepmed</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/nepp-emis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nfis-forest</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nheicc-digital-library</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nhfr</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nhpc-exam</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nhrc-app</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nhrc-complaint</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nhrc-elibrary</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nhtc-elibrary</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nhtc-tims-dashboard</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nhtc-tims</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nhwr</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nia-agent-exam</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nia-alis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nia-enlistment</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nia-licence-renewal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nia-suchidarta</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nia-vacancy</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nid-pre-enrollment</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/niims</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nimis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nmc-cpd</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nmc-doctor-portal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nmc-doctor-search</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nmdb</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nnc-application</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nnl-catalogue</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nnl-elibrary</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/nnrfc-performance</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nnrfc-royalty</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nnsw-tax-calculation</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nnsw</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/noc</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/npbmis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/npc-registration</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nphl-booking</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nphl-report</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/npo-portal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nrb-app</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nrb-emap</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nrb-forex</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nrb-gunaso</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nrb-jobs</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nso-data-portal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nso-microdata</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ntb-tenders</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ntc-bill</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ntc-esim</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ntc-pin-recovery</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ntc-recharge</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ntnc-epermit</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ntv-app</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ntv-vacancy</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nwash-service-provider</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/nwash</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/oag-nams</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ocr-company-data</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ofmis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/online-event-registration</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/online-sheetroll</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/pam</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/pams</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/pan-search</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/parliament-library</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/pemis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/pfmtc-tms</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/pis-eservice</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/pmis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/pmo-monitoring</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/police-app</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/police-band-booking</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/police-clearance</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/police-complaint</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/police-lost-documents</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/police-lost-vehicles</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/police-recruitment</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/police-report-attestation</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/police-unidentified</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ppmo-blacklist</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/pqmis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/press-complaint</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/press-newspapers</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/psc-online</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/radio-nepal-app</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/radio-nepal-career</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/rajpatra</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/ras</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/rbb-digital-sansar</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/rmis</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/rtims</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/safe-citizen-housing</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/sams</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/sanskritik-services</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/sebon-grievance</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/see-payment</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/see-results</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/seed-information</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/seed-subsidy</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/shaikshik-suchana</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/shram-sansar</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/shramadhan</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/sikai-chautari</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/sims</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/singhadurbar-pass</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/sormas</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/sosys</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/spmis</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/ssf-app</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/ssf-hris</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/ssf-reconciliation</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ssf-vacancy</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/sti-chautari</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/supreme-court-app</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/sutra</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/swc-accounts</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/swc-billing</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/tax-clearance-search</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/taxpayer-portal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/taxpayer-prize</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/tfs</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/tims</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/tiv</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/tourist-helpline</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/tsc-license</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/tu-results</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/tu-student-portal</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/tuth-appointment</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/tuth-vacancy</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/tvrs</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ugc-equivalence</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ugc-hemis</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/ugc-scholarship</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/uitrtc-archive</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/vcdc-app</loc></url>
   <url><loc>https://govtechnepal.com/ne/systems/video-kyc</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/voter-preregistration</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/voter-search</loc></url>
+  <url><loc>https://govtechnepal.com/ne/systems/wecs-dss</loc></url>
   <url><loc>https://govtechnepal.com/ne/o/attorney-general</loc></url>
   <url><loc>https://govtechnepal.com/ne/o/bagmati-assembly</loc></url>
   <url><loc>https://govtechnepal.com/ne/o/bagmati-moeap</loc></url>

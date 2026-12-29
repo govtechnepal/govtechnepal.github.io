@@ -7,7 +7,7 @@
 .sy-tile b{font-weight:700;font-size:1.06rem;line-height:1.35;color:var(--blue)}
 .sy-tile small{color:var(--text);font-size:.97rem;line-height:1.45}
 .sy-tile i{font-style:normal;color:var(--muted);font-size:.9rem;line-height:1.4;margin-top:auto;padding-top:.45rem}
-.sy[data-pick=public] .sy-tile:not([data-for=public]),.sy[data-pick=office] .sy-tile:not([data-for=office]),.sy[data-pick=open] .sy-tile:not([data-for=open]){display:none}
+.sy[data-pick=public] .sy-tile:not([data-for=public]),.sy[data-pick=office] .sy-tile:not([data-for=office]),.sy[data-pick=open] .sy-tile:not([data-for=open]),.sy[data-pick=app] .sy-tile:not([data-app]){display:none}
 /* logos stand on white in both themes and keep their own shape and colours */
 .sy-l{display:flex;align-items:center;align-self:flex-start;height:3.5rem;max-width:100%;margin-bottom:.45rem}
 .sy-l img{display:block;width:11.5rem;max-width:100%;height:100%;object-fit:contain;object-position:left center}
@@ -24,6 +24,12 @@
 @media (min-width:900px){.syh-row{grid-template-columns:repeat(4,minmax(0,1fr))}.svp.syh-l{aspect-ratio:9/4}.svp.syh-l img{inset:1rem 1.1rem 1.1rem;width:calc(100% - 2.2rem);height:calc(100% - 2.1rem)}}
 :root[data-gtn-theme=dark] .sy-l:not(.no):not(.g){background:#fff;border-radius:10px;padding:.35rem .5rem}
 :root[data-gtn-theme=dark] .sy-l.no{background:rgba(140,170,255,.14)}
+/* an office's logo stands in where the system has none of its own */
+.sy-l.of img{width:auto;max-width:11.5rem;border-radius:8px}
+.sy-min{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;margin-top:.8rem;font-weight:600}
+.sy-min select{font:inherit;font-weight:600;color:var(--text);background:var(--bg);border:1.5px solid #7A869C;border-radius:999px;padding:.5rem .9rem;min-height:44px;max-width:100%;min-width:0;cursor:pointer}
+.sy-min select:focus-visible{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--tint)}
+:root[data-gtn-theme=dark] .sy-min select{border-color:#9AA6BF}
 .sy-what{margin-top:.6rem;font-size:1.05rem;line-height:1.5}
 .dlg .sy-card{margin:0;border:0;box-shadow:none;padding:0;background:transparent}
 :root[data-gtn-theme=dark] .sy-tile b{color:#BFD2FF}
