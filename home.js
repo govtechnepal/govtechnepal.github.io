@@ -71,6 +71,8 @@
   }
   function still() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return true; } }
   function param(k) { try { return new URLSearchParams(location.search).get(k) || ''; } catch (e) { return ''; } }
+  /* the reader's pick of a language, made with the switch (?lang=), is kept: English pages go to Nepali unless English was picked */
+  (function () { var lp = param('lang'); if (lp === 'en' || lp === 'ne') { try { localStorage.setItem('gtn-lang', lp); } catch (e) {} } })();
 
   /* theme: light unless the visitor chose dark here */
   var tbs = $$('[data-theme-set]');

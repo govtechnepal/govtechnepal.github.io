@@ -1390,10 +1390,20 @@ class Site:
                 return f"{CANON}assets/og/{f}?v=" + hashlib.sha1((base / f).read_bytes()).hexdigest()[:8]
         return f"{CANON}assets/og/{f}"
 
+    def lang_js(self, ne_url):
+        """Live English pages only: Nepali is the default view. A reader who has not picked English (the switch's ?lang=en,
+        kept in the browser) is taken to the Nepali page; link-preview readers and search robots are left alone."""
+        if not (LIVE and MULTI) or self.lang != "en":
+            return ""
+        return ("<script>(function(){try{var k='gtn-lang',m=/[?&]lang=(en|ne)(?:&|$)/.exec(location.search),v=m?m[1]:localStorage.getItem(k);"
+                "if(m)localStorage.setItem(k,v);"
+                "if(v!=='en'&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|embedly|pinterest|vkshare|validator/i.test(navigator.userAgent))"
+                "location.replace(" + json.dumps(ne_url) + "+location.search+location.hash)}catch(e){}})();</script>\n")
+
     def social(self, title, desc, url, url_en, url_ne, image, kind="website"):
         """Tags a link preview and a search engine read."""
         loc, alt = ("en_US", "ne_NP") if self.lang == "en" else ("ne_NP", "en_US")
-        return (f'<link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{url_en}"><link rel="alternate" hreflang="ne" href="{url_ne}"><link rel="alternate" hreflang="x-default" href="{url_en}">'
+        return (f'<link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{url_en}"><link rel="alternate" hreflang="ne" href="{url_ne}"><link rel="alternate" hreflang="x-default" href="{url_ne}">'
                 f'<meta name="robots" content="index,follow,max-image-preview:large">'
                 f'<meta property="og:site_name" content="GovTech Nepal"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
                 f'<meta property="og:type" content="{kind}"><meta property="og:url" content="{url}"><meta property="og:locale" content="{loc}"><meta property="og:locale:alternate" content="{alt}">'
@@ -1440,7 +1450,7 @@ class Site:
             index = '<script type="application/json" id="gtn-index">' + json.dumps(self.index, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
         foot_links = "".join(f'<a href="{self.link(p, cur=cur)}">{e(MEN[p][3][self.L])}</a>' for p in PAGE_IDS if p != "home")
         rep = {
-            "LANG": self.lang, "BASE": self.base, "SITE": self.site, "OTHER_URL": e(self.lang_link(cur)), "OTHER_LANG": self.other,
+            "LANG": self.lang, "BASE": self.base, "SITE": self.site, "OTHER_URL": e(self.lang_link(cur) + (("?lang=" + self.other) if LIVE and MULTI else "")), "OTHER_LANG": self.other, "LANGJS": self.lang_js(self.lang_link(cur)),
             "TITLE": e(self.title(cur)), "DESC": e(desc), "META": meta, "MODE": "multi" if MULTI else "single", "PAGE": cur,
             "ICONS": sprite(), "HOME": self.link("home", cur=cur), "HOME_ICON": icon("home"), "HOME_CUR": ' aria-current="page"' if cur == "home" else "", "NAV": nav, "CTA": cta, "TABBAR": tabbar, "VIEWS": "\n".join(views),
             "INVOLVED": self.link("get-involved", cur=cur),
@@ -1541,7 +1551,7 @@ class Site:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title>
+{self.lang_js("../ne/o/" + name)}<title>{e(title)}</title>
 {self.social(title, desc, url, url_en, url_ne, self.og_img("cat-" + o["cat"]), "article") if LIVE else '<meta name="robots" content="noindex">'}
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#FFFFFF">
@@ -1556,7 +1566,7 @@ class Site:
 <header class="top"><div class="wrap bar">
   <a class="brand" href="{up}" aria-label="GovTech Nepal"><img class="logo l-light" src="{ab}assets/logo-wide-colour.svg" width="156" height="36" alt="GovTech Nepal"><img class="logo l-dark" src="{ab}assets/logo-wide-reversed.svg" width="156" height="36" alt="" aria-hidden="true"></a>
   <div class="tools"><a class="home-btn" href="{up}" aria-label="{s("nav_home")}" title="{s("nav_home")}">{ic("home")}<span>{s("nav_home")}</span></a>
-  <a class="lang" href="{"../ne/o/" + name if self.lang == "en" else "../../o/" + name}" lang="{self.other}">{s("other_lang")}</a></div>
+  <a class="lang" href="{"../ne/o/" + name if self.lang == "en" else "../../o/" + name}{("?lang=" + self.other) if LIVE and MULTI else ""}" lang="{self.other}">{s("other_lang")}</a></div>
 </div></header>
 <main id="main"><div class="wrap op">
 <p class="crumbs"><a href="{up}">{ic("home")}{s("nav_home")}</a><span aria-hidden="true">/</span><a href="{up}websites.html">{e(MEN["websites"][3][self.L])}</a><span aria-hidden="true">/</span><a href="{up}websites.html#cat-{o["cat"]}">{e(LEVELS[o["cat"]][self.L])}</a></p>
