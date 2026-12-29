@@ -40,6 +40,8 @@ def tel_href(number, tel=""):
             return ""
         t = re.sub(r"[^0-9+]", "", n)
     t = t.translate(NE_ASCII)
+    if re.fullmatch(r"[2-9][0-9]{5}", t):  # a landline written without its area code: shown, but a link would not connect from a mobile
+        return ""
     return "tel:" + t if re.fullmatch(r"\+?[0-9]{4,15}", t) else ""
 
 

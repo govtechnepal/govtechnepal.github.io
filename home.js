@@ -185,6 +185,7 @@
       (x.ph || []).concat(x.tf || []).forEach(function (p) { parts.push(p[1], ascii(p[1]).replace(/[^0-9+]/g, '')); });
       (x.em || []).forEach(function (m) { parts.push(m[1]); });
       (x.pe || []).forEach(function (p) { parts.push(p.n || ''); });
+      if (x.c === 'local') parts.push(/^rural/i.test(g[0]) ? 'gaupalika gaunpalika gaupaalika' : 'nagarpalika nagar palika');   // how people type the kind in Roman letters
       x.q = norm(parts.join(' '));
     });
     DATA = { offices: d.offices, byId: byId, pv: d.places.pv, dist: d.places.d, dBySlug: dBySlug, groups: d.groups, needs: [] };
@@ -1315,6 +1316,10 @@
   function howLink() { var hp = PAGES['how-search-works']; if (!hp) return null; var a = link('s-more', null, hp.t, hp.u); a.appendChild(icon('arrow')); return a; }
   /* a word at the start of a word comes before the same letters inside one: "mal" is not looked for in "normal" first */
   function starts(text, toks) { for (var i = 0; i < toks.length; i++) { if ((' ' + text).search(new RegExp('[^a-z0-9\\u0900-\\u097F]' + toks[i].replace(/[^a-z0-9\u0900-\u097F]/g, '\\$&'))) < 0) return false; } return true; }
+  /* "krishnapur nagarpalika": the name without the kind of local level, so that the municipality itself leads and not an office with that address */
+  var LG_KIND = /^(rural|municipality|mun|sub-?metropolitan|metropolitan|city|palika|gaupalika|gaunpalika|gaupaalika|nagar|nagarpalika|mahanagarpalika|upamahanagarpalika|\u0917\u093E\u0909\u0901\u092A\u093E\u0932\u093F\u0915\u093E|\u0928\u0917\u0930\u092A\u093E\u0932\u093F\u0915\u093E)$/;
+  function lgCore(text) { var t = tokens(text), c = t.filter(function (w) { return !LG_KIND.test(w); }); return c.length && c.length < t.length ? c : null; }
+  function lgNamed(x, core) { if (x.c !== 'local') return false; for (var k = 0; k < 2; k++) { var w = norm(x.n[k]).replace(/[,()]/g, ' ').split(/\s+/); if (w[0] === core[0] && core.every(function (c) { return w.indexOf(c) >= 0 || norm(x.q).indexOf(c) >= 0; })) return true; } return false; }
   function search(keep) { return searchRun(keep, hit); }
   function plainer(toks) { var out = toks.filter(function (w) { return !N_STOP[w] && !S_FILL[w]; }); return out.length && out.length < toks.length ? out : null; }
   function searchRun(keep, M, less) {
@@ -1345,6 +1350,7 @@
       var offs = DATA.offices.filter(function (x) { return M(x.q, toks); });
       if (offs.length) {
         offs.forEach(function (x) { var a = norm(x.n[0]), b = norm(x.n[1]); x._r = (a.indexOf(low) === 0 || b.indexOf(low) === 0) ? 0 : (a.indexOf(low) >= 0 || b.indexOf(low) >= 0) ? (M === hit && !starts(a + ' ' + b, toks) ? 1.5 : 1) : M === hit && !starts(x.q, toks) ? 3 : 2; });
+        var core = lgCore(text); if (core) offs.forEach(function (x) { if (lgNamed(x, core)) x._r = -1; });
         offs.sort(function (a, b) { return a._r - b._r || CAT_ORDER[a.c] - CAT_ORDER[b.c]; });
         total += offs.length;
         var p = PAGES.websites || { t: '', u: '#' };
