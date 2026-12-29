@@ -561,10 +561,18 @@ class Site:
         if OF.ticked(o):  # home.js puts the tick beside the name
             at += f' data-k="{e(o["read_on"])}"'
         chip = "" if st == "live" else f'<span class="st st-{st}">{icon(ST_ICON[st])}{s("st_" + st)}</span>'
-        return (f'<li class="o-row" data-id="{e(o["id"])}" data-q="{e(q)}"{at}><div class="o-head"><span class="ico sm">{icon(o["cat"])}</span><div class="o-name"><b{fl}>{e(first)}</b>{sec}{ex}</div></div>'
+        return (f'<li class="o-row" data-id="{e(o["id"])}" data-q="{e(q)}"{at}><div class="o-head">{self.office_logo(o, "ico sm")}<div class="o-name"><b{fl}>{e(first)}</b>{sec}{ex}</div></div>'
                 f'<ul class="o-facts">{"".join(facts)}</ul>'
                 f'<div class="o-meta">{chip}'
                 f'<a class="o-card" href="{self.office_href(o)}" data-card>{icon("card")}{s("c_open")}</a></div></li>')
+
+    def office_logo(self, o, cls, up=""):
+        """The office's own logo (data/office-logos.json), small and loaded only when it comes into view; the sign of its kind where there is none."""
+        k = OF.LOGO.get(o["id"])
+        if not k:
+            return f'<span class="{cls}">{icon(o["cat"])}</span>'
+        v = OF.LOGOS[k]
+        return f'<span class="{cls} lgo"><img src="{up}{self.base}assets/off/{k}.webp" alt="" width="{v["w"]}" height="{v["h"]}" loading="lazy" decoding="async"></span>'
 
     def subgroup(self, title, rows, extra=None):
         return (f'<div class="sub" data-sub><h3>{e(title)} <span class="n">{self.num(len(rows))}</span></h3>'
@@ -869,7 +877,8 @@ class Site:
             items = sorted(self.by.get(cid, []), key=lambda x: (0 if x.get("featured") else 1))
             label = s("submit_project") if cid == "open-source" else s("suggest")
             extra = (self.policy_register() + self.faq_html(cid, "faq-in", only="money")) if cid == "policies" else ""
-            body = (f'<div class="tags" data-tags></div><div class="grid">{"".join(self.entry_card(x, cid) for x in items)}{self.add_card(cid, label)}</div>'
+            sysgo = self.menu_item("systems", cid, "mi mc sg-forms") if cid in ("open-source", "initiatives") else ""  # people look here for the government's own systems too
+            body = (f'{sysgo}<div class="tags" data-tags></div><div class="grid">{"".join(self.entry_card(x, cid) for x in items)}{self.add_card(cid, label)}</div>'
                     f'<p class="none" data-miss hidden>{s("miss")}</p>{extra}')
         head = self.page_head(cid, titles[self.L], titles[1 - self.L], blurbs[self.L], self.counts[cid])
         return self.view(cid, head + f'<div class="wrap pb">{state}{body}{self.more(cid)}</div>')
@@ -2073,7 +2082,7 @@ class Site:
 <main id="main"><div class="wrap op">
 <p class="crumbs"><a href="{up}">{ic("home")}{s("nav_home")}</a><span aria-hidden="true">/</span><a href="{up}websites.html">{e(MEN["websites"][3][self.L])}</a><span aria-hidden="true">/</span><a href="{up}websites.html#cat-{o["cat"]}">{e(LEVELS[o["cat"]][self.L])}</a></p>
 <article class="oc oc-page" data-office-page><script type="application/json" id="oc-data">{data}</script>
-<div class="oc-static"><p class="oc-kind">{e(kind)}</p><h1{(' lang="' + fl + '"') if fl != self.lang else ""}>{e(first)}{tk}</h1>{('<p class="oc-alt">' + e(second) + "</p>") if second else ""}
+<div class="oc-static">{self.office_logo(o, "ico", up) if o["id"] in OF.LOGO else ""}<p class="oc-kind">{e(kind)}</p><h1{(' lang="' + fl + '"') if fl != self.lang else ""}>{e(first)}{tk}</h1>{('<p class="oc-alt">' + e(second) + "</p>") if second else ""}
 <dl class="oc-dl">{dl}</dl></div></article>
 <p class="op-more">{more}</p>
 </div></main>

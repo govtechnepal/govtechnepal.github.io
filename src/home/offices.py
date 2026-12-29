@@ -8,7 +8,13 @@ HTML, so it reads without the script and a link preview can show the office's na
 import html
 import json
 import re
+from pathlib import Path
 from urllib.parse import urlparse
+
+# the offices' own logos: {"logos": {key: {"for": [office ids], "w": , "h": , "src": , "en": , "ne": }}}, pictures in assets/off/<key>.webp
+_L = next((p for p in (Path(__file__).resolve().parent / "data" / "office-logos.json", Path(__file__).resolve().parent.parent / "data" / "office-logos.json") if p.exists()), None)
+LOGOS = json.loads(_L.read_text(encoding="utf-8"))["logos"] if _L else {}
+LOGO = {i: k for k, v in LOGOS.items() for i in v["for"]}
 
 e = lambda s: html.escape(str(s or ""), quote=True)
 NE_ASCII = str.maketrans("०१२३४५६७८९", "0123456789")
@@ -102,6 +108,8 @@ def compact(o, dist_slug, group_ix):
         x["ro"] = o["read_on"]
     if ticked(o):
         x["k"] = 1
+    if o["id"] in LOGO:
+        x["lg"] = LOGO[o["id"]]
     if o.get("note"):
         x["nt"] = clean(o["note"])
     if o.get("keywords"):

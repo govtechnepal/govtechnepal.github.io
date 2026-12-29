@@ -17,7 +17,7 @@
 
   /* search and filter */
   var q = $('[data-sy-q]', root), chips = $$('[data-sy-pick]', root), tiles = $$('.sy-tile', root), count = $('[data-sy-n]', root), none = $('[data-sy-none]', root);
-  var ne = document.documentElement.lang === 'ne', pick = 'public';
+  var ne = document.documentElement.lang === 'ne', pick = '';
   var num = function (n) { return ne ? String(n).replace(/\d/g, function (d) { return '\u0966\u0967\u0968\u0969\u096A\u096B\u096C\u096D\u096E\u096F'.charAt(+d); }) : String(n); };
   var norm = function (s) { return String(s).toLowerCase().normalize('NFC').replace(/[\u200B-\u200D]/g, '').replace(/[.,;:()\/-]+/g, ' ').replace(/\s+/g, ' ').trim(); };
   tiles.forEach(function (t) { t._s = norm(t.getAttribute('data-s')); });

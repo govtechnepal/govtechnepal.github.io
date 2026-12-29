@@ -6,6 +6,7 @@ data/systems.json is written by designs/govtech-nepal-systems/source/make_data.p
 The registry's own checks (online, certificate) change by the minute, so they are left to the registry's page."""
 import html
 import json
+import re
 from pathlib import Path
 
 import app as APP
@@ -79,10 +80,18 @@ def credits(site):
     return "".join(f'<li><b>{e(v[site.lang])}</b>: <a href="{e(v["src"])}" target="_blank" rel="noopener">{e(v["src"].split("//")[-1].split("/")[0].replace("www.", ""))}</a></li>' for v in LG["logos"].values())
 
 
+def short(x):
+    """The short name in brackets at the end of the registered name, or the one given in the data."""
+    m = re.search(r"\(([A-Za-z][A-Za-z0-9-]{1,11})\)\s*$", x["name"])
+    return x.get("short") or (m.group(1) if m else "")
+
+
 def names(site, x):
-    """Name to show first and the other one, each with its language. The registry keeps names in English only."""
+    """Name to show first and the other one, each with its language. The registry keeps names in English only.
+    The short name people know a system by (GIOMS, LMBIS) stays beside the Nepali name too."""
     if site.lang == "ne" and x["name_ne"]:
-        return (x["name_ne"], "ne"), (x["name"], "en")
+        c = short(x)
+        return (x["name_ne"] + (f" ({c})" if c and c.lower() not in x["name_ne"].lower() else ""), "ne"), (x["name"], "en")
     return (x["name"], "en"), (x["name_ne"], "ne")
 
 
@@ -100,9 +109,9 @@ def view(site, icon, asset_v):
     t, num = words(site), site.num
     n = {k: sum(x["for"] == k for x in SYS) for k in KINDS}
     chip = lambda k, label, c, on: f'<button type="button" class="pc-chip" data-sy-pick="{k}" aria-pressed="{"true" if on else "false"}">{label} <small>{num(c)}</small></button>'
-    chips = "".join(chip(k, t("s_" + k), n[k], k == "public") for k in KINDS) + chip("", t("all"), len(SYS), False)
+    chips = chip("", t("all"), len(SYS), True) + "".join(chip(k, t("s_" + k), n[k], False) for k in KINDS)
     tiles = []
-    for x in SYS:
+    for x in sorted(SYS, key=lambda x: KINDS.index(x["for"])):  # what people can use comes first
         a, _ = names(site, x)
         o = office(site, x)
         kw = " ".join([x["name"], x["name_ne"], x["what"]["en"], x["what"]["ne"], x["office"]["en"], x["office"]["ne"], x["kw"], x["url"].split("//")[-1]])
@@ -112,10 +121,10 @@ def view(site, icon, asset_v):
     note = t("note").format(d=site.date(SRC["read_on"]))
     src = SRC["url_ne"] if site.lang == "ne" else SRC["url"]
     base = site.base
-    body = (f'<div class="wrap pb sy" data-sy data-pick="public" data-n="{e(t("n"))}" data-n1="{e(t("n1"))}" data-close="{t("close")}" data-copied="{t("copied")}">'
+    body = (f'<div class="wrap pb sy" data-sy data-pick="" data-n="{e(t("n"))}" data-n1="{e(t("n1"))}" data-close="{t("close")}" data-copied="{t("copied")}">'
             f'<label class="sg-find">{icon("search")}<span class="sr">{t("find")}</span><input type="search" data-sy-q placeholder="{t("ph")}" autocomplete="off" spellcheck="false"></label>'
             f'<div class="pc-chips" role="group" aria-label="{t("who")}">{chips}</div>'
-            f'<p class="sy-n" data-sy-n role="status">{t("n").format(n=num(n["public"]))}</p>'
+            f'<p class="sy-n" data-sy-n role="status">{t("n").format(n=num(len(SYS)))}</p>'
             f'<div class="sy-grid">{"".join(tiles)}</div><p class="none" data-sy-none hidden>{t("none")}</p>'
             f'<p class="sg-note">{icon("info")}<span>{e(note)}</span></p>'
             f'<p class="cta"><a class="btn line" href="{src}" target="_blank" rel="noopener">{icon("ext")}{t("reg")}</a><a class="btn line" href="{site.link("contact", cur="systems")}">{icon("chat")}{t("tell")}</a></p>')

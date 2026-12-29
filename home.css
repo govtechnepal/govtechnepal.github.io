@@ -1971,3 +1971,8 @@ button.tk:focus-visible{outline:3px solid var(--focus,#F5A524);outline-offset:2p
 .o-meta>.o-card:only-child{margin-left:0}
 :root[data-gtn-theme=dark] .tk{background:#5B8DEF;color:#0B1530}
 :root[data-gtn-theme=dark] .tk .i{color:#0B1530}
+/* an office's own logo in place of the sign of its kind: on white in both themes, with its own shape */
+.ico.lgo{background:#fff;border:1px solid var(--line);padding:.2rem;overflow:hidden}
+.ico.lgo img{display:block;width:100%;height:100%;object-fit:contain}
+.ico.sm.lgo{padding:.12rem}
+.oc-static>.ico.lgo{margin-bottom:.5rem}

@@ -388,10 +388,19 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tkB) { e.preventDefault(); e.stopPropagation(); tkHide(); } }, true);
   $$('.o-row[data-k]').forEach(function (r) { var b = $('.o-name b', r); if (b) addTick(b, { k: 1, ro: r.getAttribute('data-k') }); });
 
+  /* the office's own logo, or the sign of its kind where there is none; a picture that fails gives way to the sign */
+  var OBASE = String(T.data || 'offices.js').replace(/offices\.js.*$/, '') + 'assets/off/';
+  function offIco(x, cls) {
+    var s = el('span', cls); if (!x.lg) { s.appendChild(icon(x.c)); return s; }
+    var m = el('img'); m.alt = ''; m.loading = 'lazy'; m.decoding = 'async'; s.className += ' lgo';
+    m.addEventListener('error', function () { s.className = cls; s.textContent = ''; s.appendChild(icon(x.c)); });
+    m.src = OBASE + x.lg + '.webp'; s.appendChild(m); return s;
+  }
+
   function cardNode(x, ctx, page) {
     var nm = names(x), box = el('div', 'oc-in');
     /* head */
-    var head = el('div', 'oc-h'), ico = el('span', 'ico'); ico.appendChild(icon(x.c)); head.appendChild(ico);
+    var head = el('div', 'oc-h'); head.appendChild(offIco(x, 'ico'));
     var ht = el('div', 'oc-ht');
     var kind = kindOf(x, ctx.gl); if (kind) ht.appendChild(el('p', 'oc-kind', kind));
     var hn = el(page ? 'h1' : 'h2', 'oc-name', nm[0]); addTick(hn, x); ht.appendChild(hn);
@@ -506,7 +515,7 @@
   function rowBtn(x) {
     var nm = names(x), ctx = ctxOf(x), r = el('div', 'pr'); r.setAttribute('data-q', x.q);
     var h = el('button', 'pr-h'); h.type = 'button'; h.setAttribute('aria-expanded', 'false');
-    var ic = el('span', 'ico sm'); ic.appendChild(icon(x.c)); h.appendChild(ic);
+    h.appendChild(offIco(x, 'ico sm'));
     var t = el('span', 'pr-t'), tb = el('b', '', nm[0]); addTick(tb, x, true); t.appendChild(tb);
     if (nm[1]) t.appendChild(el('span', 'pr-alt', nm[1]));
     var line = [kindOf(x, ctx.gl), x.a].filter(Boolean).join(' \u00B7 '); if (line) t.appendChild(el('small', '', line));
@@ -1207,7 +1216,7 @@
       var b, o = x.row.o, r = x.row.r;
       if (o) {
         b = item(o.c, names(o)[0], [kindOf(o, gLabel(o)), placeOf(o)].filter(Boolean).join(' \u00B7 '), '', (T.o || '') + o.i + EXT);
-        addTick($('b', b), o, true);
+        addTick($('b', b), o, true); if (o.lg) b.replaceChild(offIco(o, 'ico sm'), b.firstChild);
         b.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); remember(text); openDlg(viewCard(o.i)); });
       } else {
         var p = PAGES[r[0]]; if (!p) return;
@@ -1257,7 +1266,7 @@
         pop.appendChild(group(p.t, offs.length));
         offs.slice(0, 6).forEach(function (x) {
           var sub = [kindOf(x, gLabel(x)), placeOf(x)].filter(Boolean).join(' \u00B7 ');
-          var b = item(x.c, names(x)[0], sub, '', (T.o || '') + x.i + EXT); addTick($('b', b), x, true); b.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); remember(text); openDlg(viewCard(x.i)); }); pop.appendChild(b);
+          var b = item(x.c, names(x)[0], sub, '', (T.o || '') + x.i + EXT); addTick($('b', b), x, true); if (x.lg) b.replaceChild(offIco(x, 'ico sm'), b.firstChild); b.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); remember(text); openDlg(viewCard(x.i)); }); pop.appendChild(b);
         });
         if (offs.length > 6) { var more = link('s-more', null, fill(T.seeAll || 'See all {n}', offs.length), p.u); more.appendChild(icon('arrow')); more.addEventListener('click', function (ev) { goFiltered('websites', text, ev); }); pop.appendChild(more); }
       }
