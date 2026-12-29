@@ -27,6 +27,7 @@ SPOTS = {"about": ["method", "photos"], "get-involved": ["next"]}
 STRIP = ("<script>(function(l){try{if(/\\.html$/.test(l.pathname))history.replaceState(history.state,'',"
          "l.pathname.replace(/(index)?\\.html$/,'')+l.search+l.hash)}catch(e){}})(location)</script>\n")
 ICON = "a1"  # the icon set's tag: raise it when the pictures change, so browsers fetch them again
+LOGO = "g1"  # the same for the logo files
 ICONS = "".join(f'<link rel="{r}" href="/{p}?v={ICON}"{t}>\n' for r, p, t in (
     ("icon", "favicon.ico", ' sizes="48x48"'),
     *(("icon", f"assets/favicon-{n}.png", f' type="image/png" sizes="{n}x{n}"') for n in (16, 32, 48, 96)),
@@ -88,6 +89,7 @@ def icons(text):
     assert "<title>" in text.split("</head>")[0]
     text = text.replace("<title>", ICONS + "<title>", 1)
     text = re.sub(r'href="/site\.webmanifest(?:\?v=\w+)?"', f'href="/site.webmanifest?v={ICON}"', text)
+    text = re.sub(r'(src="/assets/(?:brand/govtechnepal-mark(?:-dark)?|logo-(?:live|wide)-(?:colour|reversed))\.svg)(?:\?v=\w+)?"', rf'\1?v={LOGO}"', text)
     return re.sub(r'(<img src="/assets/(?:favicon\.svg|icon-192\.png))(?:\?v=\w+)?"', rf'\1?v={ICON}"', text)
 
 

@@ -1198,12 +1198,10 @@ class Site:
             return (f'<figure class="bp-tile{" dark" if dark else ""}"><div class="bp-art"><img src="{b}{f}.svg" alt="" loading="lazy"></div>'
                     f'<figcaption><b>{s(label)}</b><span><a href="{b}{f}.svg" download>SVG</a> · <a href="{b}{f}.png" download>PNG</a></span></figcaption></figure>')
 
-        peak = (tile("peak-logo-wide-colour", "br_wide") + tile("peak-logo-wide-reversed", "br_wide_d", True) + tile("peak-logo-stacked-colour", "br_stack")
-                + tile("peak-logo-stacked-reversed", "br_stack_d", True) + tile("peak-mark-colour", "br_mark") + tile("peak-mark-reversed", "br_mark_d", True)
-                + tile("peak-mark-blue", "br_mark_b") + tile("peak-mark-white", "br_mark_w", True))
         a = self.base + "assets/"
-        dlg = (tile("dialogue-mark-colour", "br_dlg_mark") + tile("dialogue-mark-reversed", "br_dlg_mark_d", True) + tile("dialogue-logo-wide-colour", "br_dlg_wide")
-               + tile("dialogue-logo-wide-reversed", "br_dlg_wide_d", True)
+        logo = (tile("logo-wide-colour", "br_wide") + tile("logo-wide-reversed", "br_wide_d", True) + tile("logo-stacked-colour", "br_stack")
+                + tile("logo-stacked-reversed", "br_stack_d", True) + tile("mark-colour", "br_mark") + tile("mark-reversed", "br_mark_d", True)
+                + tile("mark-blue", "br_mark_b") + tile("mark-white", "br_mark_w", True)
                + f'<figure class="bp-tile"><div class="bp-art"><img src="{a}favicon.svg" alt="" loading="lazy"></div><figcaption><b>{s("br_icon")}</b>'
                  f'<span><a href="{a}favicon.svg" download>SVG</a> · <a href="{a}favicon.ico" download>ICO</a></span></figcaption></figure>'
                + f'<figure class="bp-tile"><div class="bp-art"><img src="{a}icon-192.png" alt="" loading="lazy"></div><figcaption><b>{s("br_app")}</b>'
@@ -1215,8 +1213,7 @@ class Site:
                  f'<div><small>Mukta · {s("br_t3")}</small><p class="bp-mukta" lang="ne">सरकारी कार्यालय १३१०</p></div>')
         rules = "".join(f'<li>{s("br_u%d" % i)}</li>' for i in range(1, 7))
         body = f'''<div class="wrap pb">
-<h2 class="sec-h">{icon("star")}{s("br_logo_h")}</h2><p class="sec-lead wide">{s("br_logo_p")}</p><div class="bp-grid">{peak}</div>
-<h2 class="sec-h">{icon("chat")}{s("br_dlg_h")}</h2><p class="sec-lead wide">{s("br_dlg_p")}</p><div class="bp-grid">{dlg}</div>
+<h2 class="sec-h">{icon("star")}{s("br_logo_h")}</h2><p class="sec-lead wide">{s("br_logo_p")}</p><div class="bp-grid">{logo}</div>
 <h2 class="sec-h">{icon("swatch")}{s("br_col_h")}</h2><ul class="bp-sws">{sws}</ul>
 <h2 class="sec-h">{icon("doc")}{s("br_type_h")}</h2><p class="sec-lead wide">{s("br_type_p")}</p><div class="bp-type">{types}</div>
 <h2 class="sec-h">{icon("info")}{s("br_name_h")}</h2><p class="sec-lead wide">{s("br_name_p")}</p>
@@ -2051,7 +2048,7 @@ def write_pwa(out):
     hub = [p + ".html" for p in PAGE_IDS if p != "home"]
     css = (out / "home.css").read_text(encoding="utf-8")
     fonts = sorted(set(re.findall(r"url\((assets/fonts/[^)]+?\.woff2)\)", css)))
-    core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "app.css?v=" + asset_v("app.css"), "app.js?v=" + asset_v("app.js"), "offices.js?v=" + asset_v("offices.js"), "forms.css?v=" + asset_v("forms.css"), "forms.js?v=" + asset_v("forms.js"), "systems.css?v=" + asset_v("systems.css"), "systems.js?v=" + asset_v("systems.js"), "assets/forms/forms-data.js?v=" + asset_v("assets/forms/forms-data.js"), "site.webmanifest?v=a1", "assets/favicon.svg?v=a1", "assets/logo-wide-colour.svg", "assets/logo-wide-reversed.svg", "assets/logo-live-colour.svg", "assets/logo-live-reversed.svg",
+    core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "app.css?v=" + asset_v("app.css"), "app.js?v=" + asset_v("app.js"), "offices.js?v=" + asset_v("offices.js"), "forms.css?v=" + asset_v("forms.css"), "forms.js?v=" + asset_v("forms.js"), "systems.css?v=" + asset_v("systems.css"), "systems.js?v=" + asset_v("systems.js"), "assets/forms/forms-data.js?v=" + asset_v("assets/forms/forms-data.js"), "site.webmanifest?v=a1", "assets/favicon.svg?v=a1", "assets/logo-wide-colour.svg?v=g1", "assets/logo-wide-reversed.svg?v=g1", "assets/logo-live-colour.svg?v=g1", "assets/logo-live-reversed.svg?v=g1",
             "assets/icon-192.png?v=a1", "assets/icon-512.png?v=a1"] + fonts + sorted("assets/logos/" + f.name for f in (out / "assets/logos").iterdir())
     for f in core + hub + ["ne/" + p for p in hub] + ["assets/icon-maskable-192.png", "assets/icon-maskable-512.png"]:
         assert (out / (f.split("?")[0] + "index.html" if f.endswith("/") else f.split("?")[0])).exists() or f.startswith("site.webmanifest"), "missing for the app: " + f

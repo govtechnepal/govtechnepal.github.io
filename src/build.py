@@ -43,8 +43,8 @@ def page(lang,key,path,title,desc,body,extra_js=''):
 <meta name="description" content="{html.escape(desc)}">
 {alt}
 <meta property="og:site_name" content="GovTech Nepal"><meta property="og:title" content="{html.escape(full)}"><meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:type" content="website"><meta property="og:url" content="{u}"><meta property="og:image" content="{SITE}/og-image.png?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/og-image.png?v=3">
+<meta property="og:type" content="website"><meta property="og:url" content="{u}"><meta property="og:image" content="{SITE}/og-image.png?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/og-image.png?v=4">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1530" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <meta name="msapplication-TileColor" content="#003893"><meta name="msapplication-config" content="/browserconfig.xml">
