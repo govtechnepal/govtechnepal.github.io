@@ -319,7 +319,7 @@ class Site:
         logo = lambda c, f, t: f'<img class="logo {c}" src="{ab}assets/logo-wide-{f}.svg" width="156" height="36" alt="{t}"' + (' aria-hidden="true">' if not t else ">")
         return (f'<footer class="foot"><div class="wrap"><div class="f-top"><div class="f-who">{logo("l-light", "colour", "GovTech Nepal")}{logo("l-dark", "reversed", "")}<p class="f-disc">{s("foot_note")}</p></div>'
                 f'<nav class="f-cols" aria-label="{s("f_nav")}">{cols}</nav></div>'
-                f'<div class="f-end"><p class="f-line">GovTech Nepal · Gati <span class="sep">|</span> Niraj Bhusal</p><p class="muted">{e(s("foot_read").format(date=self.date(self.meta["read_on"])))}</p></div></div></footer>')
+                f'<div class="f-end"><p class="f-line">GovTech Nepal <span class="sep">|</span> Niraj Bhusal</p><p class="muted">{e(s("foot_read").format(date=self.date(self.meta["read_on"])))}</p></div></div></footer>')
 
     def lang_link(self, cur):
         if not MULTI:
