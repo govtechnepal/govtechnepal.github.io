@@ -1106,7 +1106,7 @@ class Site:
             html = (f'<article class="sp dx dx-{x["kind"]}" id="dx-{x["id"]}" data-sp-t="{e(pk(x["title"]))}"><header class="dx-hd">{self.svc_photo(x["id"])}'
                     f'<span class="dx-t"><h3>{e(pk(x["title"]))}</h3><small>{e(pk(x["office"]))}</small></span>'
                     f'<span class="dx-k k-{x["kind"]}">{e(pk(d["kinds"][x["kind"]]))}</span></header>{"".join(parts)}</article>')
-            self.index.append(["services", pk(x["title"]), pk(x["office"]), go_u, x.get("kw", "") + " " + x["title"]["en"]])  # the Nepali key words are in kw
+            self.index.append(["services", pk(x["title"]), pk(x["office"]), go_u, x.get("kw", "") + " " + x["title"]["en"], "dx-" + x["id"]])  # the Nepali key words are in kw
             out.append({"id": x["id"], "pid": "dx-" + x["id"], "art": self.svc_photo(x["id"]),
                         "q": x.get("kw", "") + " " + x["title"]["en"] + " " + x["title"]["ne"] + " " + x["office"]["en"] + " " + x["office"]["ne"], "html": html})
         return out
@@ -1153,7 +1153,7 @@ class Site:
             guides.append(html)
             cards[x["id"]] = {"pid": "svc-" + x["id"], "art": self.svc_photo(x["id"]),
                               "q": x.get("kw", "") + " " + x["title"]["en"] + " " + x["title"]["ne"] + " " + x["office"]["en"] + " " + x["office"]["ne"]}
-            self.index.append(["services", pk(x["title"]), pk(x["office"]), x.get("start") or x["src"], x.get("kw", "") + " " + x["title"]["en"] + " " + x["title"]["ne"]])
+            self.index.append(["services", pk(x["title"]), pk(x["office"]), x.get("start") or x["src"], x.get("kw", "") + " " + x["title"]["en"] + " " + x["title"]["ne"], "svc-" + x["id"]])
         direct = self.direct_cards()
         direct.append({"id": "postal", "pid": "dx-postal", "art": self.svc_photo("postal"), "html": self.postal_box(),
                        "q": "postal code post code postcode zip pin code hulak kod हुलाक कोड पोस्टल कोड जिप कोड ठेगाना"})
@@ -1436,7 +1436,7 @@ class Site:
 <p class="pd-src"><b>{s("dt_src")}:</b> <span>{" · ".join(meta)}</span>{more}</p>
 <p class="pd-sh"><button type="button" class="btn line sm" data-copy-link="{e(url)}">{icon("link")}<span>{s("sh_link")}</span></button><button type="button" class="btn line sm" data-share-link="{e(url)}" data-share-t="{e(pk(x["title"]))} · {s("dt_title")}" hidden>{icon("share")}<span>{s("sh_native")}</span></button></p>
 </article>""")
-            self.index.append(["data", pk(x["title"]), pk(x["office"]), "", x["kw"] + " " + x["title"]["en"] + " " + x["office"]["en"]])
+            self.index.append(["data", pk(x["title"]), pk(x["office"]), "", x["kw"] + " " + x["title"]["en"] + " " + x["office"]["en"], "pd-" + x["id"]])
         gaps = "".join(f'<li><b>{e(pk(g["title"]))}</b><span>{e(pk(g["office"]))}{office(g)}</span><p>{e(pk(g["why"]))}</p></li>' for g in d["gaps"])
         head = self.page_head("data", s("dt_title"), "", s("dt_sub"), with_filter=False)
         body = f"""<div class="wrap pb">

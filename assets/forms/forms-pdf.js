@@ -29,6 +29,7 @@ function build(PDFDocument,fonts,form,values,done){
       if(a.cells){cur.push({cells:a.cells,v:String(values[a.key]||"").replace(/[^0-9०-९]/g,""),w:a.cells*s*1.12});return}
       if("w" in a&&("hand" in a)){
         var v=a.hand||a.dead?"":G.val(values,a);v=String(v).trim();
+        if(a.bx){cur.push({bx:1,v:v,w:Math.max(a.w*s*.52,wid(v,false,s)+s*.5)});return}
         if(v){var vw=wid(v,l.b,s),need=a.w*s*.52;
           if(!a.fill)cur.push({gap:Math.max((need-vw)/2,s*.22),open:a.open||need<=vw});
           if(a.fill)cur.push({gap:s*.22,open:true});
@@ -77,12 +78,14 @@ function build(PDFDocument,fonts,form,values,done){
           if(p.t!=null){if(p.u&&uS==null)uS=px;put(p.t,px,base,p.b,s);if(p.val)dots(px,base+s*.3,p.w,s);if(p.strike)rule(px-.5,base-s*.3,px+p.w+.5,1);px+=p.w;return}
           if(p.sq){doc.lineWidth(.9).strokeColor("#000").rect(px+s*.1,base-s*.72,s*.86,s*.86).stroke();if(p.on)tick(px+s*.12,base,s);px+=p.w;return}
           if(p.tick){tick(px,base,s);px+=p.w;return}
+          if(p.bx){doc.lineWidth(.8).strokeColor("#000").rect(px,base-s*.98,p.w,s*1.32).stroke();if(p.v)put(p.v,px+(p.w-wid(p.v,false,s))/2,base,false,s);px+=p.w;return}
           if(p.cells){var c=s*1.12;for(var j=0;j<p.cells;j++){doc.lineWidth(.8).strokeColor("#000").rect(px+j*c,base-s*.92,c,s*1.2).stroke();var d=p.v[j];if(d){d=G.nep(d);put(d,px+j*c+(c-wid(d,false,s))/2,base,false,s)}}px+=p.w}})});
       uEnd(px)})}
   var PAD=5;
   function size(b,width,s){ /* height of a block, with its layout kept */
     if("gap" in b&&!b.p)return{h:b.gap*s};
     if(b.rule)return{h:s*.7};
+    if(b.bar)return{h:s*1.75};
     if(b.p){var ss=b.small?s*.86:s,ind=b.ind*s,hang=b.hang?b.hang*s:0,L=lay(b,width-ind-hang,ss);return{h:L.h,L:L,ss:ss,ind:ind,hang:hang}}
     if(b.office)return stack(b.office,width,s);
     if(b.box){var c=stack(b.box,width-2*PAD-4,s);return{h:Math.max(c.h+2*PAD,(b.h||0)*s),c:c}}
@@ -97,17 +100,20 @@ function build(PDFDocument,fonts,form,values,done){
   function paint(b,z,x,yy,width,s){
     if(b.p){if(b.num)put(b.num,x+z.ind,yy+z.ss*1.14,b.b,z.ss);draw(b,z.L,x+z.ind+z.hang,yy,width-z.ind-z.hang,z.ss);return}
     if(b.rule){rule(x,yy+s*.35,x+width);return}
+    if(b.bar){doc.rect(x,yy,width,s*1.55).fill("#000");F(true,s);doc.fillColor("#fff").text(b.bar,b.l?x+PAD:x+(width-doc.widthOfString(b.bar))/2,yy+s*1.1-s*1.13,{lineBreak:false});return}
     if(b.office)return pstack(z,x,yy,width,s);
     if(b.box){doc.lineWidth(.9).strokeColor("#000").rect(x,yy,width,z.h).stroke();return pstack(z.c,x+PAD+2,yy+PAD-1,width-2*PAD-4,s)}
     if(b.cols){var cx=x;z.cs.forEach(function(c){pstack(c.c,cx,yy,c.w-6,s);cx+=c.w});return}
     if(b.table){var ty=yy;z.rows.forEach(function(r,i){r.cs.forEach(function(c){var tx=x,hh=0,n;for(n=0;n<c.j;n++)tx+=z.ws[n];for(n=0;n<c.rs;n++)hh+=z.rows[i+n].h;doc.lineWidth(.8).strokeColor("#000").rect(tx,ty,c.w,hh).stroke();pstack(c,tx+PAD,ty+2,c.w-2*PAD,s)});ty+=r.h})}}
   function pstack(c,x,yy,width,s){c.it.forEach(function(i){paint(i.b,i.z,x,yy,width,s);yy+=i.z.h})}
   function brk(){doc.addPage(PG);pages++;y=MT}
-  function flow(list){list.forEach(function(b){
+  function flow(list){list.forEach(function(b,i){
     if(b.page){if(y>MT)brk();return}
     if(b.office)return flow(b.office);
-    var w=W-2*MX,z=size(b,w,fs);
-    if(y+z.h>H-MB&&y>MT){if("gap" in b&&!b.p)return;brk()}
+    var w=W-2*MX,z=size(b,w,fs),need=z.h;
+    /* a heading line stays with the table under it */
+    if(b.p&&z.L.h<fs*LH*2.2){var j=i+1;while(list[j]&&"gap" in list[j]&&!list[j].p)need+=list[j++].gap*fs;if(list[j]&&list[j].table)need+=size(list[j],w,fs).h;else need=z.h}
+    if(y+need>H-MB&&y>MT){if("gap" in b&&!b.p)return;brk()}
     paint(b,z,MX,y,w,fs);y+=z.h})}
   flow(P.body);
   doc.end();return pages}

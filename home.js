@@ -1151,6 +1151,7 @@
     return out.filter(function (x) { return x.v >= out[0].v * 0.6; }).slice(0, max);
   }
   function resultHref(pid, p, r) {
+    if (r[5] && MULTI) return cardUrl(p.u, r[5]);   /* a service or a set of figures: its own card */
     return pid === 'systems' ? p.u.replace(/systems(\.html)?$/, 'systems/') + r[3] + EXT : pid === 'forms' ? formUrl(p, r[3]) : p.u;
   }
   function nearRows(list, text, max) {
@@ -1164,7 +1165,7 @@
       } else {
         var p = PAGES[r[0]]; if (!p) return;
         b = item(p.i, r[1], r[2], p.tone, resultHref(r[0], p, r));
-        if (r[0] !== 'systems' && r[0] !== 'forms') b.addEventListener('click', function (ev) { goFiltered(r[0], r[1], ev); });
+        if (r[0] !== 'systems' && r[0] !== 'forms' && !(r[5] && MULTI)) b.addEventListener('click', function (ev) { goFiltered(r[0], r[1], ev); });
       }
       pop.appendChild(b);
     });
@@ -1219,14 +1220,15 @@
     }
     /* everything else: organisations, initiatives, policies, budget, open source */
     var idx = loadIndex(), groups = {};
-    idx.forEach(function (r) { if (M(r[4], toks)) { (groups[r[0]] = groups[r[0]] || []).push(r); total++; } });
+    var shown = {}; nd.forEach(function (r) { shown[needGo(r).href] = 1; });   /* what stands under the need is not listed a second time */
+    idx.forEach(function (r) { if (M(r[4], toks) && !((r[5] || r[0] === 'forms' || r[0] === 'postal') && PAGES[r[0]] && shown[resultHref(r[0], PAGES[r[0]], r)])) { (groups[r[0]] = groups[r[0]] || []).push(r); total++; } });
     Object.keys(PAGES).forEach(function (pid) {
       var rws = groups[pid]; if (!rws) return;
       var p = PAGES[pid];
       pop.appendChild(group(p.t, rws.length));
       rws.slice(0, 3).forEach(function (r) {
         var a = item(p.i, r[1], r[2], p.tone, p.u);
-        if (pid === 'systems' || pid === 'forms') a.href = resultHref(pid, p, r);  /* every system and every form has an address of its own */
+        if (pid === 'systems' || pid === 'forms' || (r[5] && MULTI)) a.href = resultHref(pid, p, r);  /* every system, form, service and set of figures has an address of its own */
         else a.addEventListener('click', function (ev) { goFiltered(pid, r[1], ev); });
         pop.appendChild(a);
       });

@@ -82,6 +82,9 @@
 .ff-cols{display:flex}.ff-cols>div{min-width:0;flex:none}
 .ff-x{border:1px solid #000;padding:.25em .5em .4em}
 .ff-cols .ff-x{margin-right:.5em}
+.ff-b.bx,.ff-h.bx{display:inline-block;border:1px solid #000;min-height:1.35em;line-height:1.3;padding:0 .3em;margin:.1em .1em;vertical-align:middle;text-align:center}
+.ff-bk{background:#000;color:#fff;font-weight:700;text-align:center;padding:.05em .4em;margin-bottom:.2em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ff-bk.l{text-align:left}
 .ff-tb{border-collapse:collapse;width:100%;table-layout:fixed;font-size:inherit}
 .ff-tb td{border:1px solid #000;padding:.15em .4em;vertical-align:top;height:1.9em}
 .ff-tb .ff-l:only-child .ff-b.open:only-child,.ff-tb td>.ff-l>.ff-b.fill{width:100%}

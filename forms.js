@@ -13,7 +13,7 @@ function line(s){
   var t=s.slice(m[0].length);
   if(/h/.test(f)){o.hang=m[2]?+m[2]:1.8;var k=t.indexOf(" ");o.num=t.slice(0,k);t=t.slice(k+1);if(o.num.length>3&&!m[2])o.hang=2.4}
   o.p=inline(t);return o}
-/* inline: [key|width|flags|hint] blank, the hint shows faintly on screen only, [~|w] by hand, [#key|n] boxes, [x|key] tick box, [o|key|text] option, {a/b} strike what does not apply, __underline__, **bold** */
+/* inline: [key|width|flags|hint] blank, the hint shows faintly on screen only, [~|w] by hand, flag x draws the blank as a box, [#key|n] boxes, [x|key] tick box, [o|key|text] option, {a/b} strike what does not apply, __underline__, **bold** */
 function inline(t){
   var out=[],re=/\[(#?[a-z~][a-z0-9]*)\|([^\]|]*)(?:\|([^\]|]*))?(?:\|([^\]]*))?\]|\{([^}]+)\}|(\*\*|__)/g,m,i=0,b=false,u=false,ch=0;
   function txt(s){if(s)out.push({t:s,b:b,u:u})}
@@ -24,13 +24,14 @@ function inline(t){
     var k=m[1];
     if(k==="x")out.push({box:m[2]});
     else if(k==="o")out.push({opt:m[2],t:m[3]});
-    else if(k[0]==="#")out.push({cells:+m[2],key:k.slice(1)});
-    else{var f=m[3]||"";out.push({key:k==="~"?"":k,hand:k==="~",w:m[2]==="*"?0:+m[2],fill:m[2]==="*",open:/o/.test(f),num:/n/.test(f),en:/e/i.test(f),caps:/E/.test(f),hint:m[4]||""})}
+    else if(k[0]==="#")out.push({cells:+m[2],key:k==="#~"?"":k.slice(1)});
+    else{var f=m[3]||"";out.push({key:k==="~"?"":k,hand:k==="~",w:m[2]==="*"?0:+m[2],fill:m[2]==="*",open:/o/.test(f),num:/n/.test(f),en:/e/i.test(f),caps:/E/.test(f),bx:/x/.test(f),hint:m[4]||""})}
   }
   txt(t.slice(i));return out}
 function walk(list,fn,office){list.forEach(function(b){
   if(typeof b==="string"||typeof b==="number"){fn(line(b),office);return}
   if(b.office)return walk(b.office,fn,true);
+  if(b.bar)return;
   if(b.box)return walk(b.box,fn,office);
   if(b.cols)return b.cols.forEach(function(c){walk(c[1],fn,office)});
   if(b.table)b.table.rows.forEach(function(r){r.forEach(function(c){walk(typeof c==="string"?[c]:c.c||c,fn,office)})})})}
@@ -63,9 +64,9 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 function build(form,values){
   var P=G.prepare(form),fs=form.size||12,LH=form.lhw||form.lh||1.62,LAND=!!form.land,FULL=LAND?14598:9426;
   function run(t,o){o=o||{};var s=Math.round((o.s||fs)*2);
-    return '<w:r><w:rPr><w:rFonts w:ascii="'+FONT+'" w:hAnsi="'+FONT+'" w:cs="'+FONT+'" w:eastAsia="'+FONT+'"/>'+(o.b?"<w:b/><w:bCs/>":"")+(o.strike?"<w:strike/>":"")+(o.gray?"":"")+'<w:sz w:val="'+s+'"/><w:szCs w:val="'+s+'"/>'+(o.u?'<w:u w:val="'+o.u+'"/>':"")+(o.box?'<w:bdr w:val="single" w:sz="6" w:space="0" w:color="000000"/>':"")+'<w:lang w:val="en-US" w:bidi="ne-NP"/></w:rPr>'+(t==="\t"?"<w:tab/>":'<w:t xml:space="preserve">'+esc(t)+"</w:t>")+"</w:r>"}
+    return '<w:r><w:rPr><w:rFonts w:ascii="'+FONT+'" w:hAnsi="'+FONT+'" w:cs="'+FONT+'" w:eastAsia="'+FONT+'"/>'+(o.b?"<w:b/><w:bCs/>":"")+(o.strike?"<w:strike/>":"")+(o.white?'<w:color w:val="FFFFFF"/>':"")+'<w:sz w:val="'+s+'"/><w:szCs w:val="'+s+'"/>'+(o.u?'<w:u w:val="'+o.u+'"/>':"")+(o.box?'<w:bdr w:val="single" w:sz="6" w:space="0" w:color="000000"/>':"")+'<w:lang w:val="en-US" w:bidi="ne-NP"/></w:rPr>'+(t==="\t"?"<w:tab/>":'<w:t xml:space="preserve">'+esc(t)+"</w:t>")+"</w:r>"}
   function para(inner,o){o=o||{};var h=Math.round((o.h||(o.s||fs)*LH)*20);
-    return '<w:p><w:pPr>'+(o.pb?"<w:pageBreakBefore/>":"")+(o.rule?'<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="000000"/></w:pBdr>':"")+(o.tab?'<w:tabs><w:tab w:val="left" w:pos="'+o.tab+'"/></w:tabs>':"")+'<w:spacing w:before="0" w:after="0" w:line="'+h+'" w:lineRule="exact"/>'+(o.left||o.hang||o.first?'<w:ind w:left="'+(o.left||0)+'"'+(o.hang?' w:hanging="'+o.hang+'"':"")+(o.first?' w:firstLine="'+o.first+'"':"")+"/>":"")+(o.jc?'<w:jc w:val="'+o.jc+'"/>':"")+"</w:pPr>"+inner+"</w:p>"}
+    return '<w:p><w:pPr>'+(o.pb?"<w:pageBreakBefore/>":"")+(o.rule?'<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="000000"/></w:pBdr>':"")+(o.black?'<w:shd w:val="clear" w:color="auto" w:fill="000000"/>':"")+(o.tab?'<w:tabs><w:tab w:val="left" w:pos="'+o.tab+'"/></w:tabs>':"")+'<w:spacing w:before="0" w:after="0" w:line="'+h+'" w:lineRule="exact"/>'+(o.left||o.hang||o.first?'<w:ind w:left="'+(o.left||0)+'"'+(o.hang?' w:hanging="'+o.hang+'"':"")+(o.first?' w:firstLine="'+o.first+'"':"")+"/>":"")+(o.jc?'<w:jc w:val="'+o.jc+'"/>':"")+"</w:pPr>"+inner+"</w:p>"}
   /* how many dots are left on a line of a narrow cell, so that it does not wrap */
   function room(l,w,s){var n=0;l.p.forEach(function(a){if(a.t)n+=a.t.replace(/[\u0900-\u0903\u093a-\u094f]/g,"").length});return Math.max(5,(w/20-n*s*.6)/(s*.27)*.86)}
   var brk=false;
@@ -78,10 +79,11 @@ function build(form,values){
       if(a.choice){var pk=a.id?values[a.id]:null;a.choice.forEach(function(c,i){put(c,{strike:pk!=null&&pk!==""&&+pk!==i});if(i<a.choice.length-1)put("/")});return}
       if("box" in a){put(a.box&&values[a.box]?"\u2612":"\u2610");return}
       if(a.opt){if(values[a.opt])put("\u2713 ");put(a.t);return}
-      if(a.cells){var d=G.nep(String(values[a.key]||"").replace(/[^0-9०-९]/g,"")),t="";for(var i=0;i<a.cells;i++)t+=(i?"\u2502":"")+" "+(d[i]||"\u2002")+" ";put(t,{box:1});return}
+      if(a.bx){var bv=a.hand||a.dead?"":String(G.val(values,a)).trim(),bn=Math.max(1,Math.round((a.w-bv.length)/2));put(new Array(bn+1).join("\u2002")+bv+new Array(bn+1).join("\u2002"),{box:1});put("\u2009");return}
+      if(a.cells){var d=G.nep(String(values[a.key]||"").replace(/[^0-9०-९]/g,"")),t="";for(var i=0;i<a.cells;i++)t+=(i?"\u2502":"")+"\u202f"+(d[i]||"\u2007")+"\u202f";put(t,{box:1});return}
       if("hand" in a){var v=a.hand||a.dead?"":String(G.val(values,a)).trim();
         if(v)put((/\S$/.test(pp)?"\u2009":"")+v,{u:a.open?(l.u?"single":""):"dotted"});
-        else if(!a.open)put(new Array(Math.round(a.fill&&LAND&&w?room(l,w,s):(a.fill?20:a.w)*2.1)+1).join("."),{u:""});return}
+        else if(!a.open)put(new Array(Math.round(a.fill&&LAND&&w?room(l,w,s):(a.fill?20:a.w)*2.1)+1).join("."),{u:""});else if(!a.fill&&a.w&&a!==l.p[l.p.length-1])put(new Array(Math.round(a.w*1.8)+1).join("\u00a0"),{u:""});return}
       put(a.t,{b:l.b||a.b,u:l.u||a.u?"single":""})});
     var ind=Math.round(l.ind*em),hang=l.hang?Math.round(l.hang*em):0;
     return para(r,{s:s,jc:{r:"right",c:"center",j:"both"}[l.al]||"",left:ind+hang,hang:hang,tab:hang?ind+hang:0,first:l.first?Math.round(l.first*em):0})}
@@ -91,11 +93,15 @@ function build(form,values){
     return '<w:tbl><w:tblPr><w:tblW w:w="'+ws.reduce(function(a,b){return a+b},0)+'" w:type="dxa"/>'+(border?BOR:NOB)+'<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="'+pad+'" w:type="dxa"/><w:right w:w="'+pad+'" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+ws.map(function(w){return'<w:gridCol w:w="'+w+'"/>'}).join("")+"</w:tblGrid>"+
     rows.map(function(r,i){return"<w:tr>"+'<w:trPr><w:cantSplit/>'+(hs&&hs[i]?'<w:trHeight w:val="'+Math.round(hs[i]*fs*20)+'" w:hRule="atLeast"/>':"")+"</w:trPr>"+r.map(function(c,j){var x=c&&c.x!=null?c:{x:c,w:ws[j]};return'<w:tc><w:tcPr><w:tcW w:w="'+x.w+'" w:type="dxa"/>'+(x.cs>1?'<w:gridSpan w:val="'+x.cs+'"/>':"")+(x.vm?'<w:vMerge'+(x.vm===2?' w:val="restart"':"")+"/>":"")+"</w:tcPr>"+(x.x||para("",{h:fs}))+"</w:tc>"}).join("")+"</w:tr>"}).join("")+"</w:tbl>"}
   var TINY=para("",{h:1});
-  function many(list,w){var o="";list.forEach(function(b){o+=block(b,w)});return o}
+  function many(list,w){var o="";list.forEach(function(b,i){var x=block(b,w),j=i+1;
+    /* a heading line stays with the table under it */
+    if(b.p||("gap" in b)){while(list[j]&&"gap" in list[j]&&!list[j].p)j++;if(list[j]&&list[j].table&&(b.p?j>i:true))x=x.replace("<w:pPr>","<w:pPr><w:keepNext/>")}
+    o+=x});return o}
   function cell(list,w){var o=many(list,w);return/<\/w:tbl>$/.test(o)?o+TINY:o}
   function block(b,w){
     if(b.page){brk=true;return para("",{h:1,pb:1})}
     if(b.rule)return para("",{h:fs*.6,rule:1});
+    if(b.bar)return para(run(b.bar,{b:1,white:1}),{black:1,jc:b.l?"":"center",h:fs*1.6})+para("",{h:fs*.2});
     if(b.office)return many(b.office,w);
     if(b.p||b.gap!=null)return linep(b,w);
     if(b.box)return tbl([w-40],[[cell(b.box,w-240)]],true,[b.h||0],100)+TINY;
@@ -168,7 +174,7 @@ function caret(b,n){var r=document.createRange(),s=getSelection(),t=b.firstChild
 function clean(a,t){t=t.replace(/[\r\n]+/g," ");if(a.num)t=G.nep(t);if(a.caps)t=t.toUpperCase();return t}
 function next(e){var all=[].slice.call(view.querySelectorAll("[data-k],.ff-cells input")),i=all.indexOf(e);if(all[i+1])all[i+1].focus();else e.blur()}
 function blank(a,label){
-  var b=el("span","ff-b"+(a.open?" open":"")+(a.fill?" fill":""));b.setAttribute("contenteditable","true");b.setAttribute("role","textbox");b.setAttribute("tabindex","0");b.spellcheck=false;
+  var b=el("span","ff-b"+(a.bx?" bx":a.open?" open":"")+(a.fill?" fill":""));b.setAttribute("contenteditable","true");b.setAttribute("role","textbox");b.setAttribute("tabindex","0");b.spellcheck=false;
   b.setAttribute("data-k",a.key);b.setAttribute("aria-label",label||S.blank);b.setAttribute("autocapitalize",a.caps?"characters":"off");b.setAttribute("enterkeyhint","next");b.lang=a.en?"en":"ne";
   if(!a.fill)b.style.minWidth=(a.w*.52)+"em";
   var v=G.val(vals,a);if(v)b.textContent=v;if(a.hint){b.setAttribute("data-hint",a.hint);b.setAttribute("aria-placeholder",a.hint)}
@@ -206,7 +212,7 @@ function atom(p,a,l,lab){
       inp.value=vals[a.key]||"";inp.addEventListener("input",function(){inp.value=inp.value.replace(/[^0-9०-९]/g,"");vals[a.key]=inp.value;pt()});inp.addEventListener("focus",pt);inp.addEventListener("blur",pt);
       inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();next(inp)}});c.appendChild(inp);pt()}
     p.appendChild(c);return}
-  if("hand" in a){if(a.hand||a.dead||!a.key){var h=el("span","ff-h"+(a.open?" open":""));if(a.fill)h.className+=" fill";else h.style.minWidth=(a.w*.52)+"em";p.appendChild(h)}else p.appendChild(blank(a,lab));return}
+  if("hand" in a){if(a.hand||a.dead||!a.key){var h=el("span","ff-h"+(a.bx?" bx":a.open?" open":""));if(a.fill)h.className+=" fill";else h.style.minWidth=(a.w*.52)+"em";p.appendChild(h)}else p.appendChild(blank(a,lab));return}
   var s=(a.b&&!l.b)?el("b"):(a.u&&!l.u)?el("u"):null;if(s&&a.u&&a.b){var u=el("u");s.appendChild(u);slash(u,a.t);p.appendChild(s);return}
   if(s){slash(s,a.t);p.appendChild(s)}else slash(p,a.t)}
 var lastLab="",cellLab="";
@@ -227,6 +233,7 @@ function lineEl(l,own){
   if(lab)lastLab=lab;return p}
 function many(list,to){list.forEach(function(b){
   if(b.rule)return to.appendChild(el("div","ff-r"));
+  if(b.bar)return to.appendChild(el("div","ff-bk"+(b.l?" l":""),b.bar));
   if(b.office){var o=el("div","ff-off");o.setAttribute("data-t",S.off);many(b.office,o);return to.appendChild(o)}
   if(b.box){var x=el("div","ff-x");if(b.h)x.style.minHeight=b.h+"em";many(b.box,x);return to.appendChild(x)}
   if(b.cols){var c=el("div","ff-cols"),tot=b.cols.reduce(function(n,k){return n+k[0]},0);b.cols.forEach(function(k,ki){var d=el("div",k[1].length?"":"empty");d.style.width=(k[0]/tot*100)+"%";
