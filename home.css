@@ -1271,13 +1271,14 @@ html{scroll-padding-bottom:5rem}
 .ask-hd{flex:none;display:flex;align-items:center;gap:.35rem;padding:.6rem .7rem .6rem 1rem;padding-top:max(.6rem,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
 .ask-hd img{width:34px;height:34px;flex:none;margin-right:.3rem}
 .ask-t{flex:1 1 auto;min-width:0}
+.ask-t b,.ask-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ask-t b{display:block;font-family:var(--display);font-weight:700;font-size:1.06rem;line-height:1.3}
 .ask-t small{display:block;color:var(--muted);font-size:.88rem;line-height:1.35}
 .ask-x{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-width:44px;height:44px;border-radius:999px;border:0;background:none;color:var(--text);font:inherit;font-size:.94rem;font-weight:600;cursor:pointer}
 .ask-x[hidden]{display:none}
 .ask-x:hover{background:var(--tint)}
 .ask-x .i{width:1.2rem;height:1.2rem}
-.ask-new{padding:0 .8rem;color:var(--primary);white-space:nowrap}
+.ask-new{padding:0 .5rem;color:var(--primary);white-space:nowrap}
 .ask-log{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:1.1rem 1rem 1.4rem;position:relative;display:flex;flex-direction:column;gap:1.7rem;outline-offset:-3px}
 /* before the first question */
 .ask-w{margin:auto 0;width:100%}

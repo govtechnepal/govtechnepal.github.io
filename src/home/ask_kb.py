@@ -514,7 +514,7 @@ AMBIG = [
 # what the helper opens with
 START = [["passport:fee", ["What does a passport cost?", "राहदानीको शुल्क कति हो?"]], ["electricity:contact", ["Where do I pay the electricity bill?", "बिजुलीको बिल कहाँ तिर्ने?"]],
          ["citizenship:about", ["Where do I get my citizenship certificate?", "नागरिकता कहाँ बनाउने?"]], ["national-id:count", ["How many national ID cards are out?", "राष्ट्रिय परिचयपत्र कतिले पाए?"]],
-         ["dollar-card:about", ["How do I get a dollar card?", "डलर कार्ड कसरी बनाउने?"]]]
+         ["forms:about", ["Which forms can I fill in here?", "यहाँ कुन कुन फाराम भर्न मिल्छ?"]]]
 # the helper's own words, both languages in one file so a question gets its answer in the language it was asked in
 UI = {
     "card": ["Open the card", "कार्ड हेर्नुहोस्"], "site": ["Official website", "आधिकारिक वेबसाइट"], "off": ["Official page", "आधिकारिक पृष्ठ"], "steps": ["Show the {n} steps", "{n} चरण हेर्नुहोस्"], "all": ["All steps on one card", "सबै चरण एउटै कार्डमा"],
