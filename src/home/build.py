@@ -1515,6 +1515,18 @@ class Site:
             out.append({"title": title, "sub": sub, "town": name, "key": key})
         return out
 
+    # the subjects of the forms page, in the order they are shown: section heading in English, address, icon
+    FORM_SUBJECTS = [
+        (("People and family", "नागरिक र परिवार"), [("Citizenship", "citizenship", "user"), ("National ID and passport", "national-id", "card"), ("Birth, marriage and death registration", "vital", "cal"), ("Ward letters and certificates", "ward", "local"), ("Allowances, disability and relief", "allowances", "users"), ("Health insurance", "health", "check"), ("Voter roll", "voter", "list"), ("Certifying and protection", "certifying", "doc")]),
+        (("Land, vehicles, tax and work", "जग्गा, सवारी, कर र काम"), [("Land and survey", "land", "map"), ("Vehicles and licences", "vehicles", "card"), ("Public transport", "transport", "org"), ("PAN and tax", "tax", "budget"), ("Employment", "work", "users")]),
+        (("Business and permits", "व्यवसाय र अनुमति"), [("Industry", "industry", "wrench"), ("Cooperatives", "cooperatives", "users"), ("Organisations and non-resident Nepalis", "organisations", "globe"), ("Hotels and tourism", "tourism", "home"), ("Medicines", "medicines", "plus"), ("Education consultancies", "consultancies", "chat"), ("Press and broadcasting", "press", "notice"), ("Agriculture: seeds and pesticides", "agriculture", "district"), ("Water resources", "water", "province"), ("Wildlife and hunting", "wildlife", "filter"), ("Arms licences", "arms", "alert"), ("Visas and trekking", "visas", "globe")]),
+        (("Courts, complaints and information", "अदालत, उजुरी र सूचना"), [("Courts", "courts", "authority"), ("Victims and domestic violence", "victims", "phone"), ("Complaints and legal aid", "complaints", "mail"), ("Asking for information", "information", "info")])]
+    # the office buttons: the ones most people need stay in sight, the rest open from one button, by kind
+    FORM_OFFICES = (["dao", "ward", "malpot", "yatayat", "napi"], [
+        (("Near you", "नजिकका कार्यालय"), ["palika", "aao", "kar", "esc", "police", "election", "lac", "industry", "coop", "water", "any"]),
+        (("Departments and ministries", "विभाग, मन्त्रालय र आयोग"), ["dotm", "tourism", "dda", "sqcc", "pqpmc", "dnpwc", "moest", "doi", "moics", "dcscp", "dofe", "dol", "doim", "mission", "hib", "nic", "doib"]),
+        (("Courts", "अदालत र सरकारी वकिल"), ["dcourt", "hcourt", "scourt", "prosecutor"])])
+
     def forms_view(self):
         """Application forms: the list and its script come from data/forms/ (made by the forms' own build), the head and the foot are the site's."""
         s, pk = self.s, self.pick
@@ -1524,12 +1536,34 @@ class Site:
         tail = tail.split("</main>")[0].rstrip()  # a whole page was handed over: its foot is not ours to repeat
         assert tail.count("<script") == 2 and "<footer" not in tail
         body = re.sub(r'<button type="button" class="pc-chip" data-office="[a-z]+"[^>]*>[^<]*<small>[0०]</small></button>', "", body)  # an office with no form yet
-        # the offices with the most forms first; the rest open from one button, so the list of forms starts near the top
         chips = re.findall(r'<button type="button" class="pc-chip" data-office="[a-z]*"[^>]*>[^<]*<small>[^<]*</small></button>', body)
-        n_of = lambda c: int(re.search(r"<small>([^<]*)</small>", c).group(1).translate({ord(d): str(i) for i, d in enumerate("०१२३४५६७८९")}))
-        order = [chips[0]] + sorted(chips[1:], key=n_of, reverse=True)
+        by = {re.search(r'data-office="([a-z]*)"', c).group(1): c for c in chips}
+        top, groups = self.FORM_OFFICES
+        known = top + [o for _, os in groups for o in os]
+        assert set(by) - {""} <= set(known) and len(known) == len(set(known)), set(by) - set(known)
+        rest = "".join(f'<div class="fm-og"><h3>{e(pk(dict(en=h[0], ne=h[1])))}</h3><div class="pc-chips">{"".join(by[o] for o in os if o in by)}</div></div>' for h, os in groups)
         assert len(chips) > 10 and "".join(chips) in body and 'data-office=""' in chips[0]
-        body = body.replace("".join(chips), "".join(order[:6]) + f'<details class="fm-more"><summary class="pc-chip">{s("fm_more")} <small>{self.num(len(order) - 6)}</small>{icon("chev", "i chev")}</summary><div class="pc-chips">{"".join(order[6:])}</div></details>')
+        body = body.replace("".join(chips), "".join(by[o] for o in [""] + top) + f'<details class="fm-more"><summary class="pc-chip">{s("fm_more")} <small>{self.num(len(by) - 1 - len(top))}</small>{icon("chev", "i chev")}</summary><div class="fm-ogs">{rest}</div></details>')
+        # subject cards: each opens its own section; without the script every section shows, as before
+        en = (DATA / "forms" / "forms-en.html").read_text(encoding="utf-8")
+        SEC = r'<section class="fm-sec" data-forms-sec><h2 class="fm-h">([^<]*)</h2>'
+        heads, names = [html.unescape(x) for x in re.findall(SEC, en)], re.findall(SEC, body)
+        slug = {h: (a, i) for _, l in self.FORM_SUBJECTS for h, a, i in l}
+        assert set(heads) == set(slug) and len(heads) == len(names) == body.count("data-forms-sec"), set(heads) ^ set(slug)
+        name, counts, parts = dict(zip(heads, names)), {}, body.split('<section class="fm-sec" data-forms-sec>')
+        for h, x in zip(heads, parts[1:]):
+            counts[h] = len(re.findall(r'data-form="(?!online")', x))
+        assert sum(counts.values()) == len(self.forms)
+        body = parts[0] + "".join(f'<section class="fm-sec" data-forms-sec="{slug[h][0]}">{x}' for h, x in zip(heads, parts[1:]))
+        cards = "".join(
+            f'<h2 class="fm-h">{e(pk(dict(en=g[0], ne=g[1])))}</h2><div class="fm-subs n{len(l)}">' + "".join(
+                f'<a class="fm-sub" href="forms.html?subject={a}" data-subject="{a}">{icon(i)}<span><b>{name[h]}</b><small>{self.num(counts[h])} {s("fm_one") if counts[h] == 1 else s("fm_many")}</small></span></a>' for h, a, i in l) + "</div>"
+            for g, l in self.FORM_SUBJECTS)
+        mark = '<p class="fm-n" data-forms-n role="status">'
+        assert body.count(mark) == 1
+        body = body.replace(mark, f'<p class="fm-back" data-forms-back hidden><a class="btn line" href="forms.html">{icon("back")}{s("fm_back")}</a></p>' + mark)
+        first = body.index('<section class="fm-sec"')
+        body = body[:first] + f'<nav class="fm-cats" data-forms-cats aria-label="{s("fm_subjects")}">{cards}</nav><script>(function(c){{c.add("fm-js");setTimeout(function(){{c.remove("fm-js")}},5000)}})(document.currentScript.parentNode.classList)</script>' + body[first:]
         assert body.count('data-form="') == len(self.forms) + body.count('data-form="online"')  # and the online registration of births and the like
         body = re.sub(r' data-v="[0-9a-f]+"', f' data-v="{asset_v("forms.js")}"', body)
         tail = re.sub(r'((?:\.\./)?)(forms\.js|assets/forms/forms-data\.js)\?v=[0-9a-f]+', lambda m: f"{m[1]}{m[2]}?v={asset_v(m[2])}", tail)

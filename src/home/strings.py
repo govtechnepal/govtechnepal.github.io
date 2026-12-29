@@ -354,6 +354,8 @@ STR = {
     "s_need_svc": ("Service card: steps, fee and official link", "सेवा कार्ड: चरण, शुल्क र आधिकारिक लिङ्क"),
     "fm_title": ("Application forms", "निवेदन फाराम"), "fm_other": ("निवेदन फाराम", "Application forms"),
     "fm_more": ("More offices", "अरू कार्यालय"),
+    "fm_subjects": ("Choose a subject", "विषय छान्नुहोस्"), "fm_back": ("All subjects", "सबै विषय"),
+    "fm_one": ("form", "फाराम"), "fm_many": ("forms", "फाराम"),
     "fm_blurb": ("Choose a form, fill it in here, then print it or save it as PDF or Word.", "फाराम छान्नुहोस्, यहीँ भर्नुहोस्, अनि छाप्नुहोस् वा PDF वा Word मा राख्नुहोस्।"),
     "fm_idx": ("Official application forms to fill in and print", "भरेर छाप्न मिल्ने आधिकारिक निवेदन फाराम"),
     "fh_p": ("Fill in the official form here, then print it or save it.", "आधिकारिक फाराम यहीँ भर्नुहोस्, अनि छाप्नुहोस् वा सेभ गर्नुहोस्।"), "fh_all": ("All {n} forms", "सबै {n} फाराम"),

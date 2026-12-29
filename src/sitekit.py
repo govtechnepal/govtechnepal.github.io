@@ -11,6 +11,11 @@ PAGES = ["index", "services", "directory", "websites", "data", "postal", "organi
          "budget", "open-source", "get-involved", "about", "impact", "contact"]   # the Brand page and one page per office stay on the site
 
 
+# also written to the feed, for extension 1.5.0 and later, which packs these pages too. They stay out of PAGES on purpose: links to them must
+# stay full addresses (address() below), because older versions of the extension do not have these pages
+MORE = ["map", "systems", "how-search-works", "holidays", "notices"]
+
+
 def clean(url):
     """A full address of the site in its clean form: no '.html', and an old '#' address as the address that replaced it."""
     m = re.match(re.escape(LIVE) + r"((?:ne/)?)([^?#]*)(\?[^#]*)?(?:#(.*))?$", url, re.S)
@@ -122,7 +127,7 @@ def feed(root):
     assert [r[0] for r in ix[0]] == [r[0] for r in ix[1]]
     out["index.json"] = dump(ix)
     for ne in (False, True):
-        for p in PAGES:
+        for p in PAGES + MORE:
             out[f'{"ne" if ne else "en"}-{p}.json'] = dump(parts(read(("ne/" if ne else "") + p + ".html"), ne))
     out["version.json"] = dump({"format": FORMAT, "files": {k: hashlib.sha256(v).hexdigest()[:16] for k, v in out.items()}})
     return out

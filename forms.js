@@ -150,15 +150,22 @@ function ic(n){var s=document.createElementNS("http://www.w3.org/2000/svg","svg"
 function num(n){return NE?G.nep(n):String(n)}
 
 /* list: search and office chips */
-var q=root.querySelector("[data-forms-q]"),chips=[].slice.call(root.querySelectorAll("[data-office]")),tiles=[].slice.call(root.querySelectorAll("[data-form]")),secs=[].slice.call(root.querySelectorAll("[data-forms-sec]")),line=root.querySelector("[data-forms-n]"),office="";
+var q=root.querySelector("[data-forms-q]"),chips=[].slice.call(root.querySelectorAll("[data-office]")),tiles=[].slice.call(root.querySelectorAll("[data-form]")),secs=[].slice.call(root.querySelectorAll("[data-forms-sec]")),line=root.querySelector("[data-forms-n]"),office="",cats=root.querySelector("[data-forms-cats]"),back=root.querySelector("[data-forms-back]"),cat="";  /* cat: the subject that is open; the cards show while nothing is chosen or typed */
 function norm(s){return s.toLowerCase().normalize("NFC").replace(/[\u200c\u200d]/g,"").replace(/[ीि]/g,"ि").replace(/[ूु]/g,"ु").replace(/[शष]/g,"स").replace(/व/g,"ब").replace(/[.,'"()\/]/g," ")}
 function list(){var w=q?norm(q.value).split(/\s+/).filter(Boolean):[],n=0;
+  if(cat&&(office||w.length)){cat="";history.replaceState(null,"",base())}var home=cats&&!office&&!w.length&&!cat;
   tiles.forEach(function(t){if(!t._s)t._s=norm(t.getAttribute("data-s")||"");
-    var ok=(!office||(" "+t.getAttribute("data-offices")+" ").indexOf(" "+office+" ")>-1)&&w.every(function(x){return t._s.indexOf(x)>-1});t.hidden=!ok;if(ok&&t.getAttribute("data-form")!=="online")n++});
+    var ok=(!office||(" "+t.getAttribute("data-offices")+" ").indexOf(" "+office+" ")>-1)&&w.every(function(x){return t._s.indexOf(x)>-1})&&(!cat||t.closest("[data-forms-sec]").getAttribute("data-forms-sec")===cat);t.hidden=!ok;if(ok&&t.getAttribute("data-form")!=="online")n++});
   if(office&&w.length&&!tiles.some(function(t){return!t.hidden})){office="";chips.forEach(function(d){d.setAttribute("aria-pressed",String(!d.getAttribute("data-office")))});return list()}
-  secs.forEach(function(s){s.hidden=![].some.call(s.querySelectorAll("[data-form]"),function(t){return!t.hidden})});
+  if(cats){cats.hidden=!home;back.hidden=!cat;root.classList.add("fm-on")}
+  secs.forEach(function(s){s.hidden=home||![].some.call(s.querySelectorAll("[data-form]"),function(t){return!t.hidden})});
   if(line)line.textContent=tiles.some(function(t){return!t.hidden})?num(n)+" "+S.one:S.none}
 if(q)q.addEventListener("input",list);
+function base(){return CL?FB:location.pathname}
+function subject(){var m=/[?&]subject=([a-z-]+)/.exec(location.search),c=m&&cats&&cats.querySelector('[data-subject="'+m[1]+'"]')?m[1]:"";if(c===cat)return;cat=c;if(c){office="";if(q)q.value="";chips.forEach(function(d){d.setAttribute("aria-pressed",String(!d.getAttribute("data-office")))})}list()}
+function go(e,u){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var was=cat;history.pushState({fc:1},"",u);subject();
+  var t=cat?root.querySelector('[data-forms-sec="'+cat+'"] .fm-h'):cats.querySelector('[data-subject="'+was+'"]');if(cat){t.tabIndex=-1;t.focus({preventScroll:true});var y=back.getBoundingClientRect().top-90;if(y<0||y>innerHeight*.6)window.scrollBy(0,y)}else if(t)t.focus()}
+if(cats){cats.addEventListener("click",function(e){var a=e.target.closest("[data-subject]");if(a)go(e,base()+"?subject="+a.getAttribute("data-subject"))});back.firstChild.addEventListener("click",function(e){go(e,base())})}
 chips.forEach(function(c){c.addEventListener("click",function(){office=c.getAttribute("data-office");chips.forEach(function(d){d.setAttribute("aria-pressed",String(d===c))});list()})});
 
 /* the live site's clean addresses: forms/<id> for a form, forms?office=<id> for an office */
@@ -296,8 +303,8 @@ function shut(){if(!view)return;view.remove();view=null;[].forEach.call(document
 function leave(){if(history.state&&history.state.ff)history.back();else{history.replaceState(null,"",CL?FB:location.pathname+location.search);shut();if(CL)document.title=LT}}
 function route(){if(CL){var h=/^#([fo])=([a-z0-9-]+)$/.exec(location.hash);if(h)history.replaceState(history.state,"",h[1]==="f"?at(h[2]):FB+"?office="+h[2]);
   var w=/[?&]office=([a-z]+)/.exec(location.search),n=/\/forms\/([a-z0-9-]+)$/.exec(location.pathname);if(w)chips.forEach(function(c){if(c.getAttribute("data-office")===w[1])c.click()});
-  if(n&&byId[n[1]]){if(!view||cur.id!==n[1])open(n[1]);document.title=byId[n[1]].title[L]+" \u00b7 "+(NE?"गभटेक नेपाल":"GovTech Nepal")}else if(view){shut();document.title=LT}return}
-  var o=/^#o=([a-z]+)$/.exec(location.hash);if(o)chips.forEach(function(c){if(c.getAttribute("data-office")===o[1])c.click()});var m=/^#f=([a-z0-9-]+)$/.exec(location.hash);if(m&&byId[m[1]]){if(!view||cur.id!==m[1])open(m[1])}else shut()}
+  if(n&&byId[n[1]]){if(!view||cur.id!==n[1])open(n[1]);document.title=byId[n[1]].title[L]+" \u00b7 "+(NE?"गभटेक नेपाल":"GovTech Nepal")}else{subject();if(view){shut();document.title=LT}}return}
+  subject();var o=/^#o=([a-z]+)$/.exec(location.hash);if(o)chips.forEach(function(c){if(c.getAttribute("data-office")===o[1])c.click()});var m=/^#f=([a-z0-9-]+)$/.exec(location.hash);if(m&&byId[m[1]]){if(!view||cur.id!==m[1])open(m[1])}else shut()}
 tiles.forEach(function(t){var id=t.getAttribute("data-form");if(id==="online")return;t.addEventListener("click",function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();history.pushState({ff:1},"",at(id));route()})});
 window.addEventListener("popstate",route);window.addEventListener("hashchange",route);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&view)leave()});
