@@ -1517,10 +1517,10 @@ class Site:
 
     # the subjects of the forms page, in the order they are shown: section heading in English, address, icon
     FORM_SUBJECTS = [
-        (("People and family", "नागरिक र परिवार"), [("Citizenship", "citizenship", "user"), ("National ID and passport", "national-id", "card"), ("Birth, marriage and death registration", "vital", "cal"), ("Ward letters and certificates", "ward", "local"), ("Allowances, disability and relief", "allowances", "users"), ("Health insurance", "health", "check"), ("Voter roll", "voter", "list"), ("Certifying and protection", "certifying", "doc")]),
-        (("Land, vehicles, tax and work", "जग्गा, सवारी, कर र काम"), [("Land and survey", "land", "map"), ("Vehicles and licences", "vehicles", "card"), ("Public transport", "transport", "org"), ("PAN and tax", "tax", "budget"), ("Employment", "work", "users")]),
-        (("Business and permits", "व्यवसाय र अनुमति"), [("Industry", "industry", "wrench"), ("Cooperatives", "cooperatives", "users"), ("Organisations and non-resident Nepalis", "organisations", "globe"), ("Hotels and tourism", "tourism", "home"), ("Medicines", "medicines", "plus"), ("Education consultancies", "consultancies", "chat"), ("Press and broadcasting", "press", "notice"), ("Agriculture: seeds and pesticides", "agriculture", "district"), ("Water resources", "water", "province"), ("Wildlife and hunting", "wildlife", "filter"), ("Arms licences", "arms", "alert"), ("Visas and trekking", "visas", "globe")]),
-        (("Courts, complaints and information", "अदालत, उजुरी र सूचना"), [("Courts", "courts", "authority"), ("Victims and domestic violence", "victims", "phone"), ("Complaints and legal aid", "complaints", "mail"), ("Asking for information", "information", "info")])]
+        (("People and family", "नागरिक र परिवार"), [("Citizenship", "citizenship", "user"), ("National ID and passport", "national-id", "card"), ("Birth, marriage and death registration", "vital", "cal"), ("Ward letters and certificates", "ward", "local"), ("Allowances, disability and relief", "allowances", "users"), ("Health insurance", "health", "plus"), ("Voter roll", "voter", "list"), ("Certifying and protection", "certifying", "authority")]),
+        (("Land, vehicles, tax and work", "जग्गा, सवारी, कर र काम"), [("Land and survey", "land", "province"), ("Vehicles and licences", "vehicles", "card"), ("Public transport", "transport", "bus"), ("PAN and tax", "tax", "budget"), ("Employment", "work", "users")]),
+        (("Business and permits", "व्यवसाय र अनुमति"), [("Industry", "industry", "wrench"), ("Cooperatives", "cooperatives", "users"), ("Organisations and non-resident Nepalis", "organisations", "globe"), ("Hotels and tourism", "tourism", "home"), ("Medicines", "medicines", "pill"), ("Education consultancies", "consultancies", "cap"), ("Press and broadcasting", "press", "notice"), ("Agriculture: seeds and pesticides", "agriculture", "leaf"), ("Water resources", "water", "swatch"), ("Wildlife and hunting", "wildlife", "paw"), ("Arms licences", "arms", "alert"), ("Visas and trekking", "visas", "globe")]),
+        (("Courts, complaints and information", "अदालत, उजुरी र सूचना"), [("Courts", "courts", "commission"), ("Victims and domestic violence", "victims", "phone"), ("Complaints and legal aid", "complaints", "mail"), ("Asking for information", "information", "info")])]
     # the office buttons: the ones most people need stay in sight, the rest open from one button, by kind
     FORM_OFFICES = (["dao", "ward", "malpot", "yatayat", "napi"], [
         (("Near you", "नजिकका कार्यालय"), ["palika", "aao", "kar", "esc", "police", "election", "lac", "industry", "coop", "water", "any"]),
@@ -1540,10 +1540,11 @@ class Site:
         by = {re.search(r'data-office="([a-z]*)"', c).group(1): c for c in chips}
         top, groups = self.FORM_OFFICES
         known = top + [o for _, os in groups for o in os]
+        others = sum(1 for f in self.forms if set(f["offices"]) - set(top))  # forms, as on the other buttons
         assert set(by) - {""} <= set(known) and len(known) == len(set(known)), set(by) - set(known)
         rest = "".join(f'<div class="fm-og"><h3>{e(pk(dict(en=h[0], ne=h[1])))}</h3><div class="pc-chips">{"".join(by[o] for o in os if o in by)}</div></div>' for h, os in groups)
         assert len(chips) > 10 and "".join(chips) in body and 'data-office=""' in chips[0]
-        body = body.replace("".join(chips), "".join(by[o] for o in [""] + top) + f'<details class="fm-more"><summary class="pc-chip">{s("fm_more")} <small>{self.num(len(by) - 1 - len(top))}</small>{icon("chev", "i chev")}</summary><div class="fm-ogs">{rest}</div></details>')
+        body = body.replace("".join(chips), "".join(by[o] for o in [""] + top) + f'<details class="fm-more"><summary class="pc-chip">{s("fm_more")} <small>{self.num(others)}</small>{icon("chev", "i chev")}</summary><div class="fm-ogs">{rest}</div></details>')
         # subject cards: each opens its own section; without the script every section shows, as before
         en = (DATA / "forms" / "forms-en.html").read_text(encoding="utf-8")
         SEC = r'<section class="fm-sec" data-forms-sec><h2 class="fm-h">([^<]*)</h2>'
@@ -1559,6 +1560,17 @@ class Site:
             f'<h2 class="fm-h">{e(pk(dict(en=g[0], ne=g[1])))}</h2><div class="fm-subs n{len(l)}">' + "".join(
                 f'<a class="fm-sub" href="forms.html?subject={a}" data-subject="{a}">{icon(i)}<span><b>{name[h]}</b><small>{self.num(counts[h])} {s("fm_one") if counts[h] == 1 else s("fm_many")}</small></span></a>' for h, a, i in l) + "</div>"
             for g, l in self.FORM_SUBJECTS)
+        # small signs only this page needs
+        own = {"bus": '<rect x="4.5" y="4" width="15" height="13.5" rx="2.5"/><path d="M4.5 11.5h15M12 4v7.5M7.500 14.500h.01M16.500 14.500h.01M7 17.500v2.500M17 17.500v2.500"/>',
+               "leaf": '<path d="M5.500 18.500c-1.500-8 3.500-13 14-13 0 10.500-5.500 15.500-13 13z"/><path d="M4 20.500c2.500-5 6-8 10.500-10"/>',
+               "paw": '<path d="M12 12.500c2.500 0 5 2.800 5 5 0 1.700-1.300 2.500-2.700 2.200-1.600-.4-3-.4-4.600 0C8.300 20 7 19.200 7 17.500c0-2.200 2.500-5 5-5z"/><ellipse cx="5.500" cy="11.500" rx="1.500" ry="2"/><ellipse cx="9.300" cy="6.700" rx="1.500" ry="2.100"/><ellipse cx="14.700" cy="6.700" rx="1.500" ry="2.100"/><ellipse cx="18.500" cy="11.500" rx="1.500" ry="2"/>',
+               "pill": '<rect x="2.500" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M9.200 9.200l5.600 5.600"/>',
+               "cap": '<path d="M2.500 9.500 12 5l9.500 4.500L12 14z"/><path d="M6.500 11.500V16c1.500 1.600 3.300 2.300 5.500 2.300s4-.7 5.500-2.300v-4.500M21.500 9.500V15"/>'}
+        assert not set(own) & set(SYM)
+        cards = '<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">' + "".join(f'<symbol id="i-{k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{v}</symbol>' for k, v in own.items()) + "</svg>" + cards
+        body = body.replace('"#i-map"', '"#i-province"')  # the set's name for the map sign
+        used = set(re.findall(r'href="#i-([a-z0-9-]+)"', body + cards))
+        assert used <= set(SYM) | set(own), used - set(SYM) - set(own)
         mark = '<p class="fm-n" data-forms-n role="status">'
         assert body.count(mark) == 1
         body = body.replace(mark, f'<p class="fm-back" data-forms-back hidden><a class="btn line" href="forms.html">{icon("back")}{s("fm_back")}</a></p>' + mark)
