@@ -292,8 +292,15 @@ STR = {
     # search that answers under the box
     "s_places": ("Places", "ठाउँ"), "s_recent": ("Recent searches", "हालैका खोज"), "s_recent_clear": ("Clear", "हटाउनुहोस्"),
     "s_loading": ("Loading the offices", "कार्यालयको सूची ल्याउँदै"),
-    "s_tips": ("Search by name, place, phone or email, in Nepali, English or Roman spelling. Press / or Ctrl K to jump here.",
-               "नाम, ठाउँ, फोन वा इमेलले खोज्नुहोस्: नेपाली, अङ्ग्रेजी वा रोमन हिज्जेमा। खोजमा जान / वा Ctrl K थिच्नुहोस्।"),
+    "s_tips": ("Search by name, place, phone or email, or say what you need: \"pay electricity bill\", \"nagarikta banaune\". Nepali, English or Roman spelling. Press / or Ctrl K to jump here.",
+               "नाम, ठाउँ, फोन वा इमेलले खोज्नुहोस्, वा आफ्नो काम लेख्नुहोस्: \"बिजुलीको बिल तिर्ने\", \"nagarikta banaune\"। नेपाली, अङ्ग्रेजी वा रोमन हिज्जेमा। खोजमा जान / वा Ctrl K थिच्नुहोस्।"),
+    "s_need": ("For what you need", "तपाईंको कामका लागि"),
+    "s_need_svc": ("Service card: steps, fee and official link", "सेवा कार्ड: चरण, शुल्क र आधिकारिक लिङ्क"),
+    "s_need_dao": ("The District Administration Office of your district", "तपाईंको जिल्लाको जिल्ला प्रशासन कार्यालय"),
+    "s_need_find": ("Open the list", "सूची खोल्नुहोस्"),
+    "s_need_local": ("Your municipality or rural municipality: choose the province, then the district", "तपाईंको नगरपालिका वा गाउँपालिका: प्रदेश छानेर जिल्ला छान्नुहोस्"),
+    "s_ask_need": ("The office for this, from our directory:", "यस कामको कार्यालय, हाम्रो निर्देशिकाबाट:"),
+    "s_ask_need_note": ("Matched from your words. Check the office's own site before you apply or pay.", "तपाईंका शब्दबाट मिलाइएको हो। आवेदन वा भुक्तानी गर्नुअघि कार्यालयको आफ्नै साइट हेर्नुहोस्।"),
     "s_ask_btn": ("Ask", "सोध्नुहोस्"),
     "s_ask_title": ("GovTech Nepal helper", "गभटेक नेपाल सहयोगी"),
     "s_ask_sub": ("Answers only from this site", "यस साइटमा भएको कुराबाट मात्र जवाफ"),
@@ -321,6 +328,8 @@ STR = {
     "mt3_b": ("{n} not confirmed", "{n} पुष्टि नभएका"),
     "mt3_p": ("The site did not open for our reader, so the entry is marked and waits for a second read.",
               "साइट हाम्रो पाठकमा खुलेन, त्यसैले प्रविष्टिमा चिन्ह लगाइएको छ र फेरि पढ्न बाँकी छ।"),
+    "mt_need": ("Search and the helper also understand a need said in plain words, such as \"pay electricity bill\" or \"nagarikta banaune\". A hand-written list of common needs points each one to an office in this directory or to a service card. It is a pointer, not advice: check the office's own site before you apply or pay.",
+                "खोज र सहयोगीले सामान्य शब्दमा लेखिएको काम पनि बुझ्छन्, जस्तै \"बिजुलीको बिल तिर्ने\" वा \"nagarikta banaune\"। हातले तयार गरिएको सामान्य कामहरूको सूचीले हरेक कामलाई यस निर्देशिकाको कार्यालय वा सेवा कार्डसँग जोड्छ। यो बाटो देखाउने सङ्केत मात्र हो, सल्लाह होइन: आवेदन वा भुक्तानी गर्नुअघि कार्यालयको आफ्नै साइट हेर्नुहोस्।"),
     "mt_safe": ("Most government addresses end in .gov.np. A few public bodies use another ending, such as Nepal Rastra Bank on nrb.org.np and Nepal Telecom on ntc.net.np. A card links only to the address read at the source. If a page asks you to sign in or pay at a different address, stop and tell us.",
                 "धेरैजसो सरकारी ठेगाना .gov.np मा टुङ्गिन्छन्। केही सार्वजनिक निकायले अर्कै अन्त्य प्रयोग गर्छन्, जस्तै नेपाल राष्ट्र बैंक nrb.org.np र नेपाल टेलिकम ntc.net.np। कार्डले स्रोतमा पढिएको ठेगानामा मात्र जोड्छ। कुनै पृष्ठले फरक ठेगानामा लगइन गर्न वा पैसा तिर्न भन्यो भने रोकिनुहोस् र हामीलाई भन्नुहोस्।"),
     "s_dist": ("District", "जिल्ला"), "s_prov": ("Province", "प्रदेश"), "s_close": ("Close the results", "नतिजा बन्द गर्नुहोस्"),
@@ -615,4 +624,4 @@ FAQ = [
 ]
 
 # example questions on the helper's panel
-ASK_TRY = (["Passport fee", "Download eNID", "Dollar card", "Offices in Palpa"], ["राहदानी शुल्क", "eNID डाउनलोड", "डलर कार्ड", "पाल्पाका कार्यालय"])
+ASK_TRY = (["Pay electricity bill", "Passport fee", "Nagarikta banaune", "Dollar card", "Offices in Palpa"], ["बिजुलीको बिल तिर्ने", "राहदानी शुल्क", "नागरिकता बनाउने", "डलर कार्ड", "पाल्पाका कार्यालय"])

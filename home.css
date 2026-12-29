@@ -1311,3 +1311,7 @@ html{scroll-padding-bottom:5rem}
 @media (min-width:1024px){.ask-fab{bottom:1.1rem;right:1.1rem}}
 @media (prefers-reduced-motion:reduce){.ask-fab,.ask-pan{animation:none}}
 @media print{.ask-fab,.ask-pan{display:none!important}}
+
+/* needs in plain words */
+.mt-need{color:var(--muted);max-width:62rem;margin:.9rem 0 0;line-height:1.6}
+.s-item.s-need .ico{background:var(--primary);color:#fff}

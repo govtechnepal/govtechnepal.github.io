@@ -96,9 +96,9 @@ def compact(o, dist_slug, group_ix):
     return x
 
 
-def write_data(out, offices, places, groups, version):
+def write_data(out, offices, places, groups, version, needs=None):
     """offices.js: every office, the place names and the group labels, loaded by home.js when a card is first needed."""
-    body = json.dumps({"v": version, "places": places, "groups": groups, "offices": offices}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    body = json.dumps({"v": version, "places": places, "groups": groups, "needs": needs or [], "offices": offices}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     text = "/* GovTech Nepal: the offices behind the pop-up cards. Written by scripts/build.py from the directory data, do not edit by hand. */\nwindow.GTN_DATA=" + body + ";if(window.GTN_onData)window.GTN_onData();\n"
     (out / "offices.js").write_text(text, encoding="utf-8")
     return len(text.encode())

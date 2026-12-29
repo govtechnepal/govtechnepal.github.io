@@ -1,0 +1,696 @@
+{
+ "note": "Needs people type in their own words, each leading to an office in the directory or to a service card. k: key words and phrases, comma separated, in English, Roman Nepali and Devanagari; a phrase of several words counts only when all its words are typed. to: o = office id, svc = service card id, dao = the District Administration Office of the district typed, find = a filter on the offices page, local = the place picker. basis: name = the office's own name states the task, svc = the service card read at the official site, read = the office's own site was read for this pairing on read_on (citizenship at the Kathmandu District Administration Office's citizen charter; industry and trademark at doind.gov.np; SEE and class 12 result notices at neb.gov.np; complaint handling and MDMS at nta.gov.np; Kathmandu Valley water and online bill payment at kukl.org.np; voter roll at election.gov.np). Not read because the sites did not open from here on 29 Dec 2026: dotm.gov.np, donidcr.gov.np, dolma.gov.np, feo.gov.np, dofe.gov.np, nepalconsular.gov.np, lawcommission.gov.np, dop.gov.np, doc.gov.np; nea.org.np and noc.org.np refused the browser. Those needs carry only what the office's name states.",
+ "read_on": "2026-12-29",
+ "needs": [
+  {
+   "id": "electricity",
+   "t": [
+    "Electricity bill and connection",
+    "बिजुलीको बिल र लाइन"
+   ],
+   "to": {
+    "o": "nea"
+   },
+   "basis": "name",
+   "k": "electricity, electric, bijuli, bijli, बिजुली, बिजुलि, batti, बत्ती, bidyut, bidhyut, विद्युत, loadshedding, load shedding, लोडसेडिङ, meter, मिटर, nea, light bill, bijulee"
+  },
+  {
+   "id": "water",
+   "t": [
+    "Water supply and bill in Kathmandu Valley",
+    "काठमाडौं उपत्यकाको खानेपानी र बिल"
+   ],
+   "to": {
+    "o": "kukl"
+   },
+   "basis": "read",
+   "k": "water, khanepani, khane pani, खानेपानी, pani, पानी, dhara, धारा, melamchi, मेलम्ची, kukl, paani"
+  },
+  {
+   "id": "passport",
+   "t": [
+    "Passport: apply or renew",
+    "राहदानी: आवेदन वा नवीकरण"
+   ],
+   "to": {
+    "svc": "passport"
+   },
+   "also": [
+    "passports"
+   ],
+   "basis": "svc",
+   "k": "passport, pasport, rahadani, rahdani, राहदानी, पासपोर्ट, epassport"
+  },
+  {
+   "id": "driving-licence",
+   "t": [
+    "Driving licence: apply or renew",
+    "सवारी चालक अनुमतिपत्र: आवेदन वा नवीकरण"
+   ],
+   "to": {
+    "svc": "driving-licence"
+   },
+   "also": [
+    "dotm"
+   ],
+   "basis": "svc",
+   "k": "licence, license, lisence, laisens, driving, लाइसेन्स, लाइसेन्, chalak, चालक, अनुमतिपत्र, anumatipatra, trial, ट्रायल"
+  },
+  {
+   "id": "vehicle",
+   "t": [
+    "Vehicles and transport management",
+    "सवारी र यातायात व्यवस्था"
+   ],
+   "to": {
+    "o": "dotm"
+   },
+   "basis": "name",
+   "k": "bluebook, blue book, ब्लुबुक, vehicle, gadi, gaadi, गाडी, sawari, सवारी, number plate, embossed, नम्बर प्लेट, route permit, yatayat, यातायात, bike registration"
+  },
+  {
+   "id": "citizenship",
+   "t": [
+    "Citizenship certificate",
+    "नागरिकता प्रमाणपत्र"
+   ],
+   "to": {
+    "dao": true
+   },
+   "also": [
+    "moha"
+   ],
+   "basis": "read",
+   "k": "citizenship, nagarikta, nagarikata, nagrikta, नागरिकता, citizen certificate"
+  },
+  {
+   "id": "national-id",
+   "t": [
+    "National ID card and eNID",
+    "राष्ट्रिय परिचयपत्र र eNID"
+   ],
+   "to": {
+    "svc": "enid"
+   },
+   "also": [
+    "donidcr"
+   ],
+   "basis": "svc",
+   "k": "national id, nid, enid, parichayapatra, parichaya patra, परिचयपत्र, id card"
+  },
+  {
+   "id": "civil-registration",
+   "t": [
+    "Civil registration: birth, death, marriage, migration",
+    "पञ्जीकरण: जन्म, मृत्यु, विवाह, बसाइँसराइ"
+   ],
+   "to": {
+    "o": "donidcr"
+   },
+   "basis": "name",
+   "k": "birth, janma, janmadarta, जन्म, जन्मदर्ता, death, mrityu, मृत्यु, marriage, bibaha, biwaha, bibah, vivah, विवाह, बिहे, bihe, migration, basai sarai, basaisarai, बसाइँसराइ, बसाइसराइ, divorce, sambandha bichhed, सम्बन्ध विच्छेद, panjikaran, पञ्जीकरण, vital registration"
+  },
+  {
+   "id": "land",
+   "t": [
+    "Land management and land records",
+    "भूमि व्यवस्थापन र जग्गाको अभिलेख"
+   ],
+   "to": {
+    "o": "o-dolma"
+   },
+   "basis": "name",
+   "k": "land, jagga, jaga, जग्गा, malpot, मालपोत, lalpurja, lal purja, लालपुर्जा, purja, पुर्जा, rajinama, राजिनामा, namsari, नामसारी, kitta, कित्ता, land tax, land revenue, property transfer"
+  },
+  {
+   "id": "survey",
+   "t": [
+    "Land survey and maps",
+    "नापी र नक्सा"
+   ],
+   "to": {
+    "o": "o-dos"
+   },
+   "basis": "name",
+   "k": "survey, napi, नापी, naksa, naksha, नक्सा, land map, kitta kat, कित्ताकाट"
+  },
+  {
+   "id": "tax",
+   "t": [
+    "Income tax, VAT and tax clearance",
+    "आयकर, भ्याट र कर चुक्ता"
+   ],
+   "to": {
+    "o": "ird"
+   },
+   "basis": "name",
+   "k": "tax, kar, कर, income tax, aayakar, ayakar, आयकर, vat, भ्याट, kar chukta, कर चुक्ता, tds, etds, excise, taxpayer, करदाता, ird, राजस्व, rajaswa, tax clearance"
+  },
+  {
+   "id": "pan",
+   "t": [
+    "Personal PAN: register online",
+    "व्यक्तिगत PAN: अनलाइन दर्ता"
+   ],
+   "to": {
+    "svc": "pan"
+   },
+   "also": [
+    "ird"
+   ],
+   "basis": "svc",
+   "k": "pan, प्यान, sthayi lekha, स्थायी लेखा"
+  },
+  {
+   "id": "company",
+   "t": [
+    "Register a company",
+    "कम्पनी दर्ता"
+   ],
+   "to": {
+    "o": "ocr"
+   },
+   "basis": "name",
+   "k": "company, kampani, कम्पनी, pvt ltd, private limited, firm, ocr"
+  },
+  {
+   "id": "industry",
+   "t": [
+    "Industry registration and trademark",
+    "उद्योग दर्ता र ट्रेडमार्क"
+   ],
+   "to": {
+    "o": "o-doind"
+   },
+   "basis": "read",
+   "k": "industry, udyog, उद्योग, trademark, trade mark, ट्रेडमार्क, patent, पेटेन्ट, foreign investment, fdi"
+  },
+  {
+   "id": "police",
+   "t": [
+    "Police help and complaints",
+    "प्रहरी सहयोग र उजुरी"
+   ],
+   "to": {
+    "o": "police"
+   },
+   "basis": "name",
+   "k": "police, prahari, प्रहरी, crime, apradh, अपराध, fir, jaheri, जाहेरी, theft, chori, चोरी, cyber crime, साइबर अपराध"
+  },
+  {
+   "id": "police-report",
+   "t": [
+    "Police clearance report",
+    "प्रहरी चारित्रिक प्रमाणपत्र"
+   ],
+   "to": {
+    "svc": "police-report"
+   },
+   "also": [
+    "police"
+   ],
+   "basis": "svc",
+   "k": "police report, police clearance, clearance, character certificate, charitrik, chaaritrik, चारित्रिक, प्रहरी प्रतिवेदन"
+  },
+  {
+   "id": "traffic-fine",
+   "t": [
+    "Traffic fine: pay online",
+    "ट्राफिक जरिवाना: अनलाइन भुक्तानी"
+   ],
+   "to": {
+    "svc": "traffic-fine"
+   },
+   "basis": "svc",
+   "k": "traffic, ट्राफिक, jariwana, jarivana, जरिवाना, traffic fine, chit, चिट"
+  },
+  {
+   "id": "foreign-employment",
+   "t": [
+    "Foreign employment",
+    "वैदेशिक रोजगार"
+   ],
+   "to": {
+    "o": "o-feo"
+   },
+   "also": [
+    "o-feb"
+   ],
+   "basis": "name",
+   "k": "foreign employment, baideshik rojgar, वैदेशिक रोजगार, बैदेशिक रोजगार, labour permit, labor permit, shram swikriti, shram, श्रम स्वीकृति, श्रम, manpower, म्यानपावर, feims, work abroad"
+  },
+  {
+   "id": "voter",
+   "t": [
+    "Voter registration and voter ID",
+    "मतदाता नामावली र मतदाता परिचयपत्र"
+   ],
+   "to": {
+    "o": "ecn"
+   },
+   "basis": "read",
+   "k": "voter, matdata, मतदाता, election, nirbachan, nirwachan, निर्वाचन, chunab, chunav, चुनाव, vote, voter id, voter card, मतदाता परिचयपत्र"
+  },
+  {
+   "id": "loksewa",
+   "t": [
+    "Lok Sewa: apply online",
+    "लोक सेवा: अनलाइन दरखास्त"
+   ],
+   "to": {
+    "svc": "loksewa"
+   },
+   "also": [
+    "psc"
+   ],
+   "basis": "svc",
+   "k": "loksewa, lok sewa, लोक सेवा, लोकसेवा, psc, government job, sarkari jagir, सरकारी जागिर, sarkari jaagir, vacancy, bigyapan, विज्ञापन"
+  },
+  {
+   "id": "exam",
+   "t": [
+    "School exams and results: SEE and class 12",
+    "विद्यालय परीक्षा र नतिजा: SEE र कक्षा १२"
+   ],
+   "to": {
+    "o": "o-neb"
+   },
+   "basis": "read",
+   "k": "see, slc, neb, class 12, class 11, plus two, result, natija, नतिजा, marksheet, exam, pariksha, परीक्षा, grade 12"
+  },
+  {
+   "id": "corruption",
+   "t": [
+    "Report corruption",
+    "भ्रष्टाचारको उजुरी"
+   ],
+   "to": {
+    "o": "ciaa"
+   },
+   "basis": "name",
+   "k": "corruption, bhrastachar, bhrashtachar, भ्रष्टाचार, bribe, ghus, घुस, akhtiyar, अख्तियार, ciaa"
+  },
+  {
+   "id": "gunaso",
+   "t": [
+    "Complain to the government: Hello Sarkar",
+    "सरकारसँग गुनासो: हेलो सरकार"
+   ],
+   "to": {
+    "o": "hello-sarkar"
+   },
+   "basis": "name",
+   "k": "complaint, complain, gunaso, गुनासो, ujuri, उजुरी, hello sarkar, हेलो सरकार, grievance"
+  },
+  {
+   "id": "visa",
+   "t": [
+    "Visa for Nepal and visa extension",
+    "नेपालको भिसा र भिसा थप"
+   ],
+   "to": {
+    "o": "immigration"
+   },
+   "basis": "name",
+   "k": "visa, भिसा, immigration, adhyagaman, अध्यागमन, on arrival, tourist visa, visa extension"
+  },
+  {
+   "id": "telecom",
+   "t": [
+    "Internet and telecom complaints, phone registration",
+    "इन्टरनेट र दूरसञ्चार गुनासो, मोबाइल सेट दर्ता"
+   ],
+   "to": {
+    "o": "nta"
+   },
+   "basis": "read",
+   "k": "internet, इन्टरनेट, wifi, isp, network, नेटवर्क, telecom, dursanchar, दूरसञ्चार, mdms, imei, phone registration, mobile registration, slow internet, internet complaint"
+  },
+  {
+   "id": "esim",
+   "t": [
+    "Nepal Telecom SIM and eSIM",
+    "नेपाल टेलिकम सिम र eSIM"
+   ],
+   "to": {
+    "svc": "ntc-esim"
+   },
+   "also": [
+    "ntc"
+   ],
+   "basis": "svc",
+   "k": "esim, sim, सिम, ntc, namaste, nepal telecom, नेपाल टेलिकम"
+  },
+  {
+   "id": "shares",
+   "t": [
+    "Share market and IPO",
+    "सेयर बजार र आईपीओ"
+   ],
+   "to": {
+    "o": "sebon"
+   },
+   "also": [
+    "nepse"
+   ],
+   "basis": "name",
+   "k": "share, shares, सेयर, शेयर, ipo, आईपीओ, demat, mero share, stock, nepse, नेप्से, sebon, dhitopatra, धितोपत्र, broker, ब्रोकर, share market, stock market, share bazar, सेयर बजार"
+  },
+  {
+   "id": "bank",
+   "t": [
+    "Banks, foreign exchange and payment rules",
+    "बैंक, विदेशी विनिमय र भुक्तानी नियम"
+   ],
+   "to": {
+    "o": "nrb"
+   },
+   "basis": "name",
+   "k": "bank, बैंक, loan, karja, कर्जा, byaj, ब्याज, interest rate, forex, exchange rate, विनिमय दर, satahi, सटही, wallet, mobile banking, rastra bank, राष्ट्र बैंक, nrb, remittance, रेमिट्यान्स"
+  },
+  {
+   "id": "insurance",
+   "t": [
+    "Insurance claims and complaints",
+    "बीमा दाबी र गुनासो"
+   ],
+   "to": {
+    "o": "nia"
+   },
+   "basis": "name",
+   "k": "insurance, bima, beema, बीमा, बिमा, claim, दाबी"
+  },
+  {
+   "id": "consumer",
+   "t": [
+    "Consumer complaints, prices and black marketing",
+    "उपभोक्ता गुनासो, मूल्य र कालोबजारी"
+   ],
+   "to": {
+    "o": "o-doc"
+   },
+   "basis": "name",
+   "k": "consumer, upabhokta, उपभोक्ता, price, mulya, मूल्य, black market, kalobajari, कालोबजारी, thagi, ठगी, expired goods"
+  },
+  {
+   "id": "customs",
+   "t": [
+    "Customs duty and import rules",
+    "भन्सार महसुल र आयात"
+   ],
+   "to": {
+    "o": "customs"
+   },
+   "basis": "name",
+   "k": "customs, bhansar, भन्सार, import, export, duty, mahasul, महसुल, आयात, निर्यात"
+  },
+  {
+   "id": "labour",
+   "t": [
+    "Labour rights and workplace complaints",
+    "श्रम अधिकार र कार्यस्थलको गुनासो"
+   ],
+   "to": {
+    "o": "o-dol"
+   },
+   "basis": "name",
+   "k": "labour, labor, workplace, talab, तलब, majdur, मजदुर, kamdar, कामदार, occupational safety, salary"
+  },
+  {
+   "id": "ssf",
+   "t": [
+    "Social Security Fund",
+    "सामाजिक सुरक्षा कोष"
+   ],
+   "to": {
+    "o": "ssf"
+   },
+   "basis": "name",
+   "k": "social security, ssf, samajik suraksha, सामाजिक सुरक्षा"
+  },
+  {
+   "id": "epf",
+   "t": [
+    "Employees Provident Fund",
+    "कर्मचारी सञ्चय कोष"
+   ],
+   "to": {
+    "o": "epf"
+   },
+   "basis": "name",
+   "k": "provident fund, epf, sanchaya kosh, sanchay kosh, सञ्चय कोष, संचय कोष"
+  },
+  {
+   "id": "cit",
+   "t": [
+    "Citizen Investment Trust",
+    "नागरिक लगानी कोष"
+   ],
+   "to": {
+    "o": "cit"
+   },
+   "basis": "name",
+   "k": "cit, nagarik lagani kosh, नागरिक लगानी कोष, citizen investment"
+  },
+  {
+   "id": "pension",
+   "t": [
+    "Pension",
+    "निवृत्तिभरण"
+   ],
+   "to": {
+    "o": "o-pension"
+   },
+   "basis": "name",
+   "k": "pension, nibritibharan, निवृत्तिभरण, पेन्सन"
+  },
+  {
+   "id": "noc",
+   "t": [
+    "NOC to study abroad",
+    "विदेश अध्ययनका लागि NOC"
+   ],
+   "to": {
+    "svc": "noc"
+   },
+   "basis": "svc",
+   "k": "noc, no objection, study abroad, abroad study, विदेश अध्ययन, bidesh adhyayan"
+  },
+  {
+   "id": "nagarik-app",
+   "t": [
+    "Nagarik App",
+    "नागरिक एप"
+   ],
+   "to": {
+    "svc": "nagarik-app"
+   },
+   "basis": "svc",
+   "k": "nagarik app, नागरिक एप, नागरिक एप्स"
+  },
+  {
+   "id": "medicine",
+   "t": [
+    "Medicines and pharmacy registration",
+    "औषधि र फार्मेसी दर्ता"
+   ],
+   "to": {
+    "o": "o-dda"
+   },
+   "basis": "name",
+   "k": "medicine, drug, aushadhi, ausadhi, औषधि, pharmacy, फार्मेसी"
+  },
+  {
+   "id": "food",
+   "t": [
+    "Food quality and food safety",
+    "खाद्य गुणस्तर र खाद्य सुरक्षा"
+   ],
+   "to": {
+    "o": "o-dftqc"
+   },
+   "basis": "name",
+   "k": "food, khadya, खाद्य, adulteration, milawat, मिसावट, food quality, food licence"
+  },
+  {
+   "id": "fuel",
+   "t": [
+    "Petrol, diesel and cooking gas",
+    "पेट्रोल, डिजेल र खाना पकाउने ग्यास"
+   ],
+   "to": {
+    "o": "o-noc"
+   },
+   "basis": "name",
+   "k": "petrol, diesel, fuel, lpg, lp gas, cooking gas, पेट्रोल, डिजेल, ग्यास, इन्धन, indhan, petrol price, diesel price, fuel price, gas price"
+  },
+  {
+   "id": "aviation",
+   "t": [
+    "Airports and civil aviation",
+    "विमानस्थल र नागरिक उड्डयन"
+   ],
+   "to": {
+    "o": "caan"
+   },
+   "basis": "name",
+   "k": "airport, विमानस्थल, bimansthal, aviation, उड्डयन, flight, उडान, udan, drone, ड्रोन"
+  },
+  {
+   "id": "post",
+   "t": [
+    "Post office and parcels",
+    "हुलाक सेवा र पार्सल"
+   ],
+   "to": {
+    "o": "o-postalservice"
+   },
+   "basis": "name",
+   "k": "post office, postal, hulak, हुलाक, parcel, पार्सल, ems"
+  },
+  {
+   "id": "court",
+   "t": [
+    "Court cases and hearing dates",
+    "मुद्दा र पेसी"
+   ],
+   "to": {
+    "o": "supreme-court"
+   },
+   "basis": "name",
+   "k": "court, adalat, अदालत, mudda, मुद्दा, cause list, pesi, पेसी, supreme court, सर्वोच्च"
+  },
+  {
+   "id": "human-rights",
+   "t": [
+    "Human rights complaints",
+    "मानव अधिकार उजुरी"
+   ],
+   "to": {
+    "o": "nhrc"
+   },
+   "basis": "name",
+   "k": "human rights, manav adhikar, मानव अधिकार"
+  },
+  {
+   "id": "rti",
+   "t": [
+    "Right to information",
+    "सूचनाको हक"
+   ],
+   "to": {
+    "o": "nic"
+   },
+   "basis": "name",
+   "k": "right to information, rti, suchana ko hak, सूचनाको हक, information request"
+  },
+  {
+   "id": "disaster",
+   "t": [
+    "Disaster information and relief",
+    "विपद् जानकारी र राहत"
+   ],
+   "to": {
+    "o": "ndrrma"
+   },
+   "basis": "name",
+   "k": "disaster, bipad, विपद्, विपद, flood, badhi, बाढी, landslide, pahiro, पहिरो, earthquake, bhukampa, भूकम्प, relief, rahat, राहत"
+  },
+  {
+   "id": "consular",
+   "t": [
+    "Consular services",
+    "कन्सुलर सेवा"
+   ],
+   "to": {
+    "o": "o-nepalconsular"
+   },
+   "basis": "name",
+   "k": "attestation, attest, pramanikaran, प्रमाणीकरण, consular, कन्सुलर, legalization, legalisation, power of attorney"
+  },
+  {
+   "id": "copyright",
+   "t": [
+    "Copyright registration",
+    "प्रतिलिपि अधिकार दर्ता"
+   ],
+   "to": {
+    "o": "o-nepalcopyright"
+   },
+   "basis": "name",
+   "k": "copyright, प्रतिलिपि अधिकार, pratilipi adhikar"
+  },
+  {
+   "id": "embassy",
+   "t": [
+    "Nepali embassies and consulates abroad",
+    "विदेशस्थित नेपाली दूतावास"
+   ],
+   "to": {
+    "find": "Embassy of Nepal"
+   },
+   "basis": "name",
+   "k": "embassy, dutabas, dutawas, दूतावास, consulate, mission abroad"
+  },
+  {
+   "id": "tourism",
+   "t": [
+    "Tourism information",
+    "पर्यटन जानकारी"
+   ],
+   "to": {
+    "o": "ntb"
+   },
+   "basis": "name",
+   "k": "tourism, tourist, paryatan, पर्यटन, trekking, tims"
+  },
+  {
+   "id": "roads",
+   "t": [
+    "Roads and highways",
+    "सडक र राजमार्ग"
+   ],
+   "to": {
+    "o": "o-dor"
+   },
+   "basis": "name",
+   "k": "road, roads, sadak, सडक, highway, राजमार्ग, pothole"
+  },
+  {
+   "id": "women",
+   "t": [
+    "Women's rights and violence complaints",
+    "महिला अधिकार र हिंसाको उजुरी"
+   ],
+   "to": {
+    "o": "nwc"
+   },
+   "basis": "name",
+   "k": "women, mahila, महिला, domestic violence, gharelu hinsa, घरेलु हिंसा, hinsa, हिंसा"
+  },
+  {
+   "id": "law",
+   "t": [
+    "Laws and acts of Nepal",
+    "नेपालका ऐन कानून"
+   ],
+   "to": {
+    "o": "o-lawcommission"
+   },
+   "basis": "name",
+   "k": "law, act, ain, ऐन, kanun, कानून, niyamawali, नियमावली, constitution, sambidhan, संविधान"
+  },
+  {
+   "id": "local",
+   "t": [
+    "Ward and municipality services: recommendations, local tax, house map",
+    "वडा र पालिकाका सेवा: सिफारिस, स्थानीय कर, घर नक्सा"
+   ],
+   "to": {
+    "local": true
+   },
+   "basis": "name",
+   "k": "ward, wada, वडा, sifaris, सिफारिस, recommendation, municipality, nagarpalika, नगरपालिका, gaunpalika, गाउँपालिका, palika, पालिका, house map, ghar naksa, घर नक्सा, property tax, sampatti kar, सम्पत्ति कर, byabasaya, व्यवसाय, local tax"
+  }
+ ]
+}

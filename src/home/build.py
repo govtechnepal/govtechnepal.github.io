@@ -906,6 +906,7 @@ class Site:
 <h2 class="sec-h" id="method">{icon("check")}{s("mt_h")}</h2><p class="sec-lead wide">{s("mt_lead")}</p>
 <ul class="hw mt"><li><b>{s("mt1_b").format(n=self.f["live"])}</b><span>{s("mt1_p")}</span></li><li><b>{s("mt2_b").format(n=self.f["listed"])}</b><span>{s("mt2_p")}</span></li><li><b>{s("mt3_b").format(n=self.f["unc"])}</b><span>{s("mt3_p")}</span></li></ul>
 <p class="svc-safe mt-safe">{icon("alert")}<span>{s("mt_safe")}</span></p>
+<p class="mt-need">{s("mt_need")}</p>
 <h2 class="sec-h">{icon("alert")}{s("ab_not_h")}</h2><p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
 {self.faq_html("about", "faq-in", only="site")}
 <div class="people"><h2 class="sec-h">{icon("users")}{s("ab_who_h")}</h2><ul>{self.people_list()}</ul></div>
@@ -1374,7 +1375,18 @@ def build_data(en, ne):
         comp.append(OF.compact(o, dslug(x["name"]) if x else "", gix[key]))
     places = {"pv": [[p, en.pname(p), ne.pname(p)] for p in PROVINCES],
               "d": [[dslug(x["name"]), en.dname(x), ne.dname(x), PROVINCES.index(x["prov"])] for x in en.map["districts"]]}
-    size = OF.write_data(OUT, comp, places, groups, en.meta["read_on"] + "-" + str(len(comp)))
+    needs = []
+    nf = DATA / "needs.json"
+    if nf.exists():
+        ids = {x["i"] for x in comp}
+        svc = {x["id"] for x in en.services}
+        for n in json.loads(nf.read_text(encoding="utf-8"))["needs"]:
+            to = n["to"]
+            assert "o" not in to or to["o"] in ids, ("need points to an office that is not in the directory", n["id"])
+            assert "svc" not in to or to["svc"] in svc, ("need points to a missing service card", n["id"])
+            assert "\u2014" not in n["t"][0] + n["t"][1], n["id"]
+            needs.append({"id": n["id"], "t": n["t"], "k": n["k"], "to": to, "al": [a for a in n.get("also", []) if a in ids]})
+    size = OF.write_data(OUT, comp, places, groups, en.meta["read_on"] + "-" + str(len(comp)), needs)
     en.comp = ne.comp = {x["i"]: x for x in comp}
     return size
 
