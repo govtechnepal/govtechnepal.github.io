@@ -1507,6 +1507,77 @@
       if (one) openSvc(one); else if (fi) { fi.value = handed.q; applyF(); }
     }
   })();
+  /* ------------------------------------------------------------------ Postal codes: how a search is read, shared by the page and the home page's box */
+  var PCS = (function () {
+    /* words of the question itself, not of a place */
+    var STOP = {}; 'postal post code codes postcode zip pin pincode of ko for the new hulak number'.split(' ').concat(['हुलाक', 'कोड', 'को', 'पोस्टल', 'पोस्ट', 'जिप', 'पिन', 'नयाँ']).forEach(function (w) { STOP[w] = 1; });
+    function latin(t) { return String(t).replace(/[\u0966-\u096F]/g, function (c) { return String(c.charCodeAt(0) - 0x0966); }); }
+    return {
+      latin: latin,
+      toks: function (v) { return tokens(latin(v)).filter(function (t) { return !STOP[t]; }); },
+      find: function (cards, toks) {
+        var list = cards.filter(function (c) { return hit(c.k, toks); }), near = false;
+        if (!list.length && !toks.some(function (t) { return /\d/.test(t); })) { list = cards.filter(function (c) { return hitz(c.k, toks); }); near = list.length > 0; }
+        return { list: list, near: near };
+      }
+    };
+  })();
+  /* the box on the home page: the codes come with the first use of the box, and the first three answers show in place */
+  (function () {
+    var f = $('[data-pch]'); if (!f || !T.postal) return;
+    var fi = $('input', f), out = $('[data-pch-out]', f), line = $('[data-pch-line]', f), all = $('.pch-all', f), SHOW = 3;
+    var cards = null, wait = [], loading = false, seq = 0;
+    var L = function (k) { return f.getAttribute('data-l-' + k) || ''; };
+    var W = T.ne ? 1 : 0;
+    function take() {
+      cards = window.GTN_POSTAL.map(function (r) {
+        var tw = r[5] || ['', ''];
+        return { r: r, k: [r[6], r[3][0], r[3][1], r[4][0], r[4][1], tw[0], tw[1], r[1], r[0]].join(' ').toLowerCase().replace(/[\u00B7,]/g, ' ') };
+      });
+    }
+    function withCodes(cb) {
+      if (!cards && window.GTN_POSTAL) take();
+      if (cards) { cb(true); return; }
+      wait.push(cb); if (loading) return; loading = true;
+      function done(ok) { loading = false; var w = wait; wait = []; w.forEach(function (c) { c(ok); }); }
+      var sc = document.createElement('script'); sc.src = T.postal; sc.async = true;
+      sc.onload = function () { if (window.GTN_POSTAL) take(); done(!!cards); };
+      sc.onerror = function () { done(false); };
+      document.head.appendChild(sc);
+    }
+    function card(r) {
+      var a = el('article', 'pzc'), t = el('div', 'pc-t'); a.setAttribute('data-pc', r[0]);
+      t.appendChild(el('b', '', r[3][W])); t.appendChild(el('span', '', r[4][W])); a.appendChild(t);
+      if (r[5]) { var p = el('p', 'pc-town'), ps = el('span'); p.appendChild(icon('district')); ps.appendChild(el('b', '', r[5][W])); ps.appendChild(document.createTextNode(' ')); ps.appendChild(el('small', '', C.s_pc_worked)); p.appendChild(ps); a.appendChild(p); }
+      var c = el('p', 'pc-code'), n = el('span', 'pc-num', r[0].slice(0, 5)); n.setAttribute('aria-label', C.s_pc_code + ' ' + r[0]); n.appendChild(el('i', '', r[0].slice(5))); c.appendChild(n);
+      var b = el('button', 'pc-copy'); b.type = 'button'; b.setAttribute('data-copy', r[0]); b.setAttribute('aria-label', C.s_pc_copy + ' ' + r[0]); b.appendChild(icon('copy')); b.appendChild(el('span', '', C.s_pc_copy));
+      b.addEventListener('click', function () { copyText(r[0], b); }); c.appendChild(b); a.appendChild(c);
+      var m = el('p', 'pc-meta', C.s_pc_lcode + ' '); m.appendChild(el('b', '', r[1])); m.appendChild(document.createTextNode(' \u00B7 ' + C.s_pc_ward + ' ')); m.appendChild(el('b', '', r[2])); a.appendChild(m);
+      if (r[7]) { var g = el('p', 'pc-flag'); g.appendChild(icon('info')); g.appendChild(el('span', '', C.s_pc_flag)); a.appendChild(g); }
+      return a;
+    }
+    function link(text) { all.firstChild.nodeValue = text; }
+    function apply() {
+      var toks = PCS.toks(fi.value), my = ++seq;
+      if (!toks.length || toks.join('').length < 2) { out.textContent = ''; out.hidden = true; line.hidden = true; link(L('every')); return; }
+      withCodes(function (ok) {
+        if (my !== seq || !ok) return;
+        var res = PCS.find(cards, toks), list = res.list;
+        out.textContent = ''; list.slice(0, SHOW).forEach(function (c) { out.appendChild(card(c.r)); }); out.hidden = !list.length;
+        line.textContent = !list.length ? L('none') : res.near ? L('near') : L('n').replace('{n}', num(list.length)); line.hidden = false;
+        link(list.length > SHOW ? L('all').replace('{n}', num(list.length)) : L('every'));
+      });
+    }
+    fi.addEventListener('focus', function () { withCodes(function () {}); });
+    fi.addEventListener('input', apply);
+    fi.addEventListener('search', apply);
+    f.addEventListener('submit', function (e) {
+      if (cards || window.GTN_POSTAL) { e.preventDefault(); apply(); return; }
+      if (!MULTI) goFiltered('postal', fi.value, e);
+    });
+    all.addEventListener('click', function (e) { if (PCS.toks(fi.value).length) goFiltered('postal', fi.value, e); });
+    window.GTN_pch = { shown: function () { return $$('.pzc', out).map(function (n) { return n.getAttribute('data-pc'); }); } };
+  })();
   /* ------------------------------------------------------------------ Postal codes: a finder over the list's rows.
      The cards are in the page for readers without scripts; here they move into a store and show on a search or a pick. */
   (function () {
@@ -1519,9 +1590,7 @@
     if (store.parentNode) store.parentNode.removeChild(store);
     browse.hidden = false;
     var LIMIT = 30, L = function (k) { return root.getAttribute('data-l-' + k) || ''; };
-    /* words of the question itself, not of a place */
-    var STOP = {}; 'postal post code codes postcode zip pin pincode of ko for the new hulak number'.split(' ').concat(['हुलाक', 'कोड', 'को', 'पोस्टल', 'पोस्ट', 'जिप', 'पिन', 'नयाँ']).forEach(function (w) { STOP[w] = 1; });
-    function latin(t) { return String(t).replace(/[\u0966-\u096F]/g, function (c) { return String(c.charCodeAt(0) - 0x0966); }); }
+    var latin = PCS.latin;
     function fill(t, o) { return t.replace(/\{(\w)\}/g, function (m, k) { return o[k] != null ? o[k] : m; }); }
     function say(text) { line.textContent = text; line.hidden = !text; }
     function paint(list) { out.textContent = ''; list.slice(0, LIMIT).forEach(function (c) { out.appendChild(c.n); }); out.hidden = !list.length; }
@@ -1537,11 +1606,10 @@
       say(fill(L('in'), { d: b.firstChild ? b.firstChild.textContent : '', n: num(list.length) }));
     }
     function apply() {
-      var toks = tokens(latin(fi.value)).filter(function (t) { return !STOP[t]; });
+      var toks = PCS.toks(fi.value);
       pickPv('');
       if (!toks.length) return;
-      var list = cards.filter(function (c) { return hit(c.k, toks); }), near = false;
-      if (!list.length && !toks.some(function (t) { return /\d/.test(t); })) { list = cards.filter(function (c) { return hitz(c.k, toks); }); near = list.length > 0; }
+      var res = PCS.find(cards, toks), list = res.list, near = res.near;
       paint(list);
       say(!list.length ? L('none') : near ? L('near') : list.length > LIMIT ? fill(L('more'), { n: num(LIMIT), m: num(list.length) }) : fill(L('n'), { n: num(list.length) }));
     }

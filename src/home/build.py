@@ -92,6 +92,12 @@ def issue(title, lines):
     return ISSUES + "?" + urllib.parse.urlencode({"title": title, "body": "\n".join(lines)})
 
 
+POSTAL_KIND = {"po": ("Post Office", "हुलाक कार्यालय"), "dpo": ("District Post Office", "जिल्ला हुलाक कार्यालय"),
+               "dir": ("Postal Directorate", "हुलाक निर्देशनालय"), "gpo": ("General Post Office", "गोश्वारा हुलाक कार्यालय")}
+POSTAL_TYPE = {"rm": ("Rural Municipality", "गाउँपालिका"), "m": ("Municipality", "नगरपालिका"), "sm": ("Sub-Metropolitan City", "उपमहानगरपालिका"),
+               "mm": ("Metropolitan City", "महानगरपालिका")}
+
+
 def icon(name, cls="i"):
     return f'<svg class="{cls}" aria-hidden="true" focusable="false"><use href="#i-{name}"/></svg>'
 
@@ -964,6 +970,16 @@ class Site:
                 '<rect x="52" y="32" width="56" height="5" rx="2.5" fill="#9FB3DC"/><rect x="52" y="43" width="80" height="5" rx="2.5" fill="#C9D5EE"/><rect x="52" y="54" width="46" height="5" rx="2.5" fill="#C9D5EE"/>'
                 f'{chip}<text x="10" y="88" font-size="6.5" fill="#4A5468" font-family="Inter,sans-serif">{num}</text>{mark}</svg>')
 
+    def postal_box(self):
+        """The postal code search on the home page: answers in place, with a way to the full list."""
+        s = self.s
+        act = self.link("postal", cur="home")
+        return (f'<section class="sec s-pch" id="postal-home"><div class="wrap"><form class="pch" action="{act}" data-pch data-l-n="{s("pc_l_n")}" data-l-none="{s("pc_l_none")}" data-l-near="{s("pc_l_near")}" data-l-all="{s("pch_all")}" data-l-every="{s("pch_every")}">'
+                f'<label class="pch-h" for="pch-q">{icon("mail")}<span>{s("pc_find")}</span></label>'
+                f'<div class="pch-box"><input id="pch-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="{s("pch_ph")}"><button type="submit">{s("search_btn")}</button></div>'
+                f'<a class="pch-all" data-nav="postal" href="{act}">{s("pch_every")}{icon("arrow")}</a>'
+                f'<p class="pc-line" data-pch-line role="status" hidden></p><div class="pc-grid" data-pch-out hidden></div></form></div></section>')
+
     def svc_row(self):
         """The ten services as small cards on the home page; each opens its card on the Services page."""
         s = self.s
@@ -1182,6 +1198,33 @@ class Site:
 {self.more("data")}</div>'''
         return self.view("data", head + body)
 
+    def postal_words(self):
+        """One entry per row of the postal list: title, line under it, worked-out local level (or empty) and the words a search looks in."""
+        en = self.lang == "en"
+        dmap = {x["name"]: x for x in self.map["districts"]}
+        pvn = lambda p: p if en else PROVINCE_NE[p]
+        dn = lambda n: n if en else dmap[n]["ne"]
+        KIND, TYPE = POSTAL_KIND, POSTAL_TYPE
+        rows = self.postal["rows"]
+        # worked out by us, not printed in the list: the local level behind an office named by district only
+        towns = {t["lcode"]: t for t in self.postal_towns["towns"]}
+        assert all(x["kind"] != "po" for x in rows if x["lcode"] in towns) and len(towns) == sum(x["lcode"] in towns for x in rows)
+        out = []
+        for x in rows:
+            kind, where = KIND[x["kind"]][self.L], f'{dn(x["district"])}, {pvn(x["prov"])}'
+            if x["kind"] == "po":
+                title, sub = f'{x["place"]} {TYPE[x["type"]][self.L]}', f"{kind} · {where}"
+            else:
+                title, sub = kind, where
+            key = " ".join([x["name"], x["place"], TYPE[x["type"]][0] if x["type"] else "", TYPE[x["type"]][1] if x["type"] else "", KIND[x["kind"]][0], KIND[x["kind"]][1],
+                            x["district"], dmap[x["district"]]["ne"], x["prov"], PROVINCE_NE[x["prov"]], x["lcode"], x["pcode"]]).lower()
+            name, t = "", towns.get(x["lcode"])
+            if t:
+                name = f'{t["en"] if en else t["ne"]} {TYPE[t["type"]][self.L]}'
+                key += " " + " ".join([t["en"], t["ne"], *TYPE[t["type"]]]).lower()
+            out.append({"title": title, "sub": sub, "town": name, "key": key})
+        return out
+
     def postal_view(self):
         """Postal code finder over the list in data/postal.json. Office names and codes stay as the list prints them."""
         s, pd = self.s, self.postal
@@ -1190,28 +1233,15 @@ class Site:
         pvn = lambda p: p if en else PROVINCE_NE[p]
         dn = lambda n: n if en else dmap[n]["ne"]
         slug = lambda n: re.sub(r"[^a-z0-9]+", "-", n.lower()).strip("-")
-        KIND = {"po": ("Post Office", "हुलाक कार्यालय"), "dpo": ("District Post Office", "जिल्ला हुलाक कार्यालय"),
-                "dir": ("Postal Directorate", "हुलाक निर्देशनालय"), "gpo": ("General Post Office", "गोश्वारा हुलाक कार्यालय")}
-        TYPE = {"rm": ("Rural Municipality", "गाउँपालिका"), "m": ("Municipality", "नगरपालिका"), "sm": ("Sub-Metropolitan City", "उपमहानगरपालिका"),
-                "mm": ("Metropolitan City", "महानगरपालिका")}
+        TYPE, towns, words = POSTAL_TYPE, self.postal_towns["towns"], {}
         rows = pd["rows"]
-        # worked out by us, not printed in the list: the local level behind an office named by district only
-        towns = {t["lcode"]: t for t in self.postal_towns["towns"]}
-        assert all(x["kind"] != "po" for x in rows if x["lcode"] in towns) and len(towns) == sum(x["lcode"] in towns for x in rows)
+        for x, w in zip(rows, self.postal_words()):
+            words[x["lcode"]] = w
 
         def card(x):
-            kind, where = KIND[x["kind"]][self.L], f'{dn(x["district"])}, {pvn(x["prov"])}'
-            if x["kind"] == "po":
-                title, sub = f'{x["place"]} {TYPE[x["type"]][self.L]}', f"{kind} · {where}"
-            else:
-                title, sub = kind, where
-            key = " ".join([x["name"], x["place"], TYPE[x["type"]][0] if x["type"] else "", TYPE[x["type"]][1] if x["type"] else "", KIND[x["kind"]][0], KIND[x["kind"]][1],
-                            x["district"], dmap[x["district"]]["ne"], x["prov"], PROVINCE_NE[x["prov"]], x["lcode"], x["pcode"]]).lower()
-            town, t = "", towns.get(x["lcode"])
-            if t:
-                name = f'{t["en"] if en else t["ne"]} {TYPE[t["type"]][self.L]}'
-                town = f'<p class="pc-town">{icon("district")}<span><b>{e(name)}</b> <small>{s("pc_worked")}</small></span></p>'
-                key += " " + " ".join([t["en"], t["ne"], *TYPE[t["type"]]]).lower()
+            w = words[x["lcode"]]
+            title, sub, key = w["title"], w["sub"], w["key"]
+            town = f'<p class="pc-town">{icon("district")}<span><b>{e(w["town"])}</b> <small>{s("pc_worked")}</small></span></p>' if w["town"] else ""
             flag = f'<p class="pc-flag">{icon("info")}<span>{s("pc_flag")}</span></p>' if x.get("flag") else ""
             return (f'<article class="pzc" data-pc="{x["pcode"]}" data-d="{slug(x["district"])}" data-k="{e(key)}">'
                     f'<div class="pc-t"><b>{e(title)}</b><span>{e(sub)}</span></div>{town}'
@@ -1364,6 +1394,7 @@ class Site:
   </div>
   {self.hero_map()}
 </div></section>
+{self.postal_box()}
 {self.svc_row()}
 <section class="sec s-stats"><div class="wrap"><ul class="h-stats">{hero_stats}</ul>
   <p class="home-go"><a class="btn line" data-nav="directory" href="{self.link("directory", cur="home")}">{icon("grid")}{s("explore_h")}{icon("arrow")}</a></p>
@@ -1379,6 +1410,7 @@ class Site:
         keys = [k for k in STR if k.startswith(("c_", "sh_", "dlg_", "pl_", "f_", "s_"))]
         v = ("?v=" + asset_v("offices.js")) if LIVE else ""
         va = ("?v=" + asset_v("ask.js")) if LIVE else ""
+        vp = ("?v=" + asset_v("postal.js")) if LIVE else ""
         js = {"ne": self.lang == "ne", "multi": MULTI, "result1": s("js_result1"), "resultN": s("js_resultN"),
               "shown1": s("js_shown1"), "shownN": s("js_shownN"), "seeAll": s("js_seeall"), "map1": s("js_map1"), "mapN": s("js_mapN"),
               "pages": {p: {"t": (s(PLAIN[p][0]) if p in PLAIN else s("gi_title") if p == "get-involved" else (COL[p][1][self.L] if p in COL else MEN[p][3][self.L])), "u": lk(p),
@@ -1386,7 +1418,7 @@ class Site:
               "titles": {p: self.title(p) for p in PAGE_IDS},
               "c": {k: s(k) for k in keys}, "st": {k: s("st_" + k) for k in ST_ICON}, "std": {k: s("st_" + k + "_d") for k in ST_ICON},
               "levels": {k: LEVELS[k][self.L] for k in LEVELS}, "noneH": s("none_h"), "noneP": s("none_p"), "suggest": s("suggest"),
-              "data": up + self.base + "offices.js" + v, "ask": up + self.base + "ask.js" + va, "askIcon": up + self.base + "assets/favicon.svg", "askTry": ASK_TRY[self.L],
+              "data": up + self.base + "offices.js" + v, "ask": up + self.base + "ask.js" + va, "postal": up + self.base + "postal.js" + vp, "askIcon": up + self.base + "assets/favicon.svg", "askTry": ASK_TRY[self.L],
               "share": CANON + ("" if self.lang == "en" else "ne/"),
               "o": (up + "o/") if MULTI else CANON + ("" if self.lang == "en" else "ne/") + "o/", "dir": DIRECTORY_URL, "issues": ISSUES,
               "read": s("read"), "mon": MON_EN if self.lang == "en" else MON_NE, "nosite": s("w_nosite"), "all": s("d_all")}
@@ -1659,6 +1691,18 @@ def build_ask(en, ne):
     return len(js.encode("utf-8"))
 
 
+def build_postal(en, ne):
+    """postal.js for the postal code box on the home page, once for both languages; fetched when the box is first used."""
+    rows = []
+    for x, a, b in zip(en.postal["rows"], en.postal_words(), ne.postal_words()):
+        assert a["key"] == b["key"]
+        rows.append([x["pcode"], x["lcode"], x["ward"], [a["title"], b["title"]], [a["sub"], b["sub"]], [a["town"], b["town"]] if a["town"] else 0, x["name"], 1 if x.get("flag") else 0])
+    js = ("/* GovTech Nepal: the postal codes as the list prints them; a name worked out by us is in the sixth place. Written by scripts/build.py, do not edit by hand. */\n"
+          "window.GTN_POSTAL=" + json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    (OUT / "postal.js").write_text(js, encoding="utf-8")
+    return len(js.encode("utf-8"))
+
+
 def write_pwa(out):
     """The live site as an installable app: site.webmanifest and sw.js in the site root.
 
@@ -1732,6 +1776,7 @@ def main():
     en, ne = Site("en", arg("--ne-url", "ne/index.html")), Site("ne", arg("--en-url", "../index.html"))
     print("offices.js", build_data(en, ne), "bytes")
     print("ask.js", build_ask(en, ne), "bytes")
+    print("postal.js", build_postal(en, ne), "bytes")
     print("en", en.build())
     print("ne", ne.build())
     if LIVE and MULTI:
