@@ -1210,7 +1210,7 @@ class Site:
             town, t = "", towns.get(x["lcode"])
             if t:
                 name = f'{t["en"] if en else t["ne"]} {TYPE[t["type"]][self.L]}'
-                town = f'<p class="pc-town">{icon("map")}<span><b>{e(name)}</b> <small>{s("pc_worked")}</small></span></p>'
+                town = f'<p class="pc-town">{icon("district")}<span><b>{e(name)}</b> <small>{s("pc_worked")}</small></span></p>'
                 key += " " + " ".join([t["en"], t["ne"], *TYPE[t["type"]]]).lower()
             flag = f'<p class="pc-flag">{icon("info")}<span>{s("pc_flag")}</span></p>' if x.get("flag") else ""
             return (f'<article class="pzc" data-pc="{x["pcode"]}" data-d="{slug(x["district"])}" data-k="{e(key)}">'
