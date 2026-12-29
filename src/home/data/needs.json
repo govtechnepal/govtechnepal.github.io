@@ -372,11 +372,11 @@
   {
    "id": "voter",
    "t": [
-    "Voter registration and voter ID",
-    "मतदाता नामावली र मतदाता परिचयपत्र"
+    "Voter registration and voter card",
+    "मतदाता दर्ता र मतदाता परिचयपत्र"
    ],
    "to": {
-    "o": "ecn"
+    "svc": "voter"
    },
    "basis": "read",
    "k": "voter, matdata, मतदाता, election, nirbachan, nirwachan, निर्वाचन, chunab, chunav, चुनाव, vote, voter id, voter card, मतदाता परिचयपत्र"

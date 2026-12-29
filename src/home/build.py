@@ -952,7 +952,7 @@ class Site:
 <h2 class="sec-h">{icon("alert")}{s("ab_not_h")}</h2><p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
 {self.faq_html("about", "faq-in", only="site")}
 <div class="people"><h2 class="sec-h">{icon("users")}{s("ab_who_h")}</h2><ul>{self.people_list()}</ul></div>
-<h2 class="sec-h" id="photos">{icon("info")}{s("ab_photo_h")}</h2><p class="sec-lead wide">{s("ab_photo_p")}</p><ul class="credits">{self.photo_credits()}</ul><p class="sec-lead wide">{s("ab_photo_svc")}</p><ul class="credits">{self.svc_credits()}</ul>
+<h2 class="sec-h" id="photos">{icon("info")}{s("ab_photo_h")}</h2><p class="sec-lead wide">{s("ab_photo_p")}</p><ul class="credits">{self.photo_credits()}</ul><p class="sec-lead wide">{s("ab_photo_svc")}</p><ul class="credits">{self.svc_credits()}</ul><p class="sec-lead wide">{s("ab_photo_own")}</p><ul class="credits">{self.svc_own_credits()}</ul>
 <p class="cta"><a class="btn primary" data-nav="get-involved" href="{self.link("get-involved", cur="about")}">{icon("plus")}{s("ab_join")}</a>
 <a class="btn line" href="{self.site}about/">{s("ab_more")}{icon("arrow")}</a></p>
 {self.more("about")}</div>'''
@@ -965,12 +965,8 @@ class Site:
     SVC_PHOTOS = {
         "passport": ("Nepal Passport.jpg", "Ram nam", "CC0 1.0", "zero/1.0", "Cover of a Nepali passport", "नेपाली राहदानीको आवरण"),
         "enid": ("National Identity Card (Nepal).png", "Government of Nepal", "", "", "Blank format of the national identity card", "राष्ट्रिय परिचयपत्रको खाली ढाँचा"),
-        "driving-licence": ("Motorbike traffic on a street in Kathmandu (2026-11-23-1429).jpg", "Vysakh Premkumar", "CC BY-SA 4.0", "by-sa/4.0", "Motorcycles on a street in Kathmandu", "काठमाडौँको सडकमा मोटरसाइकल"),
-        "ntc-esim": ("Nepal Telecom Building Sundhara.jpg", "Ganesh Paudel", "CC BY-SA 4.0", "by-sa/4.0", "Nepal Telecom building, Sundhara", "नेपाल टेलिकमको भवन, सुन्धारा"),
         "police-report": ("District police office Baitadi, Nepal.jpg", "Nirajan pant", "CC BY-SA 4.0", "by-sa/4.0", "District Police Office, Baitadi", "जिल्ला प्रहरी कार्यालय, बैतडी"),
-        "pan": ("Finance ministry of Nepal.jpeg", "Nirjal stha", "CC BY-SA 4.0", "by-sa/4.0", "Ministry of Finance", "अर्थ मन्त्रालय"),
         "noc": ("Education Ministry 02.jpg", "Krish Dulal", "CC BY-SA 3.0", "by-sa/3.0", "Ministry of Education", "शिक्षा मन्त्रालय"),
-        "loksewa": ("पुस्तकालय मा अध्ययन गर्दै पाठकहरु.jpg", "लेखराज जोशी", "CC BY-SA 4.0", "by-sa/4.0", "A hand writing in a register", "रजिस्टरमा लेख्दै गरेको हात"),
         "traffic-fine": ("Traffic Police officer during Maha Shivaratri Celebrations near Jaya Bageshwori Road, Kathmandu, Nepal-070A6986.jpg", "Bijay Chaurasia", "CC BY-SA 4.0", "by-sa/4.0", "A traffic police officer in Kathmandu", "काठमाडौँमा ट्राफिक प्रहरी"),
         "rates": ("Various Two-Rupee coins from Nepal.jpg", "Billjones94", "CC BY-SA 4.0", "by-sa/4.0", "Nepali two-rupee coins", "नेपाली दुई रुपैयाँका सिक्का"),
         "imei": ("Mobile phone IMEI.jpg", "Echtner", "CC BY 3.0", "by/3.0", "The IMEI label of a phone", "फोनको IMEI लेबल"),
@@ -980,12 +976,29 @@ class Site:
         "postal": ("Mailbox in General Post Office.jpg", "Gaurav Dhwaj Khadka", "CC BY-SA 4.0", "by-sa/4.0", "Letter box in the General Post Office, Kathmandu", "गोश्वारा हुलाक कार्यालयको पत्र मञ्जुषा, काठमाडौँ"),
     }
 
+    # Pictures NB supplied on 29 Dec 2026, made by gen_svc_supplied.py: (what it shows in English, in Nepali, whose mark it is or None).
+    # The site claims no licence for them. The Nagarik App has one logo for each language: assets/svc/nagarik-app-en.webp and -ne.webp.
+    SVC_OWN = {
+        "driving-licence": ("Sample of the driving licence card", "सवारी चालक अनुमतिपत्रको नमुना", None),
+        "voter": ("Sample of the voter card", "मतदाता परिचयपत्रको नमुना", None),
+        "pan": ("Sample of the PAN card", "स्थायी लेखा नम्बर परिचयपत्रको नमुना", None),
+        "ntc-esim": ("Nepal Telecom's eSIM picture", "नेपाल टेलिकमको eSIM को तस्बिर", ("Nepal Telecom", "नेपाल टेलिकम")),
+        "loksewa": ("Mark of the Public Service Commission", "लोक सेवा आयोगको चिह्न", ("Public Service Commission", "लोक सेवा आयोग")),
+        "nagarik-app": ("Logo of the Nagarik App", "नागरिक एपको लोगो", ("Nagarik App, Government of Nepal", "नागरिक एप, नेपाल सरकार")),
+    }
+    SVC_SAMPLE = ("enid", "driving-licence", "voter", "pan")  # pictures of a card, marked as a sample
+
+    def svc_own_credits(self):
+        s, L = self.s, self.L
+        return "".join(f'<li><b>{e(SVC_TILE[k][1][L])}</b>: {e(v[L])}. {s("ab_photo_sup")}{f", {s("ab_photo_mark")} {e(v[2][L])}" if v[2] else ""}</li>' for k, v in self.SVC_OWN.items())
+
     def svc_photo(self, sid):
-        """The picture of a service: its photo under a light GovTech blue layer, or its real logo on the same ground."""
-        if sid in self.SVC_PHOTOS:
-            return f'<span class="svp"><img src="{self.base}assets/svc/{sid}.webp" alt="" loading="lazy" decoding="async" width="480" height="300"></span>'
-        logo = {"nagarik-app": "svc-nagarik-app.png"}[sid]
-        return f'<span class="svp is-logo"><img src="{self.base}assets/logos/{logo}" alt="" loading="lazy" decoding="async" width="64" height="64"></span>'
+        """The picture of a service: a photo, a sample card or a logo, all in one shape. Cards are marked as samples."""
+        assert sid in self.SVC_PHOTOS or sid in self.SVC_OWN, sid
+        f = f"{sid}-{self.lang}" if sid == "nagarik-app" else sid
+        flat = " flat" if sid in self.SVC_OWN or sid in ("enid", "passport") else ""  # already on the pale ground
+        mark = f'<em class="svp-m">{self.s("sv_sample")}</em>' if sid in self.SVC_SAMPLE else ""
+        return f'<span class="svp{flat}"><img src="{self.base}assets/svc/{f}.webp" alt="" loading="lazy" decoding="async" width="480" height="300">{mark}</span>'
 
     def postal_box(self):
         """The postal code search as a service card: a tile opens it in the pop-up, on the home page and on the Services page.
@@ -999,14 +1012,13 @@ class Site:
                 f'<a class="pch-all" data-nav="postal" href="{act}">{s("pch_every")}{icon("arrow")}</a></form></article>')
 
     def svc_row(self):
-        """The services box of the home page: the ten service guides, the postal code search and the exchange rates, all as the same small card.
+        """The services box of the home page: the service guides and the postal code search, twelve equal small cards. Exchange rates are on the Services page.
         The postal code tile opens its search here on the home page; the others open their card on the Services page."""
         s = self.s
         tile = lambda href, art, t, sub, more="": f'<a class="sv" href="{href}"{more}>{art}<span class="sv-t"><b>{e(t)}</b><small>{e(sub)}</small></span></a>'
         cards = [tile(self.link("services", "svc-" + x["id"], "home"), self.svc_photo(x["id"]), self.pick(x["title"]), self.pick(x["short"])) for x in self.services]
         own = lambda sid: (SVC_TILE[sid][1][self.L], SVC_TILE[sid][2][self.L])
         cards.insert(5, tile(self.link("postal", cur="home"), self.svc_photo("postal"), *own("postal"), ' data-sp="dx-postal"'))
-        cards.append(tile(self.link("services", "dx-rates", "home"), self.svc_photo("rates"), *own("rates")))
         store = f'<div class="sp-store" data-sp-store hidden>{self.postal_box()}</div>' if MULTI else ""  # the one-file preview has the card on its Services page
         return (f'<section class="sec s-svc" id="services-home"><div class="wrap"><div class="sv-head"><h2 class="sv-h">{s("sv_home_h")}</h2><p>{s("sv_home_p")}</p></div>'
                 f'<div class="sv-row">{"".join(cards)}</div>'
@@ -1090,7 +1102,7 @@ class Site:
                 parts.append(f'<h3>{s("sv_notes")}</h3><ul class="svc-list">' + "".join(f"<li>{e(pk(t))}</li>" for t in x["notes"]) + "</ul>")
             if x.get("gap"):
                 parts.append(f'<p class="svc-gap">{icon("clock")}<span><b>{s("sv_gap")}:</b> {e(pk(x["gap"]))}</span></p>')
-            parts.append(f'<p class="svc-src">{e(s("sv_src").format(date=self.date(self.svc_read)))} {ext(x["src"], host(x["src"]))}</p>')
+            parts.append(f'<p class="svc-src">{e(s("sv_src").format(date=self.date(x.get("read_on") or self.svc_read)))} {ext(x["src"], host(x["src"]))}</p>')
             ok = x.get("confirmed") == "yes"
             html = (f'<article class="sp" id="svc-{x["id"]}" data-sp-t="{e(pk(x["title"]))}"><header class="sp-h">{self.svc_photo(x["id"])}<div class="sp-ht">'
                     f'<h2 class="dlg-h">{e(pk(x["title"]))}</h2><p class="dlg-sub">{e(pk(x["office"]))}</p>'
@@ -1274,9 +1286,9 @@ class Site:
         A tile opens its set (the pd-<id> card of data_view) in the pop-up; from the home page it leads to the Data page with that card open."""
         s, pk, by = self.s, self.pick, {x["id"]: x for x in self.stats["sets"]}
         ch = lambda i, n: by[i]["charts"][n]["rows"]
-        def bars(rows, name, top):
+        def bars(rows, name, top, fig=None):
             return '<ul class="bt-bars">' + "".join(
-                f'<li><span>{e(pk(name(r)))}</span><b>{self.short(v)}</b><i><u style="width:{100 * v / top:.1f}%"></u></i></li>' for r, v in rows) + "</ul>"
+                f'<li><span>{e(pk(name(r)))}</span><b>{(fig if fig and i else self.short)(v)}</b><i><u class="c{(1, 2, 3)[i] if len(rows) > 2 else (1, 3)[i] if fig else (3, 1)[i]}" style="width:{100 * v / top:.1f}%"></u></i></li>' for i, (r, v) in enumerate(rows)) + "</ul>"
         def cols(rows, main):
             top = max(r["v"] for r in rows)
             return '<ul class="bt-cols" aria-hidden="true">' + "".join(
@@ -1287,21 +1299,20 @@ class Site:
         names = by["payments"]["charts"][0]["names"]
         split = ('<div class="bt-split" aria-hidden="true">' + "".join(f'<i class="c{k}" style="flex-grow:{r["v"] / 1e5:.1f}"></i>' for r, k in zip(four, (1, 3))) + '</div><ul class="bt-key">'
                  + "".join(f'<li><i class="k c{k}"></i>{e(pk(r["t"]))} <b>{self.short(r["v"])}</b></li>' for r, k in zip(four, (1, 3))) + "</ul>")
-        T = [("nid", "nid", "hd_nid", nid[0]["v"], s("bt_nid"), bars([(r, r["v"]) for r in nid], lambda r: r["s"], nid[0]["v"]), "hd_es", True),
-             ("vot", "voters", "hd_vot", by["voters"]["tiles"][0]["v"], s("bt_vot"), self.pv_map(vot, own=MULTI or cur == "home"), "hd_ec", False),
-             ("pas", "passport", "hd_pas", pas[main]["v"], s("bt_pas").format(y=pk(pas[main]["t"])), cols(pas, main), "hd_es", False),
-             ("lic", "licence", "hd_lic", lic[0]["v"], s("bt_lic"), f'<p class="bt-p">{s("bt_lic2").format(n=self.big(lic[1]["v"]))}</p>', "hd_es", True),
-             ("g4", "telecom", "hd_4g", by["telecom"]["tiles"][1]["v"], s("bt_sub"), split, "hd_nta", False),
-             ("fib", "telecom", "hd_ftth", fib[-1]["v"], s("bt_sub"), cols(fib, len(fib) - 1), "hd_nta", False),
-             ("qr", "payments", "hd_qr", qr["v"][1], s("bt_qr"), bars([(n, v) for n, v in zip(names, qr["v"])], lambda n: n, max(qr["v"])), "hd_nrb", False)]
+        T = [("nid", "nid", "hd_nid", nid[0]["v"], s("bt_nid"), bars([(r, r["v"]) for r in nid], lambda r: r["s"], nid[0]["v"]), "hd_es"),
+             ("vot", "voters", "hd_vot", by["voters"]["tiles"][0]["v"], s("bt_vot"), self.pv_map(vot, own=MULTI or cur == "home"), "hd_ec"),
+             ("pas", "passport", "hd_pas", pas[main]["v"], s("bt_pas").format(y=pk(pas[main]["t"])), cols(pas, main), "hd_es"),
+             ("lic", "licence", "hd_lic", lic[0]["v"], s("bt_lic"), bars([(s("bt_lic1"), lic[0]["v"]), (s("bt_lic2"), lic[1]["v"])], lambda t: {"en": t, "ne": t}, lic[0]["v"], self.big), "hd_es"),
+             ("g4", "telecom", "hd_4g", by["telecom"]["tiles"][1]["v"], s("bt_sub"), split, "hd_nta"),
+             ("fib", "telecom", "hd_ftth", fib[-1]["v"], s("bt_sub"), cols(fib, len(fib) - 1), "hd_nta"),
+             ("qr", "payments", "hd_qr", qr["v"][1], s("bt_qr"), bars([(n, v) for n, v in zip(names, qr["v"])], lambda n: n, max(qr["v"])), "hd_nrb")]
         li = []
-        for k, (cls, sid, t, n, cap, vis, src, news) in enumerate(T):
-            assert not news or by[sid].get("news")
+        for k, (cls, sid, t, n, cap, vis, src) in enumerate(T):
             v, unit = self.nu(n)
             sp = "" if cur == "home" and MULTI else f' data-sp="pd-{sid}"'
             li.append(f'<li class="bt bt-{cls}" style="--i:{k}"><a href="{self.link("data", "pd-" + sid, cur)}"{sp}>'
                       f'<span class="bt-t">{s(t)}{icon("arrow")}</span><div class="bt-h"><b class="bt-n">{v}{f" <small>{unit}</small>" if unit else ""}</b><span class="bt-c">{e(cap)}</span></div>'
-                      f'<div class="bt-v">{vis}</div><span class="bt-s">{s(src)}{f"<em>{s("bt_news")}</em>" if news else ""}</span></a></li>')
+                      f'<div class="bt-v">{vis}</div><span class="bt-s">{s(src)}</span></a></li>')
         return f'<ul class="bt-g{" bt-full" if cur == "data" else ""}" data-rise>{"".join(li)}</ul>'
 
     def data_view(self):
@@ -1330,7 +1341,7 @@ class Site:
             for g in x["charts"]:
                 tab = g.get("tab")
                 tab = pk(tab) if isinstance(tab, dict) else s("dt_tab").format(n=tr(tab)) if tab else ""
-                wide = g.get("wide") or g["k"] in ("line", "steps", "rows") or x["id"] == "passport"
+                wide = g.get("wide") or g["k"] in ("line", "steps", "rows") or x["id"] in ("passport", "voters")  # one alone in its row takes the full width
                 groups.append(f'<section class="pd-g{" wide" if wide else ""}"><h3>{e(pk(g["t"]))}{f" <small>{e(tab)}</small>" if tab else ""}</h3>{draw[g["k"]](g)}</section>')
             news = f'<p class="pd-news"><b>{icon("chat")}{e(pk(x["news"]["by"]))}</b>{e(pk(x["news"]["p"]))}</p>' if x.get("news") else ""
             notes = "".join(f'<p class="pd-note">{e(pk(n))}</p>' for n in x.get("notes", []))

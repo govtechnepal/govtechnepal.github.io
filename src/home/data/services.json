@@ -1,8 +1,8 @@
 {
  "read_on": "2026-12-28",
  "note": {
-  "en": "Ten services people ask about most, each read on its official page on 28 Dec 2026. A card shows only what that page states; what could not be read there is listed as not in yet.",
-  "ne": "मानिसले सबैभन्दा धेरै सोध्ने दश सेवा, प्रत्येक २०२६ डिसेम्बर २८ मा आफ्नै आधिकारिक पृष्ठमा पढिएको। कार्डमा त्यही पृष्ठले भनेको कुरा मात्र छ; त्यहाँ पढ्न नसकिएको कुरा \"अझै राखिएको छैन\" भनी देखाइएको छ।"
+  "en": "Eleven services people ask about most, each read on its official page on 28 or 29 Dec 2026. A card shows only what that page states; what could not be read there is listed as not in yet.",
+  "ne": "मानिसले सबैभन्दा धेरै सोध्ने एघार सेवा, प्रत्येक २०२६ डिसेम्बर २८ वा २९ मा आफ्नै आधिकारिक पृष्ठमा पढिएको। कार्डमा त्यही पृष्ठले भनेको कुरा मात्र छ; त्यहाँ पढ्न नसकिएको कुरा \"अझै राखिएको छैन\" भनी देखाइएको छ।"
  },
  "services": [
   {
@@ -326,6 +326,97 @@
     "ne": "शुल्क, नवीकरणका चरण, र यातायात व्यवस्था विभागले के भन्छ: त्यसको साइट खुलेन।"
    },
    "kw": "driving licence license lisence renew sawari chalak anumati patra लाइसेन्स नवीकरण edlvrs"
+  },
+  {
+   "id": "voter",
+   "confirmed": "yes",
+   "read_on": "2026-12-29",
+   "title": {
+    "en": "Voter list and voter card",
+    "ne": "मतदाता नामावली र मतदाता परिचयपत्र"
+   },
+   "short": {
+    "en": "Register as a voter",
+    "ne": "मतदातामा नाम दर्ता"
+   },
+   "office": {
+    "en": "Election Commission, Nepal",
+    "ne": "निर्वाचन आयोग, नेपाल"
+   },
+   "sum": {
+    "en": "Start your registration on the voter list online, or correct and move an entry you already have.",
+    "ne": "मतदाता नामावलीमा नाम दर्ता अनलाइन सुरु गर्नुहोस्, वा भइसकेको नामावली सच्याउनुहोस् र सार्नुहोस्।"
+   },
+   "start": "https://applyvr.election.gov.np/",
+   "src": "https://election.gov.np/np/page/register-to-vote",
+   "links": [
+    {
+     "t": {
+      "en": "Find your name on the voter list",
+      "ne": "मतदाता नामावलीमा नाम खोज्नुहोस्"
+     },
+     "u": "https://election.gov.np/np/page/voter-list-db"
+    }
+   ],
+   "steps": [
+    {
+     "en": "On the online system choose New registration. With a national ID, enter its number, your date of birth in AD and your first name in English. Without one, start with your mobile number.",
+     "ne": "अनलाइन प्रणालीमा नयाँ दर्ता छान्नुहोस्। राष्ट्रिय परिचयपत्र भए त्यसको नम्बर, जन्म मिति (ई.सं.) र अङ्ग्रेजीमा पहिलो नाम राख्नुहोस्। नभए मोबाइल नम्बरबाट सुरु गर्नुहोस्।"
+    },
+    {
+     "en": "Go to the District Election Office, or the registration place the Commission names, with your citizenship certificate.",
+     "ne": "नेपाली नागरिकताको प्रमाणपत्र लिएर जिल्ला निर्वाचन कार्यालय वा आयोगले तोकेको दर्तास्थलमा जानुहोस्।"
+    },
+    {
+     "en": "Fill in the Commission's voter list form.",
+     "ne": "आयोगले तोकेको मतदाता नामावली सङ्कलन फाराम भर्नुहोस्।"
+    },
+    {
+     "en": "Have your photo taken. There is no charge for the photo.",
+     "ne": "फोटो खिचाउनुहोस्। फोटोको कुनै शुल्क लाग्दैन।"
+    },
+    {
+     "en": "Give your fingerprints, which are taken electronically.",
+     "ne": "औँलाको छाप दिनुहोस्। छाप विद्युतीय माध्यमबाट लिइन्छ।"
+    },
+    {
+     "en": "Keep the slip you receive as proof that your name is registered.",
+     "ne": "दर्ता भएपछि पाइने अर्धकट्टी नाम दर्ताको प्रमाणका रूपमा सुरक्षित राख्नुहोस्।"
+    }
+   ],
+   "needs": [
+    {
+     "en": "Citizenship certificate",
+     "ne": "नेपाली नागरिकताको प्रमाणपत्र"
+    },
+    {
+     "en": "If you now live at another permanent address: your migration certificate, or your marriage registration certificate if you moved by marriage",
+     "ne": "नागरिकतामा भएकोभन्दा फरक ठेगानामा स्थायी बसोबास भए: बसाइँ सरी आएको प्रमाणपत्र, वा विवाह गरी आएको भए विवाह दर्ता प्रमाणपत्र"
+    },
+    {
+     "en": "If the citizenship certificate does not show your birth, age or address, the officer may ask for a land ownership certificate, an academic certificate, a passport or a driving licence, or a ward recommendation",
+     "ne": "नागरिकताबाट जन्म, उमेर वा बासस्थान नखुले अधिकारीले जग्गाधनी पुर्जा, शैक्षिक प्रमाणपत्र, राहदानी वा सवारी चालक अनुमतिपत्र, वा वडाको सिफारिस माग्न सक्छन्"
+    }
+   ],
+   "notes": [
+    {
+     "en": "You are registered at the address where you live permanently.",
+     "ne": "नाम स्थायी बसोबासको ठेगानामा दर्ता हुन्छ।"
+    },
+    {
+     "en": "Toll-free number of the Commission: 1102.",
+     "ne": "आयोगको टोल फ्री नम्बर: ११०२।"
+    },
+    {
+     "en": "The registration steps come from the Commission's voter education page, which shows no date. The online system was read on its first screens only.",
+     "ne": "दर्ताका चरण आयोगको मतदाता शिक्षाको पृष्ठबाट लिइएका हुन्, जहाँ मिति छैन। अनलाइन प्रणालीका सुरुका पर्दा मात्र पढिएका हुन्।"
+    }
+   ],
+   "gap": {
+    "en": "How and when the voter card itself is given.",
+    "ne": "मतदाता परिचयपत्र कसरी र कहिले पाइन्छ भन्ने।"
+   },
+   "kw": "voter card voter id voter list registration register to vote matdata parichaya patra matdata namawali darta election commission मतदाता परिचयपत्र मतदाता नामावली दर्ता निर्वाचन आयोग"
   },
   {
    "id": "ntc-esim",
