@@ -1910,7 +1910,7 @@
    },
    "by": "",
    "url": "https://mail.nepal.gov.np/",
-   "opened": false,
+   "opened": true,
    "free": null,
    "account": "in",
    "service": "",
@@ -2654,7 +2654,7 @@
    },
    "by": "",
    "url": "https://newrmis.fcgo.gov.np/",
-   "opened": false,
+   "opened": true,
    "free": null,
    "account": "in",
    "service": "",
@@ -2674,8 +2674,8 @@
    "name": "Revenue Portal",
    "name_ne": "",
    "what": {
-    "en": "Pay revenue owed to the Government of Nepal online.",
-    "ne": "नेपाल सरकारलाई तिर्नुपर्ने राजस्व अनलाइन तिर्ने।"
+    "en": "Pay revenue owed to the federal and province governments online.",
+    "ne": "सङ्घीय र प्रदेश सरकारलाई तिर्नुपर्ने राजस्व अनलाइन तिर्ने।"
    },
    "office": {
     "id": "o-fcgo",
@@ -2684,9 +2684,12 @@
    },
    "by": "",
    "url": "https://revenue.fcgo.gov.np/",
-   "opened": false,
-   "free": null,
-   "account": "",
+   "opened": true,
+   "free": {
+    "en": "Read the guide on how revenue is classified, and open the page for local level payments.",
+    "ne": "राजस्व वर्गीकरणको मार्गदर्शिका पढ्ने र स्थानीय तहको भुक्तानी पृष्ठ खोल्ने।"
+   },
+   "account": "own",
    "service": "",
    "kw": "revenue payment e-payment rajaswa tirne voucher राजस्व भुक्तानी भौचर",
    "short": "",
@@ -2714,8 +2717,11 @@
    },
    "by": "",
    "url": "https://sutrarevenue.fcgo.gov.np/",
-   "opened": false,
-   "free": null,
+   "opened": true,
+   "free": {
+    "en": "Read the guide on how revenue is classified and create an account.",
+    "ne": "राजस्व वर्गीकरणको मार्गदर्शिका हेर्ने र खाता बनाउने।"
+   },
    "account": "in",
    "service": "",
    "kw": "llrp local revenue palika kar sutra स्थानीय तह राजस्व पालिका",
@@ -2744,8 +2750,11 @@
    },
    "by": "",
    "url": "https://dailybudgetary.fcgo.gov.np",
-   "opened": false,
-   "free": null,
+   "opened": true,
+   "free": {
+    "en": "See the day's government revenue, grants and spending against the budget, pick a date, print or export to Excel.",
+    "ne": "सरकारको दैनिक राजस्व, अनुदान र खर्च बजेटसँग तुलना गरेर हेर्ने, मिति छान्ने, छाप्ने वा एक्सेलमा निकाल्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "daily budget expenditure revenue kharcha दैनिक खर्च राजस्व बजेट",
@@ -2804,9 +2813,9 @@
    },
    "by": "",
    "url": "http://tms.pfmtc.gov.np/",
-   "opened": false,
+   "opened": true,
    "free": null,
-   "account": "",
+   "account": "in",
    "service": "",
    "kw": "tms training talim pfmtc तालिम",
    "short": "TMS",
@@ -2931,7 +2940,10 @@
    "by": "",
    "url": "http://gunaso.nrb.org.np/",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "File a complaint, track one by its registration number, and read the guidelines.",
+    "ne": "गुनासो दर्ता गर्ने, दर्ता नम्बरबाट गुनासोको अवस्था हेर्ने र निर्देशिका पढ्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "bank complaint gunaso nrb बैंक गुनासो उजुरी राष्ट्र बैंक",
@@ -2990,9 +3002,12 @@
    },
    "by": "",
    "url": "https://goaml.fiu.nrb.org.np/PRD/Home",
-   "opened": false,
-   "free": null,
-   "account": "",
+   "opened": true,
+   "free": {
+    "en": "Read notices, watch a video on how to register, and see a sample nomination letter for the compliance officer.",
+    "ne": "सूचना पढ्ने, दर्ता गर्ने तरिकाको भिडियो र अनुपालन अधिकृत मनोनयन पत्रको नमुना हेर्ने।"
+   },
+   "account": "own",
    "service": "",
    "kw": "goaml fiu money laundering str ttr सम्पत्ति शुद्धीकरण वित्तीय जानकारी इकाई",
    "short": "goAML",
@@ -3021,8 +3036,11 @@
    "by": "",
    "url": "https://jobs.nrb.org.np/",
    "opened": true,
-   "free": null,
-   "account": "",
+   "free": {
+    "en": "See the list of job openings and advertisement details.",
+    "ne": "खुला पदहरूको सूची र विज्ञापन विवरण हेर्ने।"
+   },
+   "account": "in",
    "service": "",
    "kw": "nrb vacancy job jagir application राष्ट्र बैंक जागिर दरखास्त विज्ञापन",
    "short": "",
@@ -3084,7 +3102,10 @@
    "by": "",
    "url": "https://www.sebon.gov.np/grievance",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Fill the complaint form and check a complaint's status.",
+    "ne": "उजुरी फाराम भर्ने र उजुरीको अवस्था हेर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "sebon complaint share investor gunaso धितोपत्र बोर्ड गुनासो सेयर",
@@ -3113,7 +3134,7 @@
    },
    "by": "",
    "url": "https://iportal.epf.org.np/",
-   "opened": false,
+   "opened": true,
    "free": null,
    "account": "in",
    "service": "",
@@ -3143,8 +3164,11 @@
    },
    "by": "",
    "url": "https://onlinekyc.epf.org.np/ContributorKYC",
-   "opened": false,
-   "free": null,
+   "opened": true,
+   "free": {
+    "en": "See which documents and details the KYC needs before starting, without an account.",
+    "ne": "केवाईसी भर्नुअघि चाहिने कागजात र विवरणको सूची खाता नबनाई हेर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "epf kyc sanchaya kosh केवाईसी सञ्चय कोष",
@@ -3173,9 +3197,9 @@
    },
    "by": "",
    "url": "https://vacancy.epf.org.np/",
-   "opened": false,
+   "opened": true,
    "free": null,
-   "account": "",
+   "account": "own",
    "service": "",
    "kw": "epf vacancy job सञ्चय कोष जागिर दरखास्त",
    "short": "",
@@ -3203,8 +3227,11 @@
    },
    "by": "",
    "url": "https://eservice.nlk.org.np/",
-   "opened": false,
-   "free": null,
+   "opened": true,
+   "free": {
+    "en": "Register for the e-service, open the enrolment form for a CIT contribution or pension, and watch tutorials.",
+    "ne": "ई-सेवामा दर्ता गर्ने, नागरिक लगानी कोषको योगदान वा पेन्सनमा नयाँ आवेदनको फाराम खोल्ने र सिकाउने भिडियो हेर्ने।"
+   },
    "account": "in",
    "service": "",
    "kw": "cit nlk nagarik lagani kosh balance statement नागरिक लगानी कोष",
@@ -3234,7 +3261,10 @@
    "by": "",
    "url": "https://eservice.nlk.org.np/Portal/SchemeAccountOpeningKycMaster/Create",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Open the enrolment form for a CIT contribution or pension scheme.",
+    "ne": "नागरिक लगानी कोषको योगदान वा पेन्सन योजनाको नामदर्ता फाराम खोल्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "nagarik pension citizen pension scheme नागरिक पेन्सन योजना",
@@ -3264,7 +3294,10 @@
    "by": "",
    "url": "https://nlk.org.np/calculator",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Work out the pension from your instalments, or the instalment needed for a pension.",
+    "ne": "किस्ताबाट पाइने पेन्सन र चाहिएको पेन्सनका लागि लाग्ने किस्ता हिसाब गर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "pension calculator नागरिक पेन्सन क्याल्कुलेटर",
@@ -3294,7 +3327,10 @@
    "by": "",
    "url": "https://irmis.nia.gov.np/AgentLicenseRenewal",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Search an agent's details by insurer type, licence type and PAN.",
+    "ne": "बीमकको प्रकार, इजाजतपत्रको प्रकार र प्यान नम्बरबाट अभिकर्ताको विवरण खोज्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "insurance agent licence surveyor renewal beema बीमा अभिकर्ता सर्भेयर इजाजतपत्र नवीकरण",
@@ -3322,8 +3358,8 @@
     "ne": "नेपाल बीमा प्राधिकरण"
    },
    "by": "",
-   "url": "https://agentexam.nia.gov.np/agentresultlist",
-   "opened": false,
+   "url": "https://nia.gov.np/",
+   "opened": true,
    "free": null,
    "account": "",
    "service": "",
@@ -3444,7 +3480,10 @@
    "by": "",
    "url": "https://suchidarta.nia.gov.np",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Fill and send the supplier listing form.",
+    "ne": "सूचीकरणको निवेदन फाराम भर्ने र पठाउने।"
+   },
    "account": "",
    "service": "",
    "kw": "suchi darta supplier standing list सूची दर्ता आपूर्तिकर्ता",
@@ -3810,7 +3849,10 @@
    "by": "",
    "url": "https://ldims.nepalpolice.gov.np/",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Fill the form for a lost licence, bluebook or road permit, and check an application.",
+    "ne": "हराएको लाइसेन्स, ब्लुबुक वा रोड परमिटको फाराम भर्ने र निवेदनको अवस्था हेर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "lost document licence bluebook harayeko kagajat हराएको कागजात ldims traffic police",
@@ -3840,7 +3882,10 @@
    "by": "",
    "url": "https://lvims.nepalpolice.gov.np/",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Fill the five step form to report a lost vehicle.",
+    "ne": "हराएको सवारी साधनको पाँच चरणको फाराम भर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "lost vehicle stolen bike motorcycle chori हराएको सवारी lvims traffic police",
@@ -4062,7 +4107,10 @@
    "by": "",
    "url": "https://cyberbureau.nepalpolice.gov.np/report-cyber-crime/",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Download complaint forms, and see the papers needed and where to hand them in.",
+    "ne": "निवेदन फाराम डाउनलोड गर्ने, चाहिने कागजात र बुझाउने ठाउँ हेर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "cyber crime साइबर अपराध hack facebook fraud online thagi police",
@@ -4092,7 +4140,10 @@
    "by": "",
    "url": "https://nepalpolice.gov.np/ujuri-gunaso-form/",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Fill the complaint form and see the police contact numbers.",
+    "ne": "उजुरी फाराम भर्ने र प्रहरीका सम्पर्क नम्बर हेर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "police ujuri gunaso उजुरी गुनासो prahari complaint",
@@ -4122,7 +4173,10 @@
    "by": "",
    "url": "https://nepalpolice.gov.np/np-band-application",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Read the booking rules, fill the booking form and check a booking.",
+    "ne": "बुकिङका नियम पढ्ने, फाराम भर्ने र बुकिङको अवस्था हेर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "police band baja booking बैण्ड byand",
@@ -4625,9 +4679,12 @@
    },
    "by": "",
    "url": "https://eportal.hib.gov.np/",
-   "opened": false,
-   "free": null,
-   "account": "",
+   "opened": true,
+   "free": {
+    "en": "Start a new family registration, link an old membership, and open notices and tutorial videos.",
+    "ne": "नयाँ परिवार दर्ता सुरु गर्ने, पुरानो बिमितका लागि छुट्टै बाटो खोल्ने, सूचना र सिकाउने भिडियो हेर्ने।"
+   },
+   "account": "own",
    "service": "",
    "kw": "health insurance swasthya bima स्वास्थ्य बीमा renew navikaran नवीकरण HIB enrol",
    "short": "",
@@ -4655,8 +4712,11 @@
    },
    "by": "",
    "url": "https://dashboard.hib.gov.np/public/",
-   "opened": false,
-   "free": null,
+   "opened": true,
+   "free": {
+    "en": "See how many people and families are enrolled and active, health institutions by province, age groups and claims registered today.",
+    "ne": "आबद्ध र सक्रिय जनसङ्ख्या तथा परिवार, प्रदेशगत स्वास्थ्य संस्था, उमेर समूह र आज दर्ता भएका दाबी हेर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "health insurance figures swasthya bima स्वास्थ्य बीमा तथ्याङ्क dashboard",
@@ -5084,8 +5144,11 @@
    },
    "by": "",
    "url": "https://irerp.nhrc.gov.np/",
-   "opened": false,
-   "free": null,
+   "opened": true,
+   "free": {
+    "en": "Browse the research registry, the list of ethics committees, news and FAQs.",
+    "ne": "अनुसन्धान दर्ता सूची, नैतिक समितिहरूको सूची, सूचना र बारम्बार सोधिने प्रश्न हेर्ने।"
+   },
    "account": "own",
    "service": "",
    "kw": "IRERP ERB ethical approval research proposal अनुसन्धान नैतिक स्वीकृति NHRC",
@@ -5115,8 +5178,11 @@
    "by": "",
    "url": "https://npctr.nhrc.gov.np/",
    "opened": true,
-   "free": null,
-   "account": "",
+   "free": {
+    "en": "Read which studies need registration and how to register.",
+    "ne": "कुन अध्ययन दर्ता गर्नुपर्छ र कसरी गर्ने भन्ने जानकारी पढ्ने।"
+   },
+   "account": "own",
    "service": "",
    "kw": "clinical trial registry NPCTR अनुसन्धान परीक्षण",
    "short": "",
@@ -5145,8 +5211,11 @@
    "by": "",
    "url": "https://elibrary.nhrc.gov.np/",
    "opened": true,
-   "free": null,
-   "account": "",
+   "free": {
+    "en": "Browse and search theses, journals, articles and e-books.",
+    "ne": "शोधपत्र, जर्नल, लेख र ई-पुस्तक खोज्ने र हेर्ने।"
+   },
+   "account": "in",
    "service": "",
    "kw": "health research report library NHRC अनुसन्धान प्रतिवेदन",
    "short": "",
@@ -5175,7 +5244,10 @@
    "by": "",
    "url": "http://nepmed.nhrc.gov.np/",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Search articles, and see recent publications and the list of journals.",
+    "ne": "लेख खोज्ने, नयाँ प्रकाशन र जर्नलको सूची हेर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "NepMed health journal article जर्नल लेख",
@@ -5205,7 +5277,10 @@
    "by": "",
    "url": "https://nmc.org.np/search-registered-doctor/",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Search for a registered doctor.",
+    "ne": "दर्ता भएका चिकित्सक खोज्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "doctor search NMC number registered चिकित्सक डाक्टर दर्ता daktar",
@@ -5265,8 +5340,11 @@
    "by": "",
    "url": "https://cpdnmc.org.np/Account",
    "opened": true,
-   "free": null,
-   "account": "",
+   "free": {
+    "en": "See upcoming training events and common questions.",
+    "ne": "आउँदा तालिम कार्यक्रम र सोधिने प्रश्न हेर्ने।"
+   },
+   "account": "own",
    "service": "",
    "kw": "CPD doctor training points NMC तालिम",
    "short": "CPD",
@@ -5448,8 +5526,11 @@
    "by": "",
    "url": "http://donateblood.nphl.gov.np/",
    "opened": true,
-   "free": null,
-   "account": "",
+   "free": {
+    "en": "See blood donation camps, transfusion centres and donor figures.",
+    "ne": "रक्तदान शिविर, रक्तसञ्चार केन्द्र र रक्तदाताको तथ्याङ्क हेर्ने।"
+   },
+   "account": "own",
    "service": "",
    "kw": "blood donor रक्तदान raktadan BTDMS",
    "short": "BTDMS",
@@ -5479,7 +5560,7 @@
    "url": "https://report.nphl.mavorion.com/",
    "opened": true,
    "free": null,
-   "account": "",
+   "account": "in",
    "service": "",
    "kw": "NPHL lab report test प्रयोगशाला रिपोर्ट",
    "short": "",
@@ -5507,9 +5588,9 @@
    },
    "by": "",
    "url": "https://appointment-nphl.dolphin.com.np/",
-   "opened": false,
+   "opened": true,
    "free": null,
-   "account": "",
+   "account": "in",
    "service": "",
    "kw": "NPHL booking test package जाँच",
    "short": "",
@@ -5720,9 +5801,12 @@
    },
    "by": "",
    "url": "https://emis.cehrd.gov.np/",
-   "opened": false,
-   "free": null,
-   "account": "",
+   "opened": true,
+   "free": {
+    "en": "Search a school, see it on a map, and read school report cards, local level reports and counts of schools, students and teachers.",
+    "ne": "विद्यालय खोज्ने, नक्सामा हेर्ने, विद्यालय र स्थानीय तहको प्रतिवेदन तथा विद्यालय, विद्यार्थी र शिक्षकको सङ्ख्या हेर्ने।"
+   },
+   "account": "in",
    "service": "",
    "kw": "IEMIS EMIS school student data विद्यालय विद्यार्थी शैक्षिक सूचना flash",
    "short": "IEMIS",
@@ -5783,8 +5867,11 @@
    },
    "by": "",
    "url": "https://nepaknol.org.np/doe/pmb/opac_css/",
-   "opened": false,
-   "free": null,
+   "opened": true,
+   "free": {
+    "en": "Search the library catalogue, serials and external sources, and open the digital library and press clippings.",
+    "ne": "पुस्तकालयको सूचीपत्र र पत्रपत्रिका खोज्ने, डिजिटल पुस्तकालय र समाचार कटिङ खोल्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "library catalogue शिक्षा पुस्तकालय OPAC",
@@ -5940,7 +6027,10 @@
    "by": "",
    "url": "https://neb.ntc.net.np/",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "See a Class 12 result by symbol number and date of birth.",
+    "ne": "सिम्बल नम्बर र जन्ममितिबाट कक्षा १२ को नतिजा हेर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "NEB result class 12 grade 11 नतिजा natija plus two",
@@ -5970,7 +6060,10 @@
    "by": "",
    "url": "https://see.ntc.net.np/results/grade",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Look up the result with the symbol number and date of birth.",
+    "ne": "सिम्बल नम्बर र जन्ममितिबाट नतिजा हेर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "SEE result SLC class 10 एसईई नतिजा natija",
@@ -5999,9 +6092,12 @@
    },
    "by": "",
    "url": "https://exam.neb.gov.np/",
-   "opened": false,
-   "free": null,
-   "account": "",
+   "opened": true,
+   "free": {
+    "en": "See recent notices and a link for student payment for retotalling.",
+    "ne": "पछिल्ला सूचना र विद्यार्थीको पुनर्योग (रिटोटल) भुक्तानीको बाटो हेर्ने।"
+   },
+   "account": "in",
    "service": "",
    "kw": "NEB exam form class 12 परीक्षा फारम",
    "short": "",
@@ -6120,8 +6216,11 @@
    "by": "",
    "url": "http://payment.see.gov.np/StudentRetotal",
    "opened": true,
-   "free": null,
-   "account": "",
+   "free": {
+    "en": "Open the pages to pay for retotaling or certification and to view a receipt.",
+    "ne": "पुनर्योग वा प्रमाणीकरणको शुल्क तिर्ने र रसिद हेर्ने पृष्ठ खोल्ने।"
+   },
+   "account": "in",
    "service": "",
    "kw": "SEE retotal retotaling पुनर्योग fee payment",
    "short": "",
@@ -6149,9 +6248,12 @@
    },
    "by": "",
    "url": "https://catalog.nnl.gov.np/",
-   "opened": false,
-   "free": null,
-   "account": "",
+   "opened": true,
+   "free": {
+    "en": "Search the catalogue of books, theses, journals and e-resources, and browse by subject.",
+    "ne": "पुस्तक, शोधपत्र, पत्रिका र ई-स्रोतको सूची खोज्ने र विषयअनुसार हेर्ने।"
+   },
+   "account": "in",
    "service": "",
    "kw": "national library catalogue book पुस्तक सूची rastriya pustakalaya",
    "short": "",
@@ -6210,7 +6312,10 @@
    "by": "",
    "url": "https://issnnepal.online/",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Search ISSN numbers, read the guidelines and open the application pages.",
+    "ne": "आईएसएसएन नम्बर खोज्ने, निर्देशिका पढ्ने र निवेदन पृष्ठ खोल्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "ISSN journal magazine number आईएसएसएन पत्रिका",
@@ -6363,8 +6468,11 @@
    "by": "",
    "url": "https://ugcequivalence.edu.np/",
    "opened": true,
-   "free": null,
-   "account": "",
+   "free": {
+    "en": "Read how to apply, notices and common questions.",
+    "ne": "निवेदन दिने तरिका, सूचना र सोधिने प्रश्न पढ्ने।"
+   },
+   "account": "own",
    "service": "",
    "kw": "equivalence degree foreign समकक्षता samakakshata UGC bachelor master",
    "short": "",
@@ -6423,8 +6531,11 @@
    "by": "",
    "url": "https://ctevt.org.np/trainingportal/public/",
    "opened": true,
-   "free": null,
-   "account": "",
+   "free": {
+    "en": "Look for upcoming trainings by month and subject, and see providers.",
+    "ne": "महिना र विषयअनुसार आउँदा तालिम र तालिम दिने संस्था हेर्ने।"
+   },
+   "account": "own",
    "service": "",
    "kw": "CTEVT training talim तालिम सीप skill",
    "short": "",
@@ -6452,8 +6563,11 @@
    },
    "by": "",
    "url": "https://mapping.ctevt.org.np/",
-   "opened": false,
-   "free": null,
+   "opened": true,
+   "free": {
+    "en": "See technical schools and institutes on a map and filter them by province, district, trade, level and type.",
+    "ne": "प्राविधिक विद्यालय र संस्था नक्सामा हेर्ने, प्रदेश, जिल्ला, विषय, तह र प्रकारअनुसार छान्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "CTEVT institute school map नक्सा शिक्षालय",
@@ -6669,8 +6783,11 @@
    "by": "",
    "url": "https://nkcs.org.np/dkrml/catalog/opac_css/index.php",
    "opened": true,
-   "free": null,
-   "account": "",
+   "free": {
+    "en": "Search the catalogue, and see periodicals and new additions.",
+    "ne": "पुस्तक सूची खोज्ने, पत्रपत्रिका र नयाँ थपिएका सामग्री हेर्ने।"
+   },
+   "account": "in",
    "service": "",
    "kw": "library catalogue DKRML पुस्तकालय",
    "short": "",
@@ -6699,8 +6816,11 @@
    "by": "",
    "url": "https://nkcs.org.np/dkrml/elibrary/pages/home.php?login=true",
    "opened": true,
-   "free": null,
-   "account": "",
+   "free": {
+    "en": "Browse and search the collections.",
+    "ne": "सङ्ग्रह खोज्ने र हेर्ने।"
+   },
+   "account": "own",
    "service": "",
    "kw": "e-library DKRML ई-पुस्तकालय",
    "short": "",
@@ -6852,7 +6972,10 @@
    "by": "",
    "url": "https://www.ntc.net.np/recharge",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Recharge without an account, with a card PIN or a digital wallet.",
+    "ne": "खाता नबनाई कार्डको पिन वा डिजिटल वालेटबाट रिचार्ज गर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "ntc recharge topup namaste pay khalti esewa रिचार्ज",
@@ -6882,7 +7005,10 @@
    "by": "",
    "url": "https://gsmbl.ntc.net.np/",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Check the monthly bill of a postpaid mobile, landline or lease line.",
+    "ne": "पोस्टपेड मोबाइल, ल्यान्डलाइन र लिज लाइनको मासिक बिल हेर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "ntc bill payment postpaid landline pstn बिल भुक्तानी",
@@ -6912,8 +7038,11 @@
    "by": "",
    "url": "https://esim.ntc.net.np/",
    "opened": true,
-   "free": null,
-   "account": "",
+   "free": {
+    "en": "See the SIM and eSIM services on offer and support numbers.",
+    "ne": "सिम र ई-सिम सेवाको सूची र सहायता नम्बर हेर्ने।"
+   },
+   "account": "own",
    "service": "",
    "kw": "esim e-sim ntc इसिम सिम",
    "short": "eSIM",
@@ -6942,7 +7071,10 @@
    "by": "",
    "url": "https://pinrecovery.ntc.net.np/",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Fill the form with the serial number and the digits of the PIN that can be read.",
+    "ne": "सिरियल नम्बर र पढ्न सकिने पिनका अङ्क राखेर फाराम भर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "recharge card pin recovery ntc रिचार्ज कार्ड पिन",
@@ -7092,7 +7224,10 @@
    "by": "",
    "url": "https://film.gov.np/destination/",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "See filming places by mountains, hills, lakes, parks and pilgrimage sites.",
+    "ne": "हिमाल, पहाड, ताल, निकुञ्ज र तीर्थस्थलअनुसार छायाङ्कन स्थल हेर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "film location shooting छायाङ्कन स्थल",
@@ -7182,7 +7317,10 @@
    "by": "",
    "url": "https://complaint.presscouncilnepal.gov.np/",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Open the complaint form, and read about the system and common questions.",
+    "ne": "उजुरी फाराम खोल्ने, प्रणालीबारे जानकारी र सोधिने प्रश्न पढ्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "press council complaint media ujuri प्रेस काउन्सिल उजुरी",
@@ -7271,8 +7409,11 @@
    },
    "by": "",
    "url": "https://stream1.radionepal.gov.np/live",
-   "opened": false,
-   "free": null,
+   "opened": true,
+   "free": {
+    "en": "Listen to the live stream.",
+    "ne": "प्रत्यक्ष प्रसारण सुन्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "radio nepal live stream app रेडियो नेपाल",
@@ -7491,7 +7632,10 @@
    "by": "",
    "url": "https://www.dhm.gov.np/request-data",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Fill the data request form.",
+    "ne": "तथ्याङ्क माग गर्ने फाराम भर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "climate data, जलवायु तथ्याङ्क, rainfall data, met data request, mausam tathyanka",
@@ -8414,9 +8558,9 @@
    },
    "by": "",
    "url": "https://customer.kukl.org.np/",
-   "opened": false,
+   "opened": true,
    "free": null,
-   "account": "",
+   "account": "own",
    "service": "",
    "kw": "pani ko bill, पानीको बिल, KUKL customer, water account",
    "short": "",
@@ -8445,7 +8589,10 @@
    "by": "",
    "url": "https://grievance.kukl.org.np",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Register a complaint and follow it.",
+    "ne": "गुनासो दर्ता गर्ने र त्यसको अवस्था हेर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "pani aayena, पानी आएन, gunaso, water complaint, leakage, KUKL",
@@ -8564,8 +8711,11 @@
    },
    "by": "",
    "url": "https://www.neabilling.com/viewonline/",
-   "opened": false,
-   "free": null,
+   "opened": true,
+   "free": {
+    "en": "Choose the office and give the SC number and consumer ID to see a bill, without an account.",
+    "ne": "कार्यालय छानेर एससी नम्बर र ग्राहक आईडी राखी बिजुलीको बिल हेर्ने, खाता चाहिँदैन।"
+   },
    "account": "",
    "service": "",
    "kw": "bijuli bill check, बिजुली बिल हेर्ने, neabilling, SC number, customer id, electricity bill",
@@ -8594,8 +8744,11 @@
    },
    "by": "",
    "url": "https://kyc.nea.org.np",
-   "opened": false,
-   "free": null,
+   "opened": true,
+   "free": {
+    "en": "Open and fill the KYC form with the customer number, identity number and a copy of an electricity bill, without an account.",
+    "ne": "खाता नबनाई केवाईसी फाराम खोल्ने, ग्राहक नम्बर, परिचयपत्र नम्बर र बिजुली बिलको प्रति राखेर भर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "KYC, NEA KYC, grahak bibaran, ग्राहक विवरण, electricity customer update",
@@ -8624,8 +8777,11 @@
    },
    "by": "",
    "url": "https://crm.nea.org.np/complain",
-   "opened": false,
-   "free": null,
+   "opened": true,
+   "free": {
+    "en": "Open the complaint form, choose the office and subject, and add a picture, without an account.",
+    "ne": "खाता नबनाई गुनासो फाराम खोल्ने, कार्यालय र विषय छान्ने र फोटो राख्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "bijuli gunaso, गुनासो, no light, batti gayo, electricity complaint, NEA CRM",
@@ -8644,8 +8800,8 @@
    "name": "Application (3 Phase) Meter",
    "name_ne": "",
    "what": {
-    "en": "Apply online for a three phase electricity meter.",
-    "ne": "थ्री फेज बिजुली मिटरका लागि अनलाइन निवेदन दिने।"
+    "en": "Apply online for a new electricity connection, such as a three phase meter.",
+    "ne": "थ्री फेज मिटर लगायत नयाँ बिजुली जडानका लागि अनलाइन निवेदन दिने।"
    },
    "office": {
     "id": "nea",
@@ -8654,8 +8810,11 @@
    },
    "by": "",
    "url": "https://crm.nea.org.np/new-connection",
-   "opened": false,
-   "free": null,
+   "opened": true,
+   "free": {
+    "en": "Start a new application or continue an earlier one, in 8 steps ending with a preview and submission.",
+    "ne": "नयाँ आवेदन सुरु गर्ने वा पहिलेको आवेदन अघि बढाउने, ८ चरणमा विवरण र कागजात राखेर बुझाउने।"
+   },
    "account": "",
    "service": "",
    "kw": "naya meter, नयाँ मिटर, new line, 3 phase meter, new electricity connection",
@@ -8929,7 +9088,7 @@
     "ne": "जल तथा ऊर्जा आयोगको सचिवालय"
    },
    "by": "",
-   "url": "https://www.wecs.gov.np/neis",
+   "url": "https://www.wecs.gov.np/",
    "opened": false,
    "free": null,
    "account": "",
@@ -8992,7 +9151,7 @@
    "url": "http://vacancy.erc.gov.np",
    "opened": true,
    "free": null,
-   "account": "",
+   "account": "own",
    "service": "",
    "kw": "vacancy, jagir, जागिर, ERC job",
    "short": "",
@@ -9021,7 +9180,10 @@
    "by": "",
    "url": "https://erc.gov.np/electricity-calculator",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Work out a monthly bill for home, business, other use or EV charging.",
+    "ne": "घर, व्यवसाय, अन्य प्रयोग वा विद्युतीय सवारी चार्जिङको मासिक महसुल हिसाब गर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "bijuli bill, बिजुली बिल, unit rate, tariff, calculator, mahasul",
@@ -9081,7 +9243,10 @@
    "by": "",
    "url": "https://www.doind.gov.np/industry-verification",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Enter a registration number to check an industry's details.",
+    "ne": "दर्ता नम्बर राखेर उद्योगको विवरण जाँच्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "udhyog darta, उद्योग दर्ता, verify industry, industry verification",
@@ -9144,7 +9309,10 @@
    "by": "",
    "url": "https://monitoring.doc.gov.np/ConsumerComplaint",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Fill the complaint form with the shop's details and attach papers.",
+    "ne": "पसलको विवरणसहित उजुरी फाराम भर्ने र कागजात राख्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "upabhokta, उपभोक्ता, black market, kalobajari, कालोबजारी, market monitoring, bajar anugaman, ujuri",
@@ -9174,7 +9342,10 @@
    "by": "",
    "url": "https://apply.mcsipc.gov.np/",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "Read the terms for applying to the trainings.",
+    "ne": "तालिममा निवेदन दिने सर्तहरू पढ्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "talim, तालिम, gharelu, घरेलु, skill training, sip",
@@ -9264,7 +9435,10 @@
    "by": "",
    "url": "https://fmtc.org.np/food-report?search_type=sales_price",
    "opened": true,
-   "free": null,
+   "free": {
+    "en": "See stock, sales price and purchases by province, district and branch.",
+    "ne": "प्रदेश, जिल्ला र शाखाअनुसार मौज्दात, बिक्री मूल्य र खरिद हेर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "chamal mulya, चामलको मूल्य, rice price, khadya",
@@ -10199,8 +10373,11 @@
    },
    "by": "",
    "url": "https://raonline.nepalairlines.com.np",
-   "opened": false,
-   "free": null,
+   "opened": true,
+   "free": {
+    "en": "Search domestic flights by sector and date for Nepali and Indian passengers, and manage a booking.",
+    "ne": "आन्तरिक उडान गन्तव्य र मितिअनुसार खोज्ने, नेपाली र भारतीय यात्रुका लागि, र गरिएको बुकिङ हेर्ने।"
+   },
    "account": "",
    "service": "",
    "kw": "nac domestic ticket आन्तरिक उडान टिकट",
@@ -10229,9 +10406,12 @@
    },
    "by": "",
    "url": "https://vacancy.nepalairlines.com.np",
-   "opened": false,
-   "free": null,
-   "account": "",
+   "opened": true,
+   "free": {
+    "en": "See the list of job openings, how to fill the online form, and a link to recruitment notices.",
+    "ne": "विज्ञापन विवरण, अनलाइन फाराम भर्ने तरिका र पदपूर्ति समितिका सूचना हेर्ने।"
+   },
+   "account": "in",
    "service": "",
    "kw": "nac vacancy job जागिर",
    "short": "",
@@ -10382,9 +10562,9 @@
    },
    "by": "",
    "url": "https://feims.dofe.gov.np/Common-Login.aspx",
-   "opened": false,
+   "opened": true,
    "free": null,
-   "account": "",
+   "account": "in",
    "service": "",
    "kw": "feims labour approval permit shram swikriti श्रम स्वीकृति वैदेशिक रोजगार re-entry foreign job",
    "short": "FEIMS",
@@ -10507,7 +10687,7 @@
     "ne": "रोजगार अनुमति प्रणाली (EPS) शाखा"
    },
    "by": "",
-   "url": "https://eoers.epsnepal.gov.np/accounts/login/",
+   "url": "https://epsnepal.gov.np/",
    "opened": false,
    "free": null,
    "account": "",
