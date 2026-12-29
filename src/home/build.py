@@ -1001,13 +1001,14 @@ class Site:
         return "".join(f'<li><b>{e(SVC_TILE[k][1][L])}</b>: {e(v[L])}. {s("ab_photo_sup")}{f", {s("ab_photo_mark")} {e(v[2][L])}" if v[2] else ""}</li>' for k, v in self.SVC_OWN.items())
 
     def svc_photo(self, sid):
-        """The picture of a service: a photo, a sample card or a logo, all in one shape. Cards are marked as samples."""
+        """The picture of a service: a photo, a sample card or a logo, all in one shape. That a card is a sample is said in the
+        picture's description, for screen readers, and in the picture credits, not on the picture."""
         assert sid in self.SVC_PHOTOS or sid in self.SVC_OWN, sid
         f = f"{sid}-{self.lang}" if sid == "nagarik-app" else sid
         flat = " flat" if sid in self.SVC_OWN or sid == "enid" else ""  # already on the pale ground, or a photo whose words must stay clear
-        mark = f'<em class="svp-m">{self.s("sv_sample")}</em>' if sid in self.SVC_SAMPLE else ""
+        alt = {"enid": ("Sample of the national ID card", "राष्ट्रिय परिचयपत्रको नमुना")}.get(sid, self.SVC_OWN.get(sid, ("", "")))[self.L] if sid in self.SVC_SAMPLE else ""
         v = "?v=" + asset_v(f"assets/svc/{f}.webp") if LIVE else ""  # a changed picture reaches returning readers at once
-        return f'<span class="svp{flat}"><img src="{self.base}assets/svc/{f}.webp{v}" alt="" loading="lazy" decoding="async" width="480" height="300">{mark}</span>'
+        return f'<span class="svp{flat}"><img src="{self.base}assets/svc/{f}.webp{v}" alt="{e(alt)}" loading="lazy" decoding="async" width="480" height="300"></span>'
 
     def postal_box(self):
         """The postal code search as a service card: a tile opens it in the pop-up, on the home page and on the Services page.
@@ -1029,7 +1030,7 @@ class Site:
         own = lambda sid: (SVC_TILE[sid][1][self.L], SVC_TILE[sid][2][self.L])
         cards.insert(5, tile(self.link("postal", cur="home"), self.svc_photo("postal"), *own("postal"), ' data-sp="dx-postal"'))
         store = f'<div class="sp-store" data-sp-store hidden>{self.postal_box()}</div>' if MULTI else ""  # the one-file preview has the card on its Services page
-        return (f'<section class="sec s-svc" id="services-home"><div class="wrap"><div class="sv-head"><h2 class="sv-h">{s("sv_home_h")}</h2><p>{s("sv_home_p")}</p></div>'
+        return (f'<section class="sec s-svc" id="services-home"><div class="wrap"><div class="sv-head"><h2 class="sv-h">{s("sv_home_h")}</h2></div>'
                 f'<div class="sv-row">{"".join(cards)}</div>'
                 f'<p class="sv-more"><a class="btn line" data-nav="services" href="{self.link("services", cur="home")}">{icon("card")}{s("sv_all")}{icon("arrow")}</a></p>{store}</div></section>')
 
