@@ -341,7 +341,7 @@ STR = {
     "fm_title": ("Application forms", "निवेदन फाराम"), "fm_other": ("निवेदन फाराम", "Application forms"),
     "fm_blurb": ("Choose a form, fill it in here, then print it or save it as PDF or Word.", "फाराम छान्नुहोस्, यहीँ भर्नुहोस्, अनि छाप्नुहोस् वा PDF वा Word मा राख्नुहोस्।"),
     "fm_idx": ("Official application forms to fill in and print", "भरेर छाप्न मिल्ने आधिकारिक निवेदन फाराम"),
-    "fm_home": ("Fill in an application form", "निवेदन फाराम भर्नुहोस्"),
+    "fh_p": ("Fill in the official form here, then print it or save it.", "आधिकारिक फाराम यहीँ भर्नुहोस्, अनि छाप्नुहोस् वा सेभ गर्नुहोस्।"), "fh_all": ("All {n} forms", "सबै {n} फाराम"),
     "c_forms": ("Application forms", "निवेदन फाराम"),
     "pc_title": ("Postal codes", "हुलाक कोड"), "pc_other": ("हुलाक कोड", "Postal codes"),
     "pc_blurb": ("The new 7-digit postal codes of 753 post offices, one for each local level. Type a place, a district or a code.",

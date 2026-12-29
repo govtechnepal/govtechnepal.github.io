@@ -1031,8 +1031,21 @@ class Site:
         store = f'<div class="sp-store" data-sp-store hidden>{self.postal_box()}</div>' if MULTI else ""  # the one-file preview has the card on its Services page
         return (f'<section class="sec s-svc" id="services-home"><div class="wrap"><div class="sv-head"><h2 class="sv-h">{s("sv_home_h")}</h2><p>{s("sv_home_p")}</p></div>'
                 f'<div class="sv-row">{"".join(cards)}</div>'
-                f'<p class="sv-more"><a class="btn line" data-nav="services" href="{self.link("services", cur="home")}">{icon("card")}{s("sv_all")}{icon("arrow")}</a>'
-                f'<a class="btn line" data-nav="forms" href="{self.link("forms", cur="home")}">{icon("doc")}{s("fm_home")}{icon("arrow")}</a></p>{store}</div></section>')
+                f'<p class="sv-more"><a class="btn line" data-nav="services" href="{self.link("services", cur="home")}">{icon("card")}{s("sv_all")}{icon("arrow")}</a></p>{store}</div></section>')
+
+    # the forms on the home page: id, icon, a short name in English and Nepali. Each opens that form at once.
+    HOME_FORMS = [("nagarikta-bansaj", "user", "Citizenship by descent", "वंशजको नागरिकता"), ("nabalak-parichayapatra", "users", "Identity card for a minor", "नाबालक परिचयपत्र"),
+                  ("nid-sachyaune", "card", "Correct a national ID", "राष्ट्रिय परिचयपत्र सच्याउने"), ("ghatana-darta-nakkal", "copy", "Copy of a birth or marriage certificate", "जन्म वा विवाह दर्ताको नक्कल"),
+                  ("samajik-suraksha", "budget", "Social security allowance", "सामाजिक सुरक्षा भत्ता"), ("suchana-mag", "info", "Request information", "सूचना माग्ने")]
+
+    def forms_box(self):
+        """The application forms on the home page: one card, the way to all of them on blue and six forms beside it."""
+        s, L = self.s, self.L
+        F = {f["id"]: f for f in self.forms}
+        off = {o["id"]: o for o in json.loads((DATA / "forms" / "forms.json").read_text(encoding="utf-8"))["offices"]}
+        rows = "".join(f'<li><a href="{self.link("forms", "f=" + i, "home")}"><span class="fh-i">{icon(ic)}</span><span><b>{e((en, ne)[L])}</b><small>{e(self.pick(off[F[i]["offices"][0]]))}</small></span></a></li>' for i, ic, en, ne in self.HOME_FORMS)
+        return (f'<section class="sec s-fm" id="forms-home"><div class="wrap"><div class="fh"><div class="fh-l"><h2>{s("fm_title")}</h2><p>{s("fh_p")}</p>'
+                f'<a class="fh-b" href="{self.link("forms", cur="home")}">{s("fh_all").format(n=self.num(len(self.forms)))}{icon("arrow")}</a></div><ul class="fh-r">{rows}</ul></div></div></section>')
 
     def direct_data(self):
         if not hasattr(self, "_direct"):
@@ -1606,6 +1619,7 @@ class Site:
   {self.hero_map()}
 </div></section>
 <section class="sec s-stats"><div class="wrap"><h2 class="sv-h hs-h">{s("hs_h")}</h2><ul class="h-stats">{hero_stats}</ul>{self.home_data()}</div></section>
+{self.forms_box()}
 {self.svc_row()}
 <section class="sec s-stats"><div class="wrap"><p class="home-go"><a class="btn line" data-nav="directory" href="{self.link("directory", cur="home")}">{icon("grid")}{s("explore_h")}{icon("arrow")}</a></p>
   <nav class="home-links" aria-label="{s("home_links")}">{more}</nav>
