@@ -1513,7 +1513,7 @@
     var browse = $('[data-pc-browse]', root), dsWrap = $('[data-pc-dists]', root);
     if (!store || !fi || !out || !line || !browse) return;
     var pvs = $$('[data-pc-pv]', root), ds = $$('[data-pc-d]', root);
-    var cards = $$('.pc', store).map(function (n) { return { n: n, k: n.getAttribute('data-k') || '', d: n.getAttribute('data-d') }; });
+    var cards = $$('.pzc', store).map(function (n) { return { n: n, k: n.getAttribute('data-k') || '', d: n.getAttribute('data-d') }; });
     if (store.parentNode) store.parentNode.removeChild(store);
     browse.hidden = false;
     var LIMIT = 30, L = function (k) { return root.getAttribute('data-l-' + k) || ''; };
@@ -1552,7 +1552,7 @@
       if (b) copyText(b.getAttribute('data-copy'), b);
     });
     var view = byId.postal; if (view) { view._input = fi; view._apply = apply; }
-    window.GTN_pc = { n: cards.length, shown: function () { return $$('.pc', out).map(function (n) { return n.getAttribute('data-pc'); }); } };
+    window.GTN_pc = { n: cards.length, shown: function () { return $$('.pzc', out).map(function (n) { return n.getAttribute('data-pc'); }); } };
     var first = (handed && handed.p === 'postal' && handed.q) || (body.getAttribute('data-page') === 'postal' && param('q')) || '';
     if (first) { fi.value = first; apply(); }
   })();

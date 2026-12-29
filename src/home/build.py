@@ -1203,7 +1203,7 @@ class Site:
             key = " ".join([x["name"], x["place"], TYPE[x["type"]][0] if x["type"] else "", TYPE[x["type"]][1] if x["type"] else "", KIND[x["kind"]][0], KIND[x["kind"]][1],
                             x["district"], dmap[x["district"]]["ne"], x["prov"], PROVINCE_NE[x["prov"]], x["lcode"], x["pcode"]]).lower()
             flag = f'<p class="pc-flag">{icon("info")}<span>{s("pc_flag")}</span></p>' if x.get("flag") else ""
-            return (f'<article class="pc" data-pc="{x["pcode"]}" data-d="{slug(x["district"])}" data-k="{e(key)}">'
+            return (f'<article class="pzc" data-pc="{x["pcode"]}" data-d="{slug(x["district"])}" data-k="{e(key)}">'
                     f'<div class="pc-t"><b>{e(title)}</b><span>{e(sub)}</span></div>'
                     f'<p class="pc-code"><span class="pc-num" aria-label="{s("pc_code")} {x["pcode"]}">{x["pcode"][:5]}<i>{x["pcode"][5:]}</i></span>'
                     f'<button type="button" class="pc-copy" data-copy="{x["pcode"]}" aria-label="{s("pc_copy")} {x["pcode"]}">{icon("copy")}<span>{s("pc_copy")}</span></button></p>'
