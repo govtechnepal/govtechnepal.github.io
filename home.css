@@ -1793,7 +1793,7 @@ u.c1{background:var(--c1)}u.c2{background:var(--c2)}u.c3{background:var(--c3)}
   --c1:#F5304F;--c2:#fff;--c3:#7C9BDE;--map:#fff;--on-map:#002A75}
 .t-k>a,:root[data-gtn-theme=dark] .t-k>a{--surface:#003893;--text:#fff;--muted:#D5E1FB;--line:#003893;--primary:#fff;--tint:#1A4CA3;--track:#1A4CA3;--c1:#fff;--c2:#A9C2F2;--c3:#7599E3}
 :root[data-gtn-theme=dark] .t-k>a{--surface:#1F52C4;--line:#1F52C4;--tint:#3565D0;--track:#3565D0;--c2:#C3D5FA;--c3:#94B2F2}
-.t-r>a,:root[data-gtn-theme=dark] .t-r>a{--surface:#DC143C;--text:#fff;--muted:#fff;--line:#DC143C;--primary:#fff;--tint:#C00F33;--c1:#fff;--c2:#002A75;--c3:#002A75}
+.t-r>a,:root[data-gtn-theme=dark] .t-r>a{--surface:#DC143C;--text:#fff;--muted:#fff;--line:#DC143C;--primary:#fff;--tint:#C00F33;--c1:#fff;--c2:#003893;--c3:#003893}
 .t-r .bt-t .i,.t-k .bt-t .i{opacity:.8}
 .bt.t-k>a:hover,.bt.t-r>a:hover{border-color:transparent}
 .pd-pick a[aria-current],.pd-pick a[aria-current]:hover{color:var(--on-primary)}
