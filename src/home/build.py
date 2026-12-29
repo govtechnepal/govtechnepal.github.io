@@ -1249,8 +1249,63 @@ class Site:
                 out.append(f'<table><caption>{e(pk(c["t"]))}</caption><tbody>{"".join(row(pk(r["t"]), r["v"]) for r in c["rows"])}</tbody></table>')
         return f'<details class="pd-x"><summary>{icon("grid")}{s("dt_exact")}{icon("chev")}</summary><div class="pd-xt">{"".join(out)}</div></details>' if out else ""
 
+    def nu(self, n):
+        """A rounded figure as number and unit: ("२.६९", "करोड"), ("26.9", "million")."""
+        if self.lang == "en":
+            return (f"{n / 1e6:.1f}" if n >= 1e7 else f"{n / 1e6:.2f}", "million") if n >= 1e6 else (f"{n:,}", "")
+        v = self.short(n).split(" ")
+        return v[0], v[1] if len(v) > 1 else ""
+
+    def pv_map(self, rows, own=True):
+        """The seven provinces, each as dark as its share of the largest count. The second map on a page reuses the shapes of the first."""
+        pk, top = self.pick, max(r["v"] for r in rows)
+        if own:
+            by = {r["t"]["en"]: r for r in rows}
+            assert set(by) == {p["name"] for p in self.map["provinces"]}, "one figure for every province"
+            thin = lambda d: re.sub(r"\d+\.\d+", lambda x: str(round(float(x.group()))), d)
+            paths = "".join(f'<path d="{thin(p["d"])}" fill-opacity="{.16 + .84 * (by[p["name"]]["v"] / top) ** 1.6:.2f}"><title>{e(pk(by[p["name"]]["t"]))}: {self.big(by[p["name"]]["v"])}</title></path>' for p in self.map["provinces"])
+            body = f'<g id="pvm">{paths}</g>'
+        else:
+            body = '<use href="#pvm"/>'
+        return f'<svg class="pvm" viewBox="0 0 {self.map["w"]} {self.map["h"]}" role="img" aria-label="{self.s("dt_map")}">{body}</svg>'
+
+    def bento(self, cur):
+        """The dashboard tiles, on the Data page and on the home page: one topic, one large number, one chart, the date and who published it.
+        A tile opens its set (the pd-<id> card of data_view) in the pop-up; from the home page it leads to the Data page with that card open."""
+        s, pk, by = self.s, self.pick, {x["id"]: x for x in self.stats["sets"]}
+        ch = lambda i, n: by[i]["charts"][n]["rows"]
+        def bars(rows, name, top):
+            return '<ul class="bt-bars">' + "".join(
+                f'<li><span>{e(pk(name(r)))}</span><b>{self.short(v)}</b><i><u style="width:{100 * v / top:.1f}%"></u></i></li>' for r, v in rows) + "</ul>"
+        def cols(rows, main):
+            top = max(r["v"] for r in rows)
+            return '<ul class="bt-cols" aria-hidden="true">' + "".join(
+                f'<li{" class=on" if i == main else ""} data-tip="{e(pk(r["t"]))}: {self.big(r["v"])}"><i style="height:{100 * r["v"] / top:.1f}%"></i><small>{e(pk(r["s"])) if i in (0, main) or len(rows) < 4 else ""}</small></li>' for i, r in enumerate(rows)) + "</ul>"
+        nid, pas, lic, fib, four, vot = ch("nid", 0), ch("passport", 0), by["licence"]["tiles"], ch("telecom", 1), ch("telecom", 2), ch("voters", 1)
+        main = max(i for i, r in enumerate(pas) if not r.get("part"))
+        qr = next(r for r in by["payments"]["charts"][0]["rows"] if r["t"]["en"].startswith("QR"))
+        names = by["payments"]["charts"][0]["names"]
+        split = ('<div class="bt-split" aria-hidden="true">' + "".join(f'<i class="c{k}" style="flex-grow:{r["v"] / 1e5:.1f}"></i>' for r, k in zip(four, (1, 3))) + '</div><ul class="bt-key">'
+                 + "".join(f'<li><i class="k c{k}"></i>{e(pk(r["t"]))} <b>{self.short(r["v"])}</b></li>' for r, k in zip(four, (1, 3))) + "</ul>")
+        T = [("nid", "nid", "hd_nid", nid[0]["v"], s("bt_nid"), bars([(r, r["v"]) for r in nid], lambda r: r["s"], nid[0]["v"]), "hd_es", True),
+             ("vot", "voters", "hd_vot", by["voters"]["tiles"][0]["v"], s("bt_vot"), self.pv_map(vot, own=MULTI or cur == "home"), "hd_ec", False),
+             ("pas", "passport", "hd_pas", pas[main]["v"], s("bt_pas").format(y=pk(pas[main]["t"])), cols(pas, main), "hd_es", False),
+             ("lic", "licence", "hd_lic", lic[0]["v"], s("bt_lic"), f'<p class="bt-p">{s("bt_lic2").format(n=self.big(lic[1]["v"]))}</p>', "hd_es", True),
+             ("g4", "telecom", "hd_4g", by["telecom"]["tiles"][1]["v"], s("bt_sub"), split, "hd_nta", False),
+             ("fib", "telecom", "hd_ftth", fib[-1]["v"], s("bt_sub"), cols(fib, len(fib) - 1), "hd_nta", False),
+             ("qr", "payments", "hd_qr", qr["v"][1], s("bt_qr"), bars([(n, v) for n, v in zip(names, qr["v"])], lambda n: n, max(qr["v"])), "hd_nrb", False)]
+        li = []
+        for k, (cls, sid, t, n, cap, vis, src, news) in enumerate(T):
+            assert not news or by[sid].get("news")
+            v, unit = self.nu(n)
+            sp = "" if cur == "home" and MULTI else f' data-sp="pd-{sid}"'
+            li.append(f'<li class="bt bt-{cls}" style="--i:{k}"><a href="{self.link("data", "pd-" + sid, cur)}"{sp}>'
+                      f'<span class="bt-t">{s(t)}{icon("arrow")}</span><div class="bt-h"><b class="bt-n">{v}{f" <small>{unit}</small>" if unit else ""}</b><span class="bt-c">{e(cap)}</span></div>'
+                      f'<div class="bt-v">{vis}</div><span class="bt-s">{s(src)}{f"<em>{s("bt_news")}</em>" if news else ""}</span></a></li>')
+        return f'<ul class="bt-g{" bt-full" if cur == "data" else ""}" data-rise>{"".join(li)}</ul>'
+
     def data_view(self):
-        """Public figures, each from the publishing body's own document, with its date and source (data/stats.json)."""
+        """Public figures (data/stats.json) as a dashboard: tiles first; each set, with every figure, note and source, is a card that opens in the pop-up."""
         s, pk, d = self.s, self.pick, self.stats
         ext = lambda u, t: f'<a href="{e(u)}" rel="noopener" target="_blank">{t}</a>'
         tr = (lambda v: v) if self.lang == "en" else (lambda v: v.translate(NE_DIG))
@@ -1261,9 +1316,13 @@ class Site:
                 return f' <a class="pd-oc" href="{self.office_href({"id": x["office_id"]})}">{icon("federal")}{s("dt_office")}</a>'
             return ""
 
-        draw = {"cols": self.ch_cols, "split": self.ch_split, "steps": self.ch_steps, "rows": self.ch_rows, "pair": self.ch_pair, "line": self.ch_line}
+        def rows(g):  # voters by province: the map beside the list
+            return f'<div class="pd-map">{self.pv_map(g["rows"], own=False)}{self.ch_rows(g)}</div>' if g["t"]["en"] == "Voters by province" else self.ch_rows(g)
+
+        draw = {"cols": self.ch_cols, "split": self.ch_split, "steps": self.ch_steps, "rows": rows, "pair": self.ch_pair, "line": self.ch_line}
         cards = []
         for x in d["sets"]:
+            pick = "".join(f'<a href="#pd-{y["id"]}" data-sp="pd-{y["id"]}"{" aria-current=true" if y is x else ""}>{e(pk(y["title"]))}</a>' for y in d["sets"])
             tiles = "".join(f'<li><b>{self.big(t["v"])}</b><span>{e(pk(t["t"]))}</span></li>' for t in x["tiles"])
             tiles = f'<ul class="pd-tiles">{tiles}</ul>' if tiles else ""
             th = f'<p class="pd-th">{e(pk(x["tiles_h"]))}</p>' if x.get("tiles_h") else ""
@@ -1271,7 +1330,8 @@ class Site:
             for g in x["charts"]:
                 tab = g.get("tab")
                 tab = pk(tab) if isinstance(tab, dict) else s("dt_tab").format(n=tr(tab)) if tab else ""
-                groups.append(f'<section class="pd-g{" wide" if g.get("wide") else ""}"><h3>{e(pk(g["t"]))}{f" <small>{e(tab)}</small>" if tab else ""}</h3>{draw[g["k"]](g)}</section>')
+                wide = g.get("wide") or g["k"] in ("line", "steps", "rows") or x["id"] == "passport"
+                groups.append(f'<section class="pd-g{" wide" if wide else ""}"><h3>{e(pk(g["t"]))}{f" <small>{e(tab)}</small>" if tab else ""}</h3>{draw[g["k"]](g)}</section>')
             news = f'<p class="pd-news"><b>{icon("chat")}{e(pk(x["news"]["by"]))}</b>{e(pk(x["news"]["p"]))}</p>' if x.get("news") else ""
             notes = "".join(f'<p class="pd-note">{e(pk(n))}</p>' for n in x.get("notes", []))
             meta = [ext(x["src"], e(pk(x["doc"])) + icon("ext"))]
@@ -1279,26 +1339,28 @@ class Site:
                 meta.append(s("dt_pub").format(date=self.date(x["published"])))
             meta.append(s("dt_read").format(date=self.date(d["read_on"])))
             more = "".join(f'<span>{ext(k["u"], e(pk(k["t"])) + icon("ext"))}</span>' for k in x.get("links", []))
-            cards.append(f'''<article class="pd" id="pd-{x["id"]}">
-<header class="pd-h"><span class="ico">{icon(x["icon"])}</span><div class="pd-ht"><h2>{e(pk(x["title"]))}</h2><p class="pd-of">{e(pk(x["office"]))}{office(x)}</p></div><span class="pd-when">{icon("clock")}{e(pk(x["when"]))}</span></header>
+            url = f'{CANON}{"" if self.lang == "en" else "ne/"}data.html#pd-{x["id"]}'
+            cards.append(f"""<article class="sp pd" id="pd-{x["id"]}" data-sp-t="{e(pk(x["title"]))}">
+<nav class="pd-pick" aria-label="{s("dt_jump")}">{pick}</nav>
+<header class="pd-h"><span class="ico">{icon(x["icon"])}</span><div class="pd-ht"><h2 class="dlg-h">{e(pk(x["title"]))}</h2><p class="pd-of">{e(pk(x["office"]))}{office(x)}</p></div><span class="pd-when">{icon("clock")}{e(pk(x["when"]))}</span></header>
 {th}{tiles}
 {f'<div class="pd-groups">{"".join(groups)}</div>' if groups else ""}
 {news}{notes}{self.exact(x)}
 <p class="pd-src"><b>{s("dt_src")}:</b> <span>{" · ".join(meta)}</span>{more}</p>
-</article>''')
+<p class="pd-sh"><button type="button" class="btn line sm" data-copy-link="{e(url)}">{icon("link")}<span>{s("sh_link")}</span></button><button type="button" class="btn line sm" data-share-link="{e(url)}" data-share-t="{e(pk(x["title"]))} · {s("dt_title")}" hidden>{icon("share")}<span>{s("sh_native")}</span></button></p>
+</article>""")
             self.index.append(["data", pk(x["title"]), pk(x["office"]), "", x["kw"] + " " + x["title"]["en"] + " " + x["office"]["en"]])
-        jump = "".join(f'<a href="#pd-{x["id"]}">{icon(x["icon"])}{e(pk(x["title"]))}</a>' for x in d["sets"])
         gaps = "".join(f'<li><b>{e(pk(g["title"]))}</b><span>{e(pk(g["office"]))}{office(g)}</span><p>{e(pk(g["why"]))}</p></li>' for g in d["gaps"])
-        head = self.page_head("data", s("dt_title"), s("dt_other"), s("dt_blurb"), with_filter=False)
-        body = f'''<div class="wrap pb">
-<nav class="pd-jump" aria-label="{s("dt_jump")}">{jump}</nav>
-<p class="pd-lead">{icon("info")}<span>{s("dt_lead")}</span></p>
-<div class="pd-list">{"".join(cards)}</div>
-<h2 class="sec-h" id="pd-gaps">{icon("clock")}{s("dt_gap_h")}</h2><p class="sec-lead wide">{s("dt_gap_p")}</p>
-<ul class="pd-gaps">{gaps}</ul>
-<p class="cta"><a class="btn line" data-nav="contact" href="{self.link("contact", cur="data")}">{icon("chat")}{s("dt_tell")}</a></p>
+        head = self.page_head("data", s("dt_title"), "", s("dt_sub"), with_filter=False)
+        body = f"""<div class="wrap pb">
+{self.bento("data")}
+<div class="sp-store" data-sp-store="{s("dt_title")}">{"".join(cards)}</div><script>document.currentScript.previousElementSibling.hidden=true</script>
+<p class="sg-note">{icon("info")}<span>{s("dt_lead")}</span></p>
+<details class="pd-gapx" id="pd-gaps"><summary>{icon("clock")}<span>{s("dt_gap_h")}</span><i class="n">{self.num(len(d["gaps"]))}</i>{icon("chev", "i chev")}</summary>
+<p>{s("dt_gap_p")}</p><ul class="pd-gaps">{gaps}</ul>
+<p class="cta"><a class="btn line" data-nav="contact" href="{self.link("contact", cur="data")}">{icon("chat")}{s("dt_tell")}</a></p></details>
 <p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
-{self.more("data")}</div>'''
+{self.more("data")}</div>"""
         return self.view("data", head + body)
 
     def postal_words(self):
@@ -1474,21 +1536,10 @@ class Site:
         return f'<div class="facts" data-facts role="group" aria-label="{s("fx_label")}"><i class="fx-dot" aria-hidden="true"></i>{items}</div>'
 
     def home_data(self):
-        """Public figures on the home page: six small pictures of the data, each opening its set on the Data page, where the full chart, date and source stand."""
-        s, by = self.s, {x["id"]: x for x in self.stats["sets"]}
-        ch = lambda i, n: by[i]["charts"][n]
-        last = lambda c: c["rows"][-1]["v"]
-        big = lambda n: f'<b class="hd-n">{self.short(n)}</b>'
-        card = lambda i, t, src, body, wide="": f'<li{wide}><a href="{self.link("data", "pd-" + i, "home")}"><span class="hd-t">{s(t)}</span>{body}<small class="hd-s">{s(src)}</small></a></li>'
-        w = ' class="w2"'
-        li = [card("nid", "hd_nid", "hd_es", self.ch_steps(ch("nid", 0), True), w),
-              card("passport", "hd_pas", "hd_es", self.ch_cols(ch("passport", 0), True)),
-              card("licence", "hd_lic", "hd_es", f'<span class="hd-m">{big(by["licence"]["tiles"][0]["v"])}<span>{s("hd_sofar")}</span></span>'),
-              card("telecom", "hd_4g", "hd_nta", self.ch_cols(ch("telecom", 0), True)),
-              card("telecom", "hd_ftth", "hd_nta", self.ch_cols(ch("telecom", 1), True)),
-              card("voters", "hd_vot", "hd_ec", big(by["voters"]["tiles"][0]["v"]) + self.ch_split(ch("voters", 0), True), w)]
+        """Public figures on the home page: the dashboard tiles of the Data page in a lighter grid."""
+        s = self.s
         return (f'<div class="hd"><div class="hd-h"><h2 class="sv-h">{s("dt_title")}</h2><a data-nav="data" href="{self.link("data", cur="home")}">{s("hd_all")}{icon("arrow")}</a></div>'
-                f'<ul class="hd-g">{"".join(li)}</ul></div>')
+                f'{self.bento("home")}</div>')
 
     def home_view(self):
         s, num = self.s, self.num
@@ -1875,12 +1926,12 @@ self.addEventListener('fetch', (e) => {
     const rest = url.pathname.indexOf(home) === 0 ? url.pathname.slice(home.length) : '';
     const hub = rest === '' || rest === 'ne/' || PAGES[''].indexOf(rest) >= 0 || PAGES['ne/'].indexOf(rest) >= 0;
     if (hub) e.waitUntil(warm(rest.indexOf('ne/') === 0 ? 'ne/' : ''));
-    e.respondWith(fetch(req).then((res) => (hub ? put(req, res) : res))
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then((res) => (hub ? put(req, res) : res))
       .catch(() => caches.match(req, { ignoreSearch: true }).then((m) => m || caches.match(rest.indexOf('ne/') === 0 ? 'ne/' : './'))));
     return;
   }
   if (req.destination === 'style' || req.destination === 'script') {
-    e.respondWith(fetch(req).then((res) => put(req, res)).catch(() => caches.match(req).then((m) => m || caches.match(req, { ignoreSearch: true }))));
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then((res) => put(req, res)).catch(() => caches.match(req).then((m) => m || caches.match(req, { ignoreSearch: true }))));
     return;
   }
   e.respondWith(caches.match(req).then((m) => { const net = fetch(req).then((res) => put(req, res)).catch(() => m); return m || net; }));

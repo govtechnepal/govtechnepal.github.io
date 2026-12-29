@@ -1118,11 +1118,12 @@
   /* home numbers: the tiles rise in one after another and each number slides up into place when it comes into view. The number itself is
      always the true one, never counted up to. Off when the reader asked for less motion. */
   (function () {
-    var list = $('.h-stats:not(.flat)');
-    if (!list || still() || !('IntersectionObserver' in window)) return;
-    list.classList.add('pre');
-    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { list.classList.add('in'); io.disconnect(); } }); }, { threshold: 0.2 });
-    io.observe(list);
+    if (still() || !('IntersectionObserver' in window)) return;
+    $$('.h-stats:not(.flat),[data-rise]').forEach(function (list) {
+      list.classList.add('pre');
+      var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { list.classList.add('in'); io.disconnect(); } }); }, { threshold: 0.12 });
+      io.observe(list);
+    });
   })();
 
   /* ------------------------------------------------------------------ the helper: answers only from what this site holds */
@@ -1447,30 +1448,38 @@
      The cards are written into the page, for readers without scripts and for search engines. Here they are taken out of the flow and
      shown one at a time. An address that ends in #svc-<id> or #dx-<id>, on this page or from another, opens that card. */
   (function () {
-    var store = $('[data-sp-store]');
-    if (!store) return;
-    var SV = {}, view = store.closest ? store.closest('.view') : null, last = null;
-    $$('.sp', store).forEach(function (n) { SV[n.id] = n; });
-    if (store.parentNode) store.parentNode.removeChild(store);
+    var stores = $$('[data-sp-store]');
+    if (!stores.length) return;
+    var SV = {}, AT = {}, last = null;   /* AT: where a card came from: its store, the view it belongs to and the word before its name */
+    stores.forEach(function (st) {
+      var v = st.closest ? st.closest('.view') : null;
+      $$('.sp', st).forEach(function (n) { SV[n.id] = n; AT[n.id] = { store: st, view: v, crumb: st.getAttribute('data-sp-store') || C.s_sp_crumb }; });
+      if (st.parentNode) st.parentNode.removeChild(st);
+    });
     function openSvc(id) {
       var n = SV[id];
       if (!n) return false;
-      openDlg({ path: [{ t: C.s_sp_crumb }, { t: n.getAttribute('data-sp-t') }], render: function (b) {
-        if (last && last !== n && !last.parentNode) store.appendChild(last);
+      if (dlg && dlg.hasAttribute('open')) stack = [];   /* from one card to the next: in its place, not on top of it */
+      openDlg({ path: [{ t: AT[id].crumb }, { t: n.getAttribute('data-sp-t') }], render: function (b) {
+        if (last && last !== n && !last.parentNode) AT[last.id].store.appendChild(last);
         last = n; b.appendChild(n);
+        var cur = $('.pd-pick [aria-current]', n), row = cur && cur.parentNode;
+        if (row) row.scrollLeft = Math.max(0, cur.offsetLeft - row.offsetLeft - 40);
       } });
       var first = $('[data-first]', n);   /* a card that is a search: ready to type in, except where that would raise a phone's keyboard */
       if (first && window.matchMedia && window.matchMedia('(hover:hover)').matches) { try { first.focus({ preventScroll: true }); } catch (e) {} }
       return true;
     }
-    var tiles = $$('[data-sp]'), fi = $('[data-sp-filter]'), none = $('.sg-none'), grps = $$('.sg-grp');
-    tiles.forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-        if (openSvc(a.getAttribute('data-sp'))) e.preventDefault();
-      });
+    var tiles = $$('.sg [data-sp]'), fi = $('[data-sp-filter]'), none = $('.sg-none'), grps = $$('.sg-grp');
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('[data-sp],[data-copy-link],[data-share-link]') : null;
+      if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      if (a.hasAttribute('data-copy-link')) { copyText(a.getAttribute('data-copy-link'), a); return; }
+      if (a.hasAttribute('data-share-link')) { try { navigator.share({ title: a.getAttribute('data-share-t'), url: a.getAttribute('data-share-link') }).catch(function () {}); } catch (x) {} return; }
+      if (openSvc(a.getAttribute('data-sp'))) e.preventDefault();
     });
-    window.GTN_sp = function (id) { if (!SV[id]) return false; if (!MULTI && view) show(view.getAttribute('data-view')); openSvc(id); return true; };
+    if (navigator.share) Object.keys(SV).forEach(function (k) { $$('[data-share-link]', SV[k]).forEach(function (b) { b.hidden = false; }); });
+    window.GTN_sp = function (id) { if (!SV[id]) return false; if (!MULTI && AT[id].view) show(AT[id].view.getAttribute('data-view')); openSvc(id); return true; };
     window.GTN_svc = { ids: Object.keys(SV), node: function (id) { return SV[id]; }, open: openSvc };
     /* the box above the tiles: plain words first, then by sound for a typo or Roman spelling */
     function applyF() {
@@ -1493,7 +1502,7 @@
     var h = '';
     try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
     if (SV[h]) window.GTN_sp(h);
-    else if (handed && handed.p === 'services') {
+    else if (handed && (handed.p === 'services' || handed.p === 'data')) {
       var one = Object.keys(SV).filter(function (k) { return SV[k].getAttribute('data-sp-t') === handed.q; })[0];
       if (one) openSvc(one); else if (fi) { fi.value = handed.q; applyF(); }
     }
