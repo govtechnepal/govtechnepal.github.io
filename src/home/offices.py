@@ -50,11 +50,31 @@ def host(url):
 NOT_OWN = {"koshi-ocmcm"}  # read on another page than the office's own site (the province's portal), so no tick
 
 
+FROM_LIST = re.compile(r"\b(?:parent office's|official) list\b")  # part of the card came from a list, not from the office's own website, so no tick
+
+
+PART = re.compile(r"The ([a-z, ]+?) on this card comes? from the (?:parent office's|official) list\.")
+PART_W = (("office head", "c_head", "office head", "कार्यालय प्रमुख"), ("information officer", "io", "information officer", "सूचना अधिकारी"), ("phone", "ph", "phone", "फोन"), ("email", "em", "email", "इमेल"))
+
+
+def part(o):
+    """Which parts of a card read on the office's own site come from a list instead, as a short key ("ph.em"), or ""."""
+    m = PART.search(o.get("note") or "") if o.get("status") == "live" else None
+    return ".".join(k for w, k, _, _ in PART_W if w in m.group(1)) if m else ""
+
+
+def part_text(key, ne):
+    w = [x[3 if ne else 2] for x in PART_W if x[1] in key.split(".")]
+    if ne:
+        return "कार्यालयकै साइटमा पढिएको, " + (", ".join(w[:-1]) + " र " + w[-1] if len(w) > 1 else w[0]) + " आधिकारिक सूचीबाट"
+    return "read on the office's own site, with the " + (", ".join(w[:-1]) + " and " + w[-1] if len(w) > 1 else w[0]) + " from an official list"
+
+
 def ticked(o):
     """The blue tick: the card's details were read on the office's own website. Taken from the data: status live, the page read is on the
     office's own address, and there is something on the card to match (a contact, an address or a person)."""
     own = {host(u if isinstance(u, str) else u.get("url", "")) for u in o.get("sources") or []}
-    return (o.get("status") == "live" and o["id"] not in NOT_OWN and o.get("own_site") is not False and "parent office's list" not in (o.get("note") or "") and bool(o.get("read_on")) and host(o.get("website")) in own
+    return (o.get("status") == "live" and o["id"] not in NOT_OWN and o.get("own_site") is not False and not FROM_LIST.search(o.get("note") or "") and bool(o.get("read_on")) and host(o.get("website")) in own
             and any(o.get(k) for k in ("phones", "emails", "people", "address")))
 
 
@@ -134,6 +154,8 @@ def compact(o, dist_slug, group_ix):
             x["lw"] = 1
     if o.get("note"):
         x["nt"] = clean(o["note"])
+    if part(o):
+        x["pl"] = part(o)
     kw = str(o.get("keywords") or "")
     if o["cat"] == "district" and kw:  # the parent body's name would make a search or a question for the parent lead to its offices
         kw = PARENT.sub(" ", kw).replace(str(o.get("name_ne") or "\0"), " ")

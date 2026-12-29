@@ -466,9 +466,10 @@
     if (soc.length) row(C.c_social, soc, 'share');
     var src = el('span', 'oc-l');
     if (x.src) { src.appendChild(link('', null, host(x.src), x.src, true)); src.appendChild(document.createTextNode(', ')); }
-    src.appendChild(document.createTextNode(((T.std || {})[x.s] || '') + ', ' + (T.read || '') + ' ' + date(x.ro)));
+    src.appendChild(document.createTextNode(((T.std || {})[x.pl] || (T.std || {})[x.s] || '') + ', ' + (T.read || '') + ' ' + date(x.ro)));
     row(C.c_source, [src], 'check');
-    if (x.nt) row(C.c_note, [el('span', 'oc-l', x.nt)], 'info');
+    var nt = x.nt && x.pl ? x.nt.replace(/The [a-z, ]+ on this card comes? from the (parent office's|official) list\./, '').trim() : x.nt; // the source line says it, in the page's language
+    if (nt) row(C.c_note, [el('span', 'oc-l', nt)], 'info');
     box.appendChild(dl);
     /* share */
     var sh = el('div', 'oc-share'); sh.appendChild(el('h3', '', C.sh_h));

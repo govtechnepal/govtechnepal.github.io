@@ -1894,7 +1894,7 @@ class Site:
               "pages": {p: {"t": (s(PLAIN[p][0]) if p in PLAIN else s("gi_title") if p == "get-involved" else (COL[p][1][self.L] if p in COL else MEN[p][3][self.L])), "u": lk(p),
                             "i": MEN[p][1], "tone": MEN[p][2]} for p in PAGE_IDS},
               "titles": {p: self.title(p) for p in PAGE_IDS},
-              "c": {k: s(k) for k in keys}, "st": {k: s("st_" + k) for k in ST_ICON}, "std": {k: s("st_" + k + "_d") for k in ST_ICON},
+              "c": {k: s(k) for k in keys}, "st": {k: s("st_" + k) for k in ST_ICON}, "std": {**{k: s("st_" + k + "_d") for k in ST_ICON}, **{k: OF.part_text(k, self.lang == "ne") for k in sorted({OF.part(o) for o in self.d["offices"]} - {""})}},
               "levels": {k: LEVELS[k][self.L] for k in LEVELS}, "noneH": s("none_h"), "noneP": s("none_p"), "suggest": s("suggest"),
               "data": up + self.base + "offices.js" + v, "ask": up + self.base + "ask.js" + va, "postal": up + self.base + "postal.js" + vp, "askIcon": up + self.base + "assets/favicon.svg", "askTry": [[g, q[self.L]] for g, q in ask_kb.START],
               "share": CANON + ("" if self.lang == "en" else "ne/"),
@@ -2067,7 +2067,7 @@ class Site:
             when = self.date(o.get("read_on") or self.meta["read_on"])
             tt = e(s("tk_tp" if x.get("k") == 2 else "tk_t").format(date=when))
             tk = f' <span class="tk" role="img" aria-label="{tt}" title="{tt}">{ic("tick")}</span>' if x.get("k") else ""
-            rows = OF.static_fields(x, s, place, when, s("st_" + o["status"] + "_d"))
+            rows = OF.static_fields(x, s, place, when, OF.part_text(x["pl"], self.lang == "ne") if x.get("pl") else s("st_" + o["status"] + "_d"))
             dl = "".join(f"<div><dt>{e(k)}</dt><dd>{v or none}</dd></div>" for k, v in rows)
             bits = []
             if x.get("ph"):
