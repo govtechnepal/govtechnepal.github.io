@@ -983,7 +983,7 @@ class Site:
         if sid in self.SVC_PHOTOS:
             return f'<span class="svp"><img src="{self.base}assets/svc/{sid}.webp" alt="" loading="lazy" decoding="async" width="480" height="300"></span>'
         logo = {"nagarik-app": "svc-nagarik-app.png"}[sid]
-        return f'<span class="svp logo"><img src="{self.base}assets/logos/{logo}" alt="" loading="lazy" decoding="async" width="64" height="64"></span>'
+        return f'<span class="svp is-logo"><img src="{self.base}assets/logos/{logo}" alt="" loading="lazy" decoding="async" width="64" height="64"></span>'
 
     def postal_box(self):
         """The postal code search as a service card: a tile opens it in the pop-up, on the home page and on the Services page.
