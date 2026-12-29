@@ -20,7 +20,7 @@ function inline(t){
   while((m=re.exec(t))){
     txt(t.slice(i,m.index));i=re.lastIndex;
     if(m[6]){if(m[6]==="**")b=!b;else u=!u;continue}
-    if(m[5]){out.push({choice:m[5].split("/"),raw:m[5]});continue}
+    if(m[5]){out.push({choice:m[5].split("/"),raw:m[5],u:u});continue}
     var k=m[1];
     if(k==="x")out.push({box:m[2]});
     else if(k==="o")out.push({opt:m[2],t:m[3]});

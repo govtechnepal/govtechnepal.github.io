@@ -228,6 +228,32 @@ def item_pages(lang):
     return made
 
 
+def not_found():
+    """404.html, shown for any address that does not exist: the site's own header, menu and footer (from the Contact page), both languages, no address of its own."""
+    t = (ROOT / "ne/contact.html").read_text(encoding="utf-8")
+    ic = lambda n: f'<svg class="i" aria-hidden="true" focusable="false"><use href="#i-{n}"/></svg>'
+    head, rest = t[:t.index("<body")], t[t.index("<body"):]
+    old = re.search(r"<title>(.*?)</title>", head, re.S).group(1)
+    head = re.sub(r'<link rel="(?:canonical|alternate|image_src)"[^>]*>|<meta (?:property="og:|name="(?:twitter:|robots|description))[^>]*>\n?|<script type="application/ld\+json">.*?</script>', "", head, flags=re.S)
+    head = head.replace(STRIP, "").replace(f"<title>{old}</title>", '<title>पृष्ठ भेटिएन · Page not found · GovTech Nepal</title>\n<meta name="robots" content="noindex">')
+    links = (("/ne/", "home", "गृहपृष्ठ"), ("/ne/services", "card", "सेवा"), ("/ne/forms", "doc", "निवेदन फाराम"), ("/ne/websites", "federal", "सरकारी कार्यालय"))
+    main = ('<main id="main">\n<section class="view" data-view="404"><header class="ph"><div class="wrap ph-in"><div class="ph-t">'
+            '<h1><span>पृष्ठ भेटिएन</span></h1><p class="ph-ne" lang="en">Page not found</p>'
+            '<p class="ph-blurb">यो ठेगानामा कुनै पृष्ठ छैन। ठेगाना फेरिएको वा गलत टाइप भएको हुन सक्छ।</p>'
+            '<p class="ph-ne" lang="en">There is no page at this address. <a href="/?lang=en">Go to the English home page</a>.</p></div></div></header>'
+            '<div class="wrap pb"><p class="cta">' + "".join(f'<a class="btn line" href="{u}">{ic(n)}{w}</a>' for u, n, w in links) + "</p></div></section>\n")
+    a, b = rest.index("<main"), rest.index("</main>")
+    rest = rest[:a] + main + rest[b:]
+    rest = rest.replace(' aria-current="page"', "").replace('class="mega on"', 'class="mega"').replace('class="sheet on"', 'class="sheet"').replace('data-page="contact"', 'data-page="404"', 1).replace('href="/contact?lang=en"', 'href="/?lang=en"')
+    new = icons(head + rest)
+    i = new.index("window.GTN=") + len("window.GTN=")
+    T, n = json.JSONDecoder().raw_decode(new[i:])
+    T["cl"] = {k: v for k, v in T["cl"].items() if k in ("b", "v")}
+    new = new[:i] + json.dumps(T, ensure_ascii=False).replace("</", "<\\/") + new[i + n:]
+    assert "/ne/contact\"" not in new.split("<body")[0] and "epalOS" not in new and "\u2014" not in main
+    (ROOT / "404.html").write_text(new, encoding="utf-8")
+
+
 def main():
     skip = ("extension/", "demo/", "src/", "assets/", "downloads/", "feed/")
     files = [f for f in ROOT.rglob("*.html") if not str(f.relative_to(ROOT)).replace("\\", "/").startswith(skip) and ".git" not in f.parts]
@@ -279,3 +305,4 @@ def main():
 
 
 main()
+not_found()

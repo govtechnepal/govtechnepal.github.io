@@ -23,7 +23,7 @@ function build(PDFDocument,fonts,form,values,done){
       if(!x)return;if(/^ +$/.test(x)){end();words.push({sp:x.length});return}
       (x.match(/[^\/]*\/|[^\/]+/g)||[]).forEach(function(y2,i,arr){var a={t:y2,b:o.b,u:o.u,w:wid(y2,o.b,s),strike:o.strike,val:o.val};cur.push(a);if(i<arr.length-1&&!o.keep){end();words.push({z:1})}})})}
     l.p.forEach(function(a){
-      if(a.choice){var pick=a.id?values[a.id]:null;a.choice.forEach(function(c,i){text(c,{b:l.b,u:l.u,strike:pick!=null&&pick!==""&&+pick!==i});if(i<a.choice.length-1)text("/",{b:l.b,u:l.u})});return}
+      if(a.choice){var pick=a.id?values[a.id]:null;a.choice.forEach(function(c,i){text(c,{b:l.b,u:l.u||a.u,strike:pick!=null&&pick!==""&&+pick!==i});if(i<a.choice.length-1)text("/",{b:l.b,u:l.u||a.u})});return}
       if("box" in a){cur.push({sq:1,on:a.box&&values[a.box],w:s*1.15});return}
       if(a.opt){if(values[a.opt])cur.push({tick:1,w:s*1.05});text(a.t,{b:l.b,u:l.u});return}
       if(a.cells){cur.push({cells:a.cells,v:String(values[a.key]||"").replace(/[^0-9०-९]/g,""),w:a.cells*s*1.12});return}

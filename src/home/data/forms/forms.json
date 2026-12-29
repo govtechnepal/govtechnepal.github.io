@@ -213,6 +213,76 @@
    }
   },
   {
+   "id": "dcourt",
+   "ne": "जिल्ला अदालत",
+   "en": "District Court",
+   "icon": "federal",
+   "hint": {
+    "ne": "नक्कल, मिसिल हेर्ने, निवेदन",
+    "en": "Copies, case files, applications"
+   }
+  },
+  {
+   "id": "hcourt",
+   "ne": "उच्च अदालत",
+   "en": "High Court",
+   "icon": "federal",
+   "hint": {
+    "ne": "नक्कल, मिसिल हेर्ने, निवेदन",
+    "en": "Copies, case files, applications"
+   }
+  },
+  {
+   "id": "scourt",
+   "ne": "सर्वोच्च अदालत",
+   "en": "Supreme Court",
+   "icon": "federal",
+   "hint": {
+    "ne": "नक्कल, मिसिल हेर्ने",
+    "en": "Copies, case files"
+   }
+  },
+  {
+   "id": "police",
+   "ne": "प्रहरी कार्यालय",
+   "en": "Police office",
+   "icon": "alert",
+   "hint": {
+    "ne": "घरेलु हिंसाको उजुरी, अनुसन्धान",
+    "en": "Domestic violence, investigations"
+   }
+  },
+  {
+   "id": "prosecutor",
+   "ne": "सरकारी वकिल कार्यालय",
+   "en": "Government attorney's office",
+   "icon": "info",
+   "hint": {
+    "ne": "पीडितको क्षतिपूर्ति, पुनरावेदन",
+    "en": "Victims' compensation, appeals"
+   }
+  },
+  {
+   "id": "election",
+   "ne": "जिल्ला निर्वाचन कार्यालय",
+   "en": "District election office",
+   "icon": "check",
+   "hint": {
+    "ne": "मतदाता नामावली",
+    "en": "Voter roll"
+   }
+  },
+  {
+   "id": "hib",
+   "ne": "स्वास्थ्य बीमा बोर्ड",
+   "en": "Health Insurance Board",
+   "icon": "card",
+   "hint": {
+    "ne": "बीमा नवीकरण, उजुरी",
+    "en": "Renewal, complaints"
+   }
+  },
+  {
    "id": "any",
    "ne": "जुनसुकै सरकारी कार्यालय",
    "en": "Any public office",
@@ -224,6 +294,22 @@
   }
  ],
  "groups": {
+  "court": {
+   "ne": "अदालत",
+   "en": "Courts"
+  },
+  "victim": {
+   "ne": "पीडित र घरेलु हिंसा",
+   "en": "Victims and domestic violence"
+  },
+  "voter": {
+   "ne": "मतदाता नामावली",
+   "en": "Voter roll"
+  },
+  "health": {
+   "ne": "स्वास्थ्य बीमा",
+   "en": "Health insurance"
+  },
   "visa": {
    "ne": "भिसा र पदयात्रा",
    "en": "Visas and trekking"
@@ -361,6 +447,42 @@
    "read": "2026-12-29",
    "group": "visa",
    "keywords": "bhisa visa extension tourist study business marriage nrn residential paryatak adhyayan myad thap पर्यटक अध्ययन विवाह आवासीय"
+  },
+  {
+   "id": "voter-online",
+   "title": {
+    "ne": "मतदाता नामावलीमा नाम दर्ता, सच्याउने र सार्ने",
+    "en": "Register, correct or move your voter details"
+   },
+   "url": "https://applyvr.election.gov.np/",
+   "host": {
+    "ne": "निर्वाचन आयोग",
+    "en": "Election Commission"
+   },
+   "offices": [
+    "election"
+   ],
+   "read": "2026-12-29",
+   "group": "voter",
+   "keywords": "matdata namawali darta sachyaune sarne voter registration transfer correction chunab nirwachan चुनाव"
+  },
+  {
+   "id": "health-online",
+   "title": {
+    "ne": "स्वास्थ्य बीमामा आबद्धता र नवीकरण",
+    "en": "Join or renew health insurance"
+   },
+   "url": "https://hib.gov.np/content/352/press-release-regarding-the-launch-of-online/",
+   "host": {
+    "ne": "स्वास्थ्य बीमा बोर्ड",
+    "en": "Health Insurance Board"
+   },
+   "offices": [
+    "hib"
+   ],
+   "read": "2026-12-29",
+   "group": "health",
+   "keywords": "swasthya bima nabikaran renew health insurance enrol hib kyc बीमा नवीकरण घरमूली"
   },
   {
    "id": "industry-doi",
@@ -34162,8 +34284,8 @@
    "pictures": [
     "cooperative-rules-p49.jpg"
    ],
-   "size": 12,
-   "lh": 1.4,
+   "size": 10.5,
+   "lh": 1.2,
    "lhw": 1.5,
    "body": [
     "c: अनुसूची-२",
@@ -36378,6 +36500,2259 @@
     }
    ],
    "land": 1
+  },
+  {
+   "id": "jilla-adalat-nakkal",
+   "status": "ready",
+   "group": "court",
+   "offices": [
+    "dcourt"
+   ],
+   "title": {
+    "ne": "जिल्ला अदालतबाट नक्कल माग्ने निवेदन",
+    "en": "Get copies from a District Court"
+   },
+   "use": {
+    "ne": "मुद्दाका कागजको नक्कल लिन वा फोटो खिच्न",
+    "en": "To copy or photograph papers of a case"
+   },
+   "kind": "schedule",
+   "law": {
+    "ne": "जिल्ला अदालत नियमावली, २०७५",
+    "en": "District Court Rules, 2075"
+   },
+   "clause": {
+    "ne": "अनुसूची-६, नियम ७३",
+    "en": "Schedule 6, rule 73"
+   },
+   "version": {
+    "ne": "संवत् २०८३ साल असोज मसान्तसम्मका संशोधन मिलाइएको पाठ",
+    "en": "Text with amendments up to the end of Asoj 2083"
+   },
+   "official": {
+    "url": "https://www.moljpa.gov.np/public/uploads/%E0%A4%9C%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A4%BE%20%E0%A4%85%E0%A4%A6%E0%A4%BE%E0%A4%B2%E0%A4%A4%20%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80,%20%E0%A5%A8%E0%A5%A6%E0%A5%AD%E0%A5%AB-1.pdf",
+    "page": 73,
+    "pages": "73-74",
+    "host": {
+     "ne": "कानून, न्याय तथा संसदीय मामिला मन्त्रालय",
+     "en": "Ministry of Law, Justice and Parliamentary Affairs"
+    }
+   },
+   "read": "2026-12-29",
+   "online": null,
+   "note": {
+    "ne": "अदालतको दस्तुर र चाहिने कागज जानुअघि अदालतमा सोध्नुहोस्।",
+    "en": "Ask the court about the fee and the papers it needs before you go."
+   },
+   "office_name": null,
+   "keywords": "adalat court mudda case jilla adalat अदालत मुद्दा जिल्ला अदालत nakkal copy photo faisala नक्कल फैसला प्रतिलिपि फोटो",
+   "pictures": [
+    "district-court-rules-p73.jpg",
+    "district-court-rules-p74.jpg"
+   ],
+   "size": 12,
+   "lh": 1.65,
+   "lhw": 1.5,
+   "body": [
+    "c: अनुसूची -६",
+    "c: (नियम ७३ सँग सम्बन्धित)",
+    0.4,
+    "cbu: नक्कल लिन वा फोटो खिच्नको लागि दिने निवेदनको ढाँचा",
+    0.5,
+    "c: श्री [o1|10] जिल्ला अदालतमा चढाएको",
+    "cb: नक्कलको निवेदन",
+    "c: संवत् [y|6|n] सालको [t|9] नं. [no|8|n]",
+    "c: मुद्दा [case|18]",
+    0.4,
+    "l: [n1|58] __निवेदक__",
+    "r: {पुनरावेदक/वादी/प्रतिवादी}",
+    "c: विरुद्ध",
+    "l: [n2|58] __विपक्षी__",
+    "r: {पुनरावेदक/वादी/प्रतिवादी}",
+    0.4,
+    "ji: म निवेदक निम्न बमोजिमको {लिखत/लिखतहरुको} नक्कल {अड्डाकै/आफ्नै} तर्फबाट {सारी लिन/ फोटो खिच्न} पाउँ भनी नियमबमोजिमको दस्तुर साथै राखी निवेदन गर्दछु।",
+    "l: नक्कल लिन/ फोटो खिच्न माग गरेको लिखत/लिखतहरू",
+    "l>4: [d1|*|]",
+    "l: यसमा लेखिएको बेहोरा ठीक छ झुट्टा ठहरे कानून बमोजिम सहुँला बुझाउँला।",
+    0.6,
+    "l: दस्तखत: [~|16]",
+    "r: निवेदक",
+    1,
+    {
+     "office": [
+      "l>4: (अदालतको प्रयोजनको लागि)",
+      {
+       "cols": [
+        [
+         45,
+         [
+          "l>4: निवेदन दर्ता नं."
+         ]
+        ],
+        [
+         55,
+         [
+          "l: निवेदन दस्तुर रु."
+         ]
+        ]
+       ]
+      },
+      "l>4: दर्ता मिति:       नक्कल दस्तुर प्रति पाना  रसिद नं. रु... का दरले पाना ..को जम्मा रु.",
+      "l>4: रसिद नं.",
+      "l>4: जम्मा दस्तुर रु.",
+      "l>4: फाँटवालाको दस्तखत: .",
+      "l>4: प्रमाणित गर्ने अधिकृत :",
+      "l>4: माग बमोजिमको नक्कल बुझी लिएँ",
+      0.6,
+      {
+       "cols": [
+        [
+         70,
+         [
+          "l: दस्तखत: [~|16]"
+         ]
+        ],
+        [
+         30,
+         [
+          "r: निवेदक"
+         ]
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jilla-adalat-nirikshan",
+   "status": "ready",
+   "group": "court",
+   "offices": [
+    "dcourt"
+   ],
+   "title": {
+    "ne": "जिल्ला अदालतमा मिसिल हेर्ने निवेदन",
+    "en": "Inspect a case file at a District Court"
+   },
+   "use": {
+    "ne": "मुद्दाको मिसिल कागज निरीक्षण गर्न",
+    "en": "To look at the papers of a case"
+   },
+   "kind": "schedule",
+   "law": {
+    "ne": "जिल्ला अदालत नियमावली, २०७५",
+    "en": "District Court Rules, 2075"
+   },
+   "clause": {
+    "ne": "अनुसूची-७, नियम ७७",
+    "en": "Schedule 7, rule 77"
+   },
+   "version": {
+    "ne": "संवत् २०८३ साल असोज मसान्तसम्मका संशोधन मिलाइएको पाठ",
+    "en": "Text with amendments up to the end of Asoj 2083"
+   },
+   "official": {
+    "url": "https://www.moljpa.gov.np/public/uploads/%E0%A4%9C%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A4%BE%20%E0%A4%85%E0%A4%A6%E0%A4%BE%E0%A4%B2%E0%A4%A4%20%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80,%20%E0%A5%A8%E0%A5%A6%E0%A5%AD%E0%A5%AB-1.pdf",
+    "page": 75,
+    "pages": "75",
+    "host": {
+     "ne": "कानून, न्याय तथा संसदीय मामिला मन्त्रालय",
+     "en": "Ministry of Law, Justice and Parliamentary Affairs"
+    }
+   },
+   "read": "2026-12-29",
+   "online": null,
+   "note": {
+    "ne": "अदालतको दस्तुर र चाहिने कागज जानुअघि अदालतमा सोध्नुहोस्।",
+    "en": "Ask the court about the fee and the papers it needs before you go."
+   },
+   "office_name": null,
+   "keywords": "adalat court mudda case jilla adalat अदालत मुद्दा जिल्ला अदालत misil nirikshan inspect file मिसिल निरीक्षण",
+   "pictures": [
+    "district-court-rules-p75.jpg"
+   ],
+   "size": 12,
+   "lh": 1.6,
+   "lhw": 1.5,
+   "body": [
+    "c: अनुसूची  - ७",
+    "c: (नियम ७७ सँग सम्बन्धित)",
+    "cbu: निरीक्षणको लागि दिने निवेदनको ढाँचा",
+    "c: [o1|18] जिल्ला अदालतमा चढाएको निरीक्षणको निवेदनपत्र",
+    0.5,
+    "c: दर्ता मितिः– [~|10|o]",
+    0.5,
+    "ji: निम्नलिखित {चलिरहेको/ छिनिएको} मुद्दाको मिसिल कागजको {साधारण/ तत्काल} निरीक्षण गर्न पाउँ निवेदनबापत लाग्ने दस्तुर रू. [fee|10|n] यसै निवेदनसाथ दाखिल गरेको छु।",
+    0.5,
+    {
+     "table": {
+      "w": [
+       13.5,
+       10.5,
+       8.5,
+       21.7,
+       27.3,
+       18.5
+      ],
+      "rows": [
+       [
+        "c: मुद्दाको किसिम",
+        "c: नम्बर",
+        "c: साल",
+        "c: निरीक्षण गर्न चाहेको कागज पत्रको विवरण",
+        "c: निवेदक मुद्दामा पक्ष वा वारिस नभए निरीक्षण गर्न चाहेको कारण",
+        "c: जुन व्यक्तिले निरीक्षण गर्ने हो, त्यसको नाम र ठेगाना"
+       ],
+       [
+        "l: [t1|*|o]",
+        "l: [t2|*|on]",
+        "l: [t3|*|on]",
+        "l: [t4|*|o]",
+        "l: [t5|*|o]",
+        "l: [t6|*|o]"
+       ]
+      ],
+      "h": [
+       0,
+       3.4
+      ]
+     }
+    },
+    0.8,
+    {
+     "cols": [
+      [
+       64,
+       []
+      ],
+      [
+       36,
+       [
+        "l: निवेदकः– [name|*|o]",
+        "l: निजको सहीः–",
+        "l: ठेगानाः– [addr|*|o]"
+       ]
+      ]
+     ]
+    },
+    {
+     "office": [
+      "lbu: अदालतको प्रयोगको लागि",
+      "h3>1: १. निरीक्षण गराउने कर्मचारीले मिसिल मागेको मिति र  समय।",
+      "h3>1: २. निरीक्षण गराउने कर्मचारीले मिसिल पाएको मिति र  समय।",
+      "h3>1: ३. निरीक्षण गराउने कर्मचारीले मिसिल  सम्बन्धित  फाँटमा  बुझाएको  मिति र  समय।"
+     ]
+    },
+    0.8,
+    "l: इति संवत् [y|10|n] साल [m|9] महिना [d|5|n] गते रोज [w|4|n] शुभम्।"
+   ]
+  },
+  {
+   "id": "jilla-adalat-nivedan",
+   "status": "ready",
+   "group": "court",
+   "offices": [
+    "dcourt"
+   ],
+   "title": {
+    "ne": "जिल्ला अदालतमा दिने निवेदनपत्र",
+    "en": "General application to a District Court"
+   },
+   "use": {
+    "ne": "जिल्ला अदालतमा कुनै कुरा माग गर्न",
+    "en": "To ask a District Court for something"
+   },
+   "kind": "schedule",
+   "law": {
+    "ne": "जिल्ला अदालत नियमावली, २०७५",
+    "en": "District Court Rules, 2075"
+   },
+   "clause": {
+    "ne": "अनुसूची-९, नियम १०६",
+    "en": "Schedule 9, rule 106"
+   },
+   "version": {
+    "ne": "संवत् २०८३ साल असोज मसान्तसम्मका संशोधन मिलाइएको पाठ",
+    "en": "Text with amendments up to the end of Asoj 2083"
+   },
+   "official": {
+    "url": "https://www.moljpa.gov.np/public/uploads/%E0%A4%9C%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A4%BE%20%E0%A4%85%E0%A4%A6%E0%A4%BE%E0%A4%B2%E0%A4%A4%20%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80,%20%E0%A5%A8%E0%A5%A6%E0%A5%AD%E0%A5%AB-1.pdf",
+    "page": 77,
+    "pages": "77",
+    "host": {
+     "ne": "कानून, न्याय तथा संसदीय मामिला मन्त्रालय",
+     "en": "Ministry of Law, Justice and Parliamentary Affairs"
+    }
+   },
+   "read": "2026-12-29",
+   "online": null,
+   "note": {
+    "ne": "ढाँचामा “फलाना कानूनबमोजिम यो यस्तो गरिपाउँ” भनेर नमुना लेखिएका ठाउँ यहाँ भर्न मिल्ने खाली ठाउँ बनाइएका छन्। अदालतको दस्तुर र चाहिने कागज जानुअघि अदालतमा सोध्नुहोस्।",
+    "en": "Where the format prints sample words such as “under such and such law”, this copy has blanks to fill in. Ask the court about the fee and the papers it needs before you go."
+   },
+   "office_name": null,
+   "keywords": "adalat court mudda case jilla adalat अदालत मुद्दा जिल्ला अदालत nivedan patra application नं निवेदनपत्र",
+   "pictures": [
+    "district-court-rules-p77.jpg"
+   ],
+   "size": 12,
+   "lh": 1.55,
+   "lhw": 1.5,
+   "body": [
+    "c: अनुसूची  -९",
+    "c: (नियम १०६ सँग सम्बन्धित)",
+    "cbu: निवेदनपत्रको ढाँचा",
+    0.5,
+    "c: [o1|14] जिल्ला अदालतमा चढाएको",
+    "c: निवेदनपत्र",
+    "c: विषय [sub|24]",
+    "c: मुदा नः [no|12|o]",
+    "l: [n1|66] निवेदक",
+    "c: विरूद्ध",
+    "l: [n2|66] विपक्षी",
+    "l: {म/ हामी} निम्नलिखित निवेदन {गर्छु/ गर्छौँ}:–",
+    "h2: १. [p1|*|]",
+    "h2: २. [p2|*|]",
+    "ji: तसर्थ यो विषयमा [law|22||फलाना कानून]बमोजिम [ask|60||यो यस्तो गरिपाउँ वा यो यस्तो कुराका यो यसलाई आदेश गरिपाऊँ]।",
+    "ji: यस निवेदनपत्रको व्यहोरा ठीक साँचो छ, झुट्टा व्यहोरा लेखेको ठहरे कानूनबमोजिम सजाय सहुँला बुझाउँला।",
+    0.8,
+    "r: [~|16]",
+    "r: निवेदक",
+    0.5,
+    "j: (एकभन्दा बढी निवेदक भएमा १, २, ३ नम्बर दिई सबैको पूरा नाम, थर, वतन, उमेर लेखी त्यसमा लेखपढ गर्न जान्नेले हस्ताक्षरको सही र अरूले ल्याप्चे सही गर्नु पर्नेछ।)",
+    0.4,
+    "l: इति संवत् [y|10|n] साल [m|9] महिना [d|5|n] गते    रोज [w|4|n] शुभम्।"
+   ]
+  },
+  {
+   "id": "uchcha-adalat-nivedan",
+   "status": "ready",
+   "group": "court",
+   "offices": [
+    "hcourt"
+   ],
+   "title": {
+    "ne": "उच्च अदालतमा दिने निवेदनपत्र",
+    "en": "General application to a High Court"
+   },
+   "use": {
+    "ne": "अरू ढाँचा नतोकिएको कुरा उच्च अदालतमा माग गर्न",
+    "en": "When the rules set no other format"
+   },
+   "kind": "schedule",
+   "law": {
+    "ne": "उच्च अदालत नियमावली, २०७३",
+    "en": "High Court Rules, 2073"
+   },
+   "clause": {
+    "ne": "अनुसूची-१, नियम ४८",
+    "en": "Schedule 1, rule 48"
+   },
+   "version": {
+    "ne": "संवत् २०८३ साल असोज मसान्तसम्मका संशोधन मिलाइएको पाठ",
+    "en": "Text with amendments up to the end of Asoj 2083"
+   },
+   "official": {
+    "url": "https://www.moljpa.gov.np/public/uploads/%E0%A4%89%E0%A4%9A%E0%A5%8D%E0%A4%9A%20%E0%A4%85%E0%A4%A6%E0%A4%BE%E0%A4%B2%E0%A4%A4%20%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80%20,%20%E0%A5%A8%E0%A5%A6%E0%A5%AC%E0%A5%A9-1.pdf",
+    "page": 82,
+    "pages": "82-83",
+    "host": {
+     "ne": "कानून, न्याय तथा संसदीय मामिला मन्त्रालय",
+     "en": "Ministry of Law, Justice and Parliamentary Affairs"
+    }
+   },
+   "read": "2026-12-29",
+   "online": null,
+   "note": {
+    "ne": "ढाँचामा “फलाना कानूनबमोजिम यो यस्तो गरिपाउँ” भनेर नमुना लेखिएका ठाउँ यहाँ भर्न मिल्ने खाली ठाउँ बनाइएका छन्। अदालतको दस्तुर र चाहिने कागज जानुअघि अदालतमा सोध्नुहोस्।",
+    "en": "Where the format prints sample words such as “under such and such law”, this copy has blanks to fill in. Ask the court about the fee and the papers it needs before you go."
+   },
+   "office_name": null,
+   "keywords": "adalat court mudda case uchcha adalat अदालत मुद्दा उच्च अदालत nivedan patra application निवेदनपत्र",
+   "pictures": [
+    "high-court-rules-p82.jpg",
+    "high-court-rules-p83.jpg"
+   ],
+   "size": 12,
+   "lh": 1.55,
+   "lhw": 1.5,
+   "body": [
+    "c: अनुसूची-१",
+    "c: (नियम ४८ सँग सम्बन्धित)",
+    "c: [o1|10] उच्च अदालत [o2|14] मा चढाएको",
+    "c: निवेदनपत्र",
+    0.5,
+    "c: विषय :[sub|28]",
+    "c: [n1|32] निवेदक",
+    "c: विरुद्ध",
+    "c: [n2|32] विपक्षी",
+    0.5,
+    "l: {म/हामी} निम्नलिखित निवेदन {गर्छु/गर्छौँ} :",
+    "h2>4: १. [p1|*|]",
+    "h2>4: २. [p2|*|]",
+    0.5,
+    "ji: तसर्थ यो यस विषयमा [law|22||फलाना कानून] बमोजिम [ask|60||यो यस्तो गरि पाउँ वा यो यस्तो कुराको यो यसलाई आदेश गरिपाउँ]।",
+    "ji: यस निवेदनपत्रको व्यहोरा ठीक साँचो छ, झुट्टा व्यहोरा लेखिएको ठहरे कानून बमोजिम सजाय सहुँला बुझाउँला।",
+    0.4,
+    {
+     "cols": [
+      [
+       40,
+       []
+      ],
+      [
+       60,
+       [
+        "c: निवेदक",
+        "c: [addr|15||फलाना ठाउँ] बस्ने [name|15||फलाना]"
+       ]
+      ]
+     ]
+    },
+    0.4,
+    "j: (एकभन्दा बढी निवेदक भएमा १, २, ३ नम्बर दिई सबैको पूरा नाम, थर, वतन, उमेर लेखी त्यसमा लेखपढ गर्न जान्नेले हस्ताक्षरको सही र अरुले ल्याप्चे सही गर्नु पर्नेछ।)",
+    "l>4: इति संवत् [y|12|n] साल [m|8] [d|7|n] गते रोज [w|8|n] शुभम्।",
+    1.2,
+    "l: द्रष्टव्य :",
+    "hj4: १. निवेदनपत्रको यो सामान्य ढाँचा हो। कुनै अरु ढाँचायस नियमावलीद्वारा नतोकिएको भए विषय अनुसार चाहिने हेरफेर गरी यस नियमावलीको रीत पुर्‍याई प्रत्येक निवेदनपत्र यही ढाँचामा लेख्नु पर्नेछ।",
+    "hj4: २. निवेदनपत्रको विषयको वर्णनलाई प्रकरण छुट्याई सिलसिला नम्बर हाल्नु पर्नेछ र अन्तिम दुई प्रकरणमा नम्बर नहाली सो मध्ये पहिलोमा जुन कानून अन्तर्गत माग गरिएको छ सकभर सो समेत खुलाई माग र दोस्रोमा यथार्थताको उल्लेख हुनु पर्नेछ। जस्तो माथिको ढाँचामा लेखिएको छ।",
+    "hj4: ३. वादी, प्रतिवादी, पुनरावेदक वा प्रत्यर्थीले मुद्दामा निवेदनपत्र दिनु परे विषयको ठाउँमा मुद्दाको साल, नम्बर, सङ्ख्या, किसिम तथा निवेदक विपक्षको सट्टा आफ्नो पक्ष लेख्नु पर्नेछ।"
+   ]
+  },
+  {
+   "id": "uchcha-adalat-nakkal",
+   "status": "ready",
+   "group": "court",
+   "offices": [
+    "hcourt"
+   ],
+   "title": {
+    "ne": "उच्च अदालतबाट नक्कल माग्ने निवेदन",
+    "en": "Get copies from a High Court"
+   },
+   "use": {
+    "ne": "मुद्दाका कागजको नक्कल लिन",
+    "en": "To copy papers of a case"
+   },
+   "kind": "schedule",
+   "law": {
+    "ne": "उच्च अदालत नियमावली, २०७३",
+    "en": "High Court Rules, 2073"
+   },
+   "clause": {
+    "ne": "अनुसूची-९, नियम ११९",
+    "en": "Schedule 9, rule 119"
+   },
+   "version": {
+    "ne": "संवत् २०८३ साल असोज मसान्तसम्मका संशोधन मिलाइएको पाठ",
+    "en": "Text with amendments up to the end of Asoj 2083"
+   },
+   "official": {
+    "url": "https://www.moljpa.gov.np/public/uploads/%E0%A4%89%E0%A4%9A%E0%A5%8D%E0%A4%9A%20%E0%A4%85%E0%A4%A6%E0%A4%BE%E0%A4%B2%E0%A4%A4%20%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80%20,%20%E0%A5%A8%E0%A5%A6%E0%A5%AC%E0%A5%A9-1.pdf",
+    "page": 96,
+    "pages": "96-97",
+    "host": {
+     "ne": "कानून, न्याय तथा संसदीय मामिला मन्त्रालय",
+     "en": "Ministry of Law, Justice and Parliamentary Affairs"
+    }
+   },
+   "read": "2026-12-29",
+   "online": null,
+   "note": {
+    "ne": "अदालतको दस्तुर र चाहिने कागज जानुअघि अदालतमा सोध्नुहोस्।",
+    "en": "Ask the court about the fee and the papers it needs before you go."
+   },
+   "office_name": null,
+   "keywords": "adalat court mudda case uchcha adalat अदालत मुद्दा उच्च अदालत nakkal copy नक्कल प्रतिलिपि",
+   "pictures": [
+    "high-court-rules-p96.jpg",
+    "high-court-rules-p97.jpg"
+   ],
+   "size": 12,
+   "lh": 1.6,
+   "lhw": 1.5,
+   "body": [
+    "c: अनुसूची-९",
+    "c: (नियम ११९ सँग सम्बन्धित)",
+    "c: [o1|11]उच्च अदालत [o2|11] मा चढाएको",
+    "c: नक्कलको निवेदनपत्र",
+    "c: संवत् [y|8|n] सालको [t|6] नं. [no|11|n]",
+    0.4,
+    "c: मुद्दा : [case|16|o]",
+    {
+     "cols": [
+      [
+       20,
+       []
+      ],
+      [
+       35,
+       [
+        "l: [n1|*|]"
+       ]
+      ],
+      [
+       45,
+       [
+        "c: __निवेदक__"
+       ]
+      ]
+     ]
+    },
+    "r: {पुनरावेदक/वादी/प्रत्यर्थी/प्रतिवादी}",
+    "c: विरुद्ध",
+    "c: [n2|28] {पुनरावेदक/वादी/प्रत्यर्थी/प्रतिवादी}",
+    0.4,
+    "ji: म निवेदक निम्न बमोजिमको {लिखत/लिखतहरूको} नक्कल {अड्डाकै/आफ्नै} तर्फबाट सारी लिन पाउँ भनी नियम बमोजिमको दस्तुर साथै राखी निवेदन गर्दछु।",
+    "l>2: नक्कल माग गरेको लिखत/लिखतहरू",
+    "l>2: [d1|*|]",
+    "l>2: [d2|*|]",
+    "ji: यसमा लेखिएको व्यहोरा ठीक छ, झुट्टा ठहरे कानून बमोजिम सहुँला बुझाउँला।",
+    {
+     "cols": [
+      [
+       58,
+       []
+      ],
+      [
+       42,
+       [
+        "c: द. [~|14]",
+        "c: निवेदक"
+       ]
+      ]
+     ]
+    },
+    "l: इति संवत् [date|24|n]",
+    1.2,
+    {
+     "office": [
+      "c: (अदालतको प्रयोजनको लागि)",
+      {
+       "cols": [
+        [
+         46,
+         [
+          "l: निवेदन दर्ता नं. :",
+          "l: दर्ता मिति :",
+          "l: रसिद नं. :",
+          "l: फाँटवालाको दस्तखत :"
+         ]
+        ],
+        [
+         54,
+         [
+          "l: निवेदन दस्तुर (साधारण) जरुरी रू. [~|5]",
+          "l: नक्कल दस्तुर प्रति पाना रू. [~|6] का",
+          "l: दरले पाना [~|3] को जम्मा रू. [~|6]",
+          "l: जम्मा दस्तुर रू. [~|5]"
+         ]
+        ]
+       ]
+      },
+      0.6,
+      {
+       "cols": [
+        [
+         58,
+         []
+        ],
+        [
+         42,
+         [
+          "c: द. [~|4]",
+          "c: प्रमाणित गर्ने अधिकृत"
+         ]
+        ]
+       ]
+      },
+      0.5,
+      "l: माग बमोजिमको नक्कल बुझिलिएँ",
+      {
+       "cols": [
+        [
+         58,
+         []
+        ],
+        [
+         42,
+         [
+          "c: द. [~|14]",
+          "c: निवेदक"
+         ]
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uchcha-adalat-nirikshan",
+   "status": "ready",
+   "group": "court",
+   "offices": [
+    "hcourt"
+   ],
+   "title": {
+    "ne": "उच्च अदालतमा मिसिल हेर्ने निवेदन",
+    "en": "Inspect a case file at a High Court"
+   },
+   "use": {
+    "ne": "मुद्दाको मिसिल कागज निरीक्षण गर्न",
+    "en": "To look at the papers of a case"
+   },
+   "kind": "schedule",
+   "law": {
+    "ne": "उच्च अदालत नियमावली, २०७३",
+    "en": "High Court Rules, 2073"
+   },
+   "clause": {
+    "ne": "अनुसूची-१०, नियम १२७",
+    "en": "Schedule 10, rule 127"
+   },
+   "version": {
+    "ne": "संवत् २०८३ साल असोज मसान्तसम्मका संशोधन मिलाइएको पाठ",
+    "en": "Text with amendments up to the end of Asoj 2083"
+   },
+   "official": {
+    "url": "https://www.moljpa.gov.np/public/uploads/%E0%A4%89%E0%A4%9A%E0%A5%8D%E0%A4%9A%20%E0%A4%85%E0%A4%A6%E0%A4%BE%E0%A4%B2%E0%A4%A4%20%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80%20,%20%E0%A5%A8%E0%A5%A6%E0%A5%AC%E0%A5%A9-1.pdf",
+    "page": 97,
+    "pages": "97-98",
+    "host": {
+     "ne": "कानून, न्याय तथा संसदीय मामिला मन्त्रालय",
+     "en": "Ministry of Law, Justice and Parliamentary Affairs"
+    }
+   },
+   "read": "2026-12-29",
+   "online": null,
+   "note": {
+    "ne": "ढाँचामा छापिएका “साधारण” र “तत्काल” मध्ये एउटा छान्न सजिलो होस् भनेर अगाडि कोठा थपिएको छ। अदालतको दस्तुर र चाहिने कागज जानुअघि अदालतमा सोध्नुहोस्।",
+    "en": "Tick boxes were added before the printed words साधारण (ordinary) and तत्काल (urgent) so you can choose one. Ask the court about the fee and the papers it needs before you go."
+   },
+   "office_name": null,
+   "keywords": "adalat court mudda case uchcha adalat अदालत मुद्दा उच्च अदालत misil nirikshan inspect मिसिल निरीक्षण",
+   "pictures": [
+    "high-court-rules-p97.jpg",
+    "high-court-rules-p98.jpg"
+   ],
+   "size": 12,
+   "lh": 1.55,
+   "lhw": 1.5,
+   "body": [
+    "c: अनुसूची-१०",
+    "c: (नियम १२७ सँग सम्बन्धित)",
+    "c: [o1|11]उच्च अदालत [o2|10] मा चढाएको",
+    "c: निरीक्षणको निवेदनपत्र",
+    "l: [x|sad] साधारण",
+    "l: दर्ता मिति : [~|12|o]",
+    "l: [x|tat] तत्काल",
+    "l: मिसिल नं. [no|14|on]",
+    {
+     "office": [
+      "h2>4: १. निरीक्षण गराउने कर्मचारीले मिसिल मागेको मिति :",
+      "h2>4: २. निरीक्षण गराउने कर्मचारीले मिसिल पाएको मिति :"
+     ]
+    },
+    "l: __चलिरहेको__",
+    "l: छिनिसकेको निम्न लिखित मुद्दाको मिसिलको कागजपत्रको निरीक्षणको आदेश पाउँ।",
+    "l>2: दस्तुर बापत रू. [fee|11|n] पनि दाखिल गरेको छु।",
+    0.3,
+    {
+     "table": {
+      "w": [
+       14,
+       20,
+       26,
+       20,
+       20
+      ],
+      "rows": [
+       [
+        "l: मुद्दाको किसिम",
+        "l: नम्बर",
+        "l: निरीक्षण गर्न चाहेको कागजपत्रको विवरण",
+        "l: निवेदक मुद्दामा पक्ष वा वारिस नभए निरीक्षण गर्न चाहेको कारण",
+        "l: जुन व्यक्तिले निरीक्षण गर्ने हो, त्यसको नाम र ठेगाना"
+       ],
+       [
+        "l: [r1a|*|o]",
+        "l: [r1b|*|on]",
+        "l: [r1c|*|o]",
+        "l: [r1d|*|o]",
+        "l: [r1e|*|o]"
+       ],
+       [
+        "l: [r2a|*|o]",
+        "l: [r2b|*|on]",
+        "l: [r2c|*|o]",
+        "l: [r2d|*|o]",
+        "l: [r2e|*|o]"
+       ],
+       [
+        "l: [r3a|*|o]",
+        "l: [r3b|*|on]",
+        "l: [r3c|*|o]",
+        "l: [r3d|*|o]",
+        "l: [r3e|*|o]"
+       ],
+       [
+        "l: [r4a|*|o]",
+        "l: [r4b|*|on]",
+        "l: [r4c|*|o]",
+        "l: [r4d|*|o]",
+        "l: [r4e|*|o]"
+       ]
+      ],
+      "h": [
+       0,
+       1.9,
+       1.9,
+       1.9,
+       1.9
+      ]
+     }
+    },
+    0.8,
+    "l: इति संवत् [y|12|n] साल [m|8]        [d|7|n] गते रोज [w|4|n]  शुभम्।",
+    0.6,
+    {
+     "cols": [
+      [
+       58,
+       []
+      ],
+      [
+       42,
+       [
+        "l: निवेदकको सही :[~|13]",
+        "l: नाम :[name|*|]",
+        "l: ठेगाना : [addr|*|o]"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sarbochcha-adalat-nakkal",
+   "status": "ready",
+   "group": "court",
+   "offices": [
+    "scourt"
+   ],
+   "title": {
+    "ne": "सर्वोच्च अदालतबाट नक्कल माग्ने निवेदन",
+    "en": "Get copies from the Supreme Court"
+   },
+   "use": {
+    "ne": "मुद्दाका कागजको नक्कल लिन वा फोटो खिच्न",
+    "en": "To copy or photograph papers of a case"
+   },
+   "kind": "schedule",
+   "law": {
+    "ne": "सर्वोच्च अदालत नियमावली, २०७४",
+    "en": "Supreme Court Rules, 2074"
+   },
+   "clause": {
+    "ne": "अनुसूची-१५, नियम ९७(१)",
+    "en": "Schedule 15, rule 97(1)"
+   },
+   "version": {
+    "ne": "संवत् २०८१ साल फागुन मसान्तसम्मका संशोधन मिलाइएको पाठ",
+    "en": "Text with amendments up to the end of Falgun 2081"
+   },
+   "official": {
+    "url": "https://www.moljpa.gov.np/public/uploads/0109de88-462d-4f35-8a6f-10fb63bb9aaf.pdf",
+    "page": 99,
+    "pages": "99-100",
+    "host": {
+     "ne": "कानून, न्याय तथा संसदीय मामिला मन्त्रालय",
+     "en": "Ministry of Law, Justice and Parliamentary Affairs"
+    }
+   },
+   "read": "2026-12-29",
+   "online": null,
+   "note": {
+    "ne": "अदालतको दस्तुर र चाहिने कागज जानुअघि अदालतमा सोध्नुहोस्।",
+    "en": "Ask the court about the fee and the papers it needs before you go."
+   },
+   "office_name": null,
+   "keywords": "adalat court mudda case sarbochcha adalat अदालत मुद्दा सर्वोच्च अदालत nakkal copy photo faisala नक्कल फैसला प्रतिलिपि फोटो",
+   "pictures": [
+    "supreme-court-rules-p99.jpg",
+    "supreme-court-rules-p100.jpg"
+   ],
+   "size": 12,
+   "lh": 1.6,
+   "lhw": 1.5,
+   "body": [
+    "cb: अनुसूची – १५",
+    "c: (नियम ९७ को उपनियम (१) सँग सम्बन्धित)",
+    "cbu: नक्कल लिन वा फोटो खिच्न दिने निवेदनको ढाँचा",
+    "c: श्री सर्वोच्च अदालतमा चढाएको",
+    "c: नक्कलको निवेदन",
+    "c: संवत् [y|6|n] सालको [t|9] नं. [no|8|n]",
+    "c: मुद्दा [case|18]",
+    {
+     "cols": [
+      [
+       86,
+       [
+        "l: [n1|52]"
+       ]
+      ],
+      [
+       14,
+       [
+        "l: __निवेदक__"
+       ]
+      ]
+     ]
+    },
+    0.4,
+    "l: {पुनरावेदक/वादी/प्रतिवादी}",
+    "c: विरुद्ध",
+    {
+     "cols": [
+      [
+       86,
+       [
+        "l: [n2|52]"
+       ]
+      ],
+      [
+       14,
+       [
+        "l: __प्रत्यर्थी__"
+       ]
+      ]
+     ]
+    },
+    "r: {पुनरावेदक/वादी/ प्रतिवादी}",
+    "ji: म निवेदक निम्न बमोजिमको {लिखत/लिखतहरुको} नक्कल {अड्डा कै/आफ्नै} तर्फबाट {सारी लिन / फोटो खिच्न} पाउँ भनी नियमबमोजिमको दस्तुर साथै राखी निवेदन गर्दछु।",
+    "l: नक्कल लिन/ फोटो खिच्न माग गरेको लिखत / लिखतहरू",
+    "l>4: [d1|*|]",
+    "l: यसमा लेखिएको बेहोरा ठीक छ झुट्टा ठहरे कानून बमोजिम सहुँला बुझाउँला।",
+    1,
+    "c: दस्तखत",
+    "r: निवेदक",
+    1,
+    {
+     "office": [
+      "l: (अदालतको प्रयोजनको लागि)",
+      {
+       "cols": [
+        [
+         32,
+         [
+          "l: निवेदन दर्ता नं.",
+          "l: दर्ता मिति:",
+          "l: रसिद नं.",
+          "l: जम्मा दस्तुर रु.",
+          "l: फाँटवालाको दस्तखत:  ."
+         ]
+        ],
+        [
+         68,
+         [
+          "l: निवेदन दस्तुर रु",
+          "l: नक्कल दस्तुर प्रति पाना  रसिद नं. रु... का दरले पाना ..को जम्मा रु."
+         ]
+        ]
+       ]
+      },
+      "l: प्रमाणित गर्ने अधिकृत :",
+      "l>4: माग बमोजिमको नक्कल बुझी लिएँ",
+      {
+       "cols": [
+        [
+         80,
+         []
+        ],
+        [
+         20,
+         [
+          "c: द.",
+          "c: निवेदक"
+         ]
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sarbochcha-adalat-nirikshan",
+   "status": "ready",
+   "group": "court",
+   "offices": [
+    "scourt"
+   ],
+   "title": {
+    "ne": "सर्वोच्च अदालतमा मिसिल हेर्ने निवेदन",
+    "en": "Inspect a case file at the Supreme Court"
+   },
+   "use": {
+    "ne": "मुद्दाको मिसिल वा लिखत निरीक्षण गर्न",
+    "en": "To look at the papers of a case"
+   },
+   "kind": "schedule",
+   "law": {
+    "ne": "सर्वोच्च अदालत नियमावली, २०७४",
+    "en": "Supreme Court Rules, 2074"
+   },
+   "clause": {
+    "ne": "अनुसूची-१६, नियम १०२(१)",
+    "en": "Schedule 16, rule 102(1)"
+   },
+   "version": {
+    "ne": "संवत् २०८१ साल फागुन मसान्तसम्मका संशोधन मिलाइएको पाठ",
+    "en": "Text with amendments up to the end of Falgun 2081"
+   },
+   "official": {
+    "url": "https://www.moljpa.gov.np/public/uploads/0109de88-462d-4f35-8a6f-10fb63bb9aaf.pdf",
+    "page": 101,
+    "pages": "101",
+    "host": {
+     "ne": "कानून, न्याय तथा संसदीय मामिला मन्त्रालय",
+     "en": "Ministry of Law, Justice and Parliamentary Affairs"
+    }
+   },
+   "read": "2026-12-29",
+   "online": null,
+   "note": {
+    "ne": "अदालतको दस्तुर र चाहिने कागज जानुअघि अदालतमा सोध्नुहोस्।",
+    "en": "Ask the court about the fee and the papers it needs before you go."
+   },
+   "office_name": null,
+   "keywords": "adalat court mudda case sarbochcha adalat अदालत मुद्दा सर्वोच्च अदालत misil nirikshan inspect मिसिल निरीक्षण",
+   "pictures": [
+    "supreme-court-rules-p101.jpg"
+   ],
+   "size": 12,
+   "lh": 1.7,
+   "lhw": 1.5,
+   "body": [
+    "cb: अनुसूची – १६",
+    "c: (नियम १०२ को उपनियम (१)  सँग सम्बन्धित)",
+    "cbu: मिसिल निरीक्षण गर्न दिने निवेदनको ढाँचा",
+    "c: श्री सर्वोच्च अदालतमा चढाएको",
+    "cu: निरीक्षणको निवेदन",
+    "ji: देहायको मुद्दाको मिसिल वा लिखतको निरीक्षणको आदेश पाऊँ। दस्तुर बापत रु. [fee|8|n] पनि दाखिला गरेको छु।",
+    {
+     "cols": [
+      [
+       62,
+       [
+        "l: (क) निरीक्षणको प्रकृति: {साधारण/तत्काल}"
+       ]
+      ],
+      [
+       38,
+       [
+        "l: दर्ता मिति : [~|*|o]"
+       ]
+      ]
+     ]
+    },
+    "h3: (ख) मुद्दा : [a1|*|o]",
+    "h3: (ग) मिसिल नं. [a2|*|on]",
+    "l: (घ) {चलिरहेको/ छिनी सकेको}",
+    "h3: (ङ) निरीक्षण गर्ने दिन र समय: [a3|*|o]",
+    "h3: (च) निरीक्षण गर्न चाहेको मिसिल र लिखत : [a4|*|o]",
+    "h3: (छ) निवेदक मुद्दामा पक्ष वा वारिस भए कुन पक्ष वा पक्षको वारिस हो खुलाउने : [a5|*|o]",
+    "h3: (ज) निवेदक मुद्दाको पक्ष नभए निरीक्षण गर्न चाहेको कारण : [a6|*|o]",
+    0.5,
+    {
+     "cols": [
+      [
+       64,
+       []
+      ],
+      [
+       36,
+       [
+        "l: निवेदकको सही :",
+        "l: नाम: [name|*|o]",
+        "l: ठेगाना: [addr|*|o]"
+       ]
+      ]
+     ]
+    },
+    0.3,
+    "l: इति संवत् [y|7|n] साल [m|12|n]  गते        रोज [w|5|n] शुभम्"
+   ]
+  },
+  {
+   "id": "melmilap-mudda",
+   "status": "ready",
+   "group": "court",
+   "offices": [
+    "dcourt",
+    "hcourt",
+    "scourt"
+   ],
+   "title": {
+    "ne": "मेलमिलापबाट मुद्दा मिलाउने निवेदन",
+    "en": "Settle a court case by mediation"
+   },
+   "use": {
+    "ne": "चलिरहेको मुद्दा मेलमिलापबाट टुङ्ग्याउन",
+    "en": "To end a running case through mediation"
+   },
+   "kind": "schedule",
+   "law": {
+    "ne": "मेलमिलाप सम्बन्धी नियमावली, २०७०",
+    "en": "Mediation Rules, 2070"
+   },
+   "clause": {
+    "ne": "अनुसूची-५, नियम १२(१)",
+    "en": "Schedule 5, rule 12(1)"
+   },
+   "version": {
+    "ne": "संवत् २०८१ साल फागुन मसान्तसम्मका संशोधन मिलाइएको पाठ",
+    "en": "Text with amendments up to the end of Falgun 2081"
+   },
+   "official": {
+    "url": "https://www.moljpa.gov.np/public/uploads/9587583d-61fd-4d22-ba8f-7c01761e1096.pdf",
+    "page": 25,
+    "pages": "25",
+    "host": {
+     "ne": "कानून, न्याय तथा संसदीय मामिला मन्त्रालय",
+     "en": "Ministry of Law, Justice and Parliamentary Affairs"
+    }
+   },
+   "read": "2026-12-29",
+   "online": null,
+   "note": null,
+   "office_name": null,
+   "keywords": "adalat court mudda melmilap mediation milapatra मेलमिलाप मिलापत्र मुद्दा",
+   "pictures": [
+    "mediation-rules-p25.jpg"
+   ],
+   "size": 12,
+   "lh": 1.7,
+   "lhw": 1.5,
+   "body": [
+    "c: अनुसूची-५",
+    "c: (नियम १२ को उपनियम (१) सँग सम्बन्धित)",
+    "cbu: मेलमिलापद्वारा मुद्दा समाधान गर्न दिइने निवेदनको ढाँचा",
+    "l: श्री [o1|18]",
+    "l>1.5: [o2|14]",
+    0.5,
+    "c: विषय - __मेलमिलापद्वारा मुद्दा समाधान गरी पाउँ__।",
+    0.5,
+    "ji: [n1|16] {वादी/पुनरावेदक/निवेदक} र [n2|16] {प्रतिवादी/ प्रत्यर्थी} भएको [case|15] मुद्दा त्यस [o3|15] मा कारवाही भइरहेकोमा सो मुद्दा मेलमिलापको प्रक्रियाद्वारा समाधान  गर्ने {मेरो/हाम्रो} इच्छा भएकोले सो मुद्दा मेलमिलापको प्रक्रियाद्वारा समाधान  गर्ने सम्बन्धमा आवश्यक व्यवस्था गरी पाउन यो निवेदन गरेको {छु/छौँ}।",
+    "ji: निवेदनमा लेखिएको व्यहोरा ठीक साँचो छ, झुट्टा ठहरे कानून बमोजिम सहुँला बुझाउँला।",
+    0.7,
+    {
+     "cols": [
+      [
+       50,
+       []
+      ],
+      [
+       50,
+       [
+        "l: निवेदकको,-",
+        "l: सही :",
+        "l: नाम : [name|*|o]",
+        "l: मितिः [date|*|on]"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gharelu-hinsa-ujuri",
+   "status": "ready",
+   "group": "victim",
+   "offices": [
+    "police",
+    "palika",
+    "dcourt"
+   ],
+   "title": {
+    "ne": "घरेलु हिंसाको उजुरी",
+    "en": "Domestic violence complaint"
+   },
+   "use": {
+    "ne": "आफूलाई वा अरूलाई भएको घरेलु हिंसाको उजुरी दिन",
+    "en": "To report domestic violence against you or someone else"
+   },
+   "kind": "schedule",
+   "law": {
+    "ne": "घरेलु हिंसा (कसूर र सजाय) नियमावली, २०६७",
+    "en": "Domestic Violence (Offence and Punishment) Rules, 2067"
+   },
+   "clause": {
+    "ne": "अनुसूची-१, नियम ३(१) र (२)",
+    "en": "Schedule 1, rule 3(1) and (2)"
+   },
+   "version": {
+    "ne": "संवत् २०८२ साल पुस मसान्तसम्मका संशोधन मिलाइएको पाठ",
+    "en": "Text with amendments up to the end of Poush 2082"
+   },
+   "official": {
+    "url": "https://www.moljpa.gov.np/public/uploads/b0addc49-c298-4e1c-8726-d98d5133dc73.pdf",
+    "page": 8,
+    "pages": "8-9",
+    "host": {
+     "ne": "कानून, न्याय तथा संसदीय मामिला मन्त्रालय",
+     "en": "Ministry of Law, Justice and Parliamentary Affairs"
+    }
+   },
+   "read": "2026-12-29",
+   "online": null,
+   "note": {
+    "ne": "नियमावलीले उजुरी सुन्ने निकाय प्रहरी कार्यालय, राष्ट्रिय महिला आयोग, स्थानीय निकाय वा अदालत भनेको छ। “गा.वि.स.” लेखिएको ठाउँमा हाल गाउँपालिका बुझ्ने नियमावलीकै टिप्पणी छ। हिंसाको प्रकृति छान्न सजिलो होस् भनेर कोठा थपिएको छ।",
+    "en": "The rules name the police, the National Women Commission, the local body or a court as places that take this complaint. The rules note that गा.वि.स. now means the rural municipality. Tick boxes were added for the kind of violence."
+   },
+   "office_name": null,
+   "keywords": "gharelu hinsa domestic violence kutpit mahila police ujuri घरेलु हिंसा कुटपिट महिला प्रहरी उजुरी",
+   "pictures": [
+    "domestic-violence-rules-p8.jpg",
+    "domestic-violence-rules-p9.jpg"
+   ],
+   "size": 12,
+   "lh": 1.5,
+   "lhw": 1.5,
+   "body": [
+    "c: अनुसूची-१",
+    "c: (नियम ३ को उपनियम (१) र (२) सँग सम्बन्धित)",
+    "cu: उजूरीको ढाँचा",
+    0.4,
+    "l: श्री [o1|34]मा चढाएको",
+    "cu: उजूरी",
+    0.3,
+    "j: जिल्ला [d1|16] {गा.वि.स./न.पा.} [l1|12] वडा नं. [w1|5|n] बस्ने वर्ष [y1|6|n] को [n1|26] ले {मलाई/ जिल्ला} [d2|15] {गा.वि.स./न.पा.} [l2|12] वडा नं. [w2|5|n] बस्ने वर्ष [y2|6|n] को [n2|20] लाई घरेलु हिंसा सम्बन्धी कसूर गरेकोले आवश्यक कानूनी कारबाहीको लागि देहायको विवरण खुलाई यो उजूरी गरेको छु।",
+    0.4,
+    "h3: १. घरेलु हिंसा भएको भई रहेको वा हुन लागेकोः",
+    "h3>4: (क) ठाउँ [a1|*|o]",
+    "h3>4: (ख) मितिः [a2|*|on]",
+    "h3>4: (ग) समयः [a3|*|o]",
+    0.3,
+    "h3: २. घरेलु हिंसाको प्रकृतिः",
+    "h3>4: (क) [x|k1] शारीरिक यातना",
+    "h3>4: (ख) [x|k2] मानसिक यातना",
+    "h3>4: (ग) [x|k3] यौनजन्य यातना",
+    "h3>4: (घ) [x|k4] आर्थिक यातना",
+    "h3>4: (ङ) [x|k5] अन्य [k5t|20|o]",
+    "h3: ३. घरेलु हिंसाबाट पीडितलाई पर्न गएको असरः [b3|*|o]",
+    "h3: ४. उजूरीवाला बाहेक घरेलु हिंसा भएको देखे वा थाहा पाउने अन्य व्यक्ति भए निजको नाम, ठेगानाः",
+    "h3>4: (क) [c1|*|o]",
+    "h3>4: (ख) [c2|*|o]",
+    "h3>4: (ग) [c3|*|o]",
+    0.3,
+    "h3: ५. कुनै सबुत प्रमाण भए सो कुराः- [b5|*|o]",
+    "h3: ६. अन्य उजूरी सुन्ने निकायमा उजूरी गरेको भए सो निकायको नाम र उजूरी गरेको मितिः [b6|*|o]",
+    "h3: ७. माथि लेखिएको व्यहोरा ठीक साँचो छ, झुट्टा ठहरे कानून बमोजिम सहने, बुझाउने छु।",
+    0.4,
+    {
+     "cols": [
+      [
+       52,
+       []
+      ],
+      [
+       48,
+       [
+        "l: उजूरी दिनेको,-",
+        "l: दस्तखतः",
+        "l: नामः [name|*|o]",
+        "l: ठेगानाः [addr|*|o]",
+        "l: मितिः [date|*|on]"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pidit-anusandhan-suchana",
+   "status": "ready",
+   "group": "victim",
+   "offices": [
+    "police"
+   ],
+   "title": {
+    "ne": "पीडितले अनुसन्धानको सूचना माग्ने निवेदन",
+    "en": "Victim asks about the investigation"
+   },
+   "use": {
+    "ne": "आफू पीडित भएको मुद्दाको अनुसन्धान कहाँ पुग्यो सोध्न",
+    "en": "To learn how the investigation of your case stands"
+   },
+   "kind": "schedule",
+   "law": {
+    "ne": "अपराध पीडित संरक्षण नियमावली, २०७७",
+    "en": "Crime Victim Protection Rules, 2077"
+   },
+   "clause": {
+    "ne": "अनुसूची-१, नियम ३(१)",
+    "en": "Schedule 1, rule 3(1)"
+   },
+   "version": {
+    "ne": "संवत् २०८१ साल फागुन मसान्तसम्मका संशोधन मिलाइएको पाठ",
+    "en": "Text with amendments up to the end of Falgun 2081"
+   },
+   "official": {
+    "url": "https://www.moljpa.gov.np/public/uploads/4fa3cd7a-1c28-4833-8077-7bf84c35a975.pdf",
+    "page": 6,
+    "pages": "6",
+    "host": {
+     "ne": "कानून, न्याय तथा संसदीय मामिला मन्त्रालय",
+     "en": "Ministry of Law, Justice and Parliamentary Affairs"
+    }
+   },
+   "read": "2026-12-29",
+   "online": null,
+   "note": null,
+   "office_name": null,
+   "keywords": "apradh pidit crime victim अपराध पीडित anusandhan police suchana अनुसन्धान सूचना प्रहरी",
+   "pictures": [
+    "crime-victim-rules-p6.jpg"
+   ],
+   "size": 12,
+   "lh": 1.6,
+   "lhw": 1.5,
+   "body": [
+    "c: अनुसूची-१",
+    "c: (नियम ३ को उपनियम (१) सँग सम्बन्धित)",
+    0.4,
+    "cu: पीडितले सूचना माग गर्दा दिने निवेदनको ढाँचा",
+    0.7,
+    {
+     "cols": [
+      [
+       66,
+       []
+      ],
+      [
+       34,
+       [
+        "l: मितिः [date|14|n]"
+       ]
+      ]
+     ]
+    },
+    0.4,
+    "l: श्री {अनुसन्धान अधिकारी/कार्यालय प्रमुख},",
+    "l: [o1|30]कार्यालय",
+    "l: (यसमा पीडितले आफू पीडित भएको मुद्दाको अनुसन्धान गर्ने अधिकारी/ कार्यालयको नाम लेख्ने)",
+    0.6,
+    "c: विषयः मुद्दाको अनुसन्धानको विषयमा सूचना पाऊँ।",
+    0.6,
+    "ji: उपर्युक्त सम्बन्धमा म [n1|16] {समेत/श्री} [n2|16] ले यस कार्यालय/[o2|10] कार्यालयमा दिएको [case|22] मुद्दामा भए गरेको अनुसन्धान सम्बन्धमा अपराध पीडित संरक्षण ऐन, २०७५ को दफा ७ बमोजिम देहायको विषयको जानकारी पाउनको लागि यो निवेदन गरेको छु।",
+    0.4,
+    "h4: (क) [a1|40] (यसमा ऐनको दफा ७ को कुन खण्ड बमोजिमको सूचना माग गरेको हो सो उल्लेख गर्ने)",
+    "h4: (ख) [a2|*|]",
+    "h4: (ग) [a3|*|]",
+    0.4,
+    "l>4: पीडितको सम्पर्क नम्बरः (उपलब्ध भएसम्म)",
+    "l>4: फोन नं.[t1|16|n]",
+    "l>4: फ्याक्स नं. [t2|18|n]",
+    "l>4: मोबाइल नं. [t3|18|on]",
+    "l>4: इमेल ठेगानाः [t4|24|oe]",
+    0.4,
+    {
+     "cols": [
+      [
+       62,
+       []
+      ],
+      [
+       38,
+       [
+        "l: __पीडितको__,-",
+        "l: सहिछापः",
+        "l: नाम थरः [name|*|o]",
+        "l: ठेगानाः [addr|*|o]"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pidit-punaravedan",
+   "status": "ready",
+   "group": "victim",
+   "offices": [
+    "prosecutor"
+   ],
+   "title": {
+    "ne": "पीडितले पुनरावेदन गरिदिन माग्ने निवेदन",
+    "en": "Victim asks for an appeal"
+   },
+   "use": {
+    "ne": "मुद्दाको आदेश वा निर्णयमा चित्त नबुझे",
+    "en": "When you disagree with an order or decision in your case"
+   },
+   "kind": "schedule",
+   "law": {
+    "ne": "अपराध पीडित संरक्षण नियमावली, २०७७",
+    "en": "Crime Victim Protection Rules, 2077"
+   },
+   "clause": {
+    "ne": "अनुसूची-११, नियम ११(१)",
+    "en": "Schedule 11, rule 11(1)"
+   },
+   "version": {
+    "ne": "संवत् २०८१ साल फागुन मसान्तसम्मका संशोधन मिलाइएको पाठ",
+    "en": "Text with amendments up to the end of Falgun 2081"
+   },
+   "official": {
+    "url": "https://www.moljpa.gov.np/public/uploads/4fa3cd7a-1c28-4833-8077-7bf84c35a975.pdf",
+    "page": 16,
+    "pages": "16-17",
+    "host": {
+     "ne": "कानून, न्याय तथा संसदीय मामिला मन्त्रालय",
+     "en": "Ministry of Law, Justice and Parliamentary Affairs"
+    }
+   },
+   "read": "2026-12-29",
+   "online": null,
+   "note": null,
+   "office_name": null,
+   "keywords": "apradh pidit crime victim अपराध पीडित punaravedan appeal faisala पुनरावेदन फैसला",
+   "pictures": [
+    "crime-victim-rules-p16.jpg",
+    "crime-victim-rules-p17.jpg"
+   ],
+   "size": 12,
+   "lh": 1.55,
+   "lhw": 1.5,
+   "body": [
+    "c: अनुसूची-११",
+    "c: (नियम ११ को उपनियम (१) संग सम्बन्धित)",
+    0.3,
+    "cu: निवेदन वा पुनरावेदनको लागि सम्बन्धित निकाय वा अधिकारी समक्ष दिने निवेदनको ढाँचा",
+    0.4,
+    "l: श्री[o1|32]",
+    "c: विषयः __निवेदन वा पुनरावेदन गरी पाउँ__।",
+    0.3,
+    "ji: [o2|13]{अदालत/कार्यालयबाट} [case|14] मुद्दाका सम्बन्धमा भएको {आदेश/निर्णयमा} चित्त नबुझेको हुँदा सो {आदेश/निर्णय} विरूद्ध अपराध पीडित संरक्षण ऐन, २०७५ को दफा १७ बमोजिम {निवेदन/पुनरावेदन} सम्बन्धी कारबाही अगाडी बढाई दिनु हुन निम्न विवरण सहित निवेदन गर्दछु।",
+    "h4: १. पीडितको नाम, थरः [a1|*|]",
+    "h4: २. स्थायी ठेगानाः [a2|*|]",
+    "l>4: अस्थायी ठेगानाः (उपलब्ध भए सम्म फ्याक्स, इमेल, टेलिफोन नम्वर वा मोबाइल नम्बर):",
+    "l>4: [a3|*|]",
+    "h4: ३. कसूरको संक्षिप्त विवरणः[b1|*|]",
+    "l>4: [b2|*|]",
+    "l>4: [b3|*|]",
+    "h4: ४. जुन अदालत/कार्यालयको आदेश वा निर्णयमा चित्त बुझेको छैन सो आदेश वा निर्णय गर्ने अदालत/कार्यालयको नामः [c1|*|]",
+    "h4: ५. मुद्दाको नामः [c2|*|]",
+    "h4: ६. आदेश वा निर्णय भएको मितिः [c3|*|n]",
+    "h4: ७. निवेदन वा पुनरावेदनपत्रको विषयः [e1|*|]",
+    "l>4: [e2|*|]",
+    "l>4: [e3|*|]",
+    "h4: ८. आदेश वा निर्णयमा चित्त नबुझेका कुराहरू र चित्त नबुझ्नुको कारणः",
+    "l>4: [f1|*|]",
+    "l>4: [f2|*|]",
+    "l>4: [f3|*|]",
+    "---",
+    "h4: ९. निवेदन वा पुनरावेदनपत्रमा माग गरेको कुरा र त्यसको आधार तथा सम्बद्ध कानूनः",
+    "l>4: [g1|*|]",
+    "l>4: [g2|*|]",
+    "l>4: [g3|*|]",
+    "h4: १०. आदेश वा निर्णय विरूद्ध नेपाल सरकारलाई प्रचलित कानून बमोजिम निवेदन वा  पुनरावेदन दिने अधिकार भए नभएकोः [h1|*|]",
+    "l>4: [h2|*|]",
+    "h4: ११. अन्य आवश्यक कुराहरूः [i1|*|]",
+    "l>4: [i2|*|]",
+    "l>4: [i3|*|]",
+    "h4: १२. यसमा लेखिएको व्यहोरा साँचो छ, झुट्टा ठहरे कानून बमोजिम सहुँला बुझाउला।",
+    0.7,
+    {
+     "cols": [
+      [
+       62,
+       []
+      ],
+      [
+       38,
+       [
+        "l: __पीडितको__,-",
+        0.4,
+        "l: [~|16]",
+        "l: सहिछाप",
+        "l: नाम, थरः [name|*|o]"
+       ]
+      ]
+     ]
+    },
+    0.8,
+    "c: ईति संवत्[y|11|n]साल[m|8]महिना[d|8|n]गते रोज[w|7|n]शुभम्।"
+   ]
+  },
+  {
+   "id": "pidit-kshatipurti",
+   "status": "ready",
+   "group": "victim",
+   "offices": [
+    "prosecutor"
+   ],
+   "title": {
+    "ne": "पीडितले क्षतिपूर्ति माग्ने निवेदन",
+    "en": "Victim asks for compensation"
+   },
+   "use": {
+    "ne": "अपराधबाट भएको क्षतिको भरिपाई खोज्न",
+    "en": "To seek compensation for harm from a crime"
+   },
+   "kind": "schedule",
+   "law": {
+    "ne": "अपराध पीडित संरक्षण नियमावली, २०७७",
+    "en": "Crime Victim Protection Rules, 2077"
+   },
+   "clause": {
+    "ne": "अनुसूची-१२, नियम १२(१) र (२)",
+    "en": "Schedule 12, rule 12(1) and (2)"
+   },
+   "version": {
+    "ne": "संवत् २०८१ साल फागुन मसान्तसम्मका संशोधन मिलाइएको पाठ",
+    "en": "Text with amendments up to the end of Falgun 2081"
+   },
+   "official": {
+    "url": "https://www.moljpa.gov.np/public/uploads/4fa3cd7a-1c28-4833-8077-7bf84c35a975.pdf",
+    "page": 17,
+    "pages": "17-18",
+    "host": {
+     "ne": "कानून, न्याय तथा संसदीय मामिला मन्त्रालय",
+     "en": "Ministry of Law, Justice and Parliamentary Affairs"
+    }
+   },
+   "read": "2026-12-29",
+   "online": null,
+   "note": null,
+   "office_name": null,
+   "keywords": "apradh pidit crime victim अपराध पीडित kshatipurti compensation क्षतिपूर्ति",
+   "pictures": [
+    "crime-victim-rules-p17.jpg",
+    "crime-victim-rules-p18.jpg"
+   ],
+   "size": 12,
+   "lh": 1.65,
+   "lhw": 1.5,
+   "body": [
+    "c: अनुसूची-१२",
+    "c: (नियम १२ को उपनियम (१) र (२) सँग सम्बन्धित)",
+    0.3,
+    "cu: पीडितले क्षतिपूर्ति सम्बन्धी सूचना माग गर्न वा कारबाही चलाउन दिने निवेदनको ढाँचा",
+    0.6,
+    "r: मितिः [date|13|n]",
+    "l: श्री कार्यालय प्रमुख/[o1|13] अधिकारी,",
+    "j: [o2|18]कार्यालय। (यसमा पीडितले आफू पीडित भएको मुद्दाको अभियोजन गर्ने अधिकारीको कार्यालय वा त्यस्तो कार्यालयको अभियोजन गर्ने अधिकारीको पदनाम लेख्ने)",
+    0.7,
+    "c: विषयः {क्षतिपूर्तिको विषयमा सूचना पाउँ/क्षतिपूर्ति सम्बन्धमा आवश्यक काबाही गरी पाउँ}।",
+    0.7,
+    "ji: उपर्युक्त सम्बन्धमा {म/हामी} [n1|16] पक्ष भएको [case|22] मुद्दा अनुसन्धान अधिकारीबाट अनुसन्धान सम्पन्न भई यस कार्यालयबाट अदालत/कार्यालयमा मुद्दा दायर भई सकेको भन्ने जानकारी हुन आएकोले सो मुद्दामा अपराध पीडित संरक्षण ऐन, २०७५ को दफा १८ को उपदफा (१)  बमोजिम क्षतिपूर्ति पाउने विषयको जानकारी पाउनको लागि यो निवेदन गरेको {छु/छौं} / उक्त मुद्दामा सोही ऐनको दफा १८ को उपदफा (२) बमोजिम पीडितको तर्फबाट क्षतिपूर्ति सम्बन्धी कारबाही चलाउने अधिकार अभियोजन गर्ने अधिकारीमा भएकोले सो बमोजिम क्षतिपूर्तिको लागि आवश्यक कारबाही अगाडि बढाइ दिनु हुन अनुरोध गर्दछु।",
+    0.5,
+    "l>4: पीडितको सम्पर्क नम्बरः (उपलब्ध भएसम्म)",
+    {
+     "cols": [
+      [
+       62,
+       [
+        "l>4: फोन नं. [t1|18|on]",
+        "l>4: फ्याक्स नं. [t2|18|on]",
+        "l>4: मोबाइल नं. [t3|18|on]",
+        "l>4: इमेल ठेगानाः [t4|22|oe]"
+       ]
+      ],
+      [
+       38,
+       [
+        "l: __पीडितको__,–",
+        "l: सहिछापः",
+        "l: नाम थरः [name|*|o]",
+        "l: ठेगानाः [addr|*|o]"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matdata-namawali-sachyaune",
+   "status": "ready",
+   "group": "voter",
+   "offices": [
+    "election"
+   ],
+   "title": {
+    "ne": "मतदाता नामावली सच्याउने वा नाम हटाउने दरखास्त",
+    "en": "Correct or remove a name on the voter roll"
+   },
+   "use": {
+    "ne": "त्रुटि सच्याउन, दाबी विरोध गर्न वा दोहोरो नाम हटाउन",
+    "en": "To fix an error, object to a name or remove a double entry"
+   },
+   "kind": "schedule",
+   "law": {
+    "ne": "मतदाता नामावली सम्बन्धी नियमावली, २०६८",
+    "en": "Voter Roll Rules, 2068"
+   },
+   "clause": {
+    "ne": "अनुसूची-७, नियम ११(१), १२, १८(१), १९(१), २१, २३(१) र (२) र २४(३)",
+    "en": "Schedule 7, rule 11(1), 12, 18(1), 19(1), 21, 23(1) and (2) and 24(3)"
+   },
+   "version": {
+    "ne": "संवत् २०८१ साल फागुन मसान्तसम्मका संशोधन मिलाइएको पाठ",
+    "en": "Text with amendments up to the end of Falgun 2081"
+   },
+   "official": {
+    "url": "https://www.moljpa.gov.np/public/uploads/7a6a0406-df74-4de0-8a5e-dfa12d4f0d15.pdf",
+    "page": 32,
+    "pages": "32-34",
+    "host": {
+     "ne": "कानून, न्याय तथा संसदीय मामिला मन्त्रालय",
+     "en": "Ministry of Law, Justice and Parliamentary Affairs"
+    }
+   },
+   "read": "2026-12-29",
+   "online": null,
+   "note": {
+    "ne": "त्रुटि सच्याउने र नामावली सार्ने काम निर्वाचन आयोगको अनलाइन प्रणालीबाट पनि हुन्छ। आयोगले तोकेको अवधिमा मात्र लिइन्छ। कागजी फाराम लिने नलिने जिल्ला निर्वाचन कार्यालयमा पहिले सोध्नुहोस्।",
+    "en": "Corrections and moves can also be made in the Election Commission's online system. Taken only in the period the Commission sets. Ask the district election office first if it takes the paper form."
+   },
+   "office_name": null,
+   "keywords": "matdata namawali voter list election nirwachan chunab मतदाता नामावली निर्वाचन चुनाव sachyaune hataune truti dohoro सच्याउने हटाउने त्रुटि दोहोरो",
+   "pictures": [
+    "voter-roll-rules-p32.jpg",
+    "voter-roll-rules-p33.jpg",
+    "voter-roll-rules-p34.jpg"
+   ],
+   "size": 12,
+   "lh": 1.5,
+   "lhw": 1.5,
+   "body": [
+    "cb: अनुसूची –७",
+    "cb: (नियम ११ को उपनियम (१), नियम १२, नियम १८ को उपनियम (१), नियम १९ को उपनियम (१), नियम २१, नियम २३ को उपनियम (१) र (२) र नियम २४ को उपनियम (३) सँग सम्बन्धित) मतदाता नामावलीमा नाम हटाउन/त्रुटि सच्चाउन/दाबी विरोध गर्न/दोहोरो हटाउन सूचना दिने विवरण/दरखास्त फाराम",
+    "r: फाराम नं. [~|4]",
+    "l: श्री {प्रमुख/सहायक} नाम दर्ता अधिकारी",
+    {
+     "cols": [
+      [
+       31,
+       [
+        "l: जिल्लाः [o1|*|o]"
+       ]
+      ],
+      [
+       36,
+       [
+        "l: {गाउँपालिका/नगरपालिका}: [o2|*|o]"
+       ]
+      ],
+      [
+       33,
+       [
+        "l: वडा नं. [o3|10|on]"
+       ]
+      ]
+     ]
+    },
+    0.4,
+    "c: विषयः __मतदाता नामावलीमा {नाम हटाउन/त्रुटि सच्चाउन/दाबी विरोध गर्न/दोहोरो नाम हटाउन} विवरण/दर्खास्त पेश गरेको।__",
+    0.4,
+    "j: मिति [date1|15|n] मा प्रकाशित मतदाता नामावलीमा रहेको मेरो/श्री [n1|18] को नाम/विवरणको सम्बन्धमा मतदाता नामावलीबाट {नाम हटाउन/त्रुटि सच्चाउन} मतदाता नामावली सम्बन्धी ऐन, २०७३ को दफा [sec|6|n] बमोजिम निर्वाचन आयोगले निर्धारण गरेको अवधि भित्र यो विवरण/दरखास्त पेश गरेको छु। मैले प्रस्तुत गरेको प्रमाण र आधार मैले जाने बुझे सम्म साँचो छ र जानीजानी झूठो विवरण पेश गरेको ठहरे कानून बमोजिम हुन मेरो मञ्जूरी छ।",
+    0.3,
+    "cbu: तपसिल",
+    {
+     "table": {
+      "w": [
+       17,
+       10.5,
+       13,
+       14.5,
+       6.5,
+       6.5,
+       11.5,
+       11.5,
+       9
+      ],
+      "rows": [
+       [
+        {
+         "c": [
+          "c: खण्ड (क)  मतदाता नामावलीमा त्रुटि सच्चाउनु पर्ने विवरण"
+         ],
+         "cs": 9
+        }
+       ],
+       [
+        "",
+        "c: मतदाता नं.",
+        "c: नामः",
+        "c: ना.प्र.प.नं./जिल्लाः",
+        "c: उमेरः",
+        "c: लिङ्गः",
+        "c: बाबुको नामः",
+        "c: आमाको नामः",
+        "c: अन्य विवरण"
+       ],
+       [
+        "c: त्रुटि भएको विवरणः",
+        "l: [a1a|*|on]",
+        "l: [a1b|*|o]",
+        "l: [a1c|*|on]",
+        "l: [a1d|*|on]",
+        "l: [a1e|*|o]",
+        "l: [a1f|*|o]",
+        "l: [a1g|*|o]",
+        "l: [a1h|*|o]"
+       ],
+       [
+        "c: हुनु पर्ने विवरणः",
+        "l: [a2a|*|on]",
+        "l: [a2b|*|o]",
+        "l: [a2c|*|on]",
+        "l: [a2d|*|on]",
+        "l: [a2e|*|o]",
+        "l: [a2f|*|o]",
+        "l: [a2g|*|o]",
+        "l: [a2h|*|o]"
+       ],
+       [
+        "c: पेश गरेको प्रमाणः",
+        "l: [a3a|*|on]",
+        "l: [a3b|*|o]",
+        "l: [a3c|*|on]",
+        "l: [a3d|*|on]",
+        "l: [a3e|*|o]",
+        "l: [a3f|*|o]",
+        "l: [a3g|*|o]",
+        "l: [a3h|*|o]"
+       ]
+      ],
+      "h": [
+       0,
+       0,
+       1.8,
+       1.8,
+       1.8
+      ]
+     }
+    },
+    "---",
+    {
+     "table": {
+      "w": [
+       14.2,
+       13.6,
+       18.1,
+       13.4,
+       13.4,
+       13.5,
+       13.8
+      ],
+      "rows": [
+       [
+        {
+         "c": [
+          "c: खण्ड (ख) मतदाता नामावलीमा रहेको  नामका सम्बन्धमा विरोधको विवरण"
+         ],
+         "cs": 7
+        }
+       ],
+       [
+        {
+         "c": [
+          "l: नामः",
+          "l: [b1|*|o]"
+         ]
+        },
+        {
+         "c": [
+          "l: मतदाता नं.",
+          "l: [b2|*|on]"
+         ]
+        },
+        {
+         "c": [
+          "l: ना.प्र.प.नं./जिल्लाः",
+          "l: [b3|*|on]"
+         ]
+        },
+        {
+         "c": [
+          "l: उमेरः",
+          "l: [b4|*|on]"
+         ]
+        },
+        {
+         "c": [
+          "l: लिङ्गः",
+          "l: [b5|*|o]"
+         ]
+        },
+        {
+         "c": [
+          "l: बाबुको नामः",
+          "l: [b6|*|o]"
+         ]
+        },
+        {
+         "c": [
+          "l: आमाको नामः",
+          "l: [b7|*|o]"
+         ]
+        }
+       ],
+       [
+        {
+         "c": [
+          "l: नाम समावेश हुनु नपर्ने/हटाउनु पर्ने कारणः [b8|*|o]"
+         ],
+         "cs": 7
+        }
+       ],
+       [
+        "l: पेश गरेको प्रमाण",
+        "l: [b9a|*|o]",
+        "l: [b9b|*|o]",
+        "l: [b9c|*|o]",
+        "l: [b9d|*|o]",
+        "l: [b9e|*|o]",
+        "l: [b9f|*|o]"
+       ]
+      ],
+      "h": [
+       0,
+       0,
+       2.6,
+       1.8
+      ]
+     }
+    },
+    0.6,
+    {
+     "table": {
+      "w": [
+       11,
+       15.7,
+       14.8,
+       14.3,
+       9.2,
+       6.8,
+       14.6,
+       13.6
+      ],
+      "rows": [
+       [
+        {
+         "c": [
+          "c: खण्ड (ग)  मतदाता नामावलीमा दोहोरो परेको नाम हटाउन पेश गरेको विवरण"
+         ],
+         "cs": 8
+        }
+       ],
+       [
+        "",
+        "l: मतदाता नम्बर",
+        "l: नामः",
+        "l: ना.प्र.प.नं./जिल्लाः",
+        "l: उमेरः",
+        "l: लिङ्गः",
+        "l: बाबुको नामः",
+        "l: आमाको नामः"
+       ],
+       [
+        "l: दोहोरो परेको नाम",
+        {
+         "c": [
+          "l: १.[c1a|*|n]",
+          "l: २.[c2a|*|n]"
+         ]
+        },
+        {
+         "c": [
+          "l: १.[c1b|*|]",
+          "l: २.[c2b|*|]"
+         ]
+        },
+        {
+         "c": [
+          "l: १.[c1c|*|n]",
+          "l: २.[c2c|*|n]"
+         ]
+        },
+        {
+         "c": [
+          "l: १.[c1d|*|n]",
+          "l: २.[c2d|*|n]"
+         ]
+        },
+        {
+         "c": [
+          "l: १.[c1e|*|]",
+          "l: २.[c2e|*|]"
+         ]
+        },
+        {
+         "c": [
+          "l: १.[c1f|*|]",
+          "l: २.[c2f|*|]"
+         ]
+        },
+        {
+         "c": [
+          "l: १.[c1g|*|]",
+          "l: २.[c2g|*|]"
+         ]
+        }
+       ],
+       [
+        "l: कायम राख्नु पर्ने नाम",
+        "l: [c3a|*|on]",
+        "l: [c3b|*|o]",
+        "l: [c3c|*|on]",
+        "l: [c3d|*|on]",
+        "l: [c3e|*|o]",
+        "l: [c3f|*|o]",
+        "l: [c3g|*|o]"
+       ],
+       [
+        "l: पेश गरेको प्रमाणः",
+        {
+         "c": [
+          "l: [c4|*|o]"
+         ],
+         "cs": 7
+        }
+       ]
+      ],
+      "h": [
+       2.4,
+       0,
+       0,
+       2.6,
+       2.6
+      ]
+     }
+    },
+    0.8,
+    "l: विवरण/दरखास्त दिनेको नाम थरः [name|22] दस्तखत[~|11] ठेगानाः[addr|16] मिति[date|12|n]",
+    0.6,
+    {
+     "box": [
+      {
+       "office": [
+        "c: खण्ड (घ): नाम दर्ता अधिकारीले गरेको निर्णय",
+        2,
+        "l: नाम दर्ता अधिकारीको नाम, थर [~|24]दर्जा[~|14] दस्तखत[~|13] मिति[~|12]"
+       ]
+      }
+     ],
+     "al": "l"
+    }
+   ],
+   "land": 1
+  },
+  {
+   "id": "matdata-namawali-sarne",
+   "status": "ready",
+   "group": "voter",
+   "offices": [
+    "election"
+   ],
+   "title": {
+    "ne": "मतदाता नामावली सार्ने दरखास्त",
+    "en": "Move your voter registration"
+   },
+   "use": {
+    "ne": "बसाइँ सरे वा विवाह भएपछि अर्को ठाउँमा नाम सार्न",
+    "en": "After moving house or marrying into another place"
+   },
+   "kind": "schedule",
+   "law": {
+    "ne": "मतदाता नामावली सम्बन्धी नियमावली, २०६८",
+    "en": "Voter Roll Rules, 2068"
+   },
+   "clause": {
+    "ne": "अनुसूची-८, नियम ११(२) र १९(२)",
+    "en": "Schedule 8, rule 11(2) and 19(2)"
+   },
+   "version": {
+    "ne": "संवत् २०८१ साल फागुन मसान्तसम्मका संशोधन मिलाइएको पाठ",
+    "en": "Text with amendments up to the end of Falgun 2081"
+   },
+   "official": {
+    "url": "https://www.moljpa.gov.np/public/uploads/7a6a0406-df74-4de0-8a5e-dfa12d4f0d15.pdf",
+    "page": 35,
+    "pages": "35-37",
+    "host": {
+     "ne": "कानून, न्याय तथा संसदीय मामिला मन्त्रालय",
+     "en": "Ministry of Law, Justice and Parliamentary Affairs"
+    }
+   },
+   "read": "2026-12-29",
+   "online": null,
+   "note": {
+    "ne": "त्रुटि सच्याउने र नामावली सार्ने काम निर्वाचन आयोगको अनलाइन प्रणालीबाट पनि हुन्छ। आयोगले तोकेको अवधिमा मात्र लिइन्छ। कागजी फाराम लिने नलिने जिल्ला निर्वाचन कार्यालयमा पहिले सोध्नुहोस्।",
+    "en": "Corrections and moves can also be made in the Election Commission's online system. Taken only in the period the Commission sets. Ask the district election office first if it takes the paper form."
+   },
+   "office_name": null,
+   "keywords": "matdata namawali voter list election nirwachan chunab मतदाता नामावली निर्वाचन चुनाव sarne transfer basai sarai bibaha सार्ने बसाइँ सराइ विवाह",
+   "pictures": [
+    "voter-roll-rules-p35.jpg",
+    "voter-roll-rules-p36.jpg",
+    "voter-roll-rules-p37.jpg"
+   ],
+   "size": 12,
+   "lh": 1.5,
+   "lhw": 1.5,
+   "body": [
+    "cb: अनुसूची-८",
+    "cb: (नियम ११ को उपनियम (२) र नियम १९ को उपनियम (२) सँग सम्बन्धित)",
+    "cbu: मतदाता नामावली सार्नको लागि दिने दरखास्तको ढाँचा",
+    "c: निर्वाचन आयोग",
+    0.3,
+    {
+     "cols": [
+      [
+       80,
+       [
+        {
+         "box": [
+          {
+           "office": [
+            "c: कार्यालय प्रयोजनका लागि",
+            {
+             "cols": [
+              [
+               27,
+               [
+                "l: दर्ता मितिः"
+               ]
+              ],
+              [
+               28,
+               [
+                "l: दर्ता नंः"
+               ]
+              ],
+              [
+               45,
+               [
+                "l: दर्ता गर्ने कार्यालयः"
+               ]
+              ]
+             ]
+            },
+            "l: दर्ता गर्ने कर्मचारीको दस्तखतः"
+           ]
+          }
+         ],
+         "al": "l"
+        }
+       ]
+      ],
+      [
+       4,
+       []
+      ],
+      [
+       16,
+       [
+        {
+         "box": [
+          "cs: हालसालै खिचेको मतदाताको पासपोर्ट साईजको फोटो"
+         ],
+         "h": 7
+        }
+       ]
+      ]
+     ]
+    },
+    0.3,
+    "l: श्री प्रमुख नाम दर्ता अधिकारी",
+    "l: जिल्ला [o1|16]",
+    "c: विषयः __मतदाता नामावली सार्नको लागि दरखास्त पेश गरेको__।",
+    0.3,
+    "j: मिति [date1|18|n] मा प्रकाशित मतदाता नामावलीमा रहेको मेरो नाम देहाय बमोजिम सार्नुपर्ने भएकोले सो बमोजिम सारीदिनु हुन यो निवेदन पेश गरेको छु।",
+    0.3,
+    {
+     "table": {
+      "w": [
+       18,
+       12,
+       16,
+       14.5,
+       8.5,
+       8,
+       11.5,
+       11.5
+      ],
+      "rows": [
+       [
+        {
+         "c": [
+          "cb: खण्ड (क) मतदाता नामावली सार्ने सम्बन्धी विवरण"
+         ],
+         "cs": 8
+        }
+       ],
+       [
+        "l: मतदाताको भए",
+        {
+         "c": [
+          "l: मतदाता नं.",
+          "l: [a1|*|on]"
+         ]
+        },
+        {
+         "c": [
+          "l: नामः",
+          "l: [a2|*|o]"
+         ]
+        },
+        {
+         "c": [
+          "l: ना.प्र.प.नं./जिल्लाः",
+          "l: [a3|*|on]"
+         ]
+        },
+        {
+         "c": [
+          "l: उमेरः",
+          "l: [a4|*|on]"
+         ]
+        },
+        {
+         "c": [
+          "l: लिङ्गः",
+          "l: [a5|*|o]"
+         ]
+        },
+        {
+         "c": [
+          "l: बाबुको नामः",
+          "l: [a6|*|o]"
+         ]
+        },
+        {
+         "c": [
+          "l: आमाको नामः",
+          "l: [a7|*|o]"
+         ]
+        }
+       ],
+       [
+        "l: हाल कायम रहेको ठेगाना",
+        {
+         "c": [
+          "l: जिल्ला",
+          "l: [b1|*|o]"
+         ]
+        },
+        {
+         "c": [
+          "l: {गा.पा./न.पा.}",
+          "l: [b2|*|o]"
+         ]
+        },
+        {
+         "c": [
+          "l: वडा नं.",
+          "l: [b3|*|on]"
+         ]
+        },
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "l: सार्नुपर्ने ठेगाना",
+        {
+         "c": [
+          "l: जिल्ला",
+          "l: [c1|*|o]"
+         ]
+        },
+        {
+         "c": [
+          "l: {गा.पा./न.पा.}",
+          "l: [c2|*|o]"
+         ]
+        },
+        {
+         "c": [
+          "l: वडा नं.",
+          "l: [c3|*|on]"
+         ]
+        },
+        {
+         "c": [
+          "l: सार्नुपर्ने कारण",
+          "l: १. [x|r1] विवाह भई गएकोः",
+          "l: २. [x|r2] स्थायी तवरले बसाई सरेको वा",
+          "l: ३. [x|r3] अन्यः [r3t|13|o]"
+         ],
+         "cs": 3
+        },
+        {
+         "c": [
+          "l: मिति",
+          "l: [c5|*|on]"
+         ]
+        }
+       ],
+       [
+        "l: पेश गरेको प्रमाण",
+        {
+         "c": [
+          "l: [d1|*|o]"
+         ],
+         "cs": 7
+        }
+       ]
+      ]
+     }
+    },
+    "---",
+    "l: दरखास्त दिनेकोः",
+    "l: नामथरः[name|22] दस्तखत[~|13]      ठेगानाः[addr|20]      मिति[date|16|n]",
+    0.8,
+    {
+     "box": [
+      {
+       "office": [
+        "cb: खण्ड (ख) नाम दर्ता अधिकारीको निर्णय",
+        "c: देहायको आधारमा निवेदकको नाम माथि उल्लिखित ठेगानामा सार्ने/सार्न नमिल्ने निर्णय गरिएको छ।",
+        0.8,
+        "c: नाम दर्ता अधिकारीको नाम थर [~|24]दर्जा[~|14] दस्तखत[~|13] मिति[~|12]"
+       ]
+      }
+     ],
+     "al": "l"
+    },
+    1,
+    {
+     "box": [
+      {
+       "office": [
+        "cb: खण्ड (ग):  नाम सार्ने निर्णय कार्यान्वयन गरेको विवरण",
+        "c: खण्ड (ख) बमोजिमको नाम सार्ने निर्णय मिति [~|18] मा कार्यान्वयन गरी निवेदकको माग बमोजिम निजको नाम [~|30]मा सारिएको छ।",
+        "l>3: नाम सार्ने कर्मचारीको नाम थरः[~|21]     दर्जा[~|15] दस्तखत[~|13]  मिति[~|12]",
+        "l>3: प्रमाणित गर्ने कर्मचारीको नाम थरः [~|21]दर्जा[~|15] दस्तखत[~|13]  मिति[~|12]"
+       ]
+      }
+     ],
+     "al": "l"
+    }
+   ],
+   "land": 1
+  },
+  {
+   "id": "swasthya-bima-ujuri",
+   "status": "ready",
+   "group": "health",
+   "offices": [
+    "hib"
+   ],
+   "title": {
+    "ne": "स्वास्थ्य बीमाको उजुरी",
+    "en": "Health insurance complaint"
+   },
+   "use": {
+    "ne": "बीमाको सेवा नपाएको वा मर्का परेको उजुरी दिन",
+    "en": "To complain about the health insurance programme"
+   },
+   "kind": "schedule",
+   "law": {
+    "ne": "स्वास्थ्य बीमा नियमावली, २०७५",
+    "en": "Health Insurance Rules, 2075"
+   },
+   "clause": {
+    "ne": "अनुसूची-१०, नियम २८(१)",
+    "en": "Schedule 10, rule 28(1)"
+   },
+   "version": {
+    "ne": "संवत् २०८२ साल साउन मसान्तसम्मका संशोधन मिलाइएको पाठ",
+    "en": "Text with amendments up to the end of Saun 2082"
+   },
+   "official": {
+    "url": "https://www.moljpa.gov.np/public/uploads/1c50df89-daeb-41db-a11b-8bc04825bf14.pdf",
+    "page": 25,
+    "pages": "25",
+    "host": {
+     "ne": "कानून, न्याय तथा संसदीय मामिला मन्त्रालय",
+     "en": "Ministry of Law, Justice and Parliamentary Affairs"
+    }
+   },
+   "read": "2026-12-29",
+   "online": null,
+   "note": null,
+   "office_name": null,
+   "keywords": "swasthya bima health insurance hib स्वास्थ्य बीमा ujuri complaint aspatal hospital उजुरी अस्पताल",
+   "pictures": [
+    "health-insurance-rules-p25.jpg"
+   ],
+   "size": 12,
+   "lh": 1.65,
+   "lhw": 1.5,
+   "body": [
+    "c: अनुसूची-१०",
+    "c: (नियम २८ को उपनियम (१) सँग सम्बन्धित)",
+    "cbu: स्वास्थ्य बीमा कार्यक्रम सम्बन्धी उजुरीको ढाँचा",
+    {
+     "cols": [
+      [
+       66,
+       []
+      ],
+      [
+       34,
+       [
+        "l: मितिः [date|*|n]"
+       ]
+      ]
+     ]
+    },
+    "l: श्री स्वास्थ्य बीमा बोर्ड",
+    "l: [o1|22]",
+    0.4,
+    "cbu: विषयः उजुरी सम्बन्धमा।",
+    0.4,
+    "j: स्वास्थ्य बीमा ऐन, २०७४ को दफा ३१ र स्वास्थ्य बीमा नियमावली, २०७५ को नियम २८ बमोजिम देहायको विवरण खोली यो उजुरी निवेदन दिएको छु।",
+    "h2.5: १. उजुरी गरिएको व्यक्ति वा संस्थाको  नामः [a1|*|]",
+    "h2.5: २. उजुरीको  पूरा विवरणः [a2|*|]",
+    "l>2.5: [a2b|*|]",
+    "h2.5: ३. घटना/कार्य भएको मितिः [a3|20|n]",
+    "h2.5: ४. उजुरवालाले थाहा पाएको मितिः [a4|20|n]",
+    "h2.5: ५. उजुरीको व्यहोरालाई पुष्ट्याई गर्ने प्रमाणः [a5|*|]",
+    "l: [a5b|*|]",
+    "h2.5: ६. उजुरवालालाई पर्न गएको हानि वा मर्काः[a6|*|]",
+    "l: [a6b|*|]",
+    "h2.5: ७. उजुरीको विषयलाई लिएर अन्य कुनै निकायमा उजुरी गरेको भए त्यस्तो निकायको नाम वा सोको परिणामः [a7|*|]",
+    "l: [a7b|*|]",
+    "l: [a7c|*|]",
+    "l: माथि लेखिएको व्यहोरा ठीक साँचो हो। झुठ्ठा ठहरे कानून बमोजिम सहुँला बुझाउँला।",
+    0.5,
+    {
+     "cols": [
+      [
+       60,
+       []
+      ],
+      [
+       40,
+       [
+        "l: निवेदकको दस्तखतः-",
+        "l: नाम थरः [name|*|o]",
+        "l: बीमा नंः [ino|*|on]",
+        "l: मितिः [date2|*|on]"
+       ]
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

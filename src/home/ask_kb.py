@@ -212,6 +212,22 @@ FORM_K = {
     "sahakari-sangh": "register a cooperative federation, sahakari sangh darta, सहकारी सङ्घ दर्ता",
     "sahakari-bank": "register a cooperative bank, sahakari bank darta, सहकारी बैङ्क दर्ता",
     "sahakari-bishistikrit": "specialised cooperative federation, bishistikrit sangh, विशिष्टीकृत सहकारी सङ्घ",
+    "jilla-adalat-nakkal": "copy of district court decision, court copies, copy of judgment, jilla adalat nakkal, faisala ko nakkal, mudda nakkal, जिल्ला अदालतको नक्कल, फैसलाको नक्कल, मुद्दाको नक्कल",
+    "jilla-adalat-nirikshan": "inspect case file district court, jilla adalat misil nirikshan, misil herne, जिल्ला अदालतको मिसिल हेर्ने, मिसिल निरीक्षण",
+    "jilla-adalat-nivedan": "application to district court, jilla adalat nivedan, जिल्ला अदालतमा निवेदन",
+    "uchcha-adalat-nivedan": "application to high court, uchcha adalat nivedan, उच्च अदालतमा निवेदन",
+    "uchcha-adalat-nakkal": "copy of high court decision, uchcha adalat nakkal, उच्च अदालतको नक्कल",
+    "uchcha-adalat-nirikshan": "inspect case file high court, uchcha adalat misil nirikshan, उच्च अदालतको मिसिल हेर्ने",
+    "sarbochcha-adalat-nakkal": "copy of supreme court decision, sarbochcha adalat nakkal, सर्वोच्च अदालतको नक्कल",
+    "sarbochcha-adalat-nirikshan": "inspect case file supreme court, sarbochcha adalat misil nirikshan, सर्वोच्च अदालतको मिसिल हेर्ने",
+    "melmilap-mudda": "settle case by mediation, court mediation, melmilap, mudda milaune, मेलमिलाप, मुद्दा मिलाउने",
+    "gharelu-hinsa-ujuri": "domestic violence, report domestic violence, domestic violence complaint, gharelu hinsa, gharelu hinsa ujuri, घरेलु हिंसा, घरेलु हिंसाको उजुरी, कुटपिटको उजुरी",
+    "pidit-anusandhan-suchana": "victim ask about investigation, crime victim information, pidit anusandhan suchana, अनुसन्धानको सूचना माग्ने, पीडितको निवेदन",
+    "pidit-punaravedan": "victim appeal request, pidit punaravedan, पीडितको पुनरावेदन",
+    "pidit-kshatipurti": "crime victim compensation, victim compensation, pidit kshatipurti, पीडितको क्षतिपूर्ति, अपराध पीडित क्षतिपूर्ति",
+    "matdata-namawali-sachyaune": "correct voter list, remove name from voter list, matdata namawali sachyaune, matdata nam hataune, मतदाता नामावली सच्याउने, मतदाता नामावलीबाट नाम हटाउने",
+    "matdata-namawali-sarne": "transfer voter registration, change voting place, matdata namawali sarne, voter transfer, मतदाता नामावली सार्ने, मतदाता ठेगाना सार्ने",
+    "swasthya-bima-ujuri": "health insurance complaint, swasthya bima ujuri, स्वास्थ्य बीमाको उजुरी",
 }
 FORM_GO = {"dao": ["It goes to the District Administration Office.", "बुझाउने ठाउँ जिल्ला प्रशासन कार्यालय हो।"], "ward": ["It goes to the ward office.", "बुझाउने ठाउँ वडा कार्यालय हो।"],
            "any": ["It goes to the information officer of the office you ask.", "जुन कार्यालयको सूचना चाहिएको हो, त्यसैको सूचना अधिकारीलाई दिने।"], "aao": ["It goes to the Area or District Administration Office.", "बुझाउने ठाउँ इलाका वा जिल्ला प्रशासन कार्यालय हो।"],
@@ -231,7 +247,14 @@ FORM_GO = {"dao": ["It goes to the District Administration Office.", "बुझ�
            "doi": ["It goes to the Department of Industry.", "बुझाउने ठाउँ उद्योग विभाग हो।"],
            "doim": ["It goes to the Department of Immigration.", "बुझाउने ठाउँ अध्यागमन विभाग हो।"],
            "industry": ["It goes to the office that registers industries in your area.", "बुझाउने ठाउँ तपाईंको क्षेत्रको उद्योग दर्ता गर्ने निकाय हो।"],
-           "moics": ["It goes to the ministry in charge of industry.", "बुझाउने ठाउँ उद्योग हेर्ने मन्त्रालय हो।"]}
+           "moics": ["It goes to the ministry in charge of industry.", "बुझाउने ठाउँ उद्योग हेर्ने मन्त्रालय हो।"],
+           "dcourt": ["It goes to the District Court.", "बुझाउने ठाउँ जिल्ला अदालत हो।"],
+           "election": ["It goes to the District Election Office.", "बुझाउने ठाउँ जिल्ला निर्वाचन कार्यालय हो।"],
+           "hcourt": ["It goes to the High Court.", "बुझाउने ठाउँ उच्च अदालत हो।"],
+           "hib": ["It goes to the Health Insurance Board.", "बुझाउने ठाउँ स्वास्थ्य बीमा बोर्ड हो।"],
+           "police": ["It goes to the police office of your area.", "बुझाउने ठाउँ तपाईंको क्षेत्रको प्रहरी कार्यालय हो।"],
+           "prosecutor": ["It goes to the government attorney's office.", "बुझाउने ठाउँ सरकारी वकिल कार्यालय हो।"],
+           "scourt": ["It goes to the Supreme Court.", "बुझाउने ठाउँ सर्वोच्च अदालत हो।"]}
 
 
 def add_forms(out, topic, forms):
