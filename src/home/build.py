@@ -1002,7 +1002,8 @@ class Site:
         f = f"{sid}-{self.lang}" if sid == "nagarik-app" else sid
         flat = " flat" if sid in self.SVC_OWN or sid in ("enid", "passport") else ""  # already on the pale ground
         mark = f'<em class="svp-m">{self.s("sv_sample")}</em>' if sid in self.SVC_SAMPLE else ""
-        return f'<span class="svp{flat}"><img src="{self.base}assets/svc/{f}.webp" alt="" loading="lazy" decoding="async" width="480" height="300">{mark}</span>'
+        v = "?v=" + asset_v(f"assets/svc/{f}.webp") if LIVE else ""  # a changed picture reaches returning readers at once
+        return f'<span class="svp{flat}"><img src="{self.base}assets/svc/{f}.webp{v}" alt="" loading="lazy" decoding="async" width="480" height="300">{mark}</span>'
 
     def postal_box(self):
         """The postal code search as a service card: a tile opens it in the pop-up, on the home page and on the Services page.
