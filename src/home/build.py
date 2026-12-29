@@ -1199,19 +1199,20 @@ class Site:
         b = self.base + "assets/brand/govtech-nepal-"
 
         def tile(f, label, dark=False):
-            return (f'<figure class="bp-tile{" dark" if dark else ""}"><div class="bp-art"><img src="{b}{f}.svg" alt="" loading="lazy"></div>'
+            return (f'<figure class="bp-tile{" dark" if dark else ""}"><div class="bp-art"><img src="{b}{f}.svg?v=p1" alt="" loading="lazy"></div>'
                     f'<figcaption><b>{s(label)}</b><span><a href="{b}{f}.svg" download>SVG</a> · <a href="{b}{f}.png" download>PNG</a></span></figcaption></figure>')
 
         a = self.base + "assets/"
         logo = (tile("logo-wide-colour", "br_wide") + tile("logo-wide-reversed", "br_wide_d", True) + tile("logo-stacked-colour", "br_stack")
-                + tile("logo-stacked-reversed", "br_stack_d", True) + tile("mark-colour", "br_mark") + tile("mark-reversed", "br_mark_d", True)
+                + tile("logo-stacked-reversed", "br_stack_d", True) + tile("logo-wide-blue", "br_wide_b") + tile("logo-wide-white", "br_wide_w", True)
+                + tile("mark-colour", "br_mark") + tile("mark-reversed", "br_mark_d", True)
                 + tile("mark-blue", "br_mark_b") + tile("mark-white", "br_mark_w", True)
                + f'<figure class="bp-tile"><div class="bp-art"><img src="{a}favicon.svg" alt="" loading="lazy"></div><figcaption><b>{s("br_icon")}</b>'
                  f'<span><a href="{a}favicon.svg" download>SVG</a> · <a href="{a}favicon.ico" download>ICO</a></span></figcaption></figure>'
                + f'<figure class="bp-tile"><div class="bp-art"><img src="{a}icon-192.png" alt="" loading="lazy"></div><figcaption><b>{s("br_app")}</b>'
                  f'<span><a href="{a}apple-touch-icon.png" download>180</a> · <a href="{a}icon-192.png" download>192</a> · <a href="{a}icon-512.png" download>512</a></span></figcaption></figure>')
         sws = "".join(f'<li><i style="background:{h}"></i><span><b>{s(k)}</b><code>{h}</code><small>{s(k + "_u")}</small></span></li>'
-                      for k, h in (("br_c1", "#003893"), ("br_c2", "#DC143C"), ("br_c3", "#0B1530"), ("br_c4", "#FFFFFF"), ("br_c5", "#EEF2FA")))
+                      for k, h in (("br_c1", "#003893"), ("br_c2", "#DC143C"), ("br_c6", "#FF5C77"), ("br_c3", "#0B1530"), ("br_c4", "#FFFFFF"), ("br_c5", "#EEF2FA")))
         types = (f'<div><small>Inter · {s("br_t1")}</small><p class="bp-inter" lang="en">GovTech Nepal</p></div>'
                  f'<div><small>Khand · {s("br_t2")}</small><p class="bp-khand" lang="ne">गभटेक नेपाल</p></div>'
                  f'<div><small>Mukta · {s("br_t3")}</small><p class="bp-mukta" lang="ne">सरकारी कार्यालय १३१०</p></div>')
@@ -2052,8 +2053,8 @@ def write_pwa(out):
     hub = [p + ".html" for p in PAGE_IDS if p != "home"]
     css = (out / "home.css").read_text(encoding="utf-8")
     fonts = sorted(set(re.findall(r"url\((assets/fonts/[^)]+?\.woff2)\)", css)))
-    core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "app.css?v=" + asset_v("app.css"), "app.js?v=" + asset_v("app.js"), "offices.js?v=" + asset_v("offices.js"), "forms.css?v=" + asset_v("forms.css"), "forms.js?v=" + asset_v("forms.js"), "systems.css?v=" + asset_v("systems.css"), "systems.js?v=" + asset_v("systems.js"), "assets/forms/forms-data.js?v=" + asset_v("assets/forms/forms-data.js"), "site.webmanifest?v=a1", "assets/favicon.svg?v=a1", "assets/logo-wide-colour.svg?v=g1", "assets/logo-wide-reversed.svg?v=g1", "assets/logo-live-colour.svg?v=g1", "assets/logo-live-reversed.svg?v=g1",
-            "assets/icon-192.png?v=a1", "assets/icon-512.png?v=a1"] + fonts + sorted("assets/logos/" + f.name for f in (out / "assets/logos").iterdir())
+    core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "app.css?v=" + asset_v("app.css"), "app.js?v=" + asset_v("app.js"), "offices.js?v=" + asset_v("offices.js"), "forms.css?v=" + asset_v("forms.css"), "forms.js?v=" + asset_v("forms.js"), "systems.css?v=" + asset_v("systems.css"), "systems.js?v=" + asset_v("systems.js"), "assets/forms/forms-data.js?v=" + asset_v("assets/forms/forms-data.js"), "site.webmanifest?v=p1", "assets/favicon.svg?v=p1", "assets/logo-wide-colour.svg?v=p1", "assets/logo-wide-reversed.svg?v=p1", "assets/logo-live-colour.svg?v=p1", "assets/logo-live-reversed.svg?v=p1",
+            "assets/icon-192.png?v=p1", "assets/icon-512.png?v=p1"] + fonts + sorted("assets/logos/" + f.name for f in (out / "assets/logos").iterdir())
     for f in core + hub + ["ne/" + p for p in hub] + ["assets/icon-maskable-192.png", "assets/icon-maskable-512.png"]:
         assert (out / (f.split("?")[0] + "index.html" if f.endswith("/") else f.split("?")[0])).exists() or f.startswith("site.webmanifest"), "missing for the app: " + f
     manifest = {
@@ -2067,9 +2068,9 @@ def write_pwa(out):
             {"src": "assets/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
             {"src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
             {"src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml"}],
-        "shortcuts": [{"name": n, "url": f"ne/{p}.html", "icons": [{"src": f"assets/start/s-{p}.png?v=a1", "sizes": "192x192", "type": "image/png"}]}
+        "shortcuts": [{"name": n, "url": f"ne/{p}.html", "icons": [{"src": f"assets/start/s-{p}.png?v=p1", "sizes": "192x192", "type": "image/png"}]}
                       for p, n in (("services", "सरकारी सेवा"), ("forms", "निवेदन फाराम"), ("websites", "कार्यालय र सम्पर्क"), ("map", "जिल्ला नक्सा"))],
-        "screenshots": [{"src": f"assets/start/shot-{k}.png?v=a1", "sizes": "1080x2160", "type": "image/png", "form_factor": "narrow", "label": n}
+        "screenshots": [{"src": f"assets/start/shot-{k}.png?v=p1", "sizes": "1080x2160", "type": "image/png", "form_factor": "narrow", "label": n}
                         for k, n in SHOTS if (out / f"assets/start/shot-{k}.png").exists()],
     }
     if not manifest["screenshots"]:

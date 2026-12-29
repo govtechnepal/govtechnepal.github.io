@@ -26,8 +26,8 @@ ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).reso
 SPOTS = {"about": ["method", "photos"], "get-involved": ["next"]}
 STRIP = ("<script>(function(l){try{if(/\\.html$/.test(l.pathname))history.replaceState(history.state,'',"
          "l.pathname.replace(/(index)?\\.html$/,'')+l.search+l.hash)}catch(e){}})(location)</script>\n")
-ICON = "a1"  # the icon set's tag: raise it when the pictures change, so browsers fetch them again
-LOGO = "g1"  # the same for the logo files
+ICON = "p1"  # the icon set's tag: raise it when the pictures change, so browsers fetch them again
+LOGO = "p1"  # the same for the logo files
 ICONS = "".join(f'<link rel="{r}" href="/{p}?v={ICON}"{t}>\n' for r, p, t in (
     ("icon", "favicon.ico", ' sizes="48x48"'),
     *(("icon", f"assets/favicon-{n}.png", f' type="image/png" sizes="{n}x{n}"') for n in (16, 32, 48, 96)),

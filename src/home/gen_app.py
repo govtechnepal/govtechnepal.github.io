@@ -1,13 +1,11 @@
-"""Pictures of the installed app, drawn from the site's own icon (assets/favicon.svg) and symbols. Run it again after the icon changes:
+"""Pictures of the installed app, drawn from the logo's mark (assets/brand/) and symbols. Run it again after the icon changes:
     python3 src/home/gen_app.py            needs CairoSVG and Pillow; the site builds without them
 Writes assets/start/<width>x<height>.png, the start screens of iPhones (upright, light), and assets/start/s-<name>.png, the icons of the
 app's shortcuts on Android. A phone whose size is not listed shows a plain white start screen. Raise STARTV in app.js after a change."""
-import io
 import re
 import sys
 from pathlib import Path
 
-import cairosvg
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
@@ -22,13 +20,16 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     listed = set(re.search(r"var START = '([^']+)'", (ROOT / "app.js").read_text(encoding="utf-8")).group(1).split())
     assert listed == {f"{w}x{h}" for w, h, _ in PHONES}, "the list START in app.js and PHONES here must be the same"
-    mark = (ROOT / "assets" / "favicon.svg").read_bytes()
+    mark = Image.open(ROOT / "assets/brand/govtech-nepal-mark-colour.png").convert("RGBA")
     for w, h, k in PHONES:
         m = 104 * k
         im = Image.new("RGB", (w, h), "#FFFFFF")
-        art = Image.open(io.BytesIO(cairosvg.svg2png(mark, output_width=m, output_height=m))).convert("RGBA")
+        art = mark.resize((m, m), Image.LANCZOS)
         im.paste(art, ((w - m) // 2, (h - m) // 2), art)
         im.quantize(64).save(OUT / f"{w}x{h}.png", optimize=True)
+    if "--start" in sys.argv:  # the start screens only: needs Pillow alone
+        return
+    import cairosvg
     src = (HERE / "build.py").read_text(encoding="utf-8")
     for name, sym in SHORTCUTS.items():
         body = re.search(rf'^    "{sym}": \'(.*)\',?$', src, re.M).group(1)
