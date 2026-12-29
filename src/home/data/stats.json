@@ -1,7 +1,420 @@
 {
  "read_on": "2026-12-29",
- "note": "Every figure is copied from the publishing body's own document, read in the cloud browser on 29 Dec 2026. Telecom: tables 1.1, 1.2, 1.4, 2.1, 2.2 of the NTA report. Voters: annex 1, page 1, and the press release of 30 Asoj 2083. Payments: tables A and B of the NRB sheet. Nothing is estimated or added up here; the percentages are the source's own. Not read: national ID and driving licence (donidcr.gov.np, enid.donidcr.gov.np, dotm.gov.np and applydlnew.dotm.gov.np did not open), passport (nepalpassport.gov.np opened; no running count on it).",
+ "note": "Every figure is copied from the publishing body's own document, read in the cloud browser on 29 Dec 2026. Telecom: tables 1.1, 1.2, 1.4, 2.1, 2.2 of the NTA report. Voters: annex 1, page 1, and the press release of 30 Asoj 2083. Payments: tables A and B of the NRB sheet. Nothing is estimated or added up here; the percentages are the source's own. National ID, driving licence and passport: Economic Survey 2082/83 (Ministry of Finance, 13 Jestha 2083), printed pages 154, 191, 192, 198 and 199, read in Chrome on 29 Dec 2026; the newer figures in the notes are as two news sites report them, since the departments' own files did not open.",
  "sets": [
+  {
+   "id": "nid",
+   "icon": "user",
+   "title": {
+    "en": "National ID",
+    "ne": "राष्ट्रिय परिचयपत्र"
+   },
+   "office": {
+    "en": "Department of National ID and Civil Registration",
+    "ne": "राष्ट्रिय परिचयपत्र तथा पञ्जीकरण विभाग"
+   },
+   "office_id": "donidcr",
+   "when": {
+    "en": "Up to Falgun 2082 (mid-March 2026)",
+    "ne": "२०८२ फागुनसम्म (सन् २०२६ मध्य मार्च)"
+   },
+   "doc": {
+    "en": "Economic Survey 2082/83, Ministry of Finance, paragraph 11.87 and table 11(sha)",
+    "ne": "आर्थिक सर्वेक्षण २०८२/८३, अर्थ मन्त्रालय, बुँदा ११.८७ र तालिका ११(श)"
+   },
+   "src": "https://mof.gov.np/content/1738/economic-survey-2082-83/",
+   "published": "2026-05-27",
+   "links": [
+    {
+     "t": {
+      "en": "The survey as a PDF",
+      "ne": "सर्वेक्षणको पीडीएफ"
+     },
+     "u": "https://giwmscdnone.gov.np/media/pdf_upload/Economic%20Survey%202082%2083%20(1)_cimkjjb.pdf"
+    },
+    {
+     "t": {
+      "en": "Nepal Khabar, 13 Nov 2026",
+      "ne": "नेपाल खबर, २०२६ नोभेम्बर १३"
+     },
+     "u": "https://nepalkhabar.com/society/291588-2026-11-13-9-58-43"
+    }
+   ],
+   "tiles": [
+    {
+     "t": {
+      "en": "People whose details are collected",
+      "ne": "विवरण सङ्कलन भएका नागरिक"
+     },
+     "v": 20013553
+    },
+    {
+     "t": {
+      "en": "Cards printed",
+      "ne": "छापिएका कार्ड"
+     },
+     "v": 7581183
+    },
+    {
+     "t": {
+      "en": "Cards distributed",
+      "ne": "वितरण भएका कार्ड"
+     },
+     "v": 4033040
+    }
+   ],
+   "bars": [
+    {
+     "t": {
+      "en": "Cards printed, running total",
+      "ne": "छापिएका कार्ड, हालसम्मको जम्मा"
+     },
+     "tab": {
+      "en": "Table 11(sha)",
+      "ne": "तालिका ११(श)"
+     },
+     "rows": [
+      {
+       "t": {
+        "en": "End of Asar 2079",
+        "ne": "२०७९ असारसम्म"
+       },
+       "v": 367000
+      },
+      {
+       "t": {
+        "en": "End of Asar 2080",
+        "ne": "२०८० असारसम्म"
+       },
+       "v": 1630014
+      },
+      {
+       "t": {
+        "en": "End of Asar 2081",
+        "ne": "२०८१ असारसम्म"
+       },
+       "v": 4328373
+      },
+      {
+       "t": {
+        "en": "End of Asar 2082",
+        "ne": "२०८२ असारसम्म"
+       },
+       "v": 7208390
+      },
+      {
+       "t": {
+        "en": "End of Falgun 2082",
+        "ne": "२०८२ फागुनसम्म"
+       },
+       "v": 7581183
+      }
+     ]
+    },
+    {
+     "t": {
+      "en": "Cards distributed, running total",
+      "ne": "वितरण भएका कार्ड, हालसम्मको जम्मा"
+     },
+     "tab": {
+      "en": "Table 11(sha)",
+      "ne": "तालिका ११(श)"
+     },
+     "rows": [
+      {
+       "t": {
+        "en": "End of Asar 2079",
+        "ne": "२०७९ असारसम्म"
+       },
+       "v": 117025
+      },
+      {
+       "t": {
+        "en": "End of Asar 2080",
+        "ne": "२०८० असारसम्म"
+       },
+       "v": 173068
+      },
+      {
+       "t": {
+        "en": "End of Asar 2081",
+        "ne": "२०८१ असारसम्म"
+       },
+       "v": 727340
+      },
+      {
+       "t": {
+        "en": "End of Asar 2082",
+        "ne": "२०८२ असारसम्म"
+       },
+       "v": 2906011
+      },
+      {
+       "t": {
+        "en": "End of Falgun 2082",
+        "ne": "२०८२ फागुनसम्म"
+       },
+       "v": 4033040
+      }
+     ]
+    },
+    {
+     "t": {
+      "en": "People whose details are collected, running total",
+      "ne": "विवरण सङ्कलन भएका नागरिक, हालसम्मको जम्मा"
+     },
+     "tab": {
+      "en": "Table 11(sha)",
+      "ne": "तालिका ११(श)"
+     },
+     "wide": true,
+     "rows": [
+      {
+       "t": {
+        "en": "End of Asar 2079",
+        "ne": "२०७९ असारसम्म"
+       },
+       "v": 8075046
+      },
+      {
+       "t": {
+        "en": "End of Asar 2080",
+        "ne": "२०८० असारसम्म"
+       },
+       "v": 13154742
+      },
+      {
+       "t": {
+        "en": "End of Asar 2081",
+        "ne": "२०८१ असारसम्म"
+       },
+       "v": 15165643
+      },
+      {
+       "t": {
+        "en": "End of Asar 2082",
+        "ne": "२०८२ असारसम्म"
+       },
+       "v": 18112478
+      },
+      {
+       "t": {
+        "en": "End of Falgun 2082",
+        "ne": "२०८२ फागुनसम्म"
+       },
+       "v": 20013553
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "en": "Newer, as reported by the news site Nepal Khabar on 13 November 2026 from the department's report for Shrawan to Asoj 2083: details of 21,582,803 people collected, 7,906,481 cards sent to the districts and 4,802,117 distributed. We could not open the report itself.",
+     "ne": "नयाँ तथ्याङ्क, समाचार साइट नेपाल खबरले २०८३ साउनदेखि असोजसम्मको विभागीय विवरण उद्धृत गर्दै सन् २०२६ नोभेम्बर १३ मा लेखेअनुसार: २,१५,८२,८०३ नागरिकको विवरण सङ्कलन, ७९,०६,४८१ कार्ड जिल्लामा पठाइएको र ४८,०२,११७ वितरण। विभागको मूल विवरण हामीले खोल्न सकेनौँ।"
+    }
+   ],
+   "kw": "national id nid enid card registered printed distributed dispatched how many rastriya parichaya patra data statistics राष्ट्रिय परिचयपत्र छापिएका वितरण दर्ता संख्या कति तथ्याङ्क"
+  },
+  {
+   "id": "licence",
+   "icon": "card",
+   "title": {
+    "en": "Driving licence",
+    "ne": "सवारी चालक अनुमतिपत्र"
+   },
+   "office": {
+    "en": "Department of Transport Management",
+    "ne": "यातायात व्यवस्था विभाग"
+   },
+   "office_id": "dotm",
+   "when": {
+    "en": "Up to Falgun 2082 (mid-March 2026)",
+    "ne": "२०८२ फागुनसम्म (सन् २०२६ मध्य मार्च)"
+   },
+   "doc": {
+    "en": "Economic Survey 2082/83, Ministry of Finance, paragraph 10.19",
+    "ne": "आर्थिक सर्वेक्षण २०८२/८३, अर्थ मन्त्रालय, बुँदा १०.१९"
+   },
+   "src": "https://mof.gov.np/content/1738/economic-survey-2082-83/",
+   "published": "2026-05-27",
+   "links": [
+    {
+     "t": {
+      "en": "The survey as a PDF",
+      "ne": "सर्वेक्षणको पीडीएफ"
+     },
+     "u": "https://giwmscdnone.gov.np/media/pdf_upload/Economic%20Survey%202082%2083%20(1)_cimkjjb.pdf"
+    },
+    {
+     "t": {
+      "en": "Online Khabar, 30 July 2026",
+      "ne": "अनलाइनखबर, २०२६ जुलाई ३०"
+     },
+     "u": "https://www.onlinekhabar.com/2026/07/1985494/printing-of-2-75-million-driving-licenses-completed"
+    }
+   ],
+   "tiles": [
+    {
+     "t": {
+      "en": "Smart-card licences distributed so far",
+      "ne": "हालसम्म वितरण भएका स्मार्ट कार्ड अनुमतिपत्र"
+     },
+     "v": 4114181
+    },
+    {
+     "t": {
+      "en": "Of these, in the first eight months of 2082/83",
+      "ne": "तीमध्ये २०८२/८३ को पहिलो आठ महिनामा"
+     },
+     "v": 43750
+    }
+   ],
+   "bars": [],
+   "notes": [
+    {
+     "en": "Newer, as reported by the news site Online Khabar on 30 July 2026 from the department's press release: printing of the waiting licences was finished and 2,747,253 cards were sent to the transport offices. We could not open the press release itself.",
+     "ne": "नयाँ तथ्याङ्क, समाचार साइट अनलाइनखबरले विभागको विज्ञप्ति उद्धृत गर्दै सन् २०२६ जुलाई ३० मा लेखेअनुसार: बाँकी अनुमतिपत्रको छपाइ सकियो र २७,४७,२५३ थान कार्ड यातायात कार्यालयमा पठाइयो। मूल विज्ञप्ति हामीले खोल्न सकेनौँ।"
+    }
+   ],
+   "kw": "driving licence license smart card printed distributed how many sawari chalak anumati patra data statistics सवारी चालक अनुमतिपत्र लाइसेन्स स्मार्ट कार्ड छपाइ वितरण संख्या कति तथ्याङ्क"
+  },
+  {
+   "id": "passport",
+   "icon": "doc",
+   "title": {
+    "en": "Passport",
+    "ne": "राहदानी"
+   },
+   "office": {
+    "en": "Department of Passports",
+    "ne": "राहदानी विभाग"
+   },
+   "office_id": "passports",
+   "when": {
+    "en": "Up to Falgun 2082 (mid-March 2026)",
+    "ne": "२०८२ फागुनसम्म (सन् २०२६ मध्य मार्च)"
+   },
+   "doc": {
+    "en": "Economic Survey 2082/83, Ministry of Finance, paragraph 12.19 and table 12(chha)",
+    "ne": "आर्थिक सर्वेक्षण २०८२/८३, अर्थ मन्त्रालय, बुँदा १२.१९ र तालिका १२(छ)"
+   },
+   "src": "https://mof.gov.np/content/1738/economic-survey-2082-83/",
+   "published": "2026-05-27",
+   "links": [
+    {
+     "t": {
+      "en": "The survey as a PDF",
+      "ne": "सर्वेक्षणको पीडीएफ"
+     },
+     "u": "https://giwmscdnone.gov.np/media/pdf_upload/Economic%20Survey%202082%2083%20(1)_cimkjjb.pdf"
+    }
+   ],
+   "tiles": [
+    {
+     "t": {
+      "en": "E-passports issued since 1 Mangsir 2078",
+      "ne": "२०७८ मंसिर १ देखि जारी विद्युतीय राहदानी"
+     },
+     "v": 5516398
+    },
+    {
+     "t": {
+      "en": "Issued in 2081/82",
+      "ne": "२०८१/८२ मा जारी"
+     },
+     "v": 1313254
+    },
+    {
+     "t": {
+      "en": "Issued in 2082/83, up to Falgun",
+      "ne": "२०८२/८३ मा फागुनसम्म जारी"
+     },
+     "v": 819434
+    }
+   ],
+   "bars": [
+    {
+     "t": {
+      "en": "Passports issued, by fiscal year",
+      "ne": "आर्थिक वर्षअनुसार जारी राहदानी"
+     },
+     "tab": {
+      "en": "Table 12(chha)",
+      "ne": "तालिका १२(छ)"
+     },
+     "rows": [
+      {
+       "t": {
+        "en": "2078/79",
+        "ne": "२०७८/७९"
+       },
+       "v": 774151
+      },
+      {
+       "t": {
+        "en": "2079/80",
+        "ne": "२०७९/८०"
+       },
+       "v": 1413780
+      },
+      {
+       "t": {
+        "en": "2080/81",
+        "ne": "२०८०/८१"
+       },
+       "v": 1449918
+      },
+      {
+       "t": {
+        "en": "2081/82",
+        "ne": "२०८१/८२"
+       },
+       "v": 1313254
+      },
+      {
+       "t": {
+        "en": "2082/83, up to Falgun",
+        "ne": "२०८२/८३, फागुनसम्म"
+       },
+       "v": 819434
+      }
+     ]
+    },
+    {
+     "t": {
+      "en": "Who received them in 2081/82",
+      "ne": "२०८१/८२ मा कसले लिए"
+     },
+     "tab": {
+      "en": "Chart 12(ka)",
+      "ne": "चार्ट १२(क)"
+     },
+     "rows": [
+      {
+       "t": {
+        "en": "Men",
+        "ne": "पुरुष"
+       },
+       "v": 927044
+      },
+      {
+       "t": {
+        "en": "Women",
+        "ne": "महिला"
+       },
+       "v": 386210
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "en": "2078/79 to 2080/81 also count machine-readable passports. The survey counts 10 people of other gender under men in 2081/82. In paragraph 13.51 the same survey gives 745,082 for 2082/83 up to Falgun, against 819,434 in this table; it does not explain the difference.",
+     "ne": "२०७८/७९ देखि २०८०/८१ सम्मको संख्यामा यन्त्रवाचक राहदानी पनि छन्। सर्वेक्षणले २०८१/८२ मा अन्य लिङ्गका १० जनालाई पुरुषको संख्यामा राखेको छ। यही सर्वेक्षणको बुँदा १३.५१ मा २०८२/८३ को फागुनसम्मको संख्या ७,४५,०८२ छ, यस तालिकामा ८,१९,४३४; फरकको कारण त्यहाँ उल्लेख छैन।"
+    }
+   ],
+   "kw": "passport epassport e-passport issued printed delivered how many rahadani data statistics राहदानी पासपोर्ट विद्युतीय जारी वितरण छापिएका संख्या कति तथ्याङ्क"
+  },
   {
    "id": "telecom",
    "icon": "phone",
@@ -438,8 +851,8 @@
  "gaps": [
   {
    "title": {
-    "en": "National ID: registrations, cards printed, cards distributed",
-    "ne": "राष्ट्रिय परिचयपत्र: दर्ता, छापिएका र वितरण भएका कार्ड"
+    "en": "National ID: the department's own report for Shrawan to Asoj 2083",
+    "ne": "राष्ट्रिय परिचयपत्र: २०८३ साउनदेखि असोजसम्मको विभागीय विवरण"
    },
    "office": {
     "en": "Department of National ID and Civil Registration",
@@ -447,14 +860,14 @@
    },
    "office_id": "donidcr",
    "why": {
-    "en": "The department's site did not open from here on 29 Dec 2026, so no figure was read.",
-    "ne": "सन् २०२६ डिसेम्बर २९ मा विभागको साइट यहाँबाट खुलेन, त्यसैले कुनै तथ्याङ्क पढिएन।"
+    "en": "The department has put this report on its site, but the file did not open on 29 Dec 2026.",
+    "ne": "विभागले यो विवरण आफ्नो साइटमा राखेको छ, तर सन् २०२६ डिसेम्बर २९ मा फाइल खुलेन।"
    }
   },
   {
    "title": {
-    "en": "Driving licence: licences issued, cards printed",
-    "ne": "सवारी चालक अनुमतिपत्र: जारी र छापिएका कार्ड"
+    "en": "Driving licence: the department's own report for Shrawan to Asoj 2083",
+    "ne": "सवारी चालक अनुमतिपत्र: २०८३ साउनदेखि असोजसम्मको विभागीय विवरण"
    },
    "office": {
     "en": "Department of Transport Management",
@@ -462,14 +875,14 @@
    },
    "office_id": "dotm",
    "why": {
-    "en": "The department's site did not open from here on 29 Dec 2026, so no figure was read.",
-    "ne": "सन् २०२६ डिसेम्बर २९ मा विभागको साइट यहाँबाट खुलेन, त्यसैले कुनै तथ्याङ्क पढिएन।"
+    "en": "The department has put this report on its site, but the file did not open on 29 Dec 2026.",
+    "ne": "विभागले यो विवरण आफ्नो साइटमा राखेको छ, तर सन् २०२६ डिसेम्बर २९ मा फाइल खुलेन।"
    }
   },
   {
    "title": {
-    "en": "Passport: printed and delivered",
-    "ne": "राहदानी: छापिएका र वितरण भएका"
+    "en": "Passport: figures after Falgun 2082",
+    "ne": "राहदानी: २०८२ फागुनपछिको तथ्याङ्क"
    },
    "office": {
     "en": "Department of Passports",
@@ -477,8 +890,8 @@
    },
    "office_id": "passports",
    "why": {
-    "en": "The department's site opened, but we found no running count of passports printed or delivered on it.",
-    "ne": "विभागको साइट खुल्यो, तर छापिएका वा वितरण भएका राहदानीको चालु संख्या त्यहाँ भेटिएन।"
+    "en": "The department's site opened, but we found no newer count on it.",
+    "ne": "विभागको साइट खुल्यो, तर नयाँ संख्या त्यहाँ भेटिएन।"
    }
   }
  ]

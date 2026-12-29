@@ -1206,7 +1206,7 @@ class Site:
             cards.append(f'''<article class="pd" id="pd-{x["id"]}">
 <header class="pd-h"><span class="ico">{icon(x["icon"])}</span><div class="pd-ht"><h2>{e(pk(x["title"]))}</h2><p class="pd-of">{e(pk(x["office"]))}{office(x)}</p></div><span class="pd-when">{icon("clock")}{e(pk(x["when"]))}</span></header>
 {th}<ul class="pd-tiles">{tiles}</ul>
-<div class="pd-groups">{"".join(groups)}</div>
+{f'<div class="pd-groups">{"".join(groups)}</div>' if groups else ""}
 {notes}
 <p class="pd-src"><b>{s("dt_src")}:</b> <span>{" · ".join(meta)}</span>{more}</p>
 </article>''')
@@ -1395,6 +1395,15 @@ class Site:
         items = "".join(f'<a class="fx{" on" if i == 0 else ""}" href="{h}"><b>{e(a)}</b> <span>{e(b)}</span></a>' for i, (a, b, h) in enumerate(rows))
         return f'<div class="facts" data-facts role="group" aria-label="{s("fx_label")}"><i class="fx-dot" aria-hidden="true"></i>{items}</div>'
 
+    HOME_DATA = [("nid", 2, "hd_nid"), ("licence", 0, "hd_lic"), ("passport", 0, "hd_pas"), ("telecom", 1, "hd_4g"), ("telecom", 2, "hd_ftth"), ("voters", 0, "hd_vot")]
+
+    def home_data(self):
+        """A light strip of public figures on the home page; each opens its set on the Data page, where its date and source stand."""
+        s, by = self.s, {x["id"]: x for x in self.stats["sets"]}
+        li = "".join(f'<li><a href="{self.link("data", "pd-" + i, "home")}"><b>{self.big(by[i]["tiles"][n]["v"])}</b><span>{s(k)}</span></a></li>' for i, n, k in self.HOME_DATA)
+        return (f'<div class="hd"><div class="hd-h"><h2>{s("dt_title")}</h2><a data-nav="data" href="{self.link("data", cur="home")}">{s("hd_all")}{icon("arrow")}</a></div>'
+                f'<ul>{li}</ul></div>')
+
     def home_view(self):
         s, num = self.s, self.num
         tries = "".join(f'<button type="button">{e(x)}</button>' for x in self.entries["try"][self.lang])
@@ -1418,7 +1427,7 @@ class Site:
   </div>
   {self.hero_map()}
 </div></section>
-<section class="sec s-stats"><div class="wrap"><ul class="h-stats">{hero_stats}</ul></div></section>
+<section class="sec s-stats"><div class="wrap"><ul class="h-stats">{hero_stats}</ul>{self.home_data()}</div></section>
 {self.svc_row()}
 <section class="sec s-stats"><div class="wrap"><p class="home-go"><a class="btn line" data-nav="directory" href="{self.link("directory", cur="home")}">{icon("grid")}{s("explore_h")}{icon("arrow")}</a></p>
   <nav class="home-links" aria-label="{s("home_links")}">{more}</nav>

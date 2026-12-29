@@ -1565,3 +1565,21 @@ html{scroll-padding-bottom:5rem}
 .p-links{display:flex;flex-wrap:wrap;gap:.4rem;margin:.35rem 0 .4rem}
 .p-links a{display:inline-flex;align-items:center;justify-content:center;min-height:2.2rem;min-width:2.75rem;padding:.15rem .8rem;border:1px solid var(--line);border-radius:99px;font-size:.92rem;font-weight:600;color:var(--primary);text-decoration:none}
 .p-links a:hover,.p-links a:focus-visible{border-color:var(--primary);background:var(--tint,transparent)}
+
+/* home: a light strip of public figures under the six numbers */
+.hd{margin-top:1.1rem;border:1px solid var(--line);border-radius:18px;background:var(--bg-alt);padding:.9rem 1.1rem 1rem}
+.hd-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.1rem 1rem}
+.hd-h h2{font-family:var(--display);font-weight:800;font-size:1.12rem;line-height:1.35;color:var(--blue)}
+html[lang=ne] .hd-h h2{font-family:var(--body);font-weight:700}
+:root[data-gtn-theme=dark] .hd-h h2{color:var(--primary)}
+.hd-h a{display:inline-flex;align-items:center;gap:.3rem;min-height:2.2rem;font-weight:600;color:var(--primary);text-decoration:none}
+.hd-h a:hover{text-decoration:underline}
+.hd-h .i{width:1rem;height:1rem}
+.hd ul{list-style:none;margin:.35rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.2rem .9rem}
+.hd li{min-width:0}
+.hd li a{display:block;height:100%;padding:.4rem 0;text-decoration:none;color:inherit}
+.hd li b{display:block;font-family:var(--num);font-weight:700;font-size:1.22rem;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--text)}
+.hd li span{display:block;color:var(--muted);font-size:.95rem;line-height:1.35}
+.hd li a:hover b,.hd li a:focus-visible b{color:var(--primary)}
+@media (min-width:560px){.hd ul{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1040px){.hd ul{grid-template-columns:repeat(6,1fr)}}
