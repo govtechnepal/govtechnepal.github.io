@@ -950,7 +950,52 @@ class Site:
                         f'<b>{e(self.pick(x["title"]))}</b><small>{e(self.pick(x["short"]))}</small></a>' for x in self.services)
         return (f'<section class="sec s-svc" id="services-home"><div class="wrap"><div class="sv-head"><h2 class="sv-h">{s("sv_home_h")}</h2><p>{s("sv_home_p")}</p></div>'
                 f'<div class="sv-row">{cards}</div>'
-                f'<p class="sv-more"><a class="btn line" data-nav="services" href="{self.link("services", cur="home")}">{icon("card")}{s("sv_all")}{icon("arrow")}</a></p></div></section>')
+                f'<p class="sv-more"><a class="btn line" data-nav="services" href="{self.link("services", cur="home")}">{icon("card")}{s("sv_all")}{icon("arrow")}</a> <a class="btn line" href="{self.link("services", "direct", "home")}">{icon("globe")}{e(self.pick(self.direct_data()["home"]))}</a></p></div></section>')
+
+    def direct_data(self):
+        if not hasattr(self, "_direct"):
+            self._direct = json.loads((DATA / "direct.json").read_text(encoding="utf-8"))
+        return self._direct
+
+    def direct_html(self):
+        """Six government services used straight from this page: two live feeds, two complaint forms, two lookups."""
+        s, pk, d = self.s, self.pick, self.direct_data()
+        host = lambda u: u.split("//", 1)[-1].split("/", 1)[0].replace("www.", "")
+        ext = lambda u, t, cls="": f'<a{cls} href="{e(u)}" rel="noopener" target="_blank">{t}</a>'
+        cards = []
+        for x in d["cards"]:
+            go_u = pk(x["go"]["u"])
+            parts = [f'<p class="dx-sum">{e(pk(x["sum"]))}</p>']
+            if x.get("live") == "rates":
+                parts.append(f'<div class="dx-live" data-live="rates" data-src="{e(go_u)}" aria-live="polite"><p class="dx-wait">{s("s_dx_loading")}</p></div>')
+            elif x.get("live") == "alerts":
+                hz = {k: v[self.L] for k, v in d["hazards"].items()}
+                parts.append(f'<div class="dx-live" data-live="alerts" data-src="{e(go_u)}" data-hz="{e(json.dumps(hz, ensure_ascii=False, separators=(",", ":")))}" aria-live="polite">'
+                             f'<p class="dx-wait">{s("s_dx_loading")}</p></div>')
+            if x.get("tool") == "imei":
+                tt = x["tool_t"]
+                parts.append(f'<form class="dx-imei" data-tool="imei" novalidate><label for="dx-imei-in">{e(pk(tt["label"]))}</label>'
+                             f'<div class="dx-row"><input id="dx-imei-in" type="text" inputmode="numeric" autocomplete="off" maxlength="24" spellcheck="false">'
+                             f'<button class="btn line" type="submit">{icon("check")}{e(pk(tt["btn"]))}</button></div>'
+                             f'<p class="dx-out" aria-live="polite"></p><p class="dx-priv">{e(pk(tt["priv"]))}</p></form>')
+            if x.get("facts"):
+                parts.append('<ul class="svc-list dx-facts">' + "".join(f"<li>{e(pk(f))}</li>" for f in x["facts"]) + "</ul>")
+            btns = ext(go_u, icon("ext") + e(pk(x["go"]["t"])), ' class="btn primary dx-go"')
+            parts.append(f'<p class="dx-act">{btns}<span class="svc-host">{e(host(go_u))}</span></p>')
+            if x.get("links"):
+                parts.append('<p class="svc-links">' + "".join(ext(pk(l["u"]), e(pk(l["t"])), ' class="btn line sm"') for l in x["links"]) + "</p>")
+            if x.get("contacts"):
+                rows = "".join(f'<li><span>{e(pk(c["t"]))}</span><a href="{e(c["href"])}">{e(c["v"])}</a></li>' for c in x["contacts"])
+                parts.append(f'<h4 class="dx-ch">{e(pk(d["contact_h"]))}</h4><ul class="dx-contacts">{rows}</ul>')
+            src = ", ".join(ext(u, e(host(u) + ("/" + u.split("//", 1)[-1].split("/", 1)[1].strip("/") if u.split("//", 1)[-1].count("/") and u.split("//", 1)[-1].split("/", 1)[1].strip("/") else ""))) for u in x["src"])
+            parts.append(f'<p class="svc-src">{e(pk(d["src_t"]).format(date=self.date(d["read_on"])))} {src}</p>')
+            cards.append(f'<article class="dx dx-{x["kind"]}" id="dx-{x["id"]}"><header class="dx-hd"><span class="ico sm">{icon(x.get("icon") or "globe")}</span>'
+                         f'<span class="dx-t"><h3>{e(pk(x["title"]))}</h3><small>{e(pk(x["office"]))}</small></span>'
+                         f'<span class="dx-k k-{x["kind"]}">{e(pk(d["kinds"][x["kind"]]))}</span></header>{"".join(parts)}</article>')
+            self.index.append(["services", pk(x["title"]), pk(x["office"]), go_u, x.get("kw", "") + " " + x["title"]["en"]])  # the Nepali key words are in kw
+        return (f'<section class="dx-sec" id="direct"><h2 class="sec-h">{icon("globe")}{e(pk(d["h"]))}</h2><p class="sec-lead wide">{e(pk(d["lead"]))}</p>'
+                f'<div class="dx-grid">{"".join(cards)}</div></section>'
+                f'<h2 class="sec-h" id="guides">{icon("card")}{e(pk(d["guides"]))}</h2>')
 
     def services_view(self):
         s = self.s
@@ -992,6 +1037,7 @@ class Site:
         head = self.page_head("services", s("sv_title"), s("sv_other"), s("sv_blurb"), with_filter=False)
         body = f'''<div class="wrap pb">
 <p class="svc-safe">{icon("alert")}<span>{s("sv_safe")}</span></p>
+{self.direct_html()}
 <p class="sec-lead wide">{e(self.pick(self.svc_note))}</p>
 <div class="svc-list-all">{"".join(cards)}</div>
 <p class="svc-note">{icon("info")}<span>{s("sv_sample_note")}</span></p>
@@ -1384,8 +1430,9 @@ def build_data(en, ne):
             to = n["to"]
             assert "o" not in to or to["o"] in ids, ("need points to an office that is not in the directory", n["id"])
             assert "svc" not in to or to["svc"] in svc, ("need points to a missing service card", n["id"])
+            assert "direct" not in to or to["direct"] in {c["id"] for c in en.direct_data()["cards"]}, ("need points to a missing direct card", n["id"])
             assert "\u2014" not in n["t"][0] + n["t"][1], n["id"]
-            needs.append({"id": n["id"], "t": n["t"], "k": n["k"], "to": to, "al": [a for a in n.get("also", []) if a in ids]})
+            needs.append({"id": n["id"], "t": n["t"], "k": n["k"], "to": to, "al": [a for a in n.get("also", []) if a in ids], **({"sub": n["sub"]} if n.get("sub") else {})})
     size = OF.write_data(OUT, comp, places, groups, en.meta["read_on"] + "-" + str(len(comp)), needs)
     en.comp = ne.comp = {x["i"]: x for x in comp}
     return size

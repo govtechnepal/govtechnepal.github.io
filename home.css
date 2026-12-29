@@ -1315,3 +1315,57 @@ html{scroll-padding-bottom:5rem}
 /* needs in plain words */
 .mt-need{color:var(--muted);max-width:62rem;margin:.9rem 0 0;line-height:1.6}
 .s-item.s-need .ico{background:var(--primary);color:#fff}
+
+/* six government services used straight from the Services page */
+.dx-sec{margin:1.2rem 0 .4rem;scroll-margin-top:5rem}
+.dx-sec .sec-h{margin-top:.6rem}
+.dx-grid{display:grid;gap:1rem;margin-top:1rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.dx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dx{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:1rem 1rem 1.1rem;min-width:0;scroll-margin-top:5rem}
+.dx:target{border-color:var(--primary);box-shadow:0 0 0 3px var(--tint)}
+.dx-hd{display:flex;gap:.65rem;align-items:flex-start;flex-wrap:wrap}
+.dx-t{flex:1 1 12rem;min-width:0}
+.dx-t h3{font-family:var(--display);font-weight:800;font-size:1.12rem;line-height:1.3;margin:0}
+.dx-t small{display:block;color:var(--muted);line-height:1.4}
+.dx-k{flex:none;font-size:.85rem;font-weight:700;border-radius:999px;padding:.12rem .6rem;line-height:1.5;background:var(--tint);color:var(--primary)}
+.dx-k.k-live{background:var(--ok-bg);color:var(--ok)}
+.dx-sum{margin:.7rem 0 0;line-height:1.55}
+.dx-live{margin-top:.8rem;min-height:3rem}
+.dx-wait,.dx-fail{color:var(--muted)}
+.dx-fail{background:var(--warn-bg);color:var(--warn);border-radius:.6rem;padding:.55rem .7rem;font-weight:600}
+.dx-l{margin-top:.5rem}
+.dx-cap{font-weight:700;margin:0 0 .35rem}
+.dx-tw{overflow-x:auto}
+.dx-tb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.dx-tb th,.dx-tb td{padding:.42rem .3rem;border-bottom:1px solid var(--line);text-align:right;vertical-align:baseline}
+.dx-tb th:first-child,.dx-tb td:first-child{text-align:left}
+.dx-tb thead th{font-size:.88rem;color:var(--muted);font-weight:600}
+.dx-tb tbody th{font-weight:700}
+.dx-tb tbody th small{display:block;font-weight:400;color:var(--muted);font-size:.86rem;line-height:1.3}
+.dx-tb td{font-weight:600}
+.dx-small{color:var(--muted);font-size:.9rem;margin:.45rem 0 0;line-height:1.45}
+.dx-more{margin-top:.55rem}
+.dx-al{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.dx-al li{border-left:3px solid var(--accent);padding:.1rem 0 .1rem .7rem}
+.dx-al b{display:block;line-height:1.4}
+.dx-al small{display:block;color:var(--muted);line-height:1.4}
+.dx-al p{margin:.15rem 0 0;line-height:1.45}
+.dx-facts{margin-top:.8rem}
+.dx-act{display:flex;flex-wrap:wrap;gap:.5rem .7rem;align-items:center;margin-top:.9rem}
+.dx-act .btn{white-space:normal;height:auto;min-height:44px;line-height:1.3;text-align:left;border-radius:.9rem;padding-top:.45rem;padding-bottom:.45rem}
+.dx .svc-links{margin-top:.6rem}
+.dx-ch{font-size:.95rem;font-weight:700;margin:1rem 0 .35rem}
+.dx-contacts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.dx-contacts li{display:flex;gap:.4rem;align-items:baseline;border:1px solid var(--line);border-radius:999px;padding:.3rem .75rem;line-height:1.4;max-width:100%}
+.dx-contacts span{color:var(--muted);font-size:.9rem}
+.dx-contacts a{font-weight:700;overflow-wrap:anywhere}
+.dx-imei{margin-top:.8rem}
+.dx-imei label{display:block;font-weight:700;margin-bottom:.3rem}
+.dx-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.dx-row input{flex:1 1 11rem;min-width:0;min-height:44px;font:inherit;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:var(--text);background:var(--surface);border:1.5px solid var(--line);border-radius:.8rem;padding:.4rem .7rem}
+.dx-row input:focus{outline:3px solid var(--tint);border-color:var(--primary)}
+.dx-out{min-height:1.4rem;margin:.45rem 0 0;font-weight:600;line-height:1.45}
+.dx-out.ok{color:var(--ok)}.dx-out.bad{color:var(--warn)}
+.dx-priv{color:var(--muted);font-size:.9rem;margin:.3rem 0 0;line-height:1.45}
+.dx .svc-src{margin-top:.9rem}
+.sv-more{display:flex;flex-wrap:wrap;gap:.5rem}

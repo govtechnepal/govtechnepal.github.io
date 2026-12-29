@@ -869,7 +869,7 @@
     + 'kasari ke ko ka ki ma ra kati kaha kun mero hamro lai ho cha chha huncha parcha paryo lagi chahiyo '
     + '\u0915\u0938\u0930\u0940 \u0915\u0947 \u0915\u094B \u0915\u093E \u0915\u0940 \u092E\u093E \u0930 \u0932\u093E\u0908 \u091B \u0939\u094B \u0915\u0924\u093F \u0915\u0939\u093E\u0901 \u0915\u0941\u0928 \u092E\u0947\u0930\u094B \u0939\u093E\u092E\u094D\u0930\u094B \u092E \u0939\u0941\u0928\u094D\u091B \u092C\u093E\u0930\u0947 \u0932\u093E\u0917\u093F \u092A\u0930\u094D\u091B \u091A\u093E\u0939\u093F\u092F\u094B')
     .split(' ').forEach(function (w) { N_STOP[w] = 1; });
-  ('pay payment bill apply application form online new renew renewal make get check status register registration download office number card certificate complaint complain fee fees date time shulka miti '
+  ('pay payment bill apply application form online new renew renewal make get check status register registration download office number card certificate complaint complain fee fees date time shulka miti today now aaja aja ahile \u0906\u091C \u0905\u0939\u093F\u0932\u0947 '
     + 'tirne tirnu banaune banaunu garne garnu line linu darta nabikaran bharne bharna kholne herne hernu gunaso ujuri '
     + '\u0924\u093F\u0930\u094D\u0928\u0947 \u0924\u093F\u0930\u094D\u0928\u0941 \u092C\u0928\u093E\u0909\u0928\u0947 \u092C\u0928\u093E\u0909\u0928\u0941 \u0917\u0930\u094D\u0928\u0947 \u0917\u0930\u094D\u0928\u0941 \u0932\u093F\u0928\u0947 \u0932\u093F\u0928\u0941 \u0926\u0930\u094D\u0924\u093E \u0928\u0935\u0940\u0915\u0930\u0923 \u092D\u0930\u094D\u0928\u0947 \u0916\u094B\u0932\u094D\u0928\u0947 \u0939\u0947\u0930\u094D\u0928\u0947 \u0906\u0935\u0947\u0926\u0928 \u092B\u093E\u0930\u092E \u0905\u0928\u0932\u093E\u0907\u0928 \u0928\u092F\u093E\u0901 \u092C\u093F\u0932 \u092D\u0941\u0915\u094D\u0924\u093E\u0928\u0940 \u0917\u0941\u0928\u093E\u0938\u094B \u0909\u091C\u0941\u0930\u0940 \u092A\u094D\u0930\u092E\u093E\u0923\u092A\u0924\u094D\u0930 \u0915\u093E\u0930\u094D\u092F\u093E\u0932\u092F \u0936\u0941\u0932\u094D\u0915 \u092E\u093F\u0924\u093F')
     .split(' ').forEach(function (w) { N_WEAK[w] = 1; });
@@ -942,6 +942,7 @@
   function needGo(r) {
     var to = r.n.to;
     if (r.o) return { sub: names(r.o)[0] + (r.o.w ? ' \u00B7 ' + host(r.o.w) : ''), href: (T.o || '') + r.o.i + '.html', ic: r.o.c, card: r.o.i };
+    if (to.direct) { var dp = PAGES.services; return { sub: r.n.sub ? r.n.sub[T.ne ? 1 : 0] : C.s_need_svc, href: dp ? dp.u + (MULTI ? '#dx-' + to.direct : '') : '#', ic: 'globe' }; }
     if (to.svc) { var sp = PAGES.services; return { sub: C.s_need_svc, href: sp ? sp.u + (MULTI ? '#svc-' + to.svc : '') : '#', ic: 'card' }; }
     if (to.dao || to.find) { var wp = PAGES.websites || { u: '#' }; return { sub: to.dao ? C.s_need_dao : C.s_need_find, href: wp.u, ic: 'district', find: to.find || 'District Administration Office' }; }
     var mp = PAGES.map || PAGES.websites || { u: '#' }; return { sub: C.s_need_local, href: mp.u, ic: 'district' };
@@ -1237,7 +1238,7 @@
             });
             b.appendChild(nb);
           } else {
-            var nl = el('p', 'ask-l'), na = link('btn line sm', g.ic === 'card' ? 'card' : 'district', g.sub, g.href); needClick(na, g, text); nl.appendChild(na); b.appendChild(nl);
+            var nl = el('p', 'ask-l'), na = link('btn line sm', g.ic === 'card' || g.ic === 'globe' ? g.ic : 'district', g.sub, g.href); needClick(na, g, text); nl.appendChild(na); b.appendChild(nl);
           }
         });
         if (needShown) b.appendChild(el('p', 'ask-src', C.s_ask_need_note));
@@ -1287,6 +1288,98 @@
       });
     }
     window.GTN_ask = ask;
+  })();
+
+  /* ------------------------------------------------------------------ direct services: two live feeds and the IMEI helper
+     The reader's browser asks the source itself (Nepal Rastra Bank, the BIPAD portal); nothing passes through this site.
+     Everything the feeds return is written as text, never as markup. When a feed does not answer, a link to the source shows. */
+  (function () {
+    var boxes = $$('[data-live]'), imei = $('[data-tool="imei"]');
+    if (!boxes.length && !imei) return;
+    function cacheGet(k, mins) { try { var v = JSON.parse(sessionStorage.getItem(k) || 'null'); if (v && Date.now() - v.t < mins * 60000) return v.d; } catch (e) {} return null; }
+    function cacheSet(k, d) { try { sessionStorage.setItem(k, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} }
+    function getJSON(url, key, mins, shape, ok, fail) {
+      var c = cacheGet(key, mins); if (c) { ok(c); return; }
+      if (!window.fetch) { fail(); return; }
+      var done = false, timer = window.setTimeout(function () { if (!done) { done = true; fail(); } }, 15000);
+      window.fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer' })
+        .then(function (r) { if (!r.ok) throw new Error('status'); return r.json(); })
+        .then(function (d) { var v = shape(d); if (done) return; done = true; window.clearTimeout(timer); cacheSet(key, v); ok(v); })
+        .catch(function () { if (done) return; done = true; window.clearTimeout(timer); fail(); });
+    }
+    function failBox(box) {
+      box.textContent = ''; box.appendChild(el('p', 'dx-fail', C.s_dx_fail));
+      var w = el('p', 'dx-l'); w.appendChild(link('btn line sm', 'ext', C.s_dx_open_src, box.getAttribute('data-src'), true)); box.appendChild(w);
+    }
+    /* the calendar day in Nepal, which is 5 hours 45 minutes ahead of UTC */
+    function npDay(off) { return new Date(Date.now() + (5 * 60 + 45) * 60000 + (off || 0) * 86400000).toISOString().slice(0, 10); }
+    var FIRST = ['USD', 'EUR', 'GBP', 'AUD', 'INR', 'SAR', 'QAR', 'AED', 'MYR', 'KRW', 'JPY', 'CNY'];
+    function rates(box) {
+      var url = 'https://www.nrb.org.np/api/forex/v1/rates?page=1&per_page=10&from=' + npDay(-6) + '&to=' + npDay(0);
+      getJSON(url, 'gtn-rates-' + npDay(0), 30, function (d) {
+        var days = d.data.payload.filter(function (x) { return x && x.rates && x.rates.length; });
+        days.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+        var last = days[days.length - 1];
+        return { date: String(last.date).slice(0, 10), rows: last.rates.map(function (r) { return [String(r.currency.iso3).slice(0, 3), String(r.currency.name).slice(0, 40), +r.currency.unit || 1, String(r.buy).slice(0, 12), String(r.sell).slice(0, 12)]; }) };
+      }, function (v) {
+        if (!/^\d{4}-\d\d-\d\d$/.test(v.date) || !v.rows.length) { failBox(box); return; }
+        var rows = v.rows.slice().sort(function (a, b) { var x = FIRST.indexOf(a[0]), y = FIRST.indexOf(b[0]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); });
+        box.textContent = '';
+        box.appendChild(el('p', 'dx-cap', fill(C.s_dx_asof, 0, date(v.date))));
+        var tw = el('div', 'dx-tw'), tb = el('table', 'dx-tb'), th = el('thead'), hr = el('tr'), body = el('tbody');
+        [C.s_dx_cur, C.s_dx_buy, C.s_dx_sell].forEach(function (h) { var c = el('th', '', h); c.setAttribute('scope', 'col'); hr.appendChild(c); });
+        th.appendChild(hr); tb.appendChild(th);
+        rows.forEach(function (r, i) {
+          var tr = el('tr'); if (i >= 6) { tr.hidden = true; tr.className = 'dx-x'; }
+          var h = el('th'); h.setAttribute('scope', 'row'); h.appendChild(document.createTextNode(r[0] + (r[2] > 1 ? ' ' + num(r[2]) : ''))); h.appendChild(el('small', '', r[1]));
+          tr.appendChild(h); tr.appendChild(el('td', '', num(r[3]))); tr.appendChild(el('td', '', num(r[4]))); body.appendChild(tr);
+        });
+        tb.appendChild(body); tw.appendChild(tb); box.appendChild(tw);
+        box.appendChild(el('p', 'dx-small', C.s_dx_npr));
+        if (rows.length > 6) {
+          var more = btn('btn line sm dx-more', 'list', fill(C.s_dx_all, rows.length)), open = false;
+          more.setAttribute('aria-expanded', 'false');
+          more.addEventListener('click', function () { open = !open; $$('.dx-x', body).forEach(function (tr) { tr.hidden = !open; }); more.lastChild.textContent = open ? C.s_dx_less : fill(C.s_dx_all, rows.length); more.setAttribute('aria-expanded', String(open)); });
+          box.appendChild(more);
+        }
+      }, function () { failBox(box); });
+    }
+    function alerts(box) {
+      var hz = {}; try { hz = JSON.parse(box.getAttribute('data-hz') || '{}'); } catch (e) {}
+      getJSON('https://bipadportal.gov.np/api/v1/alert/?format=json&limit=8&ordering=-created_on', 'gtn-alerts', 15, function (d) {
+        return d.results.filter(function (a) { return a && a['public'] !== false && a.createdOn; }).slice(0, 8).map(function (a) {
+          return [String(a.title || '').slice(0, 160), String(a.titleNe || '').slice(0, 160), String(a.description || '').slice(0, 240), String(a.createdOn).slice(0, 16), a.hazard == null ? '' : String(a.hazard)];
+        });
+      }, function (v) {
+        var since = npDay(-7), list = v.filter(function (a) { return /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(a[3]) && a[3].slice(0, 10) >= since; }).slice(0, 5);
+        box.textContent = '';
+        if (!list.length) { box.appendChild(el('p', 'dx-wait', C.s_dx_none)); return; }
+        var ul = el('ul', 'dx-al');
+        list.forEach(function (a) {
+          var li = el('li'); li.appendChild(el('b', '', (T.ne && a[1]) ? a[1] : (a[0] || a[1])));
+          li.appendChild(el('small', '', [hz[a[4]] || '', date(a[3].slice(0, 10)) + ', ' + num(a[3].slice(11, 16))].filter(Boolean).join(' \u00B7 ')));
+          if (a[2]) li.appendChild(el('p', '', a[2]));
+          ul.appendChild(li);
+        });
+        box.appendChild(ul); box.appendChild(el('p', 'dx-small', C.s_dx_time));
+      }, function () { failBox(box); });
+    }
+    boxes.forEach(function (box) { try { if (box.getAttribute('data-live') === 'rates') rates(box); else alerts(box); } catch (e) { failBox(box); } });
+    /* IMEI: 15 digits whose last digit is a check digit (the Luhn sum); only a typing check, done on the device */
+    if (imei) {
+      var inp = $('input', imei), out = $('.dx-out', imei);
+      var luhn = function (s) { var sum = 0; for (var i = 0; i < 15; i++) { var n = +s.charAt(i); if (i % 2 === 1) { n *= 2; if (n > 9) n -= 9; } sum += n; } return sum % 10 === 0; };
+      var check = function () {
+        var dg = ascii(inp.value).replace(/\D/g, '');
+        out.className = 'dx-out';
+        if (!dg.length) { out.textContent = ''; return; }
+        if (dg.length !== 15) { out.textContent = fill(C.s_dx_imei_len, dg.length); out.className = 'dx-out bad'; return; }
+        if (!luhn(dg)) { out.textContent = C.s_dx_imei_bad; out.className = 'dx-out bad'; return; }
+        out.textContent = C.s_dx_imei_ok; out.className = 'dx-out ok';
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(dg).then(function () { out.textContent = C.s_dx_imei_ok + ' ' + C.s_dx_copied; }, function () {}); } catch (e) {}
+      };
+      imei.addEventListener('submit', function (e) { e.preventDefault(); check(); });
+    }
   })();
 
   /* Ctrl K or Cmd K jumps to the search of the page; a page without one goes to the home page's search */

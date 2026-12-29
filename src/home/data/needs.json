@@ -1,7 +1,77 @@
 {
- "note": "Needs people type in their own words, each leading to an office in the directory or to a service card. k: key words and phrases, comma separated, in English, Roman Nepali and Devanagari; a phrase of several words counts only when all its words are typed. to: o = office id, svc = service card id, dao = the District Administration Office of the district typed, find = a filter on the offices page, local = the place picker. basis: name = the office's own name states the task, svc = the service card read at the official site, read = the office's own site was read for this pairing on read_on (citizenship at the Kathmandu District Administration Office's citizen charter; industry and trademark at doind.gov.np; SEE and class 12 result notices at neb.gov.np; complaint handling and MDMS at nta.gov.np; Kathmandu Valley water and online bill payment at kukl.org.np; voter roll at election.gov.np). Not read because the sites did not open from here on 29 Dec 2026: dotm.gov.np, donidcr.gov.np, dolma.gov.np, feo.gov.np, dofe.gov.np, nepalconsular.gov.np, lawcommission.gov.np, dop.gov.np, doc.gov.np; nea.org.np and noc.org.np refused the browser. Those needs carry only what the office's name states.",
+ "note": "Needs people type in their own words, each leading to an office in the directory or to a service card. k: key words and phrases, comma separated, in English, Roman Nepali and Devanagari; a phrase of several words counts only when all its words are typed. to: o = office id, svc = service card id, dao = the District Administration Office of the district typed, find = a filter on the offices page, local = the place picker. basis: name = the office's own name states the task, svc = the service card read at the official site, read = the office's own site was read for this pairing on read_on (citizenship at the Kathmandu District Administration Office's citizen charter; industry and trademark at doind.gov.np; SEE and class 12 result notices at neb.gov.np; complaint handling and MDMS at nta.gov.np; Kathmandu Valley water and online bill payment at kukl.org.np; voter roll at election.gov.np). Not read because the sites did not open from here on 29 Dec 2026: dotm.gov.np, donidcr.gov.np, dolma.gov.np, feo.gov.np, dofe.gov.np, nepalconsular.gov.np, lawcommission.gov.np, dop.gov.np, doc.gov.np; nea.org.np and noc.org.np refused the browser. Those needs carry only what the office's name states. to.direct = a card of data/direct.json on the Services page, read at source on its read_on date.",
  "read_on": "2026-12-29",
  "needs": [
+  {
+   "id": "rates",
+   "t": [
+    "Exchange rates today",
+    "आजको विनिमय दर"
+   ],
+   "to": {
+    "direct": "rates"
+   },
+   "basis": "read",
+   "sub": [
+    "Live from Nepal Rastra Bank",
+    "नेपाल राष्ट्र बैंकबाट प्रत्यक्ष"
+   ],
+   "k": "exchange rate, exchange, forex, विनिमय दर, विनिमय, satahi dar, सटही दर, dollar rate, dollar bhau, dollar price, usd, डलर भाउ, डलर दर, euro rate, riyal rate, dirham rate, ringgit rate, yen rate, pound rate, currency rate, mudra dar"
+  },
+  {
+   "id": "alerts",
+   "t": [
+    "Disaster alerts",
+    "विपद् सतर्कता"
+   ],
+   "to": {
+    "direct": "alerts"
+   },
+   "basis": "read",
+   "sub": [
+    "Live from the BIPAD portal",
+    "विपद् पोर्टलबाट प्रत्यक्ष"
+   ],
+   "k": "alert, alerts, satarkata, सतर्कता, pollution, pradushan, प्रदूषण, air quality, aqi, bipad portal, disaster alert"
+  },
+  {
+   "id": "imei",
+   "t": [
+    "Is this phone registered? IMEI check",
+    "यो मोबाइल दर्ता छ? IMEI जाँच"
+   ],
+   "to": {
+    "direct": "imei"
+   },
+   "also": [
+    "nta"
+   ],
+   "basis": "read",
+   "sub": [
+    "Official lookup at the telecom authority",
+    "दूरसञ्चार प्राधिकरणको आधिकारिक खोज"
+   ],
+   "k": "imei, mdms, phone registration, mobile registration, mobile darta, मोबाइल दर्ता, phone registered, lost phone, phone harayo, mobile harayo, फोन हरायो, मोबाइल हरायो, stolen phone"
+  },
+  {
+   "id": "passport-status",
+   "t": [
+    "Passport status",
+    "राहदानीको स्थिति"
+   ],
+   "to": {
+    "direct": "passport-status"
+   },
+   "also": [
+    "passports"
+   ],
+   "basis": "read",
+   "sub": [
+    "Official lookup at the Department of Passports",
+    "राहदानी विभागको आधिकारिक खोज"
+   ],
+   "k": "passport status, passport track, passport tracking, passport ready, rahadani sthiti, राहदानी स्थिति, पासपोर्ट स्थिति"
+  },
   {
    "id": "electricity",
    "t": [
@@ -281,14 +351,21 @@
   {
    "id": "corruption",
    "t": [
-    "Report corruption",
-    "भ्रष्टाचारको उजुरी"
+    "Report corruption to the CIAA",
+    "अख्तियारमा भ्रष्टाचारको उजुरी"
    ],
    "to": {
-    "o": "ciaa"
+    "direct": "ciaa"
    },
-   "basis": "name",
-   "k": "corruption, bhrastachar, bhrashtachar, भ्रष्टाचार, bribe, ghus, घुस, akhtiyar, अख्तियार, ciaa"
+   "basis": "read",
+   "k": "corruption, bhrastachar, bhrashtachar, भ्रष्टाचार, bribe, ghus, घुस, akhtiyar, अख्तियार, ciaa",
+   "also": [
+    "ciaa"
+   ],
+   "sub": [
+    "Official complaint form, hotline and what it asks for",
+    "आधिकारिक उजुरी फारम, हटलाइन र चाहिने विवरण"
+   ]
   },
   {
    "id": "gunaso",
@@ -297,10 +374,17 @@
     "सरकारसँग गुनासो: हेलो सरकार"
    ],
    "to": {
-    "o": "hello-sarkar"
+    "direct": "hello-sarkar"
    },
-   "basis": "name",
-   "k": "complaint, complain, gunaso, गुनासो, ujuri, उजुरी, hello sarkar, हेलो सरकार, grievance"
+   "basis": "read",
+   "k": "complaint, complain, gunaso, गुनासो, ujuri, उजुरी, hello sarkar, हेलो सरकार, grievance",
+   "also": [
+    "hello-sarkar"
+   ],
+   "sub": [
+    "Official complaint form, tracking and contact channels",
+    "आधिकारिक गुनासो फारम, स्थिति र सम्पर्क माध्यम"
+   ]
   },
   {
    "id": "visa",
@@ -317,14 +401,14 @@
   {
    "id": "telecom",
    "t": [
-    "Internet and telecom complaints, phone registration",
-    "इन्टरनेट र दूरसञ्चार गुनासो, मोबाइल सेट दर्ता"
+    "Internet and telecom complaints",
+    "इन्टरनेट र दूरसञ्चार गुनासो"
    ],
    "to": {
     "o": "nta"
    },
    "basis": "read",
-   "k": "internet, इन्टरनेट, wifi, isp, network, नेटवर्क, telecom, dursanchar, दूरसञ्चार, mdms, imei, phone registration, mobile registration, slow internet, internet complaint"
+   "k": "internet, इन्टरनेट, wifi, isp, network, नेटवर्क, telecom, dursanchar, दूरसञ्चार, slow internet, internet complaint"
   },
   {
    "id": "esim",
@@ -366,7 +450,7 @@
     "o": "nrb"
    },
    "basis": "name",
-   "k": "bank, बैंक, loan, karja, कर्जा, byaj, ब्याज, interest rate, forex, exchange rate, विनिमय दर, satahi, सटही, wallet, mobile banking, rastra bank, राष्ट्र बैंक, nrb, remittance, रेमिट्यान्स"
+   "k": "bank, बैंक, loan, karja, कर्जा, byaj, ब्याज, interest rate, wallet, mobile banking, rastra bank, राष्ट्र बैंक, nrb, remittance, रेमिट्यान्स"
   },
   {
    "id": "insurance",
