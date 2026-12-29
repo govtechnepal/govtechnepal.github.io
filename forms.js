@@ -144,6 +144,7 @@ var S=NE?{print:"छाप्नुहोस्",pdf:"PDF",word:"Word",clear:"�
  pick:"Tap a space and type. Where words are split by \"/\", tap the one that applies and the rest are struck out. Sign and add thumbprints after printing.",
  pick2:"Tap a space and type. Sign after printing.",
  disc:"GovTech Nepal is not a government office. The words and their order are the official format's own; the lettering and page breaks may differ.",blank:"Space to fill",one:"forms",none:"Nothing found. Try another word or office."};
+var ONE=root.hasAttribute("data-one");  /* the page of one form: it carries that form only */
 var L=NE?"ne":"en",byId={},mem={};D.forms.forEach(function(f){byId[f.id]=f});
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function ic(n){var s=document.createElementNS("http://www.w3.org/2000/svg","svg"),u=document.createElementNS("http://www.w3.org/2000/svg","use");s.setAttribute("class","i");s.setAttribute("aria-hidden","true");s.setAttribute("focusable","false");u.setAttribute("href","#i-"+n);s.appendChild(u);return s}
@@ -295,15 +296,16 @@ function open(id){
   var safe=el("p","ff-safe");safe.appendChild(ic("check"));safe.appendChild(el("span","",S.safe));view.appendChild(safe);view.appendChild(msg);
   var main=el("div","ff-main"+(f.land?" land":"")),left=el("div","ff-left"),P=G.prepare(f);
   left.appendChild(el("p","ff-how",P.keys.some(function(k){return k[0]==="~"})?S.pick:S.pick2));left.appendChild(sheet(f));main.appendChild(left);main.appendChild(info(f));view.appendChild(main);
+  var rel=ONE&&document.querySelector("[data-rel]");if(rel)view.appendChild(rel.cloneNode(true));
   [].forEach.call(document.body.children,function(n){if(n!==view&&n.tagName!=="SCRIPT"&&!n.inert){n.inert=true;n._ff=1}});
   if(f.land)view.appendChild(el("style","","@page{size:A4 landscape;margin:0}"));
   document.body.appendChild(view);document.documentElement.classList.add("ff-on");
-  [].forEach.call(view.querySelectorAll(".ff-b"),fit);if(!hush)x.focus();else x.focus({preventScroll:true})}
+  [].forEach.call(view.querySelectorAll(".ff-b"),fit);if(ONE&&(!last||last===document.body));else if(!hush)x.focus();else x.focus({preventScroll:true})}
 function shut(){if(!view)return;view.remove();view=null;[].forEach.call(document.body.children,function(n){if(n._ff){n.inert=false;n._ff=0}});document.documentElement.classList.remove("ff-on");if(last&&last.focus)last.focus({preventScroll:true})}
-function leave(){if(history.state&&history.state.ff)history.back();else{history.replaceState(null,"",CL?FB:location.pathname+location.search);shut();if(CL)document.title=LT}}
-function route(){if(CL){var h=/^#([fo])=([a-z0-9-]+)$/.exec(location.hash);if(h)history.replaceState(history.state,"",h[1]==="f"?at(h[2]):FB+"?office="+h[2]);
+function leave(){if(ONE){location.href=FB;return}if(history.state&&history.state.ff)history.back();else{history.replaceState(null,"",CL?FB:location.pathname+location.search);shut();if(CL)document.title=LT}}
+function route(){if(ONE&&CL&&!/\/forms\/[a-z0-9-]+$/.test(location.pathname)){location.reload();return}if(CL){var h=/^#([fo])=([a-z0-9-]+)$/.exec(location.hash);if(h)history.replaceState(history.state,"",h[1]==="f"?at(h[2]):FB+"?office="+h[2]);
   var w=/[?&]office=([a-z]+)/.exec(location.search),n=/\/forms\/([a-z0-9-]+)$/.exec(location.pathname);if(w)chips.forEach(function(c){if(c.getAttribute("data-office")===w[1])c.click()});
-  if(n&&byId[n[1]]){if(!view||cur.id!==n[1])open(n[1]);document.title=byId[n[1]].title[L]+" \u00b7 "+(NE?"गभटेक नेपाल":"GovTech Nepal")}else{subject();if(view){shut();document.title=LT}}return}
+  if(n&&byId[n[1]]){if(!view||cur.id!==n[1])open(n[1]);if(!ONE)document.title=byId[n[1]].title[L]+" \u00b7 "+(NE?"गभटेक नेपाल":"GovTech Nepal")}else{subject();if(view){shut();document.title=LT}}return}
   subject();var o=/^#o=([a-z]+)$/.exec(location.hash);if(o)chips.forEach(function(c){if(c.getAttribute("data-office")===o[1])c.click()});var m=/^#f=([a-z0-9-]+)$/.exec(location.hash);if(m&&byId[m[1]]){if(!view||cur.id!==m[1])open(m[1])}else shut()}
 tiles.forEach(function(t){var id=t.getAttribute("data-form");if(id==="online")return;t.addEventListener("click",function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();history.pushState({ff:1},"",at(id));route()})});
 window.addEventListener("popstate",route);window.addEventListener("hashchange",route);

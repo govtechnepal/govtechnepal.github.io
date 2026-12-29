@@ -139,6 +139,8 @@
   /* the reader's pick of a language, made with the switch (?lang=), is kept: English pages go to Nepali unless English was picked */
   (function () { var lp = param('lang'); if (lp === 'en' || lp === 'ne') { try { localStorage.setItem('gtn-lang', lp); } catch (e) {} } })();
 
+  document.addEventListener('click', function (e) { var a = e.target && e.target.closest ? e.target.closest('a.lang') : null, l = a && a.getAttribute('lang'); if (l === 'en' || l === 'ne') { try { localStorage.setItem('gtn-lang', l); } catch (x) {} } }, true);
+
   /* theme: light unless the visitor chose dark here */
   var tbs = $$('[data-theme-set]');
   function isDark() { return root.getAttribute('data-gtn-theme') === 'dark'; }
@@ -189,7 +191,16 @@
     try { DATA.needs = prepNeeds((d.needs || []).concat(d.needsx || [])); } catch (e) {}
     var w = waiting; waiting = []; w.forEach(function (cb) { try { cb(DATA); } catch (e) {} });
   }
+  var ixOn = false;
+  function withIndex() {
+    if (!T.ix || ixOn || window.GTN_INDEX) return; ixOn = true;
+    var s = document.createElement('script'); s.src = T.ix; s.async = true;
+    s.onload = function () { NEAR = null; if (q && pop && !pop.hidden && q.value.trim()) search(true); };
+    s.onerror = function () { ixOn = false; };
+    document.head.appendChild(s);
+  }
   function withData(cb) {
+    withIndex();
     if (DATA) { cb(DATA); return; }
     waiting.push(cb);
     if (loading) return;
@@ -1037,6 +1048,7 @@
   var INDEX = null, PAGES = T.pages || {};
   function loadIndex() {
     if (INDEX) return INDEX;
+    if (T.ix) return window.GTN_INDEX ? (INDEX = window.GTN_INDEX) : [];
     var node = $('#gtn-index');
     try { INDEX = node ? JSON.parse(node.textContent) : []; } catch (e) { INDEX = []; }
     return INDEX;
@@ -1424,7 +1436,12 @@
   /* the office list is fetched once the page is idle, so the first card opens at once */
   if ($('.o-row,[data-hmap],[data-map]')) {
     var warm = function () { withData(function () {}); };
-    if (window.requestIdleCallback) window.requestIdleCallback(warm, { timeout: 2500 }); else window.setTimeout(warm, 1200);
+    var WAKE = ['pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown', 'pointermove', 'focusin'], woke = function (e) {
+      if (e.type === 'scroll' && e.target !== document) return; /* a row of tiles that places itself */
+      WAKE.forEach(function (n) { window.removeEventListener(n, woke, true); });
+      if (window.requestIdleCallback) window.requestIdleCallback(warm, { timeout: 1500 }); else window.setTimeout(warm, 60);
+    };
+    WAKE.forEach(function (n) { window.addEventListener(n, woke, { capture: true, passive: true }); });
   }
 
   /* installable app, on the live site only: an offline copy, and an Install button in the menu when the browser offers one */
@@ -2261,10 +2278,11 @@
   (function () {
     var stores = $$('[data-sp-store]');
     if (!stores.length) return;
-    var SV = {}, AT = {}, last = null;   /* AT: where a card came from: its store, the view it belongs to and the word before its name */
+    var ONE = '', SV = {}, AT = {}, last = null;   /* ONE: the card that is this page (data-sp-one) */   /* AT: where a card came from: its store, the view it belongs to and the word before its name */
     stores.forEach(function (st) {
       var v = st.closest ? st.closest('.view') : null;
       $$('.sp', st).forEach(function (n) { SV[n.id] = n; AT[n.id] = { store: st, view: v, crumb: st.getAttribute('data-sp-store') || C.s_sp_crumb }; });
+      if (st.hasAttribute('data-sp-one')) { ONE = $('.sp', st).id; return; }
       if (st.parentNode) st.parentNode.removeChild(st);
     });
     /* one kind of the service (…/renewal): its price, time and own points show, and the parts that do not belong to it step back */
@@ -2278,6 +2296,16 @@
       if (!n) return false;
       if (o) pan = $$('.op-p', n).filter(function (x) { return x.getAttribute('data-o') === o; })[0];
       if (!pan) o = '';
+      if (ONE && id === ONE) {   /* the page itself turns to that kind */
+        setOpt(n, o); if (how) return true;
+        var tt = pan ? pan.getAttribute('data-op-t') : n.getAttribute('data-sp-t'), hh = $('.dlg-h', n), to = addrOf(id + (o ? '/' + o : ''));
+        if (hh) hh.textContent = tt;
+        document.title = tt + ' \u00B7 ' + (T.ne ? 'गभटेक नेपाल' : 'GovTech Nepal'); BASE_T = document.title;
+        if (to && location.pathname !== to) { try { history.pushState(null, '', to); } catch (x) {} }
+        var lg = $('a.lang'); if (lg && CL) lg.setAttribute('href', to.indexOf('/ne/') === 0 ? to.slice(3) : '/ne' + to);
+        if (pan) { try { (pan.closest('.op-p') || pan).scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' }); } catch (x) {} }
+        return true;
+      }
       if (dlg && dlg.hasAttribute('open')) stack = [];   /* from one card to the next: in its place, not on top of it */
       openDlg({ u: addrOf(id + (o ? '/' + o : '')), path: [{ t: AT[id].crumb }, { t: pan ? pan.getAttribute('data-op-t') : n.getAttribute('data-sp-t') }], render: function (b) {
         if (last && last !== n && !last.parentNode) AT[last.id].store.appendChild(last);
@@ -2321,6 +2349,7 @@
     var h = '';
     try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
     var here = CL && Object.keys(SV).filter(function (k) { return (location.pathname + '/').indexOf(addrOf(k) + '/') === 0; })[0];
+    if (ONE && here) window.addEventListener('popstate', function () { if (!(dlg && dlg.hasAttribute('open')) && location.pathname.indexOf(addrOf(ONE)) === 0) openSvc(ONE + location.pathname.slice(addrOf(ONE).length)); });
     if (here) openSvc(here + location.pathname.slice(addrOf(here).length), CL.p);   /* the page was opened at the card's own address */
     else if (CL && SV[h.split('/')[0]]) openSvc(h, CL.p);
     else if (SV[h.split('/')[0]]) window.GTN_sp(h);

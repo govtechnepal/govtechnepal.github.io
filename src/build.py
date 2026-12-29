@@ -403,3 +403,4 @@ subprocess.run([sys.executable,os.path.join(ROOT,'src','make_feed.py'),ROOT],che
 # clean addresses: no '#' and no '.html' in any address of the live pages (see src/clean_urls.py). GTN_PLAIN=1 leaves the plain pages, for the checks
 if not os.environ.get('GTN_PLAIN'):
     subprocess.run([sys.executable,os.path.join(ROOT,'src','clean_urls.py'),ROOT],check=True)
+    subprocess.run([sys.executable,os.path.join(ROOT,'src','seo.py'),ROOT],check=True)  # titles, own pages for districts and kinds of offices, sitemaps
