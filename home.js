@@ -1031,6 +1031,7 @@
     if (nd.length && !ndTop) showNeeds();
     if (!total && DATA) {
       var none = el('div', 's-none'); none.appendChild(el('b', '', T.noneH)); none.appendChild(el('p', '', T.noneP));
+      if (T.ask && C.s_ask_btn) { var ak = btn('btn primary', 'chat', C.s_ask_btn); ak.addEventListener('click', function () { closePop(); window.GTN_ask(text); }); none.appendChild(ak); none.appendChild(document.createTextNode(' ')); }
       none.appendChild(link('btn line', 'plus', T.suggest, (T.issues || '#') + '?title=' + encodeURIComponent('Suggest an entry') + '&body=' + encodeURIComponent('Searched for: ' + text + '\nOfficial page:'), true));
       pop.appendChild(none);
     }
@@ -1188,7 +1189,7 @@
     ].map(function (a) { return [a[0], a[1].split('|')]; });
     var LIKE_OFFICE = { contact: 1, website: 1, where: 1, who: 1, hours: 1 };
     var RO = set('kasari kati kaha kahile kun ko ke lai garne garna banaune banauna banaunu tirne tirna lagcha lagchha cha chha chaina ho hoina haru mero hamro harayo chahincha chahinchha paincha parcha huncha bhayo aaja aaucha herne kina ani pani gareko malai jane nagarikta rahadani bhau payo payeko line lina ma bharne darta gunaso ujuri jana ghus nabikaran samma');
-    var EN = set('how what where when which who why is are do does can the an i my of for to in and need much many did get tell with on from cost renew tomorrow want');
+    var EN = set('how what where when which who why is are do does can the an i my of for to in and need much many did get tell with on from cost renew tomorrow today want');
     var INST = /(ministry|mantralaya|department|vibhag|bibhag|commission|ayog|aayog|authority|pradhikaran|board|council|embassy|metropolitan|academy|corporation|\u092E\u0928\u094D\u0924\u094D\u0930\u093E\u0932\u092F|\u0935\u093F\u092D\u093E\u0917|\u0906\u092F\u094B\u0917|\u092A\u094D\u0930\u093E\u0927\u093F\u0915\u0930\u0923|\u092C\u094B\u0930\u094D\u0921|\u092E\u0939\u093E\u0928\u0917\u0930)/;
     function clean(text) { return ' ' + norm(String(text || '').replace(/[?!.,;:"'()\/\-\u0964\u2019\u2018]/g, ' ')) + ' '; }
     function langOf(text) {
@@ -1374,7 +1375,7 @@
       var s = el('p', 'ask-src', P(U.src) + ': ');
       src.slice(0, 3).forEach(function (r, i) { if (i) s.appendChild(document.createTextNode(', ')); s.appendChild(link('', null, P(r), r[2], true)); });
       if (on) s.appendChild(document.createTextNode(', ' + say(pub ? 'pub' : 'read', { d: day(on) })));
-      if (note) s.appendChild(document.createTextNode('. ' + P(note)));
+      if (note) s.appendChild(document.createTextNode((lang ? '\u0964 ' : '. ') + P(note)));
       b.appendChild(s);
     }
     function pageLink(cls2, ic, label, id, hash) {
@@ -1558,7 +1559,7 @@
         var ot = ['INR', 'EUR', 'GBP', 'AED', 'QAR', 'SAR', 'MYR', 'KRW', 'JPY', 'AUD'].map(function (k) { return v.rows.filter(function (r) { return r[0] === k; })[0]; }).filter(Boolean).slice(0, 6);
         function two(z) { z = String(z); return [z, z.replace(/[0-9]/g, function (d) { return NE_D.charAt(+d); })]; }
         table(b, [[U.buy, U.sell], ot.map(function (r) { var q = two(r[2]); return [[q[0] + ' ' + r[0], q[1] + ' ' + r[0]], [two(r[3]), two(r[4])]]; })]);
-        go(b, t.go); b.appendChild(el('p', 'ask-src', P(U.src) + ': ' + say('rated', { d: day(v.date) }) + '. ' + P(t.nt))); done();
+        go(b, t.go); b.appendChild(el('p', 'ask-src', P(U.src) + ': ' + say('rated', { d: day(v.date) }) + (lang ? '\u0964 ' : '. ') + P(t.nt))); done();
       }, fail);
     }
     function sayListed(b, got) {
@@ -1657,6 +1658,8 @@
       inp.value = ''; again.hidden = false; var w = $('.ask-w', log); if (w) log.removeChild(w);
       var turn = el('div', 'ask-turn'), u = el('p', 'ask-me', text), b = el('div', 'ask-b bot'); turn.appendChild(u); turn.appendChild(b); log.appendChild(turn);
       b.appendChild(el('p', 'ask-wait', '\u2026'));
+      /* the newest question sits at the top of the panel, its answer under it */
+      $$('.ask-turn', log).forEach(function (x) { x.style.minHeight = ''; }); if (log.children.length > 1) turn.style.minHeight = Math.max(0, log.clientHeight - 40) + 'px';
       function down() { try { log.scrollTop = Math.max(0, turn.offsetTop - 10); } catch (e) {} }
       down();
       withAsk(function (fail) {

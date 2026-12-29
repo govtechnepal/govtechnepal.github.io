@@ -297,7 +297,7 @@ def build(services, direct, stats, budget, needs, faq, offices_n):
     w = X["nid"]["when"]
     v = [x["v"] for x in st]
     count("national-id", "nid", [f"{en_n(v[2])} national ID cards were distributed up to Falgun 2082 (mid-March 2026).", f"२०८२ फागुनसम्म {ne_n(v[2])} राष्ट्रिय परिचयपत्र वितरण भएका छन्।"], [row(st[0]), row(st[1])],
-          {"more": [T(X["nid"]["news"]["by"]), {"p": T(X["nid"]["news"]["p"])}]})
+          {"more": [["Newer count: " + X["nid"]["news"]["by"]["en"][0].lower() + X["nid"]["news"]["by"]["en"][1:], "नयाँ संख्या: " + X["nid"]["news"]["by"]["ne"]], {"p": T(X["nid"]["news"]["p"])}]})
     tl = X["licence"]["tiles"]
     count("driving-licence", "licence", [f"{en_n(tl[0]['v'])} smart-card licences were distributed up to Falgun 2082 (mid-March 2026).", f"२०८२ फागुनसम्म {ne_n(tl[0]['v'])} स्मार्ट कार्ड अनुमतिपत्र वितरण भएका छन्।"], None,
           {"more": [T(X["licence"]["news"]["by"]), {"p": T(X["licence"]["news"]["p"])}]})
