@@ -2031,3 +2031,5 @@ input[type=search]{text-overflow:ellipsis}
 }
 @media (max-width:520px){.svc-fee{min-width:0;width:100%;font-size:.96rem}.svc-fee th,.svc-fee td{padding:.45rem .3rem}.svc-fee tbody th{padding-left:0}.svc-fee td:last-child,.svc-fee th:last-child{padding-right:0}}
 @media (min-width:1024px){.mega-side .seg{margin-left:.5rem}.mega-col:first-child .mi{margin-right:.2rem}}
+.org-facts a[href^="tel:"]{white-space:nowrap}
+@media (min-width:1024px){.mega-side .menu-small{margin-left:.6rem}}

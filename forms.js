@@ -209,7 +209,7 @@ function atom(p,a,l,lab){
       bs.push(b);g.appendChild(b);if(i<a.choice.length-1){g.appendChild(document.createTextNode("/"));g.appendChild(document.createElement("wbr"))}});
     show();p.appendChild(g);return}
   if("box" in a||a.opt){var k=a.box||a.opt,dead=!k||a.dead,x=el("span",a.opt?"ff-t opt":"ff-t");
-    if(a.opt){x.textContent=a.t;if(a.t.trim().length<25)x.className+=" sh"}if(dead){p.appendChild(x);return}
+    if(a.opt){x.textContent=a.t;if(a.t.trim().length<25)x.className+=" ff-one"}if(dead){p.appendChild(x);return}
     x.setAttribute("role","checkbox");x.tabIndex=0;x.setAttribute("aria-label",a.opt?a.t.trim():lab||S.blank);
     var set=function(){x.setAttribute("aria-checked",String(!!vals[k]))},tog=function(){vals[k]=vals[k]?0:1;set()};set();
     x.addEventListener("click",tog);x.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();tog()}});p.appendChild(x);return}

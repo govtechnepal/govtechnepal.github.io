@@ -75,7 +75,7 @@
 .ff-t.opt[aria-checked=true]::before{content:"✓ ";font-weight:700;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols",sans-serif}
 @media screen{
   .ff-page{--bmin:2.7em}
-  .ff-t.opt.sh{white-space:nowrap}
+  .ff-t.opt.ff-one{white-space:nowrap}
 }
 @media screen and (min-width:761px){   /* the fields of a line share the width that is left */
   .ff-ps{display:flex;flex-wrap:wrap;gap:0 .5em;align-items:baseline}.ff-ps>.ff-p{display:flex;flex:1 1 auto;align-items:baseline;gap:.25em;min-width:0}.ff-ps>.ff-p>.ff-pl{flex:0 1 auto}.ff-ps>.ff-p>.ff-b:not(.bx){flex:1 1 auto;text-align:left}
