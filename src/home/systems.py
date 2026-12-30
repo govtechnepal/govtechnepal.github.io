@@ -174,7 +174,7 @@ def card(site, x, icon, up):
     said = t("src") if reg else t("src2")
     rows = [("r_for", t("v_open2" if x["for"] == "open" and not reg else "v_" + x["for"])), ("r_app", stores), ("r_free", free if x["free"] else none(free) if free and (x["url"] or not app) else ""), ("r_acc", t("a_" + x["account"]) if x["account"] in ("own", "staff") else none(t("a_" + x["account"]))),
             ("r_off", o), ("r_by", tl(site, (x["by"], "en")) if x["by"] else none(t("x_by" if reg else "x_by2"))), ("r_url", ext(x["url"], e(host)) if x["url"] else "" if app else none(t("x_url" if reg else "x_url2"))),
-            ("r_src", f'<span>{ext(rec, t("reg") if reg else e(rec.split("//")[-1].split("/")[0].replace("www.", "")))}, {e(said.format(d=site.date(SRC["read_on"])))}</span>')]
+            ("r_src", f'<span>{ext(rec, t("reg") if reg else e(rec.split("//")[-1].split("/")[0].replace("www.", "")))}, {e(said.format(d=site.date(x.get("read_on") or SRC["read_on"])))}</span>')]
     dl = "".join(f"<div><dt>{t(k)}</dt><dd>{v}</dd></div>" for k, v in rows if v)
     acts = ext(x["url"], icon("ext") + t("go"), f' class="btn {"primary" if x["for"] == "public" else "line"}"') if x["url"] else ""
     acts += "".join(ext(x[k], icon("ext") + t(n), f' class="btn {"primary" if not x["url"] else "line"}"') for k, n in (("android", "gp"), ("ios", "as")) if x[k])
@@ -200,11 +200,11 @@ def pages(site, outdir, icon, asset_v, canon, live):
         name = x["slug"] + ".html"
         a, b = names(site, x)
         title = f'{a[0]} · {s("title_site")}'
-        desc = t("desc" if x["sdoc"] else "desc2").format(name=a[0], what=site.pick(x["what"]), office=office(site, x)[0], d=site.date(SRC["read_on"]))
+        desc = t("desc" if x["sdoc"] else "desc2").format(name=a[0], what=site.pick(x["what"]), office=office(site, x)[0], d=site.date(x.get("read_on") or SRC["read_on"]))
         url_en, url_ne = f"{canon}systems/{name}", f"{canon}ne/systems/{name}"
         url = url_en if site.lang == "en" else url_ne
         ld = {"@context": "https://schema.org", "@graph": [
-            {"@type": "WebPage", "@id": url, "url": url, "name": a[0], "description": desc, "inLanguage": site.lang, "isPartOf": {"@id": canon + "#site"}, "dateModified": SRC["read_on"]},
+            {"@type": "WebPage", "@id": url, "url": url, "name": a[0], "description": desc, "inLanguage": site.lang, "isPartOf": {"@id": canon + "#site"}, "dateModified": x.get("read_on") or SRC["read_on"]},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": s("sy_title"), "item": canon + ("" if site.lang == "en" else "ne/") + "systems.html"}, {"@type": "ListItem", "position": 2, "name": a[0], "item": url}]}]}
         ld = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
