@@ -2359,6 +2359,756 @@
    "min": "opmcm"
   },
   {
+   "slug": "adbl-smart-plus",
+   "sdoc": "",
+   "for": "public",
+   "name": "ADBL Smart Plus",
+   "name_ne": "",
+   "what": {
+    "en": "Customers of Agricultural Development Bank see their account, send money, pay bills and scan QR codes.",
+    "ne": "कृषि विकास बैंकका ग्राहकले खाता हेर्ने, पैसा पठाउने, बिल तिर्ने र क्यूआर स्क्यान गर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Agricultural Development Bank Limited",
+    "ne": "कृषि विकास बैंक लिमिटेड"
+   },
+   "by": "",
+   "url": "",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "adbl smart plus krishi bikas bank mobile banking agricultural development bank कृषि विकास बैंक मोबाइल बैंकिङ एडीबीएल",
+   "short": "ADBL Smart Plus",
+   "kind": "app",
+   "android": "",
+   "ios": "https://apps.apple.com/app/id1250774732",
+   "src": "https://apps.apple.com/app/id1250774732",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "adbl-kisan",
+   "sdoc": "",
+   "for": "public",
+   "name": "ADBL Kisan",
+   "name_ne": "",
+   "what": {
+    "en": "Farmers with the bank's Kisan account pay merchants, send money, pay bills and read farming information and market prices.",
+    "ne": "बैंकको किसान खाता भएका किसानले व्यापारीलाई भुक्तानी गर्ने, पैसा पठाउने, बिल तिर्ने र खेतीसम्बन्धी जानकारी तथा बजार मूल्य हेर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Agricultural Development Bank Limited",
+    "ne": "कृषि विकास बैंक लिमिटेड"
+   },
+   "by": "",
+   "url": "https://kisan.adbl.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "What the app and the Kisan card do.",
+    "ne": "एप र किसान कार्डले के गर्छ भन्ने जानकारी।"
+   },
+   "account": "in",
+   "service": "",
+   "kw": "adbl kisan app kisan credit card krishi bikas bank किसान एप किसान क्रेडिट कार्ड कृषि विकास बैंक",
+   "short": "ADBL Kisan",
+   "kind": "both",
+   "android": "",
+   "ios": "https://apps.apple.com/app/adbl-kisan/id1577137133",
+   "src": "https://kisan.adbl.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "adbl-online-account",
+   "sdoc": "",
+   "for": "public",
+   "name": "ADBL Online Account",
+   "name_ne": "",
+   "what": {
+    "en": "Apply online to open a savings, current or fixed deposit account, and ask for demat, Mero Share or internet banking.",
+    "ne": "बचत, चल्ती वा मुद्दती खाता खोल्न अनलाइन आवेदन दिने, र डिम्याट, मेरो सेयर वा इन्टरनेट बैंकिङ माग गर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Agricultural Development Bank Limited",
+    "ne": "कृषि विकास बैंक लिमिटेड"
+   },
+   "by": "",
+   "url": "https://onlineaccount.adbl.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Account types, interest rates and conditions.",
+    "ne": "खाताका प्रकार, ब्याजदर र सर्त।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "adbl online account opening demat krishi bikas bank khata kholne कृषि विकास बैंक अनलाइन खाता खोल्ने",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://onlineaccount.adbl.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "adbl-vacancy",
+   "sdoc": "",
+   "for": "public",
+   "name": "ADBL Vacancy",
+   "name_ne": "",
+   "what": {
+    "en": "Apply online for jobs at Agricultural Development Bank and see why an application was rejected.",
+    "ne": "कृषि विकास बैंकका रिक्त पदका लागि अनलाइन दरखास्त दिने र दरखास्त अस्वीकृत भएको कारण हेर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Agricultural Development Bank Limited",
+    "ne": "कृषि विकास बैंक लिमिटेड"
+   },
+   "by": "",
+   "url": "https://vacancy.adbl.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Notices and exam syllabi.",
+    "ne": "सूचना र परीक्षाको पाठ्यक्रम।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "adbl vacancy job krishi bikas bank jagir कृषि विकास बैंक दरखास्त जागिर",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://vacancy.adbl.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "nbl-banksmart-xp",
+   "sdoc": "",
+   "for": "public",
+   "name": "NBL BankSmart XP",
+   "name_ne": "",
+   "what": {
+    "en": "Nepal Bank customers see their account, send money, pay bills and scan QR codes.",
+    "ne": "नेपाल बैंकका ग्राहकले खाता हेर्ने, पैसा पठाउने, बिल तिर्ने र क्यूआर स्क्यान गर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Nepal Bank Limited",
+    "ne": "नेपाल बैंक लिमिटेड"
+   },
+   "by": "F1Soft International",
+   "url": "https://ibank.nepalbank.com.np/sign-in",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "nepal bank mobile banking nbl banksmart xp internet banking नेपाल बैंक मोबाइल बैंकिङ",
+   "short": "NBL BankSmart",
+   "kind": "both",
+   "android": "https://play.google.com/store/apps/details?id=com.f1soft.nepalmobilebanking",
+   "ios": "https://apps.apple.com/app/id1184775036",
+   "src": "https://apps.apple.com/app/id1184775036",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "nbl-online-account",
+   "sdoc": "",
+   "for": "public",
+   "name": "Nepal Bank Online Account Opening",
+   "name_ne": "",
+   "what": {
+    "en": "Open a Nepal Bank account online.",
+    "ne": "नेपाल बैंकमा अनलाइन खाता खोल्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Nepal Bank Limited",
+    "ne": "नेपाल बैंक लिमिटेड"
+   },
+   "by": "",
+   "url": "https://online.nepalbank.com.np/",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "nepal bank online account opening khata kholne नेपाल बैंक अनलाइन खाता",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://nepalbank.com.np/services/mobile-banking",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "nbl-demat",
+   "sdoc": "",
+   "for": "public",
+   "name": "Nepal Bank Online DEMAT Account",
+   "name_ne": "",
+   "what": {
+    "en": "Open a demat account for shares through Nepal Bank.",
+    "ne": "सेयर राख्ने डिम्याट खाता नेपाल बैंकमार्फत खोल्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Nepal Bank Limited",
+    "ne": "नेपाल बैंक लिमिटेड"
+   },
+   "by": "",
+   "url": "https://demat.nepalbank.com.np/",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "nepal bank demat account share डिम्याट खाता नेपाल बैंक",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://nepalbank.com.np/services/mobile-banking",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "nbl-online-fd",
+   "sdoc": "",
+   "for": "public",
+   "name": "Nepal Bank Online FD Account",
+   "name_ne": "",
+   "what": {
+    "en": "Open a fixed deposit at Nepal Bank online.",
+    "ne": "नेपाल बैंकमा अनलाइन मुद्दती खाता खोल्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Nepal Bank Limited",
+    "ne": "नेपाल बैंक लिमिटेड"
+   },
+   "by": "",
+   "url": "https://onlinefd.nepalbank.com.np/",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "nepal bank fixed deposit fd muddati मुद्दती खाता नेपाल बैंक",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://nepalbank.com.np/services/mobile-banking",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "nbl-apply-loan",
+   "sdoc": "",
+   "for": "public",
+   "name": "Nepal Bank Apply Loan",
+   "name_ne": "",
+   "what": {
+    "en": "Apply for a Nepal Bank loan online.",
+    "ne": "नेपाल बैंकको कर्जाका लागि अनलाइन आवेदन दिने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Nepal Bank Limited",
+    "ne": "नेपाल बैंक लिमिटेड"
+   },
+   "by": "",
+   "url": "https://applyloan.nepalbank.com.np",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "nepal bank loan apply karja rin नेपाल बैंक कर्जा ऋण आवेदन",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://nepalbank.com.np/services/mobile-banking",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "nbl-jobs",
+   "sdoc": "",
+   "for": "public",
+   "name": "Nepal Bank Career Application",
+   "name_ne": "",
+   "what": {
+    "en": "Apply online for jobs at Nepal Bank.",
+    "ne": "नेपाल बैंकका रिक्त पदका लागि अनलाइन दरखास्त दिने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Nepal Bank Limited",
+    "ne": "नेपाल बैंक लिमिटेड"
+   },
+   "by": "",
+   "url": "https://jobs.nepalbank.com.np/recruitment/public/login?returnurl=/recruitment/",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "nepal bank vacancy job career jagir नेपाल बैंक दरखास्त जागिर",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://nepalbank.com.np/services/mobile-banking",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "nbl-grievance",
+   "sdoc": "",
+   "for": "public",
+   "name": "Nepal Bank Feedback and Grievance Form",
+   "name_ne": "",
+   "what": {
+    "en": "Send Nepal Bank a complaint or a suggestion online.",
+    "ne": "नेपाल बैंकलाई अनलाइन गुनासो वा सुझाव पठाउने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Nepal Bank Limited",
+    "ne": "नेपाल बैंक लिमिटेड"
+   },
+   "by": "",
+   "url": "https://nepalbank.com.np/grievance",
+   "opened": true,
+   "free": {
+    "en": "The form opens without signing in.",
+    "ne": "साइन इन नगरी फारम खुल्छ।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "nepal bank complaint gunaso grievance नेपाल बैंक गुनासो",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://nepalbank.com.np/grievance",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "rbb-online-account",
+   "sdoc": "",
+   "for": "public",
+   "name": "RBB Online Account Opening",
+   "name_ne": "",
+   "what": {
+    "en": "Open a Rastriya Banijya Bank account online.",
+    "ne": "राष्ट्रिय वाणिज्य बैंकमा अनलाइन खाता खोल्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Rastriya Banijya Bank",
+    "ne": "राष्ट्रिय वाणिज्य बैंक"
+   },
+   "by": "",
+   "url": "https://videobanking-forms.rbb.com.np/form/accountopening",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "rbb online account opening rastriya banijya bank khata राष्ट्रिय वाणिज्य बैंक अनलाइन खाता",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://rbb.com.np/content/faq-rbb-smart-bank",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "rbb-recruitment",
+   "sdoc": "",
+   "for": "public",
+   "name": "RBB Recruitment",
+   "name_ne": "",
+   "what": {
+    "en": "See job openings at Rastriya Banijya Bank, apply and download the admit card.",
+    "ne": "राष्ट्रिय वाणिज्य बैंकका रिक्त पद हेर्ने, दरखास्त दिने र प्रवेशपत्र डाउनलोड गर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Rastriya Banijya Bank",
+    "ne": "राष्ट्रिय वाणिज्य बैंक"
+   },
+   "by": "",
+   "url": "https://recruitment.rbb.com.np/",
+   "opened": true,
+   "free": {
+    "en": "The list of open posts.",
+    "ne": "खुला पदको सूची।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "rbb vacancy recruitment job rastriya banijya bank राष्ट्रिय वाणिज्य बैंक दरखास्त जागिर",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://recruitment.rbb.com.np/",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "rbb-account-converter",
+   "sdoc": "",
+   "for": "public",
+   "name": "RBB New 16 Digit Account Number",
+   "name_ne": "",
+   "what": {
+    "en": "Turn an old 12 digit Rastriya Banijya Bank account number into the new 16 digit one.",
+    "ne": "राष्ट्रिय वाणिज्य बैंकको पुरानो १२ अङ्कको खाता नम्बरबाट नयाँ १६ अङ्कको नम्बर निकाल्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Rastriya Banijya Bank",
+    "ne": "राष्ट्रिय वाणिज्य बैंक"
+   },
+   "by": "",
+   "url": "https://www.rbb.com.np/public/getnewacn/index.php",
+   "opened": true,
+   "free": {
+    "en": "All of it works without signing in.",
+    "ne": "साइन इन नगरी पूरै प्रयोग गर्न मिल्छ।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "rbb 16 digit account number new old khata number राष्ट्रिय वाणिज्य बैंक नयाँ खाता नम्बर",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://www.rbb.com.np/public/getnewacn/index.php",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "rbb-grievance",
+   "sdoc": "",
+   "for": "public",
+   "name": "RBB Grievance",
+   "name_ne": "",
+   "what": {
+    "en": "Send Rastriya Banijya Bank a complaint online and track it.",
+    "ne": "राष्ट्रिय वाणिज्य बैंकलाई अनलाइन गुनासो पठाउने र त्यसको अवस्था हेर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Rastriya Banijya Bank",
+    "ne": "राष्ट्रिय वाणिज्य बैंक"
+   },
+   "by": "",
+   "url": "https://rbb.com.np/grievance",
+   "opened": true,
+   "free": {
+    "en": "The form opens without signing in.",
+    "ne": "साइन इन नगरी फारम खुल्छ।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "rbb complaint gunaso grievance राष्ट्रिय वाणिज्य बैंक गुनासो",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://rbb.com.np/grievance",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "rjbcl-app",
+   "sdoc": "",
+   "for": "public",
+   "name": "Rastriya Jeewan Beema Company App",
+   "name_ne": "",
+   "what": {
+    "en": "Policyholders see their policy and payments, estimate a premium, and file and track a claim.",
+    "ne": "बीमितले बीमालेख र भुक्तानी हेर्ने, बीमाशुल्क अनुमान गर्ने, दाबी दिने र त्यसको अवस्था हेर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Rastriya Jeewan Beema Company Limited",
+    "ne": "राष्ट्रिय जीवन बीमा कम्पनी लिमिटेड"
+   },
+   "by": "",
+   "url": "",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "rastriya beema sansthan jeevan bima rjbcl app life insurance policy राष्ट्रिय बीमा संस्थान राष्ट्रिय जीवन बीमा एप",
+   "short": "RJBCL app",
+   "kind": "app",
+   "android": "https://play.google.com/store/apps/details?id=np.gov.rbs",
+   "ios": "",
+   "src": "https://play.google.com/store/apps/details?id=np.gov.rbs",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "rjbcl-digital-hub",
+   "sdoc": "",
+   "for": "public",
+   "name": "RJBCL Digital Hub",
+   "name_ne": "",
+   "what": {
+    "en": "Pay a life insurance premium or policy loan, download receipts and check a claim's status.",
+    "ne": "जीवन बीमाको बीमाशुल्क वा बीमालेख कर्जा तिर्ने, रसिद डाउनलोड गर्ने र दाबीको अवस्था हेर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Rastriya Jeewan Beema Company Limited",
+    "ne": "राष्ट्रिय जीवन बीमा कम्पनी लिमिटेड"
+   },
+   "by": "",
+   "url": "https://api.rbs.gov.np/digital-hub/",
+   "opened": true,
+   "free": {
+    "en": "Receipts and claim status open with a policy number, without an account.",
+    "ne": "रसिद र दाबीको अवस्था बीमालेख नम्बरले, खाता नखोली हेर्न मिल्छ।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "rastriya beema sansthan premium payment receipt claim status bima kista राष्ट्रिय बीमा संस्थान बीमाशुल्क तिर्ने रसिद",
+   "short": "RJBCL Hub",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://api.rbs.gov.np/digital-hub/",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "rjbcl-digital-claim",
+   "sdoc": "",
+   "for": "public",
+   "name": "RJBCL Digital Claim Portal",
+   "name_ne": "",
+   "what": {
+    "en": "Submit a life insurance claim online with documents and get a number to follow it.",
+    "ne": "कागजातसहित जीवन बीमा दाबी अनलाइन दिने र अवस्था हेर्ने नम्बर लिने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Rastriya Jeewan Beema Company Limited",
+    "ne": "राष्ट्रिय जीवन बीमा कम्पनी लिमिटेड"
+   },
+   "by": "",
+   "url": "https://api.rbs.gov.np/digital-claim/",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "bima dabi claim death claim life insurance rjbcl बीमा दाबी राष्ट्रिय जीवन बीमा",
+   "short": "Digital Claim",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://api.rbs.gov.np/digital-claim/",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "rjbcl-kyc",
+   "sdoc": "",
+   "for": "public",
+   "name": "RJBCL KYC Portal",
+   "name_ne": "",
+   "what": {
+    "en": "Policyholders update their KYC details with the policy number and date of birth.",
+    "ne": "बीमितले बीमालेख नम्बर र जन्ममितिले केवाईसी विवरण अद्यावधिक गर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Rastriya Jeewan Beema Company Limited",
+    "ne": "राष्ट्रिय जीवन बीमा कम्पनी लिमिटेड"
+   },
+   "by": "",
+   "url": "https://kyc.rbs.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "rjbcl kyc bima rastriya beema sansthan केवाईसी बीमा",
+   "short": "RJBCL KYC",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://kyc.rbs.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "rjbcl-premium-calculator",
+   "sdoc": "",
+   "for": "public",
+   "name": "RJBCL Premium Calculator",
+   "name_ne": "",
+   "what": {
+    "en": "Work out the premium for a life insurance plan by age, amount and years.",
+    "ne": "उमेर, रकम र अवधिअनुसार जीवन बीमाको बीमाशुल्क हिसाब गर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Rastriya Jeewan Beema Company Limited",
+    "ne": "राष्ट्रिय जीवन बीमा कम्पनी लिमिटेड"
+   },
+   "by": "",
+   "url": "https://api.rbs.gov.np/premium-calculator/",
+   "opened": true,
+   "free": {
+    "en": "All of it works without signing in.",
+    "ne": "साइन इन नगरी पूरै प्रयोग गर्न मिल्छ।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "life insurance premium calculator bima kista बीमाशुल्क क्यालकुलेटर जीवन बीमा",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://api.rbs.gov.np/premium-calculator/",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "beemapratibimba",
+   "sdoc": "",
+   "for": "open",
+   "name": "Beemapratibimba (RJBCL Transparency Dashboard)",
+   "name_ne": "बीमाप्रतिबिम्ब",
+   "what": {
+    "en": "See the state life insurer's claims paid, premium, active policies, branches and bonus rates.",
+    "ne": "सरकारी जीवन बीमा कम्पनीले तिरेको दाबी, बीमाशुल्क, चालु बीमालेख, शाखा र बोनस दर हेर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Rastriya Jeewan Beema Company Limited",
+    "ne": "राष्ट्रिय जीवन बीमा कम्पनी लिमिटेड"
+   },
+   "by": "",
+   "url": "https://governance.rbs.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "All figures.",
+    "ne": "सबै तथ्याङ्क।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "beema pratibimba transparency dashboard life insurance बीमाप्रतिबिम्ब पारदर्शिता ड्यासबोर्ड",
+   "short": "Beemapratibimba",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://governance.rbs.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "ipo-result",
+   "sdoc": "",
+   "for": "public",
+   "name": "CDSC IPO Result",
+   "name_ne": "",
+   "what": {
+    "en": "Check whether shares were allotted to you in a public issue.",
+    "ne": "सार्वजनिक निष्कासनमा आफूलाई सेयर बाँडफाँट भयो कि भएन हेर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "CDS and Clearing Limited",
+    "ne": ""
+   },
+   "by": "",
+   "url": "https://iporesult.cdsc.com.np/",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "ipo result share allotment cdsc iporesult आईपीओ नतिजा सेयर बाँडफाँट",
+   "short": "IPO Result",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://www.cdsc.com.np/",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "epf-corporate",
+   "sdoc": "",
+   "for": "office",
+   "name": "EPF Office Portal",
+   "name_ne": "",
+   "what": {
+    "en": "Offices that deposit provident fund money for their staff sign in here.",
+    "ne": "कर्मचारीको सञ्चय कोष रकम जम्मा गर्ने कार्यालयले साइन इन गर्ने।"
+   },
+   "office": {
+    "id": "epf",
+    "en": "Employees Provident Fund",
+    "ne": "कर्मचारी सञ्चय कोष"
+   },
+   "by": "",
+   "url": "https://corporate.epf.org.np/",
+   "opened": false,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "epf office login corporate karmachari sanchaya kosh कर्मचारी सञ्चय कोष कार्यालय लगइन",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://www.epf.org.np/",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
+   "slug": "epf-grievance",
+   "sdoc": "",
+   "for": "public",
+   "name": "EPF Grievances",
+   "name_ne": "",
+   "what": {
+    "en": "Send a complaint to the Employees Provident Fund online.",
+    "ne": "कर्मचारी सञ्चय कोषलाई अनलाइन गुनासो पठाउने।"
+   },
+   "office": {
+    "id": "epf",
+    "en": "Employees Provident Fund",
+    "ne": "कर्मचारी सञ्चय कोष"
+   },
+   "by": "",
+   "url": "https://officelogin.epf.org.np/Pages/Content/feedback.aspx",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "epf complaint gunaso sanchaya kosh सञ्चय कोष गुनासो",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://www.epf.org.np/",
+   "read_on": "2026-12-30",
+   "min": "mof"
+  },
+  {
    "slug": "nnsw",
    "sdoc": "",
    "for": "public",
@@ -3550,7 +4300,7 @@
    "short": "MeroShare",
    "kind": "app",
    "android": "https://play.google.com/store/apps/details?id=com.meroshare.app",
-   "ios": "",
+   "ios": "https://apps.apple.com/app/id1622186607",
    "src": "https://play.google.com/store/apps/details?id=com.meroshare.app",
    "read_on": "2026-12-29",
    "min": "mof"
@@ -3571,15 +4321,15 @@
     "ne": "राष्ट्रिय वाणिज्य बैंक"
    },
    "by": "F1Soft International",
-   "url": "",
+   "url": "https://digitalsansar.rbb.com.np/",
    "opened": true,
    "free": null,
    "account": "in",
    "service": "",
-   "kw": "rbb rastriya banijya bank mobile banking राष्ट्रिय वाणिज्य बैंक मोबाइल बैंकिङ",
+   "kw": "rbb rastriya banijya bank app mobile banking digital sansar digitalsansar internet banking राष्ट्रिय वाणिज्य बैंक मोबाइल बैंकिङ डिजिटल संसार",
    "short": "RBB Smart",
-   "kind": "app",
-   "android": "",
+   "kind": "both",
+   "android": "https://play.google.com/store/apps/details?id=com.f1soft.rastriyabanijyamobilebanking",
    "ios": "https://apps.apple.com/app/id881869839",
    "src": "https://apps.apple.com/app/id881869839",
    "read_on": "2026-12-29",
@@ -3609,7 +4359,7 @@
    "kw": "donidcr national id nid app राष्ट्रिय परिचयपत्र एप पञ्जीकरण",
    "short": "",
    "kind": "app",
-   "android": "",
+   "android": "https://play.google.com/store/apps/details?id=com.donidcr.panjikaran",
    "ios": "https://apps.apple.com/app/donidcr/id6761453818",
    "src": "https://apps.apple.com/app/donidcr/id6761453818",
    "read_on": "2026-12-29",
@@ -4439,12 +5189,318 @@
    "service": "",
    "kw": "legal aid kanuni sahayata कानूनी सहायता ilars free lawyer",
    "short": "ILARS",
-   "kind": "web",
-   "android": "",
+   "kind": "both",
+   "android": "https://play.google.com/store/apps/details?id=com.legal_aid.np",
    "ios": "",
    "src": "https://www.moljpa.gov.np/",
    "read_on": "2026-12-29",
    "min": "moljpa"
+  },
+  {
+   "slug": "my-health-app",
+   "sdoc": "",
+   "for": "public",
+   "name": "My Health, My Responsibility",
+   "name_ne": "",
+   "what": {
+    "en": "Check your lifestyle, read about Ayurveda and yoga, and find Ayurveda centres nearby.",
+    "ne": "जीवनशैली जाँच गर्ने, आयुर्वेद र योगबारे पढ्ने र नजिकका आयुर्वेद केन्द्र खोज्ने।"
+   },
+   "office": {
+    "id": "o-doaa",
+    "en": "Department of Ayurveda and Alternative Medicine",
+    "ne": "आयुर्वेद तथा वैकल्पिक चिकित्सा विभाग"
+   },
+   "by": "",
+   "url": "",
+   "opened": true,
+   "free": null,
+   "account": "own",
+   "service": "",
+   "kw": "my health ayurveda yoga nagarik arogya मेरो स्वास्थ्य आयुर्वेद योग नागरिक आरोग्य",
+   "short": "My Health",
+   "kind": "app",
+   "android": "",
+   "ios": "https://apps.apple.com/app/my-health-my-responsibility/id6839519691",
+   "src": "https://apps.apple.com/app/my-health-my-responsibility/id6839519691",
+   "read_on": "2026-12-30",
+   "min": "mohfs"
+  },
+  {
+   "slug": "hib-enrollment-app",
+   "sdoc": "",
+   "for": "office",
+   "name": "Hib Enrollment",
+   "name_ne": "",
+   "what": {
+    "en": "Enrolls contributors in the health insurance programme.",
+    "ne": "स्वास्थ्य बीमा कार्यक्रममा योगदानकर्ता दर्ता गर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Health Insurance Board",
+    "ne": "स्वास्थ्य बीमा बोर्ड"
+   },
+   "by": "",
+   "url": "",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "hib health insurance enrollment swasthya bima स्वास्थ्य बीमा दर्ता",
+   "short": "",
+   "kind": "app",
+   "android": "https://play.google.com/store/apps/details?id=np.com.tinker.hibenrollment",
+   "ios": "",
+   "src": "https://play.google.com/store/apps/details?id=np.com.tinker.hibenrollment",
+   "read_on": "2026-12-30",
+   "min": "mohfs"
+  },
+  {
+   "slug": "patan-hospital-app",
+   "sdoc": "",
+   "for": "public",
+   "name": "Patan Hospital App",
+   "name_ne": "",
+   "what": {
+    "en": "Book a doctor at Patan Hospital, pay and see lab reports.",
+    "ne": "पाटन अस्पतालमा डाक्टरको समय लिने, भुक्तानी गर्ने र ल्याब रिपोर्ट हेर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Patan Academy of Health Sciences (Patan Hospital)",
+    "ne": "पाटन स्वास्थ्य विज्ञान प्रतिष्ठान (पाटन अस्पताल)"
+   },
+   "by": "Meronetwork Pvt. Ltd.",
+   "url": "",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "patan hospital opd ticket appointment report पाटन अस्पताल ओपिडी टिकट",
+   "short": "",
+   "kind": "app",
+   "android": "https://play.google.com/store/apps/details?id=com.patan.meronetwork",
+   "ios": "",
+   "src": "https://web.pahs.edu.np/",
+   "read_on": "2026-12-30",
+   "min": "mohfs"
+  },
+  {
+   "slug": "patan-patient-portal",
+   "sdoc": "",
+   "for": "public",
+   "name": "Patan Hospital Patient Portal",
+   "name_ne": "",
+   "what": {
+    "en": "See your Patan Hospital reports online.",
+    "ne": "पाटन अस्पतालका आफ्ना रिपोर्ट अनलाइन हेर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Patan Academy of Health Sciences (Patan Hospital)",
+    "ne": "पाटन स्वास्थ्य विज्ञान प्रतिष्ठान (पाटन अस्पताल)"
+   },
+   "by": "",
+   "url": "https://reports.pahs.edu.np/cgi-bin/patportal",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "patan hospital report lab पाटन अस्पताल रिपोर्ट",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://web.pahs.edu.np/",
+   "read_on": "2026-12-30",
+   "min": "mohfs"
+  },
+  {
+   "slug": "pahs-vacancy",
+   "sdoc": "",
+   "for": "public",
+   "name": "PAHS Service Commission Online Application",
+   "name_ne": "",
+   "what": {
+    "en": "See and apply for vacancies at Patan Academy of Health Sciences.",
+    "ne": "पाटन स्वास्थ्य विज्ञान प्रतिष्ठानका रिक्त पद हेर्ने र आवेदन दिने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Patan Academy of Health Sciences (Patan Hospital)",
+    "ne": "पाटन स्वास्थ्य विज्ञान प्रतिष्ठान (पाटन अस्पताल)"
+   },
+   "by": "",
+   "url": "https://pahssc.pahs.edu.np/",
+   "opened": true,
+   "free": {
+    "en": "Open vacancies, when there are any.",
+    "ne": "रिक्त पद भएमा त्यसको सूची।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "patan academy vacancy job पाटन प्रतिष्ठान दरखास्त",
+   "short": "PAHS Vacancy",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://web.pahs.edu.np/",
+   "read_on": "2026-12-30",
+   "min": "mohfs"
+  },
+  {
+   "slug": "kanti-booking",
+   "sdoc": "",
+   "for": "public",
+   "name": "Kanti Children's Hospital Online Booking",
+   "name_ne": "अनलाइन बुकिङ प्रणाली",
+   "what": {
+    "en": "Book a doctor at Kanti Children's Hospital.",
+    "ne": "कान्ति बाल अस्पतालमा डाक्टरको समय लिने।"
+   },
+   "office": {
+    "id": "hos-fed-kanti",
+    "en": "Kanti Children Hospital",
+    "ne": "कान्ति बाल अस्पताल"
+   },
+   "by": "Mero Doctor",
+   "url": "https://merodoctor.com/hospitals/filter/608",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "kanti hospital child booking ticket कान्ति बाल अस्पताल टिकट",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://kantichildrenhospital.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "mohfs"
+  },
+  {
+   "slug": "kanti-lab-report",
+   "sdoc": "",
+   "for": "public",
+   "name": "Kanti Children's Hospital Lab Report",
+   "name_ne": "रिपोर्ट डिस्प्याच प्रणाली",
+   "what": {
+    "en": "See and download lab reports from Kanti Children's Hospital.",
+    "ne": "कान्ति बाल अस्पतालको ल्याब रिपोर्ट हेर्ने र डाउनलोड गर्ने।"
+   },
+   "office": {
+    "id": "hos-fed-kanti",
+    "en": "Kanti Children Hospital",
+    "ne": "कान्ति बाल अस्पताल"
+   },
+   "by": "Mero Doctor",
+   "url": "https://labreport.merodoctor.com/608",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "kanti hospital lab report कान्ति अस्पताल ल्याब रिपोर्ट",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://kantichildrenhospital.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "mohfs"
+  },
+  {
+   "slug": "bpkihs-app",
+   "sdoc": "",
+   "for": "public",
+   "name": "B.P. Koirala Institute of H.S.",
+   "name_ne": "",
+   "what": {
+    "en": "Book and pay for a doctor visit at the Dharan hospital.",
+    "ne": "धरानको बी.पी. कोइराला प्रतिष्ठानमा डाक्टरको समय लिने र भुक्तानी गर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "B.P. Koirala Institute of Health Sciences",
+    "ne": "बी.पी. कोइराला स्वास्थ्य विज्ञान प्रतिष्ठान"
+   },
+   "by": "Midas Health Services Pvt. Ltd.",
+   "url": "",
+   "opened": true,
+   "free": null,
+   "account": "own",
+   "service": "",
+   "kw": "bpkihs dharan hospital ticket appointment ghopa धरान घोपा अस्पताल टिकट",
+   "short": "BPKIHS App",
+   "kind": "app",
+   "android": "https://play.google.com/store/apps/details?id=com.bpkihs",
+   "ios": "https://apps.apple.com/app/b-p-koirala-institute-of-h-s/id6760251458",
+   "src": "https://www.bpkihs.edu/",
+   "read_on": "2026-12-30",
+   "min": "mohfs"
+  },
+  {
+   "slug": "hello-bpkihs",
+   "sdoc": "",
+   "for": "public",
+   "name": "Hello BPKIHS",
+   "name_ne": "",
+   "what": {
+    "en": "Send a complaint or suggestion to the Dharan hospital, with or without your name.",
+    "ne": "धरानको बी.पी. कोइराला प्रतिष्ठानमा नाम खुलाएर वा नखुलाई गुनासो र सुझाव पठाउने।"
+   },
+   "office": {
+    "id": "",
+    "en": "B.P. Koirala Institute of Health Sciences",
+    "ne": "बी.पी. कोइराला स्वास्थ्य विज्ञान प्रतिष्ठान"
+   },
+   "by": "",
+   "url": "https://hello.bpkihs.edu",
+   "opened": true,
+   "free": null,
+   "account": "own",
+   "service": "",
+   "kw": "bpkihs gunaso complaint dharan धरान अस्पताल गुनासो",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://www.bpkihs.edu/",
+   "read_on": "2026-12-30",
+   "min": "mohfs"
+  },
+  {
+   "slug": "bpkihs-dashboard",
+   "sdoc": "",
+   "for": "open",
+   "name": "BPKIHS Live Hospital Dashboard",
+   "name_ne": "",
+   "what": {
+    "en": "See bed use and patient numbers at the Dharan hospital.",
+    "ne": "धरानको अस्पतालमा शय्याको अवस्था र बिरामीको सङ्ख्या हेर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "B.P. Koirala Institute of Health Sciences",
+    "ne": "बी.पी. कोइराला स्वास्थ्य विज्ञान प्रतिष्ठान"
+   },
+   "by": "Mero Doctor",
+   "url": "https://hmis.mero.doctor/bpkihs_stat",
+   "opened": true,
+   "free": {
+    "en": "Bed occupancy and daily registration charts.",
+    "ne": "शय्या र दैनिक दर्ताका चार्ट।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "bpkihs bed icu dashboard धरान आईसीयू शय्या",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://www.bpkihs.edu/",
+   "read_on": "2026-12-30",
+   "min": "mohfs"
   },
   {
    "slug": "nhfr",
@@ -5058,7 +6114,7 @@
    "kw": "health insurance app swasthya bima स्वास्थ्य बीमा एप claim दाबी HIB",
    "short": "",
    "kind": "app",
-   "android": "",
+   "android": "https://play.google.com/store/apps/details?id=hib.np.com.tinker",
    "ios": "https://apps.apple.com/app/hib-profile/id1623058255",
    "src": "https://apps.apple.com/app/hib-profile/id1623058255",
    "read_on": "2026-12-29",
@@ -5088,7 +6144,7 @@
    "kw": "BTDMS blood transfusion donor रगत रक्तदान blood bank NPHL",
    "short": "BTDMS",
    "kind": "app",
-   "android": "",
+   "android": "https://play.google.com/store/apps/details?id=com.ym.nphl.btdms",
    "ios": "https://apps.apple.com/app/btdms-nphl/id6749549967",
    "src": "https://apps.apple.com/app/btdms-nphl/id6749549967",
    "read_on": "2026-12-29",
@@ -5655,7 +6711,7 @@
    "kw": "civil hospital nijamati निजामती अस्पताल online ticket OPD appointment app CSH",
    "short": "",
    "kind": "app",
-   "android": "",
+   "android": "https://play.google.com/store/apps/details?id=gov.np.mycsh.app",
    "ios": "https://apps.apple.com/app/csh-civil-serivice-hospital/id6839495230",
    "src": "https://apps.apple.com/app/csh-civil-serivice-hospital/id6839495230",
    "read_on": "2026-12-29",
@@ -5690,6 +6746,99 @@
    "src": "https://www.edcd.gov.np/",
    "read_on": "2026-12-29",
    "min": "mohfs"
+  },
+  {
+   "slug": "ctevt-elearning",
+   "sdoc": "",
+   "for": "public",
+   "name": "CTEVT e-Learning Portal",
+   "name_ne": "",
+   "what": {
+    "en": "Diploma students of CTEVT take online courses.",
+    "ne": "सीटीईभीटीका डिप्लोमा विद्यार्थीले अनलाइन कोर्स पढ्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Council for Technical Education and Vocational Training",
+    "ne": "प्राविधिक शिक्षा तथा व्यावसायिक तालिम परिषद्"
+   },
+   "by": "",
+   "url": "https://elearning.ctevt.org.np",
+   "opened": true,
+   "free": {
+    "en": "Course categories and manuals.",
+    "ne": "कोर्सका विधा र पुस्तिका।"
+   },
+   "account": "in",
+   "service": "",
+   "kw": "ctevt elearning diploma course सीटीईभीटी अनलाइन कोर्स",
+   "short": "CTEVT eLearning",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://ctevt.org.np/",
+   "read_on": "2026-12-30",
+   "min": "moes"
+  },
+  {
+   "slug": "ctevt-jobs",
+   "sdoc": "",
+   "for": "public",
+   "name": "CTEVT Vacancy Application Portal",
+   "name_ne": "पदपूर्ति आवेदन पोर्टल",
+   "what": {
+    "en": "Apply for vacancies at CTEVT.",
+    "ne": "सीटीईभीटीका रिक्त पदमा आवेदन दिने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Council for Technical Education and Vocational Training",
+    "ne": "प्राविधिक शिक्षा तथा व्यावसायिक तालिम परिषद्"
+   },
+   "by": "",
+   "url": "https://jobs.ctevt.org.np",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "ctevt vacancy job padpurti सीटीईभीटी पदपूर्ति दरखास्त",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://ctevt.org.np/",
+   "read_on": "2026-12-30",
+   "min": "moes"
+  },
+  {
+   "slug": "nou-elearning",
+   "sdoc": "",
+   "for": "public",
+   "name": "Nepal Open University eLearning",
+   "name_ne": "",
+   "what": {
+    "en": "Students of Nepal Open University join their online classes.",
+    "ne": "नेपाल खुला विश्वविद्यालयका विद्यार्थीले अनलाइन कक्षा लिने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Nepal Open University",
+    "ne": "नेपाल खुला विश्वविद्यालय"
+   },
+   "by": "",
+   "url": "https://lms.nou.edu.np/",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "nou open university lms खुला विश्वविद्यालय अनलाइन कक्षा",
+   "short": "NOU eLearning",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://nou.edu.np/about-nou",
+   "read_on": "2026-12-30",
+   "min": "moes"
   },
   {
    "slug": "noc",
@@ -6915,11 +8064,11 @@
    "free": null,
    "account": "own",
    "service": "",
-   "kw": "namaste pay wallet ndpc nepal telecom नमस्ते पे वालेट",
+   "kw": "namaste pay wallet ndpc nepal telecom ntc rbb rastriya banijya bank digital payments namastepay नमस्ते पे वालेट नेपाल टेलिकम राष्ट्रिय वाणिज्य बैंक",
    "short": "",
    "kind": "app",
    "android": "https://play.google.com/store/apps/details?id=app.namasteypay.consumer",
-   "ios": "",
+   "ios": "https://apps.apple.com/app/id1592488606",
    "src": "https://play.google.com/store/apps/details?id=app.namasteypay.consumer",
    "read_on": "2026-12-29",
    "min": "moic"
@@ -7453,6 +8602,168 @@
    "ios": "",
    "src": "https://radionepal.gov.np/",
    "read_on": "2026-12-29",
+   "min": "moic"
+  },
+  {
+   "slug": "nttv",
+   "sdoc": "",
+   "for": "public",
+   "name": "NTTV",
+   "name_ne": "",
+   "what": {
+    "en": "Nepal Telecom fibre customers watch live TV, recorded programmes and films on a phone or tablet.",
+    "ne": "नेपाल टेलिकमका फाइबर ग्राहकले मोबाइल वा ट्याब्लेटमा प्रत्यक्ष टिभी, रेकर्ड गरिएका कार्यक्रम र चलचित्र हेर्ने।"
+   },
+   "office": {
+    "id": "ntc",
+    "en": "Nepal Telecom (Nepal Doorsanchar Company Limited)",
+    "ne": "नेपाल टेलिकम"
+   },
+   "by": "Kalash VNPT Technology J.V.",
+   "url": "https://www.nttv.com.np/",
+   "opened": true,
+   "free": {
+    "en": "Channel lists and packages.",
+    "ne": "च्यानलको सूची र प्याकेज।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "nttv nepal telecom iptv tv app ntc fiber tv एनटीटीभी नेपाल टेलिकम टिभी",
+   "short": "NTTV",
+   "kind": "both",
+   "android": "https://play.google.com/store/apps/details?id=np.com.networktv.nttv",
+   "ios": "https://apps.apple.com/app/nttv/id1523418662",
+   "src": "https://www.ntc.net.np/services/nttv",
+   "read_on": "2026-12-30",
+   "min": "moic"
+  },
+  {
+   "slug": "ntc-data-packages",
+   "sdoc": "",
+   "for": "public",
+   "name": "Nepal Telecom Offers",
+   "name_ne": "",
+   "what": {
+    "en": "Choose a Nepal Telecom data pack, see its price and validity, and buy it with a mobile number and PUK.",
+    "ne": "नेपाल टेलिकमको डाटा प्याक छान्ने, मूल्य र अवधि हेर्ने, र मोबाइल नम्बर तथा पीयूके नम्बरले किन्ने।"
+   },
+   "office": {
+    "id": "ntc",
+    "en": "Nepal Telecom (Nepal Doorsanchar Company Limited)",
+    "ne": "नेपाल टेलिकम"
+   },
+   "by": "",
+   "url": "https://offer.ntc.net.np/",
+   "opened": true,
+   "free": {
+    "en": "Packs, prices and validity.",
+    "ne": "प्याक, मूल्य र अवधि।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "ntc data pack offer internet package नेपाल टेलिकम डाटा प्याक अफर",
+   "short": "NTC Offers",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://offer.ntc.net.np/",
+   "read_on": "2026-12-30",
+   "min": "moic"
+  },
+  {
+   "slug": "ntc-number-enquiry",
+   "sdoc": "",
+   "for": "public",
+   "name": "PSTN Number Enquiry",
+   "name_ne": "",
+   "what": {
+    "en": "Find a landline number by name, district and address.",
+    "ne": "नाम, जिल्ला र ठेगानाले घर वा कार्यालयको ल्यान्डलाइन नम्बर खोज्ने।"
+   },
+   "office": {
+    "id": "ntc",
+    "en": "Nepal Telecom (Nepal Doorsanchar Company Limited)",
+    "ne": "नेपाल टेलिकम"
+   },
+   "by": "",
+   "url": "https://www.ntc.net.np/fixed-line-enquiry",
+   "opened": true,
+   "free": {
+    "en": "The search form opens without signing in.",
+    "ne": "साइन इन नगरी खोजी फारम खुल्छ।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "landline number search telephone directory ntc pstn ल्यान्डलाइन नम्बर खोज्ने टेलिफोन",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://www.ntc.net.np/fixed-line-enquiry",
+   "read_on": "2026-12-30",
+   "min": "moic"
+  },
+  {
+   "slug": "ntc-4g-check",
+   "sdoc": "",
+   "for": "public",
+   "name": "Nepal Telecom 4G/LTE Band Check",
+   "name_ne": "",
+   "what": {
+    "en": "Check by IMEI whether a phone works on Nepal Telecom's 4G.",
+    "ne": "आईएमईआई नम्बरले मोबाइलमा नेपाल टेलिकमको फोरजी चल्छ कि चल्दैन जाँच्ने।"
+   },
+   "office": {
+    "id": "ntc",
+    "en": "Nepal Telecom (Nepal Doorsanchar Company Limited)",
+    "ne": "नेपाल टेलिकम"
+   },
+   "by": "",
+   "url": "https://www.ntc.net.np/nt-4g-lte-bands",
+   "opened": true,
+   "free": {
+    "en": "All of it works without signing in.",
+    "ne": "साइन इन नगरी पूरै प्रयोग गर्न मिल्छ।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "4g lte check imei phone support ntc फोरजी जाँच आईएमईआई नेपाल टेलिकम",
+   "short": "4G Band Check",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://www.ntc.net.np/nt-4g-lte-bands",
+   "read_on": "2026-12-30",
+   "min": "moic"
+  },
+  {
+   "slug": "gorkhapatra-epaper",
+   "sdoc": "",
+   "for": "public",
+   "name": "Gorkhapatra E-Paper",
+   "name_ne": "",
+   "what": {
+    "en": "Open the page view of Gorkhapatra, The Rising Nepal, Madhupark, Muna and Yuva Manch.",
+    "ne": "गोरखापत्र, द राइजिङ नेपाल, मधुपर्क, मुना र युवामञ्च छापिएकै रूपमा हेर्ने।"
+   },
+   "office": {
+    "id": "o-gorkhapatra",
+    "en": "Gorkhapatra Co-operation",
+    "ne": "गोरखापत्र संस्थान"
+   },
+   "by": "",
+   "url": "https://epaper.gorkhapatraonline.com/",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "gorkhapatra epaper e-paper rising nepal epaper loksewa गोरखापत्र इपेपर राइजिङ नेपाल मधुपर्क मुना युवामञ्च",
+   "short": "E-Paper",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://gorkhapatraonline.com/",
+   "read_on": "2026-12-30",
    "min": "moic"
   },
   {
@@ -8628,10 +9939,133 @@
    "kw": "bus kathmandu route yatayat public transport बस रुट यातायात सार्वजनिक यातायात काठमाडौं",
    "short": "",
    "kind": "app",
-   "android": "",
+   "android": "https://play.google.com/store/apps/details?id=com.fccpta.ktmpublictransport",
    "ios": "https://apps.apple.com/app/ktm-public-transport-fccpta/id6748438188",
    "src": "https://apps.apple.com/app/ktm-public-transport-fccpta/id6748438188",
    "read_on": "2026-12-29",
+   "min": "moid"
+  },
+  {
+   "slug": "mero-sadak",
+   "sdoc": "",
+   "for": "public",
+   "name": "Mero Sadak",
+   "name_ne": "मेरो सडक",
+   "what": {
+    "en": "Report potholes and other road problems with a photo and place, and follow the complaint.",
+    "ne": "खाल्डाखुल्डी र सडकका समस्या फोटो र स्थानसहित उजुरी गर्ने र त्यसको अवस्था हेर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Roads Board Nepal",
+    "ne": "सडक बोर्ड नेपाल"
+   },
+   "by": "Matrix Softech Pvt. Ltd.",
+   "url": "",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "mero sadak merosadak road pothole khalda sadak gunaso roads board मेरो सडक खाल्डा सडक बोर्ड",
+   "short": "",
+   "kind": "app",
+   "android": "https://play.google.com/store/apps/details?id=com.mstech.merosadak.app",
+   "ios": "",
+   "src": "https://rbn.org.np/",
+   "read_on": "2026-12-30",
+   "min": "moid"
+  },
+  {
+   "slug": "dotm-nepal-app",
+   "sdoc": "",
+   "for": "public",
+   "name": "DoTM Nepal",
+   "name_ne": "",
+   "what": {
+    "en": "Read information about transport services from the department.",
+    "ne": "यातायात सेवासम्बन्धी विभागको जानकारी हेर्ने।"
+   },
+   "office": {
+    "id": "dotm",
+    "en": "Department of Transport Management",
+    "ne": "यातायात व्यवस्था विभाग"
+   },
+   "by": "",
+   "url": "",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "dotm yatayat license licence bluebook smart card यातायात व्यवस्था विभाग लाइसेन्स",
+   "short": "",
+   "kind": "app",
+   "android": "https://play.google.com/store/apps/details?id=com.dotmnepal",
+   "ios": "",
+   "src": "https://play.google.com/store/apps/details?id=com.dotmnepal",
+   "read_on": "2026-12-30",
+   "min": "moid"
+  },
+  {
+   "slug": "dotm-printed-licences",
+   "sdoc": "",
+   "for": "public",
+   "name": "Printed Driving Licence Lists",
+   "name_ne": "छपाई भएका सवारी चालक अनुमतिपत्रहरूको विवरण",
+   "what": {
+    "en": "Open the lists of driving licences already printed, office by office.",
+    "ne": "छापिसकिएका सवारी चालक अनुमतिपत्रको कार्यालयगत सूची हेर्ने।"
+   },
+   "office": {
+    "id": "dotm",
+    "en": "Department of Transport Management",
+    "ne": "यातायात व्यवस्था विभाग"
+   },
+   "by": "",
+   "url": "https://dotm.gov.np/category/details-of-printed-licenses/",
+   "opened": true,
+   "free": {
+    "en": "The printed licence lists.",
+    "ne": "छापिएका अनुमतिपत्रका सूची।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "license print check smart licence printed chhapai लाइसेन्स छपाई प्रिन्ट चेक अनुमतिपत्र",
+   "short": "Printed Licences",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://dotm.gov.np/services-list/",
+   "read_on": "2026-12-30",
+   "min": "moid"
+  },
+  {
+   "slug": "n-tag",
+   "sdoc": "",
+   "for": "public",
+   "name": "N-Tag",
+   "name_ne": "एन-ट्याग",
+   "what": {
+    "en": "Register for the electronic road toll tag, add your vehicles and ask for a new tag if yours is lost or damaged.",
+    "ne": "सडक टोल तिर्ने विद्युतीय ट्यागका लागि खाता र सवारी दर्ता गर्ने, ट्याग हराए वा बिग्रिए नयाँ माग्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Roads Board Nepal",
+    "ne": "सडक बोर्ड नेपाल"
+   },
+   "by": "Soori Technology (technical support)",
+   "url": "https://ntag.rbn.org.np/",
+   "opened": true,
+   "free": null,
+   "account": "own",
+   "service": "",
+   "kw": "n-tag ntag n tag entag antag antac toll tax road toll tunnel nagdhunga rfid fastag etc vehicle gadi roads board department of roads sadak dastur एनट्याग एन ट्याग टोल सडक दस्तुर टोल ट्याक्स नागढुङ्गा सुरुङमार्ग सडक विभाग सवारी गाडी",
+   "short": "N-Tag",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://rbn.org.np/",
+   "read_on": "2026-12-30",
    "min": "moid"
   },
   {
@@ -9514,6 +10948,39 @@
    "min": "moics"
   },
   {
+   "slug": "noc-fuel-prices",
+   "sdoc": "",
+   "for": "public",
+   "name": "Nepal Oil Corporation Selling Price",
+   "name_ne": "",
+   "what": {
+    "en": "See the current price of petrol, diesel, kerosene, cooking gas and aviation fuel by place.",
+    "ne": "पेट्रोल, डिजेल, मट्टितेल, खाना पकाउने ग्यास र हवाई इन्धनको हालको मूल्य ठाउँअनुसार हेर्ने।"
+   },
+   "office": {
+    "id": "o-noc",
+    "en": "Nepal Oil Corporation Limited",
+    "ne": "नेपाल आयल निगम लिमिटेड"
+   },
+   "by": "",
+   "url": "https://noc.org.np/",
+   "opened": true,
+   "free": {
+    "en": "All prices.",
+    "ne": "सबै मूल्य।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "petrol price diesel price gas price noc nepal oil corporation tel ko mulya पेट्रोलको मूल्य डिजेल ग्यास आयल निगम इन्धन",
+   "short": "Fuel Price",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://noc.org.np/",
+   "read_on": "2026-12-30",
+   "min": "moics"
+  },
+  {
    "slug": "merokitta",
    "sdoc": "",
    "for": "public",
@@ -9977,6 +11444,36 @@
    "src": "https://nasc.org.np/",
    "read_on": "2026-12-29",
    "min": "molcfaga"
+  },
+  {
+   "slug": "pragya-shabdakosh",
+   "sdoc": "",
+   "for": "public",
+   "name": "Pragya Nepali Brihat Shabdakosh",
+   "name_ne": "प्रज्ञा नेपाली बृहत् शब्दकोश",
+   "what": {
+    "en": "Look up more than 128,000 words in Nepal Academy's official Nepali dictionary, offline.",
+    "ne": "नेपाल प्रज्ञा-प्रतिष्ठानको आधिकारिक शब्दकोशका १ लाख २८ हजारभन्दा बढी शब्द अफलाइन हेर्ने।"
+   },
+   "office": {
+    "id": "o-nepalacademy",
+    "en": "Nepal Academy",
+    "ne": "नेपाल प्रज्ञा–प्रतिष्ठान"
+   },
+   "by": "Naya Yatra Private Limited",
+   "url": "",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "nepali dictionary shabdakosh sabdakosh nepal academy pragya pratisthan शब्दकोश नेपाली शब्दकोष प्रज्ञा प्रतिष्ठान",
+   "short": "Shabdakosh",
+   "kind": "app",
+   "android": "",
+   "ios": "https://apps.apple.com/app/id1519419570",
+   "src": "https://apps.apple.com/app/id1519419570",
+   "read_on": "2026-12-30",
+   "min": "tourism"
   },
   {
    "slug": "meps",
@@ -11154,7 +12651,7 @@
    "kw": "biratnagar viratnagar municipality nagarpalika विराटनगर महानगर एप local level",
    "short": "",
    "kind": "app",
-   "android": "",
+   "android": "https://play.google.com/store/apps/details?id=com.biratnagarmetropolitan.city",
    "ios": "https://apps.apple.com/app/biratnagar-metropolitan-city/id6805017351",
    "src": "https://apps.apple.com/app/biratnagar-metropolitan-city/id6805017351",
    "read_on": "2026-12-29",
@@ -11218,6 +12715,1212 @@
    "ios": "https://apps.apple.com/app/bethanchowk-gaupalika/id6840872837",
    "src": "https://apps.apple.com/app/bethanchowk-gaupalika/id6840872837",
    "read_on": "2026-12-29",
+   "min": "other"
+  },
+  {
+   "slug": "kmc-app",
+   "sdoc": "",
+   "for": "public",
+   "name": "Kathmandu Metropolitan (KaMaPa App)",
+   "name_ne": "का.म.पा एप",
+   "what": {
+    "en": "Send complaints to the mayor, ask for ward recommendations and use city services.",
+    "ne": "मेयरलाई गुनासो पठाउने, वडाको सिफारिस माग्ने र महानगरका सेवा लिने।"
+   },
+   "office": {
+    "id": "kathmandu",
+    "en": "Kathmandu Metropolitan City",
+    "ne": "काठमाडौं महानगरपालिका"
+   },
+   "by": "Cell App (SmartPalika)",
+   "url": "",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "kmc app kathmandu metro kamapa hello mayor sifaris कामपा काठमाडौं महानगर एप",
+   "short": "KMC App",
+   "kind": "app",
+   "android": "https://play.google.com/store/apps/details?id=co.cellapp.smartpalika.kathmandumetropolitancity",
+   "ios": "",
+   "src": "https://kathmandu.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "kmc-metro-mart",
+   "sdoc": "",
+   "for": "public",
+   "name": "Metro Mart",
+   "name_ne": "मेट्रो मार्ट",
+   "what": {
+    "en": "Browse and buy products from the city online store.",
+    "ne": "महानगरको अनलाइन पसलबाट सामान हेर्ने र किन्ने।"
+   },
+   "office": {
+    "id": "kathmandu",
+    "en": "Kathmandu Metropolitan City",
+    "ne": "काठमाडौं महानगरपालिका"
+   },
+   "by": "Top Nepal",
+   "url": "",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "metro mart kathmandu online store मेट्रो मार्ट",
+   "short": "",
+   "kind": "app",
+   "android": "https://play.google.com/store/apps/details?id=com.kathmandu_metropolitan.mertormart",
+   "ios": "",
+   "src": "https://kathmandu.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "kmc-smart-toilet",
+   "sdoc": "",
+   "for": "public",
+   "name": "KMC Smart Toilet",
+   "name_ne": "सार्वजनिक शौचालय",
+   "what": {
+    "en": "Find the nearest public toilet on a map and rate how clean it is.",
+    "ne": "नजिकको सार्वजनिक शौचालय नक्सामा खोज्ने र सरसफाइको मूल्याङ्कन गर्ने।"
+   },
+   "office": {
+    "id": "kathmandu",
+    "en": "Kathmandu Metropolitan City",
+    "ne": "काठमाडौं महानगरपालिका"
+   },
+   "by": "Cell App (SmartPalika)",
+   "url": "",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "public toilet kathmandu sauchalaya शौचालय काठमाडौं",
+   "short": "",
+   "kind": "app",
+   "android": "https://play.google.com/store/apps/details?id=co.cellapp.sp.kmctoilet",
+   "ios": "",
+   "src": "https://kathmandu.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "kmc-gunaso",
+   "sdoc": "",
+   "for": "public",
+   "name": "KMC Gunaso",
+   "name_ne": "गुनासो व्यवस्थापन प्रणाली",
+   "what": {
+    "en": "Send a complaint to Kathmandu city and track it.",
+    "ne": "काठमाडौं महानगरमा गुनासो दर्ता गर्ने र त्यसको अवस्था हेर्ने।"
+   },
+   "office": {
+    "id": "kathmandu",
+    "en": "Kathmandu Metropolitan City",
+    "ne": "काठमाडौं महानगरपालिका"
+   },
+   "by": "",
+   "url": "https://gunaso.kathmandu.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Complaint counts by status, ward and department.",
+    "ne": "अवस्था, वडा र विभागअनुसार गुनासोको सङ्ख्या।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "kathmandu gunaso complaint ujuri काठमाडौं गुनासो उजुरी",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://kathmandu.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "kmc-tax",
+   "sdoc": "",
+   "for": "public",
+   "name": "KMC Online Tax Payment",
+   "name_ne": "अनलाइन कर भुक्तानी",
+   "what": {
+    "en": "Pay city taxes to Kathmandu online.",
+    "ne": "काठमाडौं महानगरको कर अनलाइन तिर्ने।"
+   },
+   "office": {
+    "id": "kathmandu",
+    "en": "Kathmandu Metropolitan City",
+    "ne": "काठमाडौं महानगरपालिका"
+   },
+   "by": "",
+   "url": "https://eservice.kathmandu.gov.np/",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "kathmandu tax house land tax ghar jagga kar काठमाडौं कर भुक्तानी घर जग्गा",
+   "short": "KMC Tax",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://kathmandu.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "kmc-ebps",
+   "sdoc": "",
+   "for": "public",
+   "name": "Electronic Building Permit System, Kathmandu",
+   "name_ne": "इलेक्ट्रोनिक भवन निर्माण अनुमति प्रणाली",
+   "what": {
+    "en": "Apply for a house map pass in Kathmandu and track the application.",
+    "ne": "काठमाडौंमा घरको नक्सा पासका लागि निवेदन दिने र अवस्था हेर्ने।"
+   },
+   "office": {
+    "id": "kathmandu",
+    "en": "Kathmandu Metropolitan City",
+    "ne": "काठमाडौं महानगरपालिका"
+   },
+   "by": "",
+   "url": "https://ebps.kathmandu.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Designer list, ward contacts, rules and application tracking.",
+    "ne": "डिजाइनर सूची, वडा सम्पर्क, मापदण्ड र निवेदनको अवस्था।"
+   },
+   "account": "own",
+   "service": "",
+   "kw": "ebps naksa pass building permit kathmandu नक्सा पास भवन अनुमति काठमाडौं",
+   "short": "KMC eBPS",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://kathmandu.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "kmc-geoportal",
+   "sdoc": "",
+   "for": "public",
+   "name": "KMC Geoportal",
+   "name_ne": "जियोपोर्टल",
+   "what": {
+    "en": "See Kathmandu house numbers, wards, roads and buildings on a map.",
+    "ne": "काठमाडौंका घर नम्बर, वडा, सडक र भवन नक्सामा हेर्ने।"
+   },
+   "office": {
+    "id": "kathmandu",
+    "en": "Kathmandu Metropolitan City",
+    "ne": "काठमाडौं महानगरपालिका"
+   },
+   "by": "",
+   "url": "https://gis.kathmandu.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "The map, search and ward filter.",
+    "ne": "नक्सा, खोजी र वडा छनोट।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "kathmandu gis map house number naksa घर नम्बर नक्सा काठमाडौं",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://kathmandu.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "kmc-jobs",
+   "sdoc": "",
+   "for": "public",
+   "name": "KMC Job Portal",
+   "name_ne": "",
+   "what": {
+    "en": "Find jobs and skill training in Kathmandu, or join the labour bank.",
+    "ne": "काठमाडौंमा रोजगारी र सीप तालिम खोज्ने वा श्रम बैंकमा नाम दर्ता गर्ने।"
+   },
+   "office": {
+    "id": "kathmandu",
+    "en": "Kathmandu Metropolitan City",
+    "ne": "काठमाडौं महानगरपालिका"
+   },
+   "by": "",
+   "url": "https://jobs.kathmandu.gov.np/register",
+   "opened": true,
+   "free": null,
+   "account": "own",
+   "service": "",
+   "kw": "kathmandu job labour bank shram bank seep रोजगार श्रम बैंक सीप काठमाडौं",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://kathmandu.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "kmc-city-hall",
+   "sdoc": "",
+   "for": "public",
+   "name": "National City Hall Booking",
+   "name_ne": "राष्ट्रिय सभागृह हल बुकिङ प्रणाली",
+   "what": {
+    "en": "Book the city hall in Kathmandu.",
+    "ne": "काठमाडौंको राष्ट्रिय सभागृह बुक गर्ने।"
+   },
+   "office": {
+    "id": "kathmandu",
+    "en": "Kathmandu Metropolitan City",
+    "ne": "काठमाडौं महानगरपालिका"
+   },
+   "by": "",
+   "url": "https://cityhall.kathmandu.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "city hall booking rastriya sabhagriha राष्ट्रिय सभागृह बुकिङ",
+   "short": "City Hall",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://kathmandu.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "kmc-online-application",
+   "sdoc": "",
+   "for": "public",
+   "name": "KMC Online Application",
+   "name_ne": "अनलाइन आवेदन प्रणाली",
+   "what": {
+    "en": "Apply for vacancies at Kathmandu city and look up an application.",
+    "ne": "काठमाडौं महानगरका पदमा आवेदन दिने र आफ्नो आवेदन खोज्ने।"
+   },
+   "office": {
+    "id": "kathmandu",
+    "en": "Kathmandu Metropolitan City",
+    "ne": "काठमाडौं महानगरपालिका"
+   },
+   "by": "",
+   "url": "https://onlineapplication.kathmandu.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Open positions and their dates.",
+    "ne": "खुला पद र मिति।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "kathmandu vacancy online application darkhasta काठमाडौं दरखास्त आवेदन",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://kathmandu.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "kmc-suchidarta",
+   "sdoc": "",
+   "for": "public",
+   "name": "KMC Suchidarta",
+   "name_ne": "सूचीदर्ता व्यवस्थापन प्रणाली",
+   "what": {
+    "en": "List a company or organization as a supplier to Kathmandu city.",
+    "ne": "काठमाडौं महानगरमा कम्पनी वा संस्थाको सूचीदर्ता गर्ने।"
+   },
+   "office": {
+    "id": "kathmandu",
+    "en": "Kathmandu Metropolitan City",
+    "ne": "काठमाडौं महानगरपालिका"
+   },
+   "by": "",
+   "url": "https://suchidarta.kathmandu.gov.np",
+   "opened": true,
+   "free": null,
+   "account": "own",
+   "service": "",
+   "kw": "suchi darta supplier listing kathmandu सूचीदर्ता काठमाडौं",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://kathmandu.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "kmc-internship",
+   "sdoc": "",
+   "for": "public",
+   "name": "KMC Internship",
+   "name_ne": "इन्टर्नसिप आवेदन प्रणाली",
+   "what": {
+    "en": "Apply for an internship at Kathmandu city.",
+    "ne": "काठमाडौं महानगरमा इन्टर्नसिपका लागि आवेदन दिने।"
+   },
+   "office": {
+    "id": "kathmandu",
+    "en": "Kathmandu Metropolitan City",
+    "ne": "काठमाडौं महानगरपालिका"
+   },
+   "by": "",
+   "url": "https://internship.kathmandu.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "kathmandu internship intern इन्टर्नसिप काठमाडौं",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://kathmandu.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "kmc-cooperative",
+   "sdoc": "",
+   "for": "public",
+   "name": "KMC Cooperative Management System",
+   "name_ne": "सहकारी व्यवस्थापन प्रणाली",
+   "what": {
+    "en": "Cooperatives in Kathmandu city sign in and send their details.",
+    "ne": "काठमाडौं महानगरका सहकारीले लगइन गरी विवरण पठाउने।"
+   },
+   "office": {
+    "id": "kathmandu",
+    "en": "Kathmandu Metropolitan City",
+    "ne": "काठमाडौं महानगरपालिका"
+   },
+   "by": "",
+   "url": "https://cooperative.kathmandu.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "own",
+   "service": "",
+   "kw": "kathmandu cooperative sahakari सहकारी काठमाडौं",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://kathmandu.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "lmc-ebps",
+   "sdoc": "",
+   "for": "public",
+   "name": "Electronic Building Permit System, Lalitpur",
+   "name_ne": "",
+   "what": {
+    "en": "Apply for a house map pass in Lalitpur and track the application.",
+    "ne": "ललितपुरमा घरको नक्सा पासका लागि निवेदन दिने र अवस्था हेर्ने।"
+   },
+   "office": {
+    "id": "lalitpur",
+    "en": "Lalitpur (city government)",
+    "ne": "ललितपुर महानगरपालिका"
+   },
+   "by": "",
+   "url": "https://www.lsmcebps.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Designer search, rules and application tracking.",
+    "ne": "डिजाइनर खोजी, मापदण्ड र निवेदनको अवस्था।"
+   },
+   "account": "own",
+   "service": "",
+   "kw": "lalitpur ebps naksa pass building permit ललितपुर नक्सा पास",
+   "short": "LMC eBPS",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://lmc.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "lmc-yojana",
+   "sdoc": "",
+   "for": "public",
+   "name": "LMC Yojana",
+   "name_ne": "एल.एम.सी योजना",
+   "what": {
+    "en": "See projects proposed in Lalitpur wards and suggest one for the budget.",
+    "ne": "ललितपुरका वडामा प्रस्तावित योजना हेर्ने र बजेटका लागि सुझाव दिने।"
+   },
+   "office": {
+    "id": "lalitpur",
+    "en": "Lalitpur (city government)",
+    "ne": "ललितपुर महानगरपालिका"
+   },
+   "by": "",
+   "url": "https://project.lmc.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Proposed and past projects by ward and committee.",
+    "ne": "वडा र समितिअनुसार प्रस्तावित र विगतका योजना।"
+   },
+   "account": "in",
+   "service": "",
+   "kw": "lalitpur yojana budget suggestion project ललितपुर योजना बजेट सुझाव",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://lmc.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "lmc-land-use",
+   "sdoc": "",
+   "for": "public",
+   "name": "Lalitpur Land Use Search",
+   "name_ne": "जग्गा उपयोग",
+   "what": {
+    "en": "Look up the land use of a plot by ward, sheet and plot number.",
+    "ne": "वडा, सिट र कित्ता नम्बरबाट जग्गाको उपयोग हेर्ने।"
+   },
+   "office": {
+    "id": "lalitpur",
+    "en": "Lalitpur (city government)",
+    "ne": "ललितपुर महानगरपालिका"
+   },
+   "by": "",
+   "url": "https://lmc.gov.np/land-use/",
+   "opened": true,
+   "free": {
+    "en": "The plot search.",
+    "ne": "कित्ता खोजी।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "lalitpur land use kitta bhu upayog ललितपुर भू उपयोग कित्ता",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://lmc.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "pokhara-ebps",
+   "sdoc": "",
+   "for": "public",
+   "name": "Building Permit System, Pokhara",
+   "name_ne": "अनलाइन भवन निर्माण इजाजत प्रणाली",
+   "what": {
+    "en": "Apply for a building permit in Pokhara and track the application.",
+    "ne": "पोखरामा भवन निर्माण इजाजतका लागि निवेदन दिने र अवस्था हेर्ने।"
+   },
+   "office": {
+    "id": "pokhara",
+    "en": "Pokhara Metropolitan",
+    "ne": "पोखरा महानगरपालिका"
+   },
+   "by": "",
+   "url": "https://newebps.pokharamun.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "own",
+   "service": "",
+   "kw": "pokhara ebps naksa pass पोखरा नक्सा पास भवन इजाजत",
+   "short": "Pokhara eBPS",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://pokharamun.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "pokhara-land-use",
+   "sdoc": "",
+   "for": "public",
+   "name": "Pokhara Plot Land Use Search",
+   "name_ne": "कित्तागत भू-उपयोग विवरण खोजी प्रणाली",
+   "what": {
+    "en": "Look up the land use of a plot in Pokhara by ward, sheet and plot number.",
+    "ne": "वडा, नक्सा सिट र कित्ता नम्बरबाट पोखराको जग्गाको भू-उपयोग हेर्ने।"
+   },
+   "office": {
+    "id": "pokhara",
+    "en": "Pokhara Metropolitan",
+    "ne": "पोखरा महानगरपालिका"
+   },
+   "by": "",
+   "url": "https://landuse.pokharamun.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "The plot search and its results.",
+    "ne": "कित्ता खोजी र नतिजा।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "pokhara land use kitta पोखरा भू उपयोग कित्ता",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://pokharamun.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "pokhara-krishi",
+   "sdoc": "",
+   "for": "public",
+   "name": "Pokhara Agriculture Information System",
+   "name_ne": "पोखरा कृषि सूचना प्रणाली",
+   "what": {
+    "en": "Read farming notices and programmes of Pokhara city.",
+    "ne": "पोखरा महानगरका कृषि सूचना र कार्यक्रम हेर्ने।"
+   },
+   "office": {
+    "id": "pokhara",
+    "en": "Pokhara Metropolitan",
+    "ne": "पोखरा महानगरपालिका"
+   },
+   "by": "",
+   "url": "https://pokharakrishi.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "pokhara krishi agriculture पोखरा कृषि",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://pokharamun.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "rojgar-pokhara",
+   "sdoc": "",
+   "for": "public",
+   "name": "Business Promotion Center and Rojgar Pokhara",
+   "name_ne": "व्यवसाय प्रवर्द्धन केन्द्र",
+   "what": {
+    "en": "Find jobs and training in Pokhara, or get help to start a business.",
+    "ne": "पोखरामा रोजगारी र तालिम खोज्ने वा व्यवसाय सुरु गर्न सहयोग लिने।"
+   },
+   "office": {
+    "id": "pokhara",
+    "en": "Pokhara Metropolitan",
+    "ne": "पोखरा महानगरपालिका"
+   },
+   "by": "YHH IT",
+   "url": "https://bpc.pokharamun.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "News, trainings and business registration requirements.",
+    "ne": "समाचार, तालिम र व्यवसाय दर्ताका आवश्यकता।"
+   },
+   "account": "own",
+   "service": "",
+   "kw": "rojgar pokhara job training business पोखरा रोजगार व्यवसाय तालिम",
+   "short": "Rojgar Pokhara",
+   "kind": "both",
+   "android": "https://play.google.com/store/apps/details?id=com.bpc.jobapp.bpc",
+   "ios": "https://apps.apple.com/app/rojgar-pokhara/id6759246275",
+   "src": "https://pokharamun.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "dharan-ebps",
+   "sdoc": "",
+   "for": "public",
+   "name": "Building Permit System, Dharan",
+   "name_ne": "",
+   "what": {
+    "en": "Apply for a building permit in Dharan and track the application.",
+    "ne": "धरानमा भवन निर्माण अनुमतिका लागि निवेदन दिने र अवस्था हेर्ने।"
+   },
+   "office": {
+    "id": "dharan",
+    "en": "Dharan SubMetropolitan",
+    "ne": "धरान उपमहानगरपालिका"
+   },
+   "by": "",
+   "url": "https://ebps.dharan.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "own",
+   "service": "",
+   "kw": "dharan ebps naksa pass building permit धरान नक्सा पास",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://dharan.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "itahari-ebps",
+   "sdoc": "",
+   "for": "public",
+   "name": "Building Permit System, Itahari",
+   "name_ne": "",
+   "what": {
+    "en": "Apply for a building permit in Itahari and track the application.",
+    "ne": "इटहरीमा भवन निर्माण अनुमतिका लागि निवेदन दिने र अवस्था हेर्ने।"
+   },
+   "office": {
+    "id": "itahari",
+    "en": "Itahari Upamahanagarpalika",
+    "ne": "इटहरी उपमहानगरपालिका"
+   },
+   "by": "",
+   "url": "https://ebps.itaharimun.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "own",
+   "service": "",
+   "kw": "itahari ebps naksa pass building permit इटहरी नक्सा पास",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://itaharimun.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "butwal-ebps",
+   "sdoc": "",
+   "for": "public",
+   "name": "Building Permit System, Butwal",
+   "name_ne": "",
+   "what": {
+    "en": "Apply for a building permit in Butwal and track the application.",
+    "ne": "बुटवलमा भवन निर्माण अनुमतिका लागि निवेदन दिने र अवस्था हेर्ने।"
+   },
+   "office": {
+    "id": "butwal",
+    "en": "Butwal Sub Metropolitan",
+    "ne": "बुटवल उपमहानगरपालिका"
+   },
+   "by": "",
+   "url": "https://ebps.butwalmun.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "butwal ebps naksa pass building permit बुटवल नक्सा पास",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://ebps.butwalmun.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "suryabinayak-ebps",
+   "sdoc": "",
+   "for": "public",
+   "name": "Building Permit System, Suryabinayak",
+   "name_ne": "इलेक्ट्रोनिक घर नक्शा पास प्रणाली",
+   "what": {
+    "en": "Apply for a building permit in Suryabinayak and track the application.",
+    "ne": "सूर्यविनायकमा भवन निर्माण अनुमतिका लागि निवेदन दिने र अवस्था हेर्ने।"
+   },
+   "office": {
+    "id": "lg-suryabinayakmun",
+    "en": "Suryabinayak Nagarpalika",
+    "ne": "सूर्यविनायक नगरपालिका"
+   },
+   "by": "",
+   "url": "https://ebps.suryabinayakmun.gov.np",
+   "opened": true,
+   "free": null,
+   "account": "own",
+   "service": "",
+   "kw": "suryabinayak ebps naksa pass building permit सूर्यविनायक नक्सा पास",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://ebps.suryabinayakmun.gov.np",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "birendranagar-ebps",
+   "sdoc": "",
+   "for": "public",
+   "name": "Building Permit System, Birendranagar",
+   "name_ne": "",
+   "what": {
+    "en": "Apply for a building permit in Birendranagar and track the application.",
+    "ne": "वीरेन्द्रनगरमा भवन निर्माण अनुमतिका लागि निवेदन दिने र अवस्था हेर्ने।"
+   },
+   "office": {
+    "id": "lg-birendranagarmun",
+    "en": "Birendranagar Municipality",
+    "ne": "बीरेन्द्रनगर नगरपालिका, सुर्खेत"
+   },
+   "by": "",
+   "url": "https://ebps.birendranagarmun.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "own",
+   "service": "",
+   "kw": "birendranagar ebps naksa pass building permit वीरेन्द्रनगर नक्सा पास",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://ebps.birendranagarmun.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "chandragiri-ebps",
+   "sdoc": "",
+   "for": "public",
+   "name": "Building Permit System, Chandragiri",
+   "name_ne": "",
+   "what": {
+    "en": "Apply for a building permit in Chandragiri and track the application.",
+    "ne": "चन्द्रागिरिमा भवन निर्माण अनुमतिका लागि निवेदन दिने र अवस्था हेर्ने।"
+   },
+   "office": {
+    "id": "lg-chandragirimun",
+    "en": "Chandragiri Nagarpalika",
+    "ne": "चन्द्रागिरी नगरपालिका"
+   },
+   "by": "",
+   "url": "https://ebps.chandragirimun.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "own",
+   "service": "",
+   "kw": "chandragiri ebps naksa pass building permit चन्द्रागिरि नक्सा पास",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://ebps.chandragirimun.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "budhanilkantha-ebps",
+   "sdoc": "",
+   "for": "public",
+   "name": "Building Permit System, Budhanilkantha",
+   "name_ne": "",
+   "what": {
+    "en": "Apply for a building permit in Budhanilkantha and track the application.",
+    "ne": "बुढानीलकण्ठमा भवन निर्माण अनुमतिका लागि निवेदन दिने र अवस्था हेर्ने।"
+   },
+   "office": {
+    "id": "lg-budhanilkanthamun",
+    "en": "Budhanilakantha Nagarpalika",
+    "ne": "बुढानिलकण्ठ नगरपालिका, काठमाण्डौं"
+   },
+   "by": "",
+   "url": "https://ebps.budhanilkanthamun.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "own",
+   "service": "",
+   "kw": "budhanilkantha ebps naksa pass building permit बुढानीलकण्ठ नक्सा पास",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://ebps.budhanilkanthamun.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "mahalaxmi-ebps",
+   "sdoc": "",
+   "for": "public",
+   "name": "Building Permit System, Mahalaxmi",
+   "name_ne": "",
+   "what": {
+    "en": "Apply for a building permit in Mahalaxmi and track the application.",
+    "ne": "महालक्ष्मीमा भवन निर्माण अनुमतिका लागि निवेदन दिने र अवस्था हेर्ने।"
+   },
+   "office": {
+    "id": "lg-mahalaxmimun",
+    "en": "Mahalaxmi Nagarpalika",
+    "ne": "महालक्ष्मी नगरपालिका"
+   },
+   "by": "",
+   "url": "https://ebps.mahalaxmimun.gov.np/",
+   "opened": true,
+   "free": null,
+   "account": "own",
+   "service": "",
+   "kw": "mahalaxmi ebps naksa pass building permit महालक्ष्मी नक्सा पास",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://ebps.mahalaxmimun.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "kirtipur-ebps",
+   "sdoc": "",
+   "for": "public",
+   "name": "Building Permit System, Kirtipur",
+   "name_ne": "",
+   "what": {
+    "en": "Apply for a building permit in Kirtipur and track the application.",
+    "ne": "कीर्तिपुरमा भवन निर्माण अनुमतिका लागि निवेदन दिने र अवस्था हेर्ने।"
+   },
+   "office": {
+    "id": "lg-kirtipurmun",
+    "en": "Kirtipur Municipality",
+    "ne": "कीर्तिपुर नगरपालिका"
+   },
+   "by": "",
+   "url": "https://ebps.kirtipurmun.gov.np/Hom/About",
+   "opened": true,
+   "free": null,
+   "account": "own",
+   "service": "",
+   "kw": "kirtipur ebps naksa pass building permit कीर्तिपुर नक्सा पास",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://ebps.kirtipurmun.gov.np/Hom/About",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "dhangadhi-ghar-naksa",
+   "sdoc": "",
+   "for": "public",
+   "name": "Dhangadhi House Map System",
+   "name_ne": "घर नक्सा प्रणाली",
+   "what": {
+    "en": "Apply for a building permit in Dhangadhi and track the application.",
+    "ne": "धनगढीमा भवन निर्माण अनुमतिका लागि निवेदन दिने र अवस्था हेर्ने।"
+   },
+   "office": {
+    "id": "dhangadhi",
+    "en": "Dhangadhi Sub-Metro",
+    "ne": "धनगढी उपमहानगरपालिका"
+   },
+   "by": "GharNaksha",
+   "url": "https://dhangadhi.gharnakshanepal.com/#/home",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "dhangadhi ebps naksa pass building permit धनगढी नक्सा पास",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://dhangadhimun.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "dhangadhi-namaste-mayor",
+   "sdoc": "",
+   "for": "public",
+   "name": "Namaste Mayor",
+   "name_ne": "नमस्ते मेयर (गुनासो व्यवस्थापन प्रणाली)",
+   "what": {
+    "en": "Send a complaint to Dhangadhi city and see how many were solved.",
+    "ne": "धनगढी उपमहानगरमा गुनासो पठाउने र कति समाधान भए हेर्ने।"
+   },
+   "office": {
+    "id": "dhangadhi",
+    "en": "Dhangadhi Sub-Metro",
+    "ne": "धनगढी उपमहानगरपालिका"
+   },
+   "by": "",
+   "url": "https://gunaso.dhangadhimun.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Complaint totals by month and subject.",
+    "ne": "महिना र विषयअनुसार गुनासोको सङ्ख्या।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "dhangadhi gunaso namaste mayor धनगढी गुनासो नमस्ते मेयर",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://dhangadhimun.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "ghorahi-eservice",
+   "sdoc": "",
+   "for": "public",
+   "name": "Digital Ghorahi",
+   "name_ne": "डिजिटल घोराही",
+   "what": {
+    "en": "Apply for Ghorahi city services and building map passes, and see fees and papers needed.",
+    "ne": "घोराही उपमहानगरका सेवा र नक्सा पासका लागि निवेदन दिने, दस्तुर र कागजात हेर्ने।"
+   },
+   "office": {
+    "id": "ghorahi",
+    "en": "Ghorahi Upamahanagarpalika",
+    "ne": "घोराही उप-महानगरपालिका, नगर कार्यपालिकाको कार्यालय"
+   },
+   "by": "",
+   "url": "https://eservice.ghorahimun.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Service fees, time and papers needed.",
+    "ne": "सेवाको दस्तुर, समय र चाहिने कागजात।"
+   },
+   "account": "in",
+   "service": "",
+   "kw": "ghorahi digital palika naksa pass घोराही डिजिटल पालिका नक्सा",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://ghorahimun.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "nepalgunj-sifarish",
+   "sdoc": "",
+   "for": "office",
+   "name": "Nepalgunj Sifarish System",
+   "name_ne": "सिफारिस प्रणाली",
+   "what": {
+    "en": "Ward offices prepare recommendation letters.",
+    "ne": "वडा कार्यालयले सिफारिस पत्र तयार गर्ने।"
+   },
+   "office": {
+    "id": "nepalgunj",
+    "en": "Nepalgunj Upamahanagarpalika",
+    "ne": "नेपालगञ्‍ज उपमहानगरपालिका"
+   },
+   "by": "",
+   "url": "https://sifarish.nepalgunjmun.gov.np/login",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "nepalgunj sifarish ward सिफारिस नेपालगन्ज वडा",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://nepalgunjmun.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "bhaktapur-tax",
+   "sdoc": "",
+   "for": "public",
+   "name": "Bhaktapur Revenue Portal",
+   "name_ne": "भक्तपुर नगरपालिकाको राजश्व पोर्टल",
+   "what": {
+    "en": "Revenue and tax portal of Bhaktapur Municipality.",
+    "ne": "भक्तपुर नगरपालिकाको राजस्व र करसम्बन्धी काम गर्ने।"
+   },
+   "office": {
+    "id": "lg-bhaktapurmun",
+    "en": "Bhaktapur Municipality",
+    "ne": "भक्तपुर नगरपालिका"
+   },
+   "by": "",
+   "url": "https://tax.bhaktapurmun.gov.np",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "bhaktapur tax revenue rajaswa भक्तपुर कर राजस्व",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://bhaktapurmun.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "hello-cm-sudurpashchim",
+   "sdoc": "",
+   "for": "public",
+   "name": "Hello CM, Sudurpashchim",
+   "name_ne": "हेलो सिएम (गुनासो व्यवस्थापन प्रणाली)",
+   "what": {
+    "en": "Complaints to the Chief Minister of Sudurpashchim Province, and the ones made public.",
+    "ne": "सुदूरपश्चिमका मुख्यमन्त्रीलाई गुनासो गर्ने र सार्वजनिक गुनासो हेर्ने।"
+   },
+   "office": {
+    "id": "sudurpashchim-ocmcm",
+    "en": "Office of the Chief Minister and Council of Ministers (Sudurpashchim Province)",
+    "ne": "मुख्यमन्त्री तथा मन्त्रिपरिषद्को कार्यालय, सुदूरपश्चिम प्रदेश"
+   },
+   "by": "",
+   "url": "https://hellocm.sudurpashchim.gov.np/",
+   "opened": true,
+   "free": {
+    "en": "Complaint counts and published complaints.",
+    "ne": "गुनासोको सङ्ख्या र सार्वजनिक गुनासो।"
+   },
+   "account": "",
+   "service": "",
+   "kw": "hello cm sudurpashchim chief minister gunaso हेलो सिएम मुख्यमन्त्री सुदूरपश्चिम गुनासो",
+   "short": "Hello CM",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://hellocm.sudurpashchim.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "gantabya-karnali",
+   "sdoc": "",
+   "for": "public",
+   "name": "Gantabya Karnali",
+   "name_ne": "",
+   "what": {
+    "en": "Find places to visit, stay and eat in Karnali and plan a trip.",
+    "ne": "कर्णालीमा घुम्ने, बस्ने र खाने ठाउँ खोज्ने र यात्रा योजना बनाउने।"
+   },
+   "office": {
+    "id": "karnali-moitfe",
+    "en": "Ministry of Industry, Tourism, Forest and Environment, Karnali Province",
+    "ne": "उद्योग (कर्णाली प्रदेश)"
+   },
+   "by": "",
+   "url": "",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "gantabya karnali tourism travel गन्तव्य कर्णाली पर्यटन घुम्ने",
+   "short": "",
+   "kind": "app",
+   "android": "",
+   "ios": "https://apps.apple.com/app/gantabya-karnali/id1640032151",
+   "src": "https://apps.apple.com/app/gantabya-karnali/id1640032151",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "bagamati-assembly-app",
+   "sdoc": "",
+   "for": "public",
+   "name": "Bagamati Provincial Assembly",
+   "name_ne": "",
+   "what": {
+    "en": "Follow the Bagamati Province Assembly and watch its videos.",
+    "ne": "बागमती प्रदेश सभाको गतिविधि र भिडियो हेर्ने।"
+   },
+   "office": {
+    "id": "bagmati-assembly",
+    "en": "Bagamati Province Assembly (Bagmati Province)",
+    "ne": "बागमती प्रदेश सभा, प्रदेश सभा सचिवालय"
+   },
+   "by": "",
+   "url": "",
+   "opened": true,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "bagmati bagamati pradesh sabha assembly बागमती प्रदेश सभा",
+   "short": "",
+   "kind": "app",
+   "android": "https://play.google.com/store/apps/details?id=np.gov.bagmati.provincialassembly",
+   "ios": "https://apps.apple.com/app/bagamati-provience-assembly/id6472883838",
+   "src": "https://play.google.com/store/apps/details?id=np.gov.bagmati.provincialassembly",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "lumbini-assembly-library",
+   "sdoc": "",
+   "for": "public",
+   "name": "Lumbini Assembly E-Library",
+   "name_ne": "ई-पुस्तकालय",
+   "what": {
+    "en": "Read documents in the Lumbini Province Assembly library.",
+    "ne": "लुम्बिनी प्रदेश सभाको पुस्तकालयका सामग्री हेर्ने।"
+   },
+   "office": {
+    "id": "lumbini-assembly",
+    "en": "Provincial Assembly, Lumbini Province",
+    "ne": "प्रदेश सभा सचिवालय, लुम्बिनी प्रदेश"
+   },
+   "by": "",
+   "url": "http://elibrary.assembly.lumbini.gov.np/",
+   "opened": false,
+   "free": null,
+   "account": "",
+   "service": "",
+   "kw": "lumbini pradesh sabha library लुम्बिनी प्रदेश सभा पुस्तकालय",
+   "short": "",
+   "kind": "web",
+   "android": "",
+   "ios": "",
+   "src": "https://assembly.lumbini.gov.np/",
+   "read_on": "2026-12-30",
+   "min": "other"
+  },
+  {
+   "slug": "digital-parliament-mps",
+   "sdoc": "",
+   "for": "office",
+   "name": "Digital Parliament for MPs",
+   "name_ne": "",
+   "what": {
+    "en": "Members of the Federal Parliament follow sittings, bills and notices.",
+    "ne": "सङ्घीय संसद्का सदस्यले बैठक, विधेयक र सूचना हेर्ने।"
+   },
+   "office": {
+    "id": "",
+    "en": "Federal Parliament Secretariat",
+    "ne": "संघीय संसद सचिवालय"
+   },
+   "by": "",
+   "url": "",
+   "opened": true,
+   "free": null,
+   "account": "in",
+   "service": "",
+   "kw": "parliament mp sansad सांसद संसद डिजिटल पार्लियामेन्ट",
+   "short": "",
+   "kind": "app",
+   "android": "https://play.google.com/store/apps/details?id=com.mp.parliament",
+   "ios": "",
+   "src": "https://play.google.com/store/apps/details?id=com.mp.parliament",
+   "read_on": "2026-12-30",
    "min": "other"
   },
   {

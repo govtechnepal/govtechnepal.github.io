@@ -1320,6 +1320,9 @@
   var LG_KIND = /^(rural|municipality|mun|sub-?metropolitan|metropolitan|city|palika|gaupalika|gaunpalika|gaupaalika|nagar|nagarpalika|mahanagarpalika|upamahanagarpalika|\u0917\u093E\u0909\u0901\u092A\u093E\u0932\u093F\u0915\u093E|\u0928\u0917\u0930\u092A\u093E\u0932\u093F\u0915\u093E)$/;
   function lgCore(text) { var t = tokens(text), c = t.filter(function (w) { return !LG_KIND.test(w); }); return c.length && c.length < t.length ? c : null; }
   function lgNamed(x, core) { if (x.c !== 'local') return false; for (var k = 0; k < 2; k++) { var w = norm(x.n[k]).replace(/[,()]/g, ' ').split(/\s+/); if (w[0] === core[0] && core.every(function (c) { return w.indexOf(c) >= 0 || norm(x.q).indexOf(c) >= 0; })) return true; } return false; }
+  /* a system typed by its own name, or by the word people use for it: "namaste pay", "mero sadak", "toll" */
+  function sysKey(s) { return norm(String(s || '').replace(/\([^)]*\)/g, ' ')).replace(/[^a-z0-9\u0900-\u097F]+/g, ' ').trim().replace(/ (mobile )?(app|\u090F\u092A)$/, ''); }
+  function sysNamed(names, key) { return !!names && names.split('|').some(function (n) { return sysKey(n) === key; }); }
   function search(keep) { return searchRun(keep, hit); }
   function plainer(toks) { var out = toks.filter(function (w) { return !N_STOP[w] && !S_FILL[w]; }); return out.length && out.length < toks.length ? out : null; }
   function searchRun(keep, M, less) {
@@ -1330,6 +1333,9 @@
     var total = 0, low = norm(text);
     var nd = DATA ? needsFor(text) : [], ndTop = nd.length && (nd[0].cov >= 1 || (nd[0].cov >= 0.5 && toks.length > 2 && !DATA.offices.some(function (x) { return M(x.q, toks); })));  /* a need that fits most of a longer sentence leads too */
     if (ndTop && DATA.offices.some(function (x) { return norm(x.n[0]) === low || norm(x.n[1]) === low; })) ndTop = false;   /* the full name of an office leads to the office */
+    var idx = loadIndex(), sk = sysKey(text), lead = sk.length > 2 && M === hit ? idx.filter(function (r) { return r[0] === 'systems' && sysNamed(r[6], sk); })[0] : null;
+    if (lead && (!PAGES.systems || (DATA && DATA.offices.some(function (x) { return sysKey(x.n[0]) === sk || sysKey(x.n[1]) === sk; })) || nd.some(function (r) { return r.n.to.svc && r.n.t.some(function (z) { return sysKey(z).indexOf(sk) >= 0; }); }))) lead = null;
+    if (lead) { var lp = PAGES.systems, la = item(lp.i, lead[1], lead[2], lp.tone, resultHref('systems', lp, lead)); pop.appendChild(group(lp.t, 1)); pop.appendChild(la); total++; }
     function showNeeds() { pop.appendChild(group(C.s_need, nd.length)); total += nd.length; nd.forEach(function (r) { pop.appendChild(needItem(r, text)); }); }
     if (ndTop) showNeeds();
     /* places */
@@ -1366,9 +1372,9 @@
       withData(function () { if (q.value.trim() === text) search(true); });
     }
     /* everything else: organisations, initiatives, policies, budget, open source */
-    var idx = loadIndex(), groups = {};
+    var groups = {};
     var shown = {}; nd.forEach(function (r) { shown[needGo(r).href] = 1; });   /* what stands under the need is not listed a second time */
-    idx.forEach(function (r) { if (M(r[4], toks) && !((r[5] || r[0] === 'forms' || r[0] === 'postal') && PAGES[r[0]] && shown[resultHref(r[0], PAGES[r[0]], r)])) { (groups[r[0]] = groups[r[0]] || []).push(r); total++; } });
+    idx.forEach(function (r) { if (r !== lead && M(r[4], toks) && !((r[5] || r[0] === 'forms' || r[0] === 'postal') && PAGES[r[0]] && shown[resultHref(r[0], PAGES[r[0]], r)])) { (groups[r[0]] = groups[r[0]] || []).push(r); total++; } });
     Object.keys(PAGES).forEach(function (pid) {
       var rws = groups[pid]; if (!rws) return;
       var p = PAGES[pid];
@@ -1989,6 +1995,14 @@
       var pg = { policies: 1, initiatives: 1, 'open-source': 1, organisations: 1, highlighted: 1, systems: 1 }[top[0]] && PAGES[top[0]] ? top[0] : null;
       if (pg && got.length > 3) acts(b).appendChild(pageLink('btn sm line', 'policy', P(U.distgo), pg, ''));
     }
+    /* nothing else has it: the words a system is also looked for by */
+    function byWords(keys) {
+      if (!keys.length) return [];
+      return A.lst.filter(function (e) {
+        if (!e[9]) return false; if (!e.k) e.k = words(e[9] + ' ' + e[1] + ' ' + e[2] + ' ' + e[3] + ' ' + e[4]);
+        return keys.every(function (k) { return e.k.some(function (z) { return nMatch(k, z) >= 0.9; }); });
+      }).map(function (e) { return { e: e, sc: 0.8 }; });
+    }
     function sayNone(b, cand) {
       var c = (cand || []).slice(0, 3).map(function (x) { return { t: P(x.t.n), go: x.t.id }; });
       lead(b, c.length ? P(U.near) : P(U.none));
@@ -2027,6 +2041,9 @@
         r.used = []; saySubject(b, st, as.length ? as : [ctx.a || 'about'], r, pl, done); return;
       }
       var keys = r.key, offs = offices(keys), lst = listed(keys);
+      /* a system asked for by its own name */
+      var sk = sysKey(text), own = sk.length > 2 && !DATA.offices.some(function (x) { return sysKey(x.n[0]) === sk || sysKey(x.n[1]) === sk; }) && !(top && top.t.svc && top.t.n.some(function (z) { return sysKey(z).indexOf(sk) >= 0; })) && A.lst.filter(function (e) { return e[0] === 'systems' && sysNamed(e[8], sk); })[0];
+      if (own) { sayListed(b, [{ e: own, sc: 1 }]); done(); return; }
       /* one common word inside a long title is not an answer */
       if (keys.length === 1) { lst = lst.filter(function (g) { return g.sc >= 0.8; }); if (offs.length > 12 && offs[0].sc < 0.9 && !INST.test(text)) offs = []; }
       var nOff = offs.length ? keys.length : 0, nLst = lst.length ? keys.length : 0, nTop = top ? top.key + (top.t.slot || top.t.pv || top.t.id === 'voter' ? pl.used.length : 0) : 0;
@@ -2070,6 +2087,7 @@
       }
       ctx.slot = '';
       if (as[0] === 'contact' && !keys.length) { saySubject(b, TOP.site, ['contact'], null, {}); done(); return; }
+      var bw = byWords(keys); if (bw.length) { sayListed(b, bw); done(); return; }
       sayNone(b, cand.filter(function (c) { return c.key && c.sc >= 0.8; })); done();
     }
 

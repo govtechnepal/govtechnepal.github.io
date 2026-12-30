@@ -96,6 +96,10 @@ def credits(site):
     return "".join(f'<li><b>{e(v[site.lang])}</b>: <a href="{e(v["src"])}" target="_blank" rel="noopener">{e(v["src"].split("//")[-1].split("/")[0].replace("www.", ""))}</a></li>' for v in LG["logos"].values())
 
 
+ALIAS = {"n-tag": ["toll", "road toll", "toll tax", "toll fee", "ntag", "entag", "antag", "fastag", "टोल", "सडक टोल", "टोल ट्याक्स", "टोल शुल्क", "एनट्याग", "एन ट्याग"],
+         "rbb-digital-sansar": ["rbb", "rbb mobile banking", "digital sansar", "digitalsansar"], "ipo-result": ["ipo result", "ipo results", "आईपीओ नतिजा"]}  # the words people type for it, beside its name
+
+
 def short(x):
     """The short name in brackets at the end of the registered name, or the one given in the data."""
     m = re.search(r"\(([A-Za-z][A-Za-z0-9-]{1,11})\)\s*$", x["name"])
@@ -135,7 +139,7 @@ def view(site, icon, asset_v):
         kw = " ".join([x["name"], x["name_ne"], x["what"]["en"], x["what"]["ne"], x["office"]["en"], x["office"]["ne"], x["kw"], x.get("short", ""), x["url"].split("//")[-1]])
         kw = " ".join([kw, x["name"].replace("-", " "), x["name"].replace("-", "")]).lower() if "-" in x["name"] else kw.lower()
         tiles.append(f'<a class="sy-tile" data-for="{x["for"]}" data-min="{x["min"]}"{" data-app" if x["android"] or x["ios"] else ""} data-s="{e(kw)}" href="systems/{x["slug"]}.html">{logo(site, x["slug"], icon, "sy-l")}<b>{tl(site, a)}</b><small>{e(site.pick(x["what"]))}</small><i>{tl(site, o)}</i></a>')
-        site.index.append(["systems", a[0], o[0], x["slug"], kw])
+        site.index.append(["systems", a[0], o[0], x["slug"], kw, "", "|".join([x["name"], *([x["name_ne"]] if x["name_ne"] else []), *ALIAS.get(x["slug"], [])])])
     note = t("note").format(d=site.date(SRC["read_on"]), r=num(REG), m=num(len(SYS) - REG))
     src = SRC["url_ne"] if site.lang == "ne" else SRC["url"]
     base = site.base

@@ -3309,6 +3309,16 @@
    "en": "General Post Office, Kathmandu",
    "ne": "गोश्वारा हुलाक कार्यालय, काठमाडौं"
   },
+  "lg-budhanilkanthamun": {
+   "for": [
+    "lg-budhanilkanthamun"
+   ],
+   "w": 159,
+   "h": 120,
+   "src": "https://ebps.budhanilkanthamun.gov.np/",
+   "en": "Budhanilakantha Nagarpalika, Kathmandu",
+   "ne": "बुढानिलकण्ठ नगरपालिका, काठमाण्डौं"
+  },
   "immigration": {
    "for": [
     "immigration",
@@ -4567,7 +4577,6 @@
     "lg-shivapurimun",
     "lg-suryagadhimun",
     "lg-tarakeshwormun",
-    "lg-budhanilkanthamun",
     "lg-shankharapurmun",
     "lg-namobuddhamun",
     "lg-khanikholamun",

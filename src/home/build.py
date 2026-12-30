@@ -2239,7 +2239,7 @@ def build_ask(en, ne):
     lst = [[x["c"], x["name"], x.get("name_ne") or x["name"], x.get("by") or "", x.get("by_ne") or x.get("by") or "", x["url"], x.get("summary") or "", x.get("summary_ne") or x.get("summary") or ""] for x in raw("entries.json")["entries"] if x["c"] != "policies"]
     lst += [["policies", x["name"], x.get("name_ne") or x["name"], " \u00b7 ".join(v for v in (STAGES[x["stage"]][0], x.get("by")) if v), " \u00b7 ".join(v for v in (STAGES[x["stage"]][1], x.get("by_ne") or x.get("by")) if v), x["url"]] for x in raw("policies.json")["entries"]]
     # the government's own systems and apps
-    lst += [["systems", x["name"], x["name_ne"] or x["name"], x["office"]["en"], x["office"]["ne"] or x["office"]["en"], x["url"] or x["android"] or x["ios"] or (SY.SRC["url"] + "/" + x["sdoc"] if x["sdoc"] else x["src"]), x["what"]["en"], x["what"]["ne"]] for x in SY.SYS]
+    lst += [["systems", x["name"], x["name_ne"] or x["name"], x["office"]["en"], x["office"]["ne"] or x["office"]["en"], x["url"] or x["android"] or x["ios"] or (SY.SRC["url"] + "/" + x["sdoc"] if x["sdoc"] else x["src"]), x["what"]["en"], x["what"]["ne"], "|".join([x["name"], x["name_ne"], *SY.ALIAS.get(x["slug"], [])]), x["kw"]] for x in SY.SYS]
     kb = {"faq": faq, "svc": sv, "top": top, "asp": ask_kb.ASPECTS, "noun": ask_kb.NOUN, "amb": ask_kb.AMBIG, "start": ask_kb.START, "ui": ask_kb.UI, "lst": lst}
     js = ("/* GovTech Nepal: what the helper answers from. Written by scripts/build.py, do not edit by hand. */\n"
           "window.GTN_ASK=" + json.dumps(kb, ensure_ascii=False, separators=(",", ":")) + ";\n")

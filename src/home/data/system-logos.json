@@ -508,6 +508,48 @@
     "census-results"
    ]
   },
+  "app-adbl-smart-plus": {
+   "en": "ADBL Smart Plus",
+   "ne": "ADBL Smart Plus",
+   "src": "https://apps.apple.com/us/app/adbl-smart-plus/id1250774732",
+   "w": 180,
+   "h": 180,
+   "for": [
+    "adbl-smart-plus",
+    "adbl-online-account",
+    "adbl-vacancy"
+   ]
+  },
+  "app-adbl-kisan": {
+   "en": "ADBL Kisan",
+   "ne": "ADBL Kisan",
+   "src": "https://apps.apple.com/us/app/adbl-kisan/id1577137133",
+   "w": 180,
+   "h": 180,
+   "for": [
+    "adbl-kisan"
+   ]
+  },
+  "app-nbl-banksmart-xp": {
+   "en": "NBL BankSmart XP",
+   "ne": "NBL BankSmart XP",
+   "src": "https://play.google.com/store/apps/details?id=com.f1soft.nepalmobilebanking",
+   "w": 220,
+   "h": 220,
+   "for": [
+    "nbl-banksmart-xp"
+   ]
+  },
+  "app-rjbcl-app": {
+   "en": "Rastriya Jeewan Beema Company App",
+   "ne": "Rastriya Jeewan Beema Company App",
+   "src": "https://play.google.com/store/apps/details?id=np.gov.rbs",
+   "w": 220,
+   "h": 220,
+   "for": [
+    "rjbcl-app"
+   ]
+  },
   "app-llrp": {
    "en": "Local Level Revenue Portal (LLRP)",
    "ne": "Local Level Revenue Portal (LLRP)",
@@ -555,7 +597,8 @@
    "w": 214,
    "h": 214,
    "for": [
-    "meroshare"
+    "meroshare",
+    "ipo-result"
    ]
   },
   "app-rbb-digital-sansar": {
@@ -565,7 +608,11 @@
    "w": 177,
    "h": 177,
    "for": [
-    "rbb-digital-sansar"
+    "rbb-digital-sansar",
+    "rbb-online-account",
+    "rbb-recruitment",
+    "rbb-account-converter",
+    "rbb-grievance"
    ]
   },
   "app-immigration-app": {
@@ -596,6 +643,48 @@
    "h": 218,
    "for": [
     "nepal-epassport"
+   ]
+  },
+  "app-my-health-app": {
+   "en": "My Health, My Responsibility",
+   "ne": "My Health, My Responsibility",
+   "src": "https://apps.apple.com/np/app/my-health-my-responsibility/id6839519691",
+   "w": 180,
+   "h": 180,
+   "for": [
+    "my-health-app"
+   ]
+  },
+  "app-hib-enrollment-app": {
+   "en": "Hib Enrollment",
+   "ne": "Hib Enrollment",
+   "src": "https://play.google.com/store/apps/details?id=np.com.tinker.hibenrollment",
+   "w": 220,
+   "h": 220,
+   "for": [
+    "hib-enrollment-app"
+   ]
+  },
+  "app-patan-hospital-app": {
+   "en": "Patan Hospital App",
+   "ne": "Patan Hospital App",
+   "src": "https://play.google.com/store/apps/details?id=com.patan.meronetwork",
+   "w": 220,
+   "h": 220,
+   "for": [
+    "patan-hospital-app"
+   ]
+  },
+  "app-bpkihs-app": {
+   "en": "B.P. Koirala Institute of H.S.",
+   "ne": "B.P. Koirala Institute of H.S.",
+   "src": "https://play.google.com/store/apps/details?id=com.bpkihs",
+   "w": 220,
+   "h": 220,
+   "for": [
+    "bpkihs-app",
+    "hello-bpkihs",
+    "bpkihs-dashboard"
    ]
   },
   "sys-ewars": {
@@ -682,6 +771,16 @@
     "radio-nepal-app"
    ]
   },
+  "app-nttv": {
+   "en": "NTTV",
+   "ne": "NTTV",
+   "src": "https://play.google.com/store/apps/details?id=np.com.networktv.nttv",
+   "w": 220,
+   "h": 220,
+   "for": [
+    "nttv"
+   ]
+  },
   "app-nepal-weather-official": {
    "en": "Nepal Weather Official",
    "ne": "Nepal Weather Official",
@@ -762,6 +861,27 @@
     "ktm-public-transport"
    ]
   },
+  "app-mero-sadak": {
+   "en": "Mero Sadak",
+   "ne": "मेरो सडक",
+   "src": "https://play.google.com/store/apps/details?id=com.mstech.merosadak.app",
+   "w": 220,
+   "h": 220,
+   "for": [
+    "mero-sadak"
+   ]
+  },
+  "sys-n-tag": {
+   "en": "N-Tag",
+   "ne": "एन-ट्याग",
+   "src": "https://ntag.rbn.org.np/",
+   "w": 440,
+   "h": 142,
+   "for": [
+    "n-tag"
+   ],
+   "ground": "own"
+  },
   "app-nea-official": {
    "en": "NEA Official",
    "ne": "NEA Official",
@@ -800,6 +920,16 @@
    "h": 218,
    "for": [
     "merokitta"
+   ]
+  },
+  "app-pragya-shabdakosh": {
+   "en": "Pragya Nepali Brihat Shabdakosh",
+   "ne": "प्रज्ञा नेपाली बृहत् शब्दकोश",
+   "src": "https://apps.apple.com/np/app/id1519419570",
+   "w": 181,
+   "h": 181,
+   "for": [
+    "pragya-shabdakosh"
    ]
   },
   "app-nepal-airlines-booking": {
@@ -862,6 +992,76 @@
     "bethanchowk-app"
    ]
   },
+  "app-kmc-app": {
+   "en": "Kathmandu Metropolitan (KaMaPa App)",
+   "ne": "का.म.पा एप",
+   "src": "https://play.google.com/store/apps/details?id=co.cellapp.smartpalika.kathmandumetropolitancity",
+   "w": 220,
+   "h": 220,
+   "for": [
+    "kmc-app"
+   ]
+  },
+  "app-kmc-metro-mart": {
+   "en": "Metro Mart",
+   "ne": "मेट्रो मार्ट",
+   "src": "https://play.google.com/store/apps/details?id=com.kathmandu_metropolitan.mertormart",
+   "w": 220,
+   "h": 220,
+   "for": [
+    "kmc-metro-mart"
+   ]
+  },
+  "app-kmc-smart-toilet": {
+   "en": "KMC Smart Toilet",
+   "ne": "सार्वजनिक शौचालय",
+   "src": "https://play.google.com/store/apps/details?id=co.cellapp.sp.kmctoilet",
+   "w": 220,
+   "h": 220,
+   "for": [
+    "kmc-smart-toilet"
+   ]
+  },
+  "app-rojgar-pokhara": {
+   "en": "Business Promotion Center and Rojgar Pokhara",
+   "ne": "व्यवसाय प्रवर्द्धन केन्द्र",
+   "src": "https://play.google.com/store/apps/details?id=com.bpc.jobapp.bpc",
+   "w": 220,
+   "h": 220,
+   "for": [
+    "rojgar-pokhara"
+   ]
+  },
+  "app-gantabya-karnali": {
+   "en": "Gantabya Karnali",
+   "ne": "Gantabya Karnali",
+   "src": "https://apps.apple.com/np/app/gantabya-karnali/id1640032151",
+   "w": 180,
+   "h": 180,
+   "for": [
+    "gantabya-karnali"
+   ]
+  },
+  "app-bagamati-assembly-app": {
+   "en": "Bagamati Provincial Assembly",
+   "ne": "Bagamati Provincial Assembly",
+   "src": "https://play.google.com/store/apps/details?id=np.gov.bagmati.provincialassembly",
+   "w": 220,
+   "h": 220,
+   "for": [
+    "bagamati-assembly-app"
+   ]
+  },
+  "app-digital-parliament-mps": {
+   "en": "Digital Parliament for MPs",
+   "ne": "Digital Parliament for MPs",
+   "src": "https://play.google.com/store/apps/details?id=com.mp.parliament",
+   "w": 220,
+   "h": 220,
+   "for": [
+    "digital-parliament-mps"
+   ]
+  },
   "sys-parliament-library": {
    "en": "Federal Parliament Secretariat Library",
    "ne": "संसद् पुस्तकालय",
@@ -893,6 +1093,58 @@
     "nso-microdata",
     "census-2021"
    ]
+  },
+  "x-nbl-online-account": {
+   "en": "Nepal Bank Limited",
+   "ne": "नेपाल बैंक लिमिटेड",
+   "src": "https://online.nepalbank.com.np/",
+   "w": 267,
+   "h": 67,
+   "for": [
+    "nbl-online-account",
+    "nbl-demat",
+    "nbl-online-fd",
+    "nbl-apply-loan",
+    "nbl-jobs",
+    "nbl-grievance"
+   ]
+  },
+  "x-rjbcl": {
+   "en": "Rastriya Jeewan Beema Company Limited",
+   "ne": "राष्ट्रिय जीवन बीमा कम्पनी लिमिटेड",
+   "src": "https://rbs.gov.np/introduction",
+   "w": 187,
+   "h": 115,
+   "for": [
+    "rjbcl-digital-hub",
+    "rjbcl-digital-claim",
+    "rjbcl-kyc",
+    "rjbcl-premium-calculator",
+    "beemapratibimba"
+   ]
+  },
+  "x-pahs": {
+   "en": "Patan Academy of Health Sciences (Patan Hospital)",
+   "ne": "पाटन स्वास्थ्य विज्ञान प्रतिष्ठान (पाटन अस्पताल)",
+   "src": "https://web.pahs.edu.np/",
+   "w": 81,
+   "h": 86,
+   "for": [
+    "patan-patient-portal",
+    "pahs-vacancy"
+   ]
+  },
+  "x-kanti-booking": {
+   "en": "Kanti Children Hospital",
+   "ne": "कान्ति बाल अस्पताल",
+   "src": "https://kantichildrenhospital.gov.np/",
+   "w": 310,
+   "h": 106,
+   "for": [
+    "kanti-booking",
+    "kanti-lab-report"
+   ],
+   "ground": "own"
   },
   "x-nhtc-tims": {
    "en": "National Health Training Centre",
@@ -1019,6 +1271,29 @@
     "edcd-dashboard"
    ]
   },
+  "x-ctevt-training-portal": {
+   "en": "Council for Technical Education and Vocational Training",
+   "ne": "प्राविधिक शिक्षा तथा व्यावसायिक तालिम परिषद्",
+   "src": "https://ctevt.org.np/trainingportal/public/",
+   "w": 62,
+   "h": 69,
+   "for": [
+    "ctevt-elearning",
+    "ctevt-jobs",
+    "ctevt-training-portal",
+    "ctevt-mapping"
+   ]
+  },
+  "x-nou": {
+   "en": "Nepal Open University",
+   "ne": "नेपाल खुला विश्वविद्यालय",
+   "src": "https://nou.edu.np/about-nou",
+   "w": 121,
+   "h": 119,
+   "for": [
+    "nou-elearning"
+   ]
+  },
   "x-nnl-catalogue": {
    "en": "Nepal National Library",
    "ne": "नेपाल राष्ट्रिय पुस्तकालय",
@@ -1031,17 +1306,6 @@
     "issn-nepal"
    ],
    "ground": "own"
-  },
-  "x-ctevt-training-portal": {
-   "en": "Council for Technical Education and Vocational Training",
-   "ne": "प्राविधिक शिक्षा तथा व्यावसायिक तालिम परिषद्",
-   "src": "https://ctevt.org.np/trainingportal/public/",
-   "w": 62,
-   "h": 69,
-   "for": [
-    "ctevt-training-portal",
-    "ctevt-mapping"
-   ]
   },
   "x-tu-student-portal": {
    "en": "Tribhuvan University, Office of the Controller of Examinations",
@@ -1209,6 +1473,27 @@
     "nasc-tms",
     "nasc-library"
    ]
+  },
+  "x-birendranagar-ebps": {
+   "en": "Birendranagar Municipality",
+   "ne": "बीरेन्द्रनगर नगरपालिका, सुर्खेत",
+   "src": "https://ebps.birendranagarmun.gov.np/",
+   "w": 254,
+   "h": 68,
+   "for": [
+    "birendranagar-ebps"
+   ]
+  },
+  "x-hello-cm-sudurpashchim": {
+   "en": "Office of the Chief Minister and Council of Ministers (Sudurpashchim Province)",
+   "ne": "मुख्यमन्त्री तथा मन्त्रिपरिषद्को कार्यालय, सुदूरपश्चिम प्रदेश",
+   "src": "https://ocmcm.sudurpashchim.gov.np/",
+   "w": 320,
+   "h": 104,
+   "for": [
+    "hello-cm-sudurpashchim"
+   ],
+   "ground": "own"
   },
   "x-digital-parliament": {
    "en": "Federal Parliament Secretariat",
