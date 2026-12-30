@@ -31,21 +31,30 @@ def clean(s):
     return " ".join(TRANS.sub(r"\1", str(s or "")).split())
 
 
-def tel_href(number, tel=""):
-    """A tel: address only when the number is one plain number; ranges and extensions are left as text."""
-    t = (tel or "").strip()
-    r = re.search(r"[0-9]{6,}(\s*-\s*[0-9]{2,3})$", str(number or "").translate(NE_ASCII).strip())
-    if r:  # 082591175-76 is two lines, 75 and 76: the link calls the first
-        t = re.sub(r"[^0-9+]", "", str(number).translate(NE_ASCII).strip()[:r.start(1)])
-    if not t:
-        n = str(number or "").translate(NE_ASCII)
-        if re.search(r"[/,;a-zA-Z\u0900-\u097F(]", n):
-            return ""
-        t = re.sub(r"[^0-9+]", "", n)
-    t = t.translate(NE_ASCII)
-    if re.fullmatch(r"[2-9][0-9]{5}", t):  # a landline written without its area code: shown, but a link would not connect from a mobile
+def whole(t):
+    """The dial target of one whole number: a short code, a toll-free line, a mobile, a landline with its area code, or a foreign
+    number with its country code; anything else gives "" (the directory's own rule, whole() in its scripts/merge.py)."""
+    d = re.sub(r"[\s\-+.]", "", t)
+    if not d.isdigit():
         return ""
-    return "tel:" + t if re.fullmatch(r"\+?[0-9]{4,15}", t) else ""
+    if d.startswith("00977"):
+        t, d = "+" + d[2:], d[2:]
+    if t.strip().startswith("+") or (d.startswith("977") and len(d) >= 10):
+        d = re.sub(r"^9770", "977", d)
+        if d.startswith("977"):
+            return "+" + d if re.fullmatch(r"977([1-9]\d{7}|9[678]\d{8})", d) else ""
+        return "+" + d if 9 <= len(d) <= 13 else ""
+    return d if re.fullmatch(r"\d{3,5}|0[1-9]\d{7}|9[678]\d{8}|1(66|80|81)0\d{7}|16180[1-9]\d{7}", d) else ""
+
+
+def tel_href(number, tel=None):
+    """A tel: address. The directory's `tel` is used as it stands: where it is empty the number is shown and not linked,
+    because it is not one whole number. Only a number that comes without that field is read here."""
+    if tel is None:
+        n = str(number or "").translate(NE_ASCII)
+        tel = "" if re.search(r"[/,;(a-zA-Z\u0900-\u097F]", n) else whole(n)
+    t = whole(str(tel).translate(NE_ASCII))
+    return "tel:" + t if t else ""
 
 
 def host(url):

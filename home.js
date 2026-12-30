@@ -1811,7 +1811,6 @@
     function phones(x) { return (x.tf || []).map(function (p) { return ['tf', p[1], p[2]]; }).concat((x.ph || []).map(function (p) { return ['phone', p[1], p[2]]; })); }
     /* a number as the card prints it, without the words around it */
     function short(v) { var m = /^[^(,;]*[0-9\u0966-\u096F]{2,}[^(,;]*/.exec(v.replace(/^\s*(\([^)]*\))/, function (z) { return z.replace(/[()]/g, ''); })); m = (m ? m[0] : v).trim(); return lang ? m : ascii(m); }
-    function dial(v) { var d = ascii(short(v)).replace(/[^0-9+]/g, ''); return d.length >= 3 && d.length <= 14 ? 'tel:' + d : ''; }
     /* an official form: a tap opens it, ready to fill in */
     function formCard(b, f) { var a = pageLink('ask-oc ask-ob', null, '', 'forms', 'f=' + f[0]); a.textContent = ''; a.appendChild(el('b', '', P(f[1]))); a.appendChild(el('small', '', P(f[2]))); a.appendChild(icon('arrow')); b.appendChild(a); }
     /* an office: its name opens the full card; under it the phone and the website */
@@ -1821,7 +1820,7 @@
       n.addEventListener('click', function () { openDlg(viewCard(x.i)); }); c.appendChild(n);
       if (!brief) {
         var r = el('div', 'ask-or');
-        phones(x).slice(0, 2).forEach(function (p) { var h = p[2] || dial(p[1]), a = h ? link('', 'phone', short(p[1]), h) : el('span'); if (!h) { a.appendChild(icon('phone')); a.appendChild(el('span', '', p[1])); } r.appendChild(a); });
+        phones(x).slice(0, 2).forEach(function (p) { var h = p[2], a = h ? link('', 'phone', short(p[1]), h) : el('span'); if (!h) { a.appendChild(icon('phone')); a.appendChild(el('span', '', short(p[1]))); } r.appendChild(a); });
         if (!phones(x).length && x.em) r.appendChild(link('', 'mail', x.em[0][1], 'mailto:' + x.em[0][1]));
         if (x.w) r.appendChild(link('', 'globe', host(x.w), x.w, true));
         if (r.firstChild) c.appendChild(r);
