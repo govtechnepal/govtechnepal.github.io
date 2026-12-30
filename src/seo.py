@@ -695,7 +695,7 @@ def tops(lang, D):
     btns = (f'<p class="op-more"><a class="btn line" href="{base}districts">{T(lang, "Offices by district", "जिल्लाअनुसार कार्यालय")}</a>'
             f'<a class="btn line" href="{base}offices">{T(lang, "Offices by kind", "किसिमअनुसार कार्यालय")}</a></p>')
     names = (f'<h2>{T(lang, "Go straight to a district", "सिधै जिल्लामा जानुहोस्")}</h2><ul class="lk lk-s">'
-             + "".join(f'<li><a href="{base}districts/{x[0]}">{esc(x[1 + k])}</a></li>' for x in sorted(D.d.values(), key=lambda x: x[1])) + "</ul>")
+             + "".join(f'<li><a href="{base}districts/{x[0]}">{esc(x[1 + k])}</a></li>' for x in sorted(D.d.values(), key=lambda x: x[1 + k])) + "</ul>")
     for name in ("map", "websites"):
         p = d / (name + ".html")
         t = re.sub(r"<!--places-->.*?<!--/places-->", "", read(p), flags=re.S)

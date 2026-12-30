@@ -5,7 +5,7 @@ form.pm-bar .sg-find{margin:0;max-width:none}
 .pm-fs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.55rem}
 .pm-f{display:block;min-width:0}
 .pm-f>span{display:block;font-size:.88rem;font-weight:600;color:var(--muted);margin-bottom:.15rem}
-.pm-f select{width:100%;min-height:44px;font:inherit;font-weight:600;font-size:1rem;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.35rem 1.7rem .35rem .7rem;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--primary) 50%),linear-gradient(135deg,var(--primary) 50%,transparent 50%);background-position:calc(100% - 1rem) 55%,calc(100% - .7rem) 55%;background-size:.32rem .32rem;background-repeat:no-repeat}
+.pm-f select{width:100%;font:inherit;font-size:1rem;color:var(--text)}
 .pm-f select:hover,.pm-f.on select{border-color:var(--primary)}
 .pm-f.on select{background-color:var(--tint)}
 .ph-t1{padding-bottom:1.6rem}
@@ -195,3 +195,4 @@ html[lang=ne] .pm-prop h2{font-family:Khand,Mukta,sans-serif;font-weight:700;fon
 .pm-prop li{border-top:1px solid var(--line);padding:.55rem 0;line-height:1.45}
 .pm-prop small{color:var(--muted);white-space:nowrap}
 @media (min-width:900px){.pm-prop li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.4rem}}
+@media (max-width:560px){.pm-fs{grid-template-columns:repeat(2,minmax(0,1fr))}.pm-fs>:first-child{grid-column:1/-1}}

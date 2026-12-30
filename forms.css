@@ -73,6 +73,13 @@
 .ff-t.opt{display:inline;border:0;width:auto;height:auto;vertical-align:baseline;border-radius:3px;box-shadow:0 0 0 1px #E9F0FD;line-height:inherit}
 .ff-t.opt[aria-checked=true]::after{content:none}
 .ff-t.opt[aria-checked=true]::before{content:"✓ ";font-weight:700;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols",sans-serif}
+@media screen{
+  .ff-page{--bmin:2.7em}
+  .ff-t.opt.sh{white-space:nowrap}
+}
+@media screen and (min-width:761px){   /* the fields of a line share the width that is left */
+  .ff-ps{display:flex;flex-wrap:wrap;gap:0 .5em;align-items:baseline}.ff-ps>.ff-p{display:flex;flex:1 1 auto;align-items:baseline;gap:.25em;min-width:0}.ff-ps>.ff-p>.ff-pl{flex:0 1 auto}.ff-ps>.ff-p>.ff-b:not(.bx){flex:1 1 auto;text-align:left}
+}
 @media screen{   /* a box to tick on the screen; the printed form keeps its own look */
   .ff-t.opt[aria-checked]::before{content:"";display:inline-block;width:.86em;height:.86em;margin:0 .32em 0 .12em;border:1.4px solid #003893;border-radius:2px;background:#fff center/86% no-repeat;vertical-align:-.1em}
   .ff-t.opt[aria-checked=true]::before{content:"";background-color:#003893;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.500'/%3E%3C/svg%3E")}
@@ -132,7 +139,9 @@ table.ff-tb{display:table}   /* home.css has a two-column grid of the name "two"
   .ff-tb.two>tbody>tr>td:empty{display:none}
   .ff-tw{overflow-x:auto}
   .ff-tb:not(.two):not(.abs):not(.solo){min-width:32rem}
-  .ff-p{display:flex;align-items:baseline;gap:.35em}.ff-p>.ff-pl{flex:0 1 auto;min-width:0}.ff-p>.ff-b:not(.bx){flex:1 1 5em;min-width:5em!important;text-align:left}   /* a label and its field on one line */
+  .ff-cm{display:none}.ff-cols.zip{flex-direction:column}.ff-cols.zip>div{display:contents}.ff-cols.zip .ff-l{padding-left:1.8em!important}
+  .ffv>[data-rel]{padding-bottom:6.5rem}.ff-main{padding-bottom:1.5rem}
+  .ff-p{display:flex;align-items:flex-end;gap:.35em}.ff-p>.ff-pl{flex:0 1 auto;min-width:0}.ff-p>.ff-b:not(.bx){flex:1 1 5em;min-width:5em!important;text-align:left}   /* a label and its field on one line */
   .ff-tb.wide:not(.abs){min-width:52rem}
   .ff-b,.ff-h{max-width:100%}
   .ff-cells i{width:1.5em;height:1.7em;line-height:1.75em}

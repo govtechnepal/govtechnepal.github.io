@@ -33,6 +33,7 @@
 @media (min-width:700px){.sp-one{padding:1.6rem 1.7rem 1.8rem}.pl h1,.fs h1{font-size:2.1rem}}
 .sp-one .sp{border:0;padding:0;background:none;box-shadow:none;border-radius:0}
 .one .crumbs>*,.op .crumbs>*{flex:none}
+.one .crumbs>a:not(:first-child),.op .crumbs>a:not(:first-child){flex:0 1 auto;display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .one .crumbs>:last-child,.op .crumbs>:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .op.pl{max-width:var(--maxw)}   /* lists use the width of the page, reading pages stay narrow */
 .pl h1+.lk{margin-top:1.1rem}

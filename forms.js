@@ -184,7 +184,7 @@ function next(e){var all=[].slice.call(view.querySelectorAll("[data-k],.ff-cells
 function blank(a,label){
   var b=el("span","ff-b"+(a.bx?" bx":a.open?" open":"")+(a.fill?" fill":""));b.setAttribute("contenteditable","true");b.setAttribute("role","textbox");b.setAttribute("tabindex","0");b.spellcheck=false;
   b.setAttribute("data-k",a.key);b.setAttribute("aria-label",label||S.blank);b.setAttribute("autocapitalize",a.caps?"characters":"off");b.setAttribute("enterkeyhint","next");b.lang=a.en?"en":"ne";
-  if(!a.fill)b.style.minWidth=(a.w*.52)+"em";
+  if(!a.fill)b.style.minWidth="max("+(a.w*.52)+"em,var(--bmin,0em))";
   var v=G.val(vals,a);if(v)b.textContent=v;if(a.hint){b.setAttribute("data-hint",a.hint);b.setAttribute("aria-placeholder",a.hint)}
   b.addEventListener("input",function(e){if(e.isComposing)return;take(b,a)});
   b.addEventListener("compositionend",function(){take(b,a)});
@@ -209,7 +209,7 @@ function atom(p,a,l,lab){
       bs.push(b);g.appendChild(b);if(i<a.choice.length-1){g.appendChild(document.createTextNode("/"));g.appendChild(document.createElement("wbr"))}});
     show();p.appendChild(g);return}
   if("box" in a||a.opt){var k=a.box||a.opt,dead=!k||a.dead,x=el("span",a.opt?"ff-t opt":"ff-t");
-    if(a.opt)x.textContent=a.t;if(dead){p.appendChild(x);return}
+    if(a.opt){x.textContent=a.t;if(a.t.trim().length<25)x.className+=" sh"}if(dead){p.appendChild(x);return}
     x.setAttribute("role","checkbox");x.tabIndex=0;x.setAttribute("aria-label",a.opt?a.t.trim():lab||S.blank);
     var set=function(){x.setAttribute("aria-checked",String(!!vals[k]))},tog=function(){vals[k]=vals[k]?0:1;set()};set();
     x.addEventListener("click",tog);x.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();tog()}});p.appendChild(x);return}
@@ -247,7 +247,8 @@ function pairs(l,p,fill){
   if(!ok)return;
   var w=null;[].slice.call(p.childNodes).forEach(function(n){var f=n.nodeType===1&&n.hasAttribute("data-k");
     if(!w){w=el("span","ff-p");w.appendChild(el("span","ff-pl"));p.insertBefore(w,n)}
-    if(f){w.appendChild(n);w=null}else w.firstChild.appendChild(n)})}
+    if(f){w.appendChild(n);w=null}else{var c=!w.firstChild.firstChild&&n.nodeType===3&&/^[\s,;]+/.exec(n.data);if(c&&w.previousSibling){w.firstChild.appendChild(el("span","ff-cm",c[0]));n.data=n.data.slice(c[0].length)}w.firstChild.appendChild(n)}});
+  p.classList.add("ff-ps")}
 function many(list,to){list.forEach(function(b){
   if(b.rule)return to.appendChild(el("div","ff-r"));
   if(b.bar)return to.appendChild(el("div","ff-bk"+(b.l?" l":""),b.bar));
@@ -256,7 +257,11 @@ function many(list,to){list.forEach(function(b){
   if(b.cols){var c=el("div","ff-cols"),tot=b.cols.reduce(function(n,k){return n+k[0]},0);b.cols.forEach(function(k,ki){var d=el("div",k[1].length?"":"empty");d.style.width=(k[0]/tot*100)+"%";
     var tk=k[1].length&&k[1].every(function(x){return x.gap!=null||x.p&&x.p.length===1&&"box" in x.p[0]}),was=b.cols[ki-1],say=tk&&was?was[1].filter(function(x){return x.p}).map(lineText):[],si=0;
     if(tk){k[1].forEach(function(x){d.appendChild(lineEl(x,x.p&&say[si++]))});d.className="tk";if(c.lastChild)c.lastChild.className="tkp"}else many(k[1],d);
-    c.appendChild(d)});return to.appendChild(c)}
+    c.appendChild(d)});
+    /* two columns of ticks: on a phone they follow one another in the order of the letters */
+    if(c.children.length===2&&b.cols.every(function(k){return k[1].length===b.cols[0][1].length&&k[1].every(function(x){return x.p&&x.p.some(function(a){return a.opt})})})){c.classList.add("zip");
+      [].forEach.call(c.children,function(d,i){[].forEach.call(d.children,function(x,j){x.style.order=j*2+i})})}
+    return to.appendChild(c)}
   if(b.table){var T=b.table,sum=T.w.reduce(function(n,v){return n+v},0),abs=T.abs||sum<40,t=el("table","ff-tb"+(abs?" abs":"")+(!abs&&T.w.length===1?" solo":!abs&&T.w.length===2?" two":!abs&&T.w.length>6?" wide":"")),cg=el("colgroup"),tb=el("tbody");
     T.w.forEach(function(w){var k=el("col");k.style.width=abs?(w*.78)+"em":(w/sum*100)+"%";cg.appendChild(k)});t.appendChild(cg);if(abs)t.style.width=(sum*.78)+"em";
     /* each cell is read out by its column's heading and its row */

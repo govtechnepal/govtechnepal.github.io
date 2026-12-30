@@ -1034,6 +1034,7 @@
       var cb = $('.cat-body', c); if (cb) { cb.insertBefore(none, cb.firstChild); cb.insertBefore(bar, cb.firstChild); }
     });
 
+    cats.forEach(few);
     if (tagBox) {
       var seen = [], stages = [];
       cards.forEach(function (c) {
