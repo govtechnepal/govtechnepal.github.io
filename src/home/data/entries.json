@@ -1,8 +1,8 @@
 {
  "notes": {
   "organisations": {
-   "en": "4 read on official sites and 2 ministries that are listed but not yet confirmed, because their own sites did not open for our reader. A logo is shown only where it was seen on the body's own site. Still to confirm: the Department of National ID and Civil Registration and other IT bodies.",
-   "ne": "४ वटा आधिकारिक साइटमा पढिएका र २ मन्त्रालय सूचीकृत तर पुष्टि हुन बाँकी, किनकि तिनका आफ्नै साइट हाम्रो पाठकमा खुलेनन्। निकायको आफ्नै साइटमा देखिएको लोगो मात्र देखाइएको छ। पुष्टि हुन बाँकी: राष्ट्रिय परिचयपत्र तथा पञ्जिकरण विभाग र अन्य सूचना प्रविधि निकाय।"
+   "en": "6 organisations, each read on its own official site on 28 Dec 2026. A logo is shown only where it was seen on the body's own site. Other IT bodies are in the list of offices.",
+   "ne": "६ निकाय, हरेक सन् २०२६ डिसेम्बर २८ मा आफ्नै आधिकारिक साइटमा पढिएको। निकायको आफ्नै साइटमा देखिएको लोगो मात्र देखाइएको छ। अरू सूचना प्रविधि निकाय कार्यालयको सूचीमा छन्।"
   },
   "initiatives": {
    "en": "8 read on their own official sites on 28 Dec 2026. Systems in the government's own registry have their own page, Government systems.",
@@ -156,16 +156,29 @@
    "tag": "Ministry",
    "by": "",
    "by_ne": "",
-   "summary": "Listed in the Nepal Government Directory at mosti.gov.np. The ministry's own site did not open for our reader, so its role and contacts are not confirmed here yet. The Budget Speech 2083/84 sets aside NPR 4 billion for science, technology and innovation.",
-   "summary_ne": "नेपाल सरकारका कार्यालयको निर्देशिकामा mosti.gov.np ठेगानासहित सूचीकृत। मन्त्रालयको आफ्नै साइट हाम्रो पाठकमा खुलेन, त्यसैले भूमिका र सम्पर्क यहाँ अझै पुष्टि भएको छैन। बजेट वक्तव्य २०८३/८४ ले विज्ञान, प्रविधि र नवप्रवर्तनका लागि रु. ४ अर्ब छुट्याएको छ।",
+   "summary": "The Budget Speech 2083/84 sets aside NPR 4 billion for science, technology and innovation.",
+   "summary_ne": "बजेट वक्तव्य २०८३/८४ ले विज्ञान, प्रविधि र नवप्रवर्तनका लागि रु. ४ अर्ब छुट्याएको छ।",
    "url": "https://mosti.gov.np/",
    "src": "Nepal Government Directory",
    "src_url": "https://govtechnepal.com/websites.html",
    "read_on": "2026-12-28",
    "featured": true,
-   "status": "unconfirmed",
    "keywords": "MOSTI MoSTI science technology",
-   "src_ne": "नेपाल सरकारका कार्यालयको निर्देशिका"
+   "src_ne": "नेपाल सरकारका कार्यालयको निर्देशिका",
+   "facts": [
+    {
+     "k": "phone",
+     "v": "०१-४२००५३९",
+     "v_ne": "",
+     "href": "tel:014200539"
+    },
+    {
+     "k": "email",
+     "v": "info@mosti.gov.np",
+     "v_ne": "",
+     "href": "mailto:info@mosti.gov.np"
+    }
+   ]
   },
   {
    "c": "organisations",
@@ -174,15 +187,28 @@
    "tag": "Ministry",
    "by": "",
    "by_ne": "",
-   "summary": "Listed in the Nepal Government Directory at moic.gov.np. Its own site did not open for our reader. The telecom regulator's site still links its line ministry as the Ministry of Communication and IT, so the current name is not confirmed here.",
-   "summary_ne": "नेपाल सरकारका कार्यालयको निर्देशिकामा moic.gov.np ठेगानासहित सूचीकृत। यसको आफ्नै साइट हाम्रो पाठकमा खुलेन। दूरसञ्चार प्राधिकरणको साइटले आफ्नो सम्बन्धित मन्त्रालयलाई अझै Ministry of Communication and IT भनी लिङ्क गरेको छ, त्यसैले हालको नाम यहाँ पुष्टि भएको छैन।",
+   "summary": "The ministry of the information and communication sector.",
+   "summary_ne": "सूचना तथा सञ्चार क्षेत्र हेर्ने मन्त्रालय।",
    "url": "https://moic.gov.np/",
    "src": "Nepal Government Directory",
    "src_url": "https://govtechnepal.com/websites.html",
    "read_on": "2026-12-28",
-   "status": "unconfirmed",
    "keywords": "MoIC MoCIT communication",
-   "src_ne": "नेपाल सरकारका कार्यालयको निर्देशिका"
+   "src_ne": "नेपाल सरकारका कार्यालयको निर्देशिका",
+   "facts": [
+    {
+     "k": "phone",
+     "v": "९७७-१-४२११५५६",
+     "v_ne": "",
+     "href": "tel:+97714211556"
+    },
+    {
+     "k": "email",
+     "v": "info@moic.gov.np",
+     "v_ne": "",
+     "href": "mailto:info@moic.gov.np"
+    }
+   ]
   },
   {
    "c": "organisations",
@@ -191,14 +217,26 @@
    "tag": "Office",
    "by": "",
    "by_ne": "",
-   "summary": "Runs Nepal e-GP, the national electronic government procurement system. Its own site did not open for our reader today, so no contacts are shown yet.",
-   "summary_ne": "राष्ट्रिय विद्युतीय सरकारी खरिद प्रणाली (Nepal e-GP) सञ्चालन गर्छ। यसको आफ्नै साइट आज हाम्रो पाठकमा खुलेन, त्यसैले सम्पर्क अझै देखाइएको छैन।",
+   "summary": "Runs Nepal e-GP, the national electronic government procurement system.",
+   "summary_ne": "राष्ट्रिय विद्युतीय सरकारी खरिद प्रणाली (Nepal e-GP) सञ्चालन गर्छ।",
    "url": "https://ppmo.gov.np/",
    "src": "bolpatra.gov.np",
    "src_url": "https://bolpatra.gov.np/",
    "read_on": "2026-12-28",
    "keywords": "PPMO tender bolpatra",
    "facts": [
+    {
+     "k": "phone",
+     "v": "९७७-०१-५९७१३०१",
+     "v_ne": "",
+     "href": "tel:+97715971301"
+    },
+    {
+     "k": "email",
+     "v": "info@ppmo.gov.np",
+     "v_ne": "",
+     "href": "mailto:info@ppmo.gov.np"
+    },
     {
      "k": "system",
      "v": "Nepal e-GP (bolpatra.gov.np)",
@@ -815,7 +853,7 @@
    "src_url": "https://github.com/openknowledgenp/localboundaries",
    "read_on": "2026-12-28",
    "meta": "MIT · 16 stars · 6 forks",
-   "logo": "oss-open-knowledge-nepal.png"
+   "logo": "oss-open-knowledge-nepal-w.png"
   },
   {
    "c": "open-source",
@@ -831,7 +869,7 @@
    "src_url": "https://github.com/Know-Nepal/government-websites",
    "read_on": "2026-12-28",
    "meta": "MIT · 11 stars · 26 forks",
-   "logo": "oss-know-nepal.png"
+   "logo": "oss-know-nepal-w.png"
   },
   {
    "c": "open-source",

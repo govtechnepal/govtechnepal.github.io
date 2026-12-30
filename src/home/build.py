@@ -225,6 +225,10 @@ class Site:
         self.counts["systems"] = len(SY.SYS)
         self.postal_towns = json.loads((DATA / "postal_towns.json").read_text(encoding="utf-8"))
         self.index = []
+        self.host_logo = {}   # the site of an office and its logo
+        for o in self.d["offices"]:
+            if o.get("website") and OF.LOGO.get(o["id"]):
+                self.host_logo.setdefault(urlparse(o["website"]).netloc.replace("www.", ""), OF.LOGO[o["id"]])
         self.map = load("map.json")
         self.map_names = {x["name"] for x in self.map["districts"]}
         self.dmap = {x["name"]: x for x in self.map["districts"]}
@@ -437,7 +441,11 @@ class Site:
         url = x.get("url", "")
         host = urlparse(url).netloc.replace("www.", "") if url else ""
         unc = x.get("status") == "unconfirmed"
-        logo = f'<span class="org-logo has"><img src="{self.base}assets/logos/{x["logo"]}" width="64" height="64" alt="" loading="lazy"></span>' if x.get("logo") else ""
+        logo = f'<span class="org-logo has{" w" if x["logo"].endswith("-w.png") else ""}"><img src="{self.base}assets/logos/{x["logo"]}" width="64" height="64" alt="" loading="lazy"></span>' if x.get("logo") else ""
+        if not logo and cid in ("organisations", "initiatives", "open-source"):
+            k = self.host_logo.get(host)
+            logo = (f'<span class="org-logo has{" w" if OF.wide(OF.LOGOS[k]) else ""}"><img src="{self.base}assets/off/{k}.webp" alt="" width="{OF.LOGOS[k]["w"]}" height="{OF.LOGOS[k]["h"]}" loading="lazy" decoding="async"></span>' if k
+                    else f'<span class="org-logo"><span class="ico">{icon("code" if cid == "open-source" else "server")}</span></span>')
         stage = STAGES[x["stage"]][self.L] if x.get("stage") in STAGES else ""
         pills = ((f'<span class="pill">{e(tag_show)}</span>' if tag_show else "") + (f'<span class="pill stage sg-{x["stage"]}">{e(stage)}</span>' if stage else "")
                  + (f'<span class="st st-unconfirmed">{icon("alert")}{s("st_unconfirmed")}</span>' if unc else ""))
@@ -447,12 +455,14 @@ class Site:
             rows.append(f'<div><dt>{s(key)}</dt><dd>{e(by)}</dd></div>')
         for f in facts:
             v = e((f.get("v_ne") or f["v"]) if lang == "ne" else f["v"])
+            if f["k"] in ("phone", "fax"):
+                v = OF.digits(v, lang)
             if f.get("href"):
                 ext = "" if f["href"].startswith(("tel:", "mailto:")) else ' rel="noopener" target="_blank"'
                 v = f'<a href="{e(f["href"])}"{ext}>{v}</a>'
             rows.append(f'<div><dt>{s("i_" + f["k"])}</dt><dd>{v}</dd></div>')
         if x.get("meta"):
-            rows.append(f'<div><dt>{s("i_repo")}</dt><dd>{e(x["meta"])}</dd></div>')
+            rows.append(f'<div><dt>{s("i_repo")}</dt><dd>{e(self.repo_line(x["meta"]))}</dd></div>')
         if x.get("contrib"):
             who = s("nb_name") if x["contrib"] == "Niraj Bhusal" else x["contrib"]
             who = f'<a href="{e(x["contrib_url"])}" rel="noopener" target="_blank">{e(who)}</a>' if x.get("contrib_url") else e(who)
@@ -558,7 +568,7 @@ class Site:
         fl = f' lang="{first_lang}"' if first_lang != self.lang else ""
         facts = []
         if phones:
-            th, num = OF.tel_href(phones[0]["number"], phones[0].get("tel")), e(OF.clean(phones[0]["number"]))
+            th, num = OF.tel_href(phones[0]["number"], phones[0].get("tel")), e(OF.digits(OF.clean(phones[0]["number"]), self.lang))
             facts.append(f'<li>{icon("phone")}' + (f'<a href="{e(th)}">{num}</a>' if th else f"<span>{num}</span>") + "</li>")
         if emails:
             facts.append(f'<li>{icon("mail")}<a href="mailto:{e(emails[0])}">{e(emails[0])}</a></li>')
@@ -707,6 +717,7 @@ class Site:
             return " data-types='" + e(json.dumps(seen, ensure_ascii=False)) + "'"
 
         pvs = e(json.dumps([[dslug(p), self.pname(p)] for p in PROVINCES], ensure_ascii=False))
+        dn = e(json.dumps({dslug(x["name"]): self.dname(x) for x in self.map["districts"]}, ensure_ascii=False))
         cats = []
         for k in LEVELS:
             rows = [o for o in offices if o["cat"] == k]
@@ -750,7 +761,7 @@ class Site:
                 f'<a class="lv lv-map" data-nav="map" href="{self.link("map", cur="websites")}"><span class="ico">{icon("province")}</span><span><b>{MEN["map"][3][L]}</b><i>{e(s("mp_tile"))}</i></span><span class="n">{icon("arrow")}</span></a></div>'
                 f'<div class="w-bar"><h2 class="w-h">{self.sf("w_all_h")}</h2>'
                 f'<button class="mini" type="button" data-cats-toggle data-open-label="{s("w_openall")}" data-close-label="{s("w_closeall")}" hidden>{s("w_openall")}</button></div>'
-                f'<div class="cats" data-pvs="{pvs}">{"".join(cats)}</div><ul class="legend" data-rest>{legend}</ul><p class="w-names" data-rest>{s("w_names")}</p>' + cta +
+                f'<div class="cats" data-pvs="{pvs}" data-dn="{dn}">{"".join(cats)}</div><ul class="legend" data-rest>{legend}</ul><p class="w-names" data-rest>{s("w_names")}</p>' + cta +
                 f'<p class="none" data-miss hidden>{s("miss_office")}</p>')
 
     def budget_figs(self):
@@ -776,7 +787,7 @@ class Site:
                 dc = y["doc"]
                 rows.append(f'<div class="b-row b-doc" data-rest><span class="ico gold">{icon("doc")}</span><div><p class="b-k">{s("b_doc")}</p>'
                             f'<b><a href="{e(dc["url"])}" rel="noopener" target="_blank">{e(pick(dc["title"]))}</a></b>'
-                            f'<p>{s("source")}: {e(dc["src"])}, {s("read")} {e(self.date(dc["read_on"]))}</p></div></div>')
+                            f'<p>{s("source")}: {e(dc["src"].replace("the government file server", "सरकारको फाइल सर्भर") if self.lang == "ne" else dc["src"])}, {s("read")} {e(self.date(dc["read_on"]))}</p></div></div>')
             for kind, head in (("amount", "b_amounts"), ("announced", "b_announced")):
                 part = [i for i in items if i.get("kind") == kind]
                 if not part:
@@ -814,7 +825,7 @@ class Site:
     # ---------------------------------------------------------------- page furniture
     def page_head(self, pid, title, other_title, blurb, count=None, with_filter=True):
         _, ic, tone, label, _ = MEN[pid]
-        cnt = f' <span class="count">{self.num(count)}</span>' if count is not None else ""
+        cnt = f'&nbsp;<span class="count">{self.num(count)}</span>' if count is not None else ""
         flt = ""
         if with_filter:
             flt = (f'<div class="filter"><label class="sr" for="f-{pid}">{self.s("filter_label")}</label>{icon("search")}'
@@ -843,6 +854,13 @@ class Site:
     def cur(self, pid, cur):
         return ' aria-current="page"' if (MULTI and pid == cur) else ""
 
+    def repo_line(self, t):
+        """Stars and forks of a project in the page's language."""
+        if self.lang != "ne":
+            return t
+        t = re.sub(r"^(.*) on GitHub$", r"\1 (GitHub)", t)
+        return re.sub(r"\bforks?\b", "फोर्क", re.sub(r"\bstars?\b", "स्टार", re.sub(r"(?<![\w.-])\d+(?= (?:star|fork))", lambda m: self.num(int(m.group())), t)))
+
     def nav(self, cur):
         """The site navigation: links for the top bar (wide screens), the main action, and the bottom bar with its Menu sheet (phones)."""
         s = self.s
@@ -851,6 +869,8 @@ class Site:
         tab = [x for x in top if x[0] not in (("policies", "map") if MULTI else ("policies",))]  # the phone's bottom bar, with the Menu sheet as its last button
         g_dir, g_about = (["notices", "holidays"] if MULTI else []) + ["directory", "data", "postal", "organisations", "initiatives", "highlighted", "budget", "open-source"], ["about", "impact", "contact", "brand"]
         s_dir = (["map"] if MULTI else []) + ["systems", "policies"] + g_dir
+
+        s_in = [p for p in s_dir + g_about + ["get-involved"] if p not in [x[0] for x in tab]]  # a page with a button of its own does not light up Menu too
 
         def a(cls, p, frag, t, ic=""):
             at = f' data-frag="{frag}" data-nav-of="{p}"' if frag else f' data-nav="{p}"'
@@ -873,7 +893,7 @@ class Site:
         links = "".join(a("nl", p, frag, t, ic) for p, frag, t, ic in top) + mega
         cta = f'<a class="hcta" data-nav="get-involved" href="{self.link("get-involved", cur=cur)}"{self.cur("get-involved", cur)}>{icon("plus")}<span>{s("nav_cta")}</span></a>'
         tabs = "".join(a("tb", p, frag, t, ic) for p, frag, t, ic in tab)
-        sheet = (f'<details class="sheet{on(s_dir + g_about + ["get-involved"])}" data-menu data-nav-group="{" ".join(s_dir + g_about + ["get-involved"])}">'
+        sheet = (f'<details class="sheet{on(s_in)}" data-menu data-nav-group="{" ".join(s_in)}">'
                  f'<summary class="tb"><span class="tb-i">{icon("grid")}</span><span>{s("nav_menu")}</span></summary>'
                  f'<div class="sheet-panel"><span class="sheet-grab" aria-hidden="true"></span>'
                  f'<div class="menu-top"><b class="sheet-t">{s("nav_menu")}</b>{seg}'
@@ -1043,7 +1063,7 @@ class Site:
 <ul class="hw"><li><b>{s("hw1_b")}</b><span>{s("hw1_p")}</span></li><li><b>{s("hw2_b")}</b><span>{s("hw2_p")}</span></li><li><b>{s("hw3_b")}</b><span>{s("hw3_p")}</span></li></ul>
 <h2 class="sec-h">{icon("grid")}{s("ab_in_h")}</h2><ul class="h-stats flat">{stats}</ul><p class="sec-lead">{s("ab_date").format(date=self.f["date"])}</p>
 <h2 class="sec-h" id="method">{icon("check")}{s("mt_h")}</h2><p class="sec-lead wide">{s("mt_lead")}</p>
-<ul class="hw mt"><li><b><span class="tk">{icon("tick")}</span> {s("mt1_b").format(n=self.num(self.ticks))}</b><span>{s("mt1_p")}</span></li><li><b>{s("mt2_b").format(n=self.f["listed"])}</b><span>{s("mt2_p")}</span></li><li><b>{s("mt3_b").format(n=self.f["unc"])}</b><span>{s("mt3_p")}</span></li></ul>
+<ul class="hw mt four"><li><b><span class="tk">{icon("tick")}</span> {s("mt1_b").format(n=self.num(self.ticks))}</b><span>{s("mt1_p")}</span></li><li><b>{s("mt4_b").format(n=self.num(sum(o["status"] == "live" and not OF.ticked(o) for o in self.d["offices"])))}</b><span>{s("mt4_p")}</span></li><li><b>{s("mt2_b").format(n=self.f["listed"])}</b><span>{s("mt2_p")}</span></li><li><b>{s("mt3_b").format(n=self.f["unc"])}</b><span>{s("mt3_p")}</span></li></ul>
 <p class="svc-safe mt-safe">{icon("alert")}<span>{s("mt_safe")}</span></p>
 <p class="mt-need">{s("mt_need")}</p>
 <h2 class="sec-h">{icon("alert")}{s("ab_not_h")}</h2><p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
@@ -2067,7 +2087,7 @@ class Site:
             when = self.date(o.get("read_on") or self.meta["read_on"])
             tt = e(s("tk_t" + (x.get("kt") or "p") if x.get("k") == 2 else "tk_t").format(date=when))
             tk = f' <span class="tk" role="img" aria-label="{tt}" title="{tt}">{ic("tick")}</span>' if x.get("k") else ""
-            rows = OF.static_fields(x, s, place, when, OF.part_text(x["pl"], self.lang == "ne") if x.get("pl") else s("st_" + o["status"] + "_d"))
+            rows = OF.static_fields(x, s, place, when, OF.part_text(x["pl"], self.lang == "ne") if x.get("pl") else s("st_" + o["status"] + "_d"), self.lang)
             dl = "".join(f"<div><dt>{e(k)}</dt><dd>{v or none}</dd></div>" for k, v in rows)
             bits = []
             if x.get("ph"):

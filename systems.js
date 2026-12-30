@@ -17,7 +17,7 @@
 
   /* search and filter */
   var q = $('[data-sy-q]', root), chips = $$('[data-sy-pick]', root), tiles = $$('.sy-tile', root), count = $('[data-sy-n]', root), none = $('[data-sy-none]', root);
-  var ne = document.documentElement.lang === 'ne', pick = '', sel = $('[data-sy-min]', root), min = '';
+  var ne = document.documentElement.lang === 'ne', pick = '', sel = $('[data-sy-min]', root), min = '', STEP = 60, max = STEP, more = null;
   var num = function (n) { return ne ? String(n).replace(/\d/g, function (d) { return '\u0966\u0967\u0968\u0969\u096A\u096B\u096C\u096D\u096E\u096F'.charAt(+d); }) : String(n); };
   var norm = function (s) { return String(s).toLowerCase().normalize('NFC').replace(/[\u200B-\u200D]/g, '').replace(/[.,;:()\/-]+/g, ' ').replace(/\s+/g, ' ').trim(); };
   tiles.forEach(function (t) { t._s = norm(t.getAttribute('data-s')); });
@@ -27,14 +27,21 @@
     root.setAttribute('data-pick', w.length ? '' : pick);          /* a search looks through every system */
     tiles.forEach(function (t) {
       var on = w.length ? w.every(function (x) { return t._s.indexOf(x) >= 0; }) : (!pick || (pick === 'app' ? t.hasAttribute('data-app') : t.getAttribute('data-for') === pick)) && (!min || t.getAttribute('data-min') === min);
-      t.hidden = !on; if (on) n++;
+      if (on) n++; t.hidden = !on || n > max;
     });
     chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-sy-pick') === (w.length ? '' : pick))); });
     count.textContent = n === 1 ? root.getAttribute('data-n1') : root.getAttribute('data-n').replace('{n}', num(n)); none.hidden = n > 0;
+    if (more) { more.hidden = n <= max; more.textContent = root.getAttribute('data-more').replace('{n}', num(n - max)); }
   }
-  if (q) q.addEventListener('input', function () { if (sel && q.value) { sel.value = ''; min = ''; } list(); });
-  chips.forEach(function (c) { c.addEventListener('click', function () { pick = c.getAttribute('data-sy-pick'); q.value = ''; list(); }); });
-  if (sel) sel.addEventListener('change', function () { min = sel.value; q.value = ''; list(); });
+  function fresh() { max = STEP; list(); }
+  if (q) q.addEventListener('input', function () { if (sel && q.value) { sel.value = ''; min = ''; } fresh(); });
+  if (q) {
+    more = document.createElement('button'); more.type = 'button'; more.className = 'btn line sy-more'; more.hidden = true;
+    more.addEventListener('click', function () { var f = tiles.filter(function (t) { return !t.hidden; }).length; max += STEP; list(); var t = tiles.filter(function (x) { return !x.hidden; })[f]; if (t) t.focus({ preventScroll: true }); });
+    none.parentNode.insertBefore(more, none);
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { pick = c.getAttribute('data-sy-pick'); q.value = ''; fresh(); }); });
+  if (sel) sel.addEventListener('change', function () { min = sel.value; q.value = ''; fresh(); });
 
   /* the card: read from the system's own page, so there is one copy of it; if that fails the link simply opens */
   var kept = {}, dlg = null, box, last = null, home = location.href;

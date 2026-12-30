@@ -143,7 +143,8 @@ def home_name(lang):
 
 
 def crumbs_html(items):
-    return '<p class="crumbs">' + SEP.join(f'<a href="{esc(a)}">{esc(n)}</a>' if a else f"<span>{esc(n)}</span>" for n, a in items) + "</p>"
+    home = '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>'
+    return '<p class="crumbs">' + SEP.join(f'<a href="{esc(a)}">{home if a in B.values() else ""}{esc(n)}</a>' if a else f"<span>{esc(n)}</span>" for n, a in items) + "</p>"
 
 
 # ------------------------------------------------------------------ cards that are a page: services and figures
@@ -564,14 +565,22 @@ def shell(lang, path, title, desc, main, graph):
     write(folder(lang) / (path + ".html"), css(t))
 
 
+def told(d, name):
+    """Whether the name already says the district, in whatever spelling the office uses."""
+    f = lambda s: re.sub("(.)\\1", r"\1", re.sub("[\u200b-\u200d\u093c\u094d]", "", s.split(" (")[0].lower()).translate(str.maketrans("ीूशषवईऊणञँ", "िुससबइउननं")).replace("ङग", "ङ"))
+    d, name = f(d), f(name)
+    return d in name or d[:max(3, len(d) - 2)] in name
+
+
 def row(o, D, lang, place=False):
     """One office in a list: its name, phone and website."""
     name = D.names(o, lang)[0]
     ph = next((x for x in o.get("ph", []) if x[1]), None) or next((x for x in o.get("tf", []) if x[1]), None)
     s = f'<li><a href="{B[lang]}o/{o["i"]}">{esc(name)}</a>'
-    if place and o.get("d") and D.dname(o["d"], lang) not in name:
+    if place and o.get("d") and not told(D.dname(o["d"], lang), name):
         s += f' <small>{esc(D.dname(o["d"], lang))}</small>'
     if ph:
+        ph = [ph[0], str(ph[1]).translate(str.maketrans("0123456789", "०१२३४५६७८९") if lang == "ne" else str.maketrans("०१२३४५६७८९", "0123456789")), ph[2]]
         s += f' <a class="pl-t" href="{esc(ph[2])}">{esc(ph[1])}</a>' if ph[2] else f' <span class="pl-t">{esc(ph[1])}</span>'
     if o.get("w"):
         s += f' <a class="pl-w" href="{esc(o["w"])}" rel="noopener">{esc(host(o["w"]))}</a>'

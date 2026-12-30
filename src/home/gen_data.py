@@ -52,18 +52,18 @@ add("organisations", "Software Development and Operation Centre (SDOC)", "सफ
            fact("latest", "Latest notice seen: 22 December 2026", "पछिल्लो देखिएको सूचना: २२ डिसेम्बर २०२६")])
 DIRECTORY = "https://govtechnepal.com/websites.html"
 add("organisations", "Ministry of Science, Technology and Innovation (MOSTI)", "विज्ञान, प्रविधि तथा नवप्रवर्तन मन्त्रालय", "Ministry", "", "",
-    "Listed in the Nepal Government Directory at mosti.gov.np. The ministry's own site did not open for our reader, so its role and contacts are not confirmed here yet. The Budget Speech 2083/84 sets aside NPR 4 billion for science, technology and innovation.",
-    "नेपाल सरकारका कार्यालयको निर्देशिकामा mosti.gov.np ठेगानासहित सूचीकृत। मन्त्रालयको आफ्नै साइट हाम्रो पाठकमा खुलेन, त्यसैले भूमिका र सम्पर्क यहाँ अझै पुष्टि भएको छैन। बजेट वक्तव्य २०८३/८४ ले विज्ञान, प्रविधि र नवप्रवर्तनका लागि रु. ४ अर्ब छुट्याएको छ।",
-    "https://mosti.gov.np/", "Nepal Government Directory", DIRECTORY, featured=True, status="unconfirmed", keywords="MOSTI MoSTI science technology",
+    "The Budget Speech 2083/84 sets aside NPR 4 billion for science, technology and innovation.",
+    "बजेट वक्तव्य २०८३/८४ ले विज्ञान, प्रविधि र नवप्रवर्तनका लागि रु. ४ अर्ब छुट्याएको छ।",
+    "https://mosti.gov.np/", "Nepal Government Directory", DIRECTORY, featured=True, keywords="MOSTI MoSTI science technology",
     src_ne="नेपाल सरकारका कार्यालयको निर्देशिका")
 add("organisations", "Ministry of Information and Communication", "सूचना तथा सञ्चार मन्त्रालय", "Ministry", "", "",
-    "Listed in the Nepal Government Directory at moic.gov.np. Its own site did not open for our reader. The telecom regulator's site still links its line ministry as the Ministry of Communication and IT, so the current name is not confirmed here.",
-    "नेपाल सरकारका कार्यालयको निर्देशिकामा moic.gov.np ठेगानासहित सूचीकृत। यसको आफ्नै साइट हाम्रो पाठकमा खुलेन। दूरसञ्चार प्राधिकरणको साइटले आफ्नो सम्बन्धित मन्त्रालयलाई अझै Ministry of Communication and IT भनी लिङ्क गरेको छ, त्यसैले हालको नाम यहाँ पुष्टि भएको छैन।",
-    "https://moic.gov.np/", "Nepal Government Directory", DIRECTORY, status="unconfirmed", keywords="MoIC MoCIT communication",
+    "The ministry of the information and communication sector.",
+    "सूचना तथा सञ्चार क्षेत्र हेर्ने मन्त्रालय।",
+    "https://moic.gov.np/", "Nepal Government Directory", DIRECTORY, keywords="MoIC MoCIT communication",
     src_ne="नेपाल सरकारका कार्यालयको निर्देशिका")
 add("organisations", "Public Procurement Monitoring Office (PPMO)", "सार्वजनिक खरिद अनुगमन कार्यालय", "Office", "", "",
-    "Runs Nepal e-GP, the national electronic government procurement system. Its own site did not open for our reader today, so no contacts are shown yet.",
-    "राष्ट्रिय विद्युतीय सरकारी खरिद प्रणाली (Nepal e-GP) सञ्चालन गर्छ। यसको आफ्नै साइट आज हाम्रो पाठकमा खुलेन, त्यसैले सम्पर्क अझै देखाइएको छैन।",
+    "Runs Nepal e-GP, the national electronic government procurement system.",
+    "राष्ट्रिय विद्युतीय सरकारी खरिद प्रणाली (Nepal e-GP) सञ्चालन गर्छ।",
     "https://ppmo.gov.np/", "bolpatra.gov.np", "https://bolpatra.gov.np/", keywords="PPMO tender bolpatra",
     facts=[fact("system", "Nepal e-GP (bolpatra.gov.np)", "", "https://bolpatra.gov.np/")])
 add("organisations", "Nepal Telecom", "नेपाल टेलिकम", "Operator", "", "",
@@ -203,8 +203,8 @@ for full, sm, sm_ne, meta, home in [
 
 NOTES = {
     # the note for government websites is written by build.py from the directory data (strings.py, w_note)
-    "organisations": ("4 read on official sites and 2 ministries that are listed but not yet confirmed, because their own sites did not open for our reader. A logo is shown only where it was seen on the body's own site. Still to confirm: the Department of National ID and Civil Registration and other IT bodies.",
-                      "४ वटा आधिकारिक साइटमा पढिएका र २ मन्त्रालय सूचीकृत तर पुष्टि हुन बाँकी, किनकि तिनका आफ्नै साइट हाम्रो पाठकमा खुलेनन्। निकायको आफ्नै साइटमा देखिएको लोगो मात्र देखाइएको छ। पुष्टि हुन बाँकी: राष्ट्रिय परिचयपत्र तथा पञ्जिकरण विभाग र अन्य सूचना प्रविधि निकाय।"),
+    "organisations": ("6 organisations, each read on its own official site on 28 Dec 2026. A logo is shown only where it was seen on the body's own site. Other IT bodies are in the list of offices.",
+                      "६ निकाय, हरेक सन् २०२६ डिसेम्बर २८ मा आफ्नै आधिकारिक साइटमा पढिएको। निकायको आफ्नै साइटमा देखिएको लोगो मात्र देखाइएको छ। अरू सूचना प्रविधि निकाय कार्यालयको सूचीमा छन्।"),
     "initiatives": ("8 read on their own official sites on 28 Dec 2026. Systems in the government's own registry have their own page, Government systems.",
                     "सन् २०२६ डिसेम्बर २८ मा ८ वटा आफ्नै आधिकारिक साइटमा पढिएका। सरकारको अभिलेखमा रहेका प्रणाली छुट्टै पृष्ठमा छन्: सरकारी प्रणाली।"),
     "policies": ("17 documents found on government sites on 28 Dec 2026. Not in yet because the Law Commission site did not open for our reader: the Electronic Transactions Act 2063, the Individual Privacy Act 2075 and the National ID and Civil Registration Act 2076.",

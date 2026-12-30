@@ -143,7 +143,7 @@ def view(site, icon, asset_v):
     note = t("note").format(d=site.date(SRC["read_on"]), r=num(REG), m=num(len(SYS) - REG))
     src = SRC["url_ne"] if site.lang == "ne" else SRC["url"]
     base = site.base
-    body = (f'<div class="wrap pb sy" data-sy data-pick="" data-n="{e(t("n"))}" data-n1="{e(t("n1"))}" data-close="{t("close")}" data-copied="{t("copied")}">'
+    body = (f'<div class="wrap pb sy" data-sy data-pick="" data-n="{e(t("n"))}" data-n1="{e(t("n1"))}" data-close="{t("close")}" data-copied="{t("copied")}" data-more="{e(site.s("pl_more"))}">'
             f'<label class="sg-find">{icon("search")}<span class="sr">{t("find")}</span><input type="search" data-sy-q placeholder="{t("ph")}" autocomplete="off" spellcheck="false"></label>'
             f'<div class="pc-chips" role="group" aria-label="{t("who")}">{chips}</div>'
             f'<label class="sy-min"><span>{t("min")}</span><select data-sy-min><option value="">{t("any")}</option>{pick}</select></label>'

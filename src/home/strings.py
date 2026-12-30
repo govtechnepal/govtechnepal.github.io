@@ -451,6 +451,8 @@ STR = {
     "mt_lead": ("Every office shows where its details came from and the date they were read.", "हरेक कार्यालयको विवरण कहाँबाट आयो र कहिले पढियो भन्ने देखिन्छ।"),
     "mt1_b": ("{n} with the blue tick", "{n} मा नीलो चिन्ह"),
     "mt1_p": ("The details on the card were matched with the office's own website, or with its own page on its parent office's website. Press the tick to see the date. Our software did this, not a person, and it is not an approval by the office or the government.", "कार्डका विवरण कार्यालयकै वेबसाइटसँग, वा माथिल्लो निकायको वेबसाइटमा रहेको उसकै पृष्ठसँग भिडाइएका हुन्। मिति हेर्न चिन्ह थिच्नुहोस्। यो काम हाम्रो सफ्टवेयरले गरेको हो, मानिसले होइन, र यो कार्यालय वा सरकारको स्वीकृति होइन।"),
+    "mt4_b": ("{n} read, not fully matched", "{n} पढिएका, पूरा नभिडेका"),
+    "mt4_p": ("The office's own website was read, but not every detail on the card could be matched there, so there is no tick.", "कार्यालयकै वेबसाइट पढिएको छ, तर कार्डका सबै विवरण त्यहाँ भिडाउन सकिएन, त्यसैले चिन्ह छैन।"),
     "mt2_b": ("{n} from an official list", "{n} आधिकारिक सूचीबाट"),
     "mt2_p": ("The address comes from an official page that links it. The office's own site has not been read yet.",
               "ठेगाना त्यसलाई जोड्ने आधिकारिक पृष्ठबाट आएको हो। कार्यालयको आफ्नै साइट पढ्न बाँकी छ।"),

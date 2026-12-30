@@ -238,7 +238,16 @@ function lineEl(l,own){
     if(a.choice&&a.id)lab=(lab.split(" ").slice(-1)[0]+" "+a.choice.join("/")).trim();
     if(a.key){part=lab&&lab===was?part+1:1;was=lab}
     if(fill&&a.t&&!a.opt){var s=el("span","ff-s");atom(s,a,l,lab);p.appendChild(s)}else atom(p,a,l,own||(lab&&part>1?lab+", "+num(part):lab)||cellLab||(lastLab+nth))});
-  if(lab)lastLab=lab;return p}
+  if(lab)lastLab=lab;pairs(l,p,fill);return p}
+/* a line of short labels, each followed by its field: on a phone every pair takes a line of its own */
+function pairs(l,p,fill){
+  if(fill||l.num||l.al==="c"||l.al==="r"||l.p.some(function(a){return a.choice||a.opt||a.cells||"box" in a||"hand" in a&&(a.hand||a.dead)}))return;
+  var ks=l.p.filter(function(a){return a.key}).length,ok=ks>1&&!l.p[l.p.length-1].t,was=1;
+  l.p.forEach(function(a){if(a.t!=null){if(!/[^\s\d\u0966-\u096f.,;:()\-\u0964]/.test(a.t)||a.t.trim().length>34)ok=0;was=0}else{if(was)ok=0;was=1}});
+  if(!ok)return;
+  var w=null;[].slice.call(p.childNodes).forEach(function(n){var f=n.nodeType===1&&n.hasAttribute("data-k");
+    if(!w){w=el("span","ff-p");w.appendChild(el("span","ff-pl"));p.insertBefore(w,n)}
+    if(f){w.appendChild(n);w=null}else w.firstChild.appendChild(n)})}
 function many(list,to){list.forEach(function(b){
   if(b.rule)return to.appendChild(el("div","ff-r"));
   if(b.bar)return to.appendChild(el("div","ff-bk"+(b.l?" l":""),b.bar));
@@ -248,7 +257,7 @@ function many(list,to){list.forEach(function(b){
     var tk=k[1].length&&k[1].every(function(x){return x.gap!=null||x.p&&x.p.length===1&&"box" in x.p[0]}),was=b.cols[ki-1],say=tk&&was?was[1].filter(function(x){return x.p}).map(lineText):[],si=0;
     if(tk){k[1].forEach(function(x){d.appendChild(lineEl(x,x.p&&say[si++]))});d.className="tk";if(c.lastChild)c.lastChild.className="tkp"}else many(k[1],d);
     c.appendChild(d)});return to.appendChild(c)}
-  if(b.table){var T=b.table,sum=T.w.reduce(function(n,v){return n+v},0),abs=T.abs||sum<40,t=el("table","ff-tb"+(abs?" abs":"")+(!abs&&T.w.length===2?" two":!abs&&T.w.length>6?" wide":"")),cg=el("colgroup"),tb=el("tbody");
+  if(b.table){var T=b.table,sum=T.w.reduce(function(n,v){return n+v},0),abs=T.abs||sum<40,t=el("table","ff-tb"+(abs?" abs":"")+(!abs&&T.w.length===1?" solo":!abs&&T.w.length===2?" two":!abs&&T.w.length>6?" wide":"")),cg=el("colgroup"),tb=el("tbody");
     T.w.forEach(function(w){var k=el("col");k.style.width=abs?(w*.78)+"em":(w/sum*100)+"%";cg.appendChild(k)});t.appendChild(cg);if(abs)t.style.width=(sum*.78)+"em";
     /* each cell is read out by its column's heading and its row */
     var bare=function(k){return k.every(function(x){return x.p&&x.p.every(function(a){return a.t!=null&&!a.opt})})},txt=function(k){return k.map(lineText).join(" ").trim()},g=G.grid(T.rows),heads=T.rows[0].every(function(k){return k.length&&bare(k)})?g[0].full.map(function(q){return txt(q.c)}):null;
@@ -300,7 +309,7 @@ function open(id){
   [].forEach.call(document.body.children,function(n){if(n!==view&&n.tagName!=="SCRIPT"&&!n.inert){n.inert=true;n._ff=1}});
   if(f.land)view.appendChild(el("style","","@page{size:A4 landscape;margin:0}"));
   document.body.appendChild(view);document.documentElement.classList.add("ff-on");
-  [].forEach.call(view.querySelectorAll(".ff-b"),fit);if(ONE&&(!last||last===document.body));else if(!hush)x.focus();else x.focus({preventScroll:true})}
+  [].forEach.call(view.querySelectorAll(".ff-b"),fit);if(ONE&&(!last||last===document.body)){view.tabIndex=-1;view.style.outline="none";view.focus({preventScroll:true})}else if(!hush)x.focus();else x.focus({preventScroll:true})}
 function shut(){if(!view)return;view.remove();view=null;[].forEach.call(document.body.children,function(n){if(n._ff){n.inert=false;n._ff=0}});document.documentElement.classList.remove("ff-on");if(last&&last.focus)last.focus({preventScroll:true})}
 function leave(){if(ONE){location.href=FB;return}if(history.state&&history.state.ff)history.back();else{history.replaceState(null,"",CL?FB:location.pathname+location.search);shut();if(CL)document.title=LT}}
 function route(){if(ONE&&CL&&!/\/forms\/[a-z0-9-]+$/.test(location.pathname)){location.reload();return}if(CL){var h=/^#([fo])=([a-z0-9-]+)$/.exec(location.hash);if(h)history.replaceState(history.state,"",h[1]==="f"?at(h[2]):FB+"?office="+h[2]);

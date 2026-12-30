@@ -358,7 +358,7 @@ img,svg{max-width:100%}
 .sel{position:relative;display:block}
 .sel select{appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-weight:600;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:.6rem 2.4rem .6rem .9rem;cursor:pointer}
 .sel select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--tint)}
-.sel .chev{position:absolute;right:.8rem;top:50%;margin-top:-.55rem;width:1.1rem;height:1.1rem;pointer-events:none}
+.sel .chev{transform:none!important;position:absolute;right:.8rem;top:50%;margin-top:-.55rem;width:1.1rem;height:1.1rem;pointer-events:none}
 .map-fig{background:linear-gradient(180deg,var(--bg-alt),transparent);border-radius:18px;padding:.6rem .3rem}
 .map-legend{list-style:none;margin:.7rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem .9rem;font-size:.92rem;color:var(--muted)}
 .map-legend li{display:inline-flex;align-items:center;gap:.35rem}
@@ -485,7 +485,7 @@ html[lang=ne] .b-amt{font-size:1.15rem}
 html[lang=ne] .bf-a{font-size:1.5rem}
 
 @media (max-width:420px){
-  .org-facts div{grid-template-columns:1fr;gap:.05rem}.bar{gap:.4rem}.btn.sm span{display:none}.btn.sm{padding:.45rem}.theme-btn{width:2.2rem;height:2.2rem}.logo{height:28px}.hero h1{font-size:2.4rem}.ph h1{font-size:1.55rem}}
+  .org-facts div{grid-template-columns:1fr;gap:.05rem}.bar{gap:.4rem}.theme-btn{width:2.2rem;height:2.2rem}.logo{height:28px}.hero h1{font-size:2.4rem}.ph h1{font-size:1.55rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.xc{transition:none}}
 
 @media (min-width:760px){
@@ -551,11 +551,11 @@ html:lang(ne){--display:Khand,Mukta,system-ui,sans-serif;--body:Mukta,system-ui,
 html:lang(ne) h1,html:lang(ne) h2,html:lang(ne) h3,html:lang(ne) .h2,html:lang(ne) .xc b,html:lang(ne) .sec-h,html:lang(ne) .w-h{letter-spacing:0;font-weight:700}
 html:lang(ne) .hero h1{line-height:1.2;font-size:3rem}
 html:lang(ne) .h2{font-size:1.9rem;line-height:1.25}
-html:lang(ne) .ph h1{font-size:1.85rem;line-height:1.25;flex-wrap:wrap}
+html:lang(ne) .ph h1{font-size:1.85rem;line-height:1.25}
 html:lang(ne) .menu-big a{font-family:var(--display);font-weight:700;letter-spacing:0;line-height:1.38;font-size:1.9rem}
 .feature-you .btn,.sec-cta .btn{white-space:nowrap}
 html[lang=ne] .sec-h,html[lang=ne] .w-h,html[lang=ne] .xc b,html[lang=ne] .hw b,html[lang=ne] .how h3,html[lang=ne] .feature-you h3,html[lang=ne] .fy-head h2,html[lang=ne] .empty-all h3,html[lang=ne] .r-head h2,html[lang=ne] .card h3,html[lang=ne] .kicker,html[lang=ne] .eyebrow,html[lang=ne] .map-res-h h3,html[lang=ne] .sub h3{font-family:var(--body)}
-.ph h1{flex-wrap:wrap}
+.ph h1>span:last-child{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
 .mi{display:flex;align-items:center;gap:.7rem;padding:.55rem .6rem;border-radius:14px;text-decoration:none;color:var(--text);min-width:0}
 .mi:hover{background:var(--bg-alt)}
 .mi .ico{width:2.5rem;height:2.5rem;border-radius:12px}
@@ -1106,12 +1106,12 @@ html:lang(ne) .mega-h{letter-spacing:0;font-size:.95rem}
 .sheet-cta .i{width:1.15rem;height:1.15rem}
 .sheet-panel .menu-small{margin-top:1rem;justify-content:center;padding-left:0}
 .sheet-panel .menu-small a{display:inline-flex;align-items:center;min-height:44px;padding:0 .4rem}
-.foot{padding-bottom:calc(9rem + env(safe-area-inset-bottom))}  /* clear of the bottom bar and the Ask button */
+.foot{padding-bottom:calc(5rem + env(safe-area-inset-bottom))}.tabbar~.foot{padding-bottom:calc(9rem + env(safe-area-inset-bottom))}  /* clear of the bottom bar and the Ask button */
 html{scroll-padding-bottom:5rem}
 @media (min-width:560px){.sheet-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.1rem .6rem}}
 @media (min-width:1024px){
   .tabbar{display:none}
-  .foot{padding-bottom:1.4rem}
+  .foot,.tabbar~.foot{padding-bottom:1.4rem}
   html{scroll-padding-bottom:0}
   .bar{gap:.6rem}
   .pn{display:flex;align-items:center;gap:.1rem;flex:1 1 auto;min-width:0;margin-left:.9rem}
@@ -1231,7 +1231,7 @@ html{scroll-padding-bottom:5rem}
 
 /* the helper: a button with the Dialogue mark; a tall panel beside the page on wide screens, the whole screen on phones.
    An answer has no bubble: the subject in small type, the answer in one or two sentences, then one thing to press and the source. */
-.ask-fab{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:calc(4.9rem + env(safe-area-inset-bottom));z-index:44;display:inline-flex;align-items:center;gap:.45rem;min-height:48px;padding:.45rem 1rem .45rem .5rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-weight:700;cursor:pointer;box-shadow:0 14px 30px -16px rgba(11,21,48,.5);animation:ask-in .5s ease-out both}
+.ask-fab{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:calc(1rem + env(safe-area-inset-bottom));z-index:44;display:inline-flex;align-items:center;gap:.45rem;min-height:48px;padding:.45rem 1rem .45rem .5rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-weight:700;cursor:pointer;box-shadow:0 14px 30px -16px rgba(11,21,48,.5);animation:ask-in .5s ease-out both}
 .ask-fab[hidden]{display:none}
 .ask-fab img{width:30px;height:30px;display:block}
 .ask-fab:hover{border-color:var(--primary)}
@@ -1682,9 +1682,9 @@ i.c1,.k.c1{background:var(--c1)}i.c2,.k.c2{background:var(--c2)}i.c3,.k.c3{backg
 .bt-s{margin-top:.65rem;font-size:.85rem;line-height:1.35;color:var(--muted)}
 /* bars: they share the height, so three bars fill a tile as a map does */
 .bt-bars{list-style:none;flex:1 1 auto;margin:0;padding:0;display:grid;grid-auto-rows:minmax(min-content,1fr);gap:.5rem}
-.bt-bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(.8rem,1fr);gap:.15rem .5rem;font-size:.92rem;line-height:1.3}
+.bt-bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(min-content,1fr) 1.15rem;align-items:end;gap:.15rem .5rem;font-size:.92rem;line-height:1.3}
 .bt-bars b{font:700 .98rem/1.3 var(--num);white-space:nowrap}
-.bt-bars i{grid-column:1/-1;max-height:1.9rem;border-radius:7px;background:var(--track);overflow:hidden}
+.bt-bars i{grid-column:1/-1;height:100%;border-radius:7px;background:var(--track);overflow:hidden}
 .bt-bars u{display:block;height:100%;min-width:3px;border-radius:7px;transform-origin:left center}
 u.c1{background:var(--c1)}u.c2{background:var(--c2)}u.c3{background:var(--c3)}
 .bt-cols{list-style:none;flex:1 1 auto;margin:0;padding:0;display:flex;align-items:stretch;gap:.4rem;min-height:5rem}
@@ -1693,6 +1693,7 @@ u.c1{background:var(--c1)}u.c2{background:var(--c2)}u.c3{background:var(--c3)}
 .bt-cols .on>i{background:var(--c1)}
 /* a year that is not over yet */
 .bt-cols .part>i{background:repeating-linear-gradient(135deg,var(--c3) 0 4px,transparent 4px 8px);box-shadow:inset 0 0 0 1.5px var(--c3)}
+.bt-cols li:first-child small{justify-self:start;justify-content:flex-start}.bt-cols li:last-child small{justify-self:end;justify-content:flex-end}
 .bt-cols small{display:flex;justify-content:center;width:0;line-height:1.5rem;font-size:.82rem;color:var(--muted);white-space:nowrap}
 .bt-split{flex:1 1 auto;display:flex;gap:3px;min-height:1.3rem;max-height:3rem}
 .bt-split i{border-radius:4px;flex-basis:0}
@@ -1988,3 +1989,37 @@ button.tk .i,span.tk .i{display:none}
   .nl[aria-current]::after,.mega.on>.nl::after{left:.24rem;right:.24rem}
   .hcta{padding:0 .85rem}
 }
+
+/* ---------------------------------------------------------------- order on every page (Dec 30) */
+.tabbar~.ask-fab{bottom:calc(4.9rem + env(safe-area-inset-bottom))}
+@media (min-width:1024px){.ask-fab,.tabbar~.ask-fab{bottom:1.1rem}}
+@media (max-width:1023.98px){.ask-fab.fab-s{padding:.5rem;gap:0}.ask-fab.fab-s span{display:none}}
+.btn{max-width:100%}
+.org-cta .btn{white-space:normal;overflow-wrap:anywhere}
+.org-cta .btn .i{flex:none}
+@media (max-width:520px){
+  main .btn.sm,.dlg .btn.sm{white-space:normal;text-align:left}
+  .ph h1{gap:.65rem}.ph h1>.ico.lg{width:2.8rem;height:2.8rem;border-radius:14px}.ph h1>.ico.lg .i{width:1.45rem;height:1.45rem}
+  .bt-n{white-space:normal}.bt-n small{white-space:nowrap}
+}
+.sv-row{scroll-padding-left:1.1rem}
+.o-row.xs,.sub.xs,.few-more[hidden],.cf-end[hidden]{display:none}
+.few-more{display:flex;margin:1rem auto .3rem;min-height:44px}
+html:lang(ne) .how li::before{content:counter(s,devanagari)}
+/* the home page: one distance between its parts */
+.sec:is(.s-hl,.s-nt,.s-stats,.s-fm,.s-svc,.s-sy,.s-faq){padding-top:1.9rem;padding-bottom:0;border-bottom:0}
+.sec.s-faq{padding-bottom:2.6rem}
+.sec.s-stats .home-go{margin-top:0}
+.sv-more{margin-top:1rem}
+@media (min-width:900px){.sec:is(.s-hl,.s-nt,.s-stats,.s-fm,.s-svc,.s-sy,.s-faq){padding-top:2.6rem}}
+/* the page one is on: the red line marks it, the sign keeps clear of its word */
+@media (min-width:1216px){.nl[aria-current] .nl-i::before,.mega.on>.nl .nl-i::before{opacity:0}.nl .nl-i::before{inset:-.17rem;border-radius:7px}}
+/* small headings in the reading letter, large ones in the display letter */
+html:lang(ne) :is(.pd-g h3,.pc-dh,.pc-store .sec-h,.op-p h4,.op-h){font-family:var(--body);font-weight:700}
+/* every list to choose from looks the same */
+:is(.sy-min,.hl-sel,.pm-f) select{-webkit-appearance:none;appearance:none;border:1.5px solid #7A869C;border-radius:14px;min-height:3rem;padding:.45rem 2.5rem .45rem .9rem;font-weight:600;text-overflow:ellipsis;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23667699' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .9rem center/1.1rem}
+:root[data-gtn-theme=dark] :is(.sy-min,.hl-sel,.pm-f) select{border-color:#9AA6BF}
+@media (min-width:900px){.hw.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.org-logo.has img{object-fit:contain;padding:.25rem}
+.org-head{flex-wrap:wrap}.org-logo.has.w{width:11rem;height:3.4rem;border-radius:12px}.org-logo.has.w+.org-t{flex-basis:100%}
+.fy .b-bar{display:none}   /* the same bars stand in the chart above */

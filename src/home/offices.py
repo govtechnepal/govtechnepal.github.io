@@ -187,56 +187,63 @@ def write_data(out, offices, places, groups, version, needs=None, needsx=None):
 ROLE_FIELDS = (("c_spokes", ("spokesperson", "assistant_spokesperson")), ("c_info", ("information_officer",)), ("c_griev", ("grievance_officer",)))
 
 
-def person_html(p):
+def person_html(p, lang="ne"):
     bits = []
     if p.get("n"):
         bits.append(f"<b>{e(p['n'])}</b>")
-    role = p.get("t") or p.get("rw")
+    role = p.get("t") or (p.get("rw") if p.get("n") or len(p.get("r") or []) != 1 else "")  # without a name the row already says what the number is
     if role:
         bits.append(f"<span>{e(role)}</span>")
     if p.get("p"):
-        bits.append(f'<a href="{e(p["th"])}">{e(p["p"])}</a>' if p.get("th") else f"<span>{e(p['p'])}</span>")
+        bits.append(f'<a href="{e(p["th"])}">{e(digits(p["p"], lang))}</a>' if p.get("th") else f"<span>{e(digits(p['p'], lang))}</span>")
     if p.get("e"):
         bits.append(f'<a href="mailto:{e(p["e"])}">{e(p["e"])}</a>')
     return '<span class="oc-p">' + " ".join(bits) + "</span>"
 
 
-def static_fields(x, s, place, date, how):
+def digits(t, lang):
+    """A number as the page's language writes it; the link behind it stays as it is."""
+    return str(t).translate(str.maketrans("0123456789", "०१२३४५६७८९") if lang == "ne" else str.maketrans("०१२३४५६७८९", "0123456789"))
+
+
+def static_fields(x, s, place, date, how, lang="ne"):
     """The fixed card format as plain HTML rows: (label, html or '' when the field is not in yet)."""
     rows = []
     rows.append((s("c_location"), " ".join(v for v in ((e(x["a"]) + "<br>") if x.get("a") else "", e(place)) if v)))
     ph = []
     for lab, num, th in x.get("ph", []):
+        num = digits(num, lang)
         t = f'<a href="{e(th)}">{e(num)}</a>' if th else e(num)
         ph.append((e(lab) + ": " if lab else "") + t)
     for lab, num, th in x.get("tf", []):
+        num = digits(num, lang)
         t = f'<a href="{e(th)}">{e(num)}</a>' if th else e(num)
         ph.append(s("c_tollfree") + ": " + t)
     if x.get("fx"):
-        ph.append(s("c_fax") + ": " + e(x["fx"]))
+        ph.append(s("c_fax") + ": " + e(digits(x["fx"], lang)))
     rows.append((s("c_phone"), "<br>".join(ph)))
     rows.append((s("c_email"), "<br>".join((e(lab) + ": " if lab and lab.lower() not in ("email", "e-mail", "इमेल") else "") + f'<a href="mailto:{e(m)}">{e(m)}</a>' for lab, m in x.get("em", []))))
     rows.append((s("c_web"), f'<a href="{e(x["w"])}" rel="noopener">{e(host(x["w"]))}</a>' if x.get("w") else ""))
     people = x.get("pe", [])
     for key, roles in ROLE_FIELDS:
-        got = [person_html(p) for p in people if any(r in roles for r in p["r"])]
+        got = [person_html(p, lang) for p in people if any(r in roles for r in p["r"])]
         if key == "c_griev":
             for c in x.get("co", []):
                 bits = []
-                if c.get("l"):
+                if c.get("l") and (c.get("u") or c["l"] != c.get("e")):
                     bits.append(f'<a href="{e(c["u"])}" rel="noopener">{e(c["l"])}</a>' if c.get("u") else f"<b>{e(c['l'])}</b>")
                 elif c.get("u"):
                     bits.append(f'<a href="{e(c["u"])}" rel="noopener">{e(host(c["u"]))}</a>')
                 if c.get("p"):
-                    bits.append(e(c["p"]))
+                    bits.append(e(digits(c["p"], lang)))
                 if c.get("e"):
                     bits.append(f'<a href="mailto:{e(c["e"])}">{e(c["e"])}</a>')
                 got.append('<span class="oc-p">' + " ".join(bits) + "</span>")
         rows.append((s(key), "".join(got)))
-    heads = [person_html(p) for p in people if "office_head" in p["r"]]
+    heads = [person_html(p, lang) for p in people if "office_head" in p["r"]]
     if heads:
         rows.append((s("c_head"), "".join(heads)))
-    rest = [person_html(p) for p in people if not any(r == "office_head" or any(r in roles for _, roles in ROLE_FIELDS) for r in p["r"])]
+    rest = [person_html(p, lang) for p in people if not any(r == "office_head" or any(r in roles for _, roles in ROLE_FIELDS) for r in p["r"])]
     if rest:
         rows.append((s("c_other"), "".join(rest)))
     src = (f'<a href="{e(x["src"])}" rel="noopener">{e(host(x["src"]))}</a>, ' if x.get("src") else "") + e(how) + ", " + e(s("read")) + " " + e(date)

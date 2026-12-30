@@ -34,3 +34,8 @@
 .sp-one .sp{border:0;padding:0;background:none;box-shadow:none;border-radius:0}
 .one .crumbs>*,.op .crumbs>*{flex:none}
 .one .crumbs>:last-child,.op .crumbs>:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.op.pl{max-width:var(--maxw)}   /* lists use the width of the page, reading pages stay narrow */
+.pl h1+.lk{margin-top:1.1rem}
+.lk li{display:flex;align-items:baseline;gap:.5rem}.lk li>a{min-width:0}.lk li>small{flex:none}
+html:lang(ne) :is(.one-h,.rel h2,.pl h2,.pl-x h2,.fs h2,.ff-rel h2){font-family:var(--body)}
+@media (min-width:900px){.pl-l li>a:first-child{flex:0 1 30rem}.pl-l .pl-t{flex:0 0 9rem}}

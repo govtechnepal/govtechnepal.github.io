@@ -174,7 +174,7 @@ a.pm-c:hover{box-shadow:inset 0 0 0 1.5px var(--primary)}
 }
 /* Nepali */
 html[lang=ne] .pm-s h2,html[lang=ne] .pm-x h2,html[lang=ne] .pm-d h2,html[lang=ne] .pm-doc-s h2,html[lang=ne] .pm-down h2{font-family:Khand,Mukta,sans-serif;font-weight:700;font-size:1.55rem;line-height:1.25}
-html[lang=ne] .pm-me h1{font-family:Mukta,sans-serif;font-weight:700;line-height:1.4}
+html[lang=ne] .pm-me h1{font-weight:700;line-height:1.35;letter-spacing:0}
 html[lang=ne] .pm-s h2 .n,html[lang=ne] .pm-x h2 .n,html[lang=ne] .pm-d h2 .n,html[lang=ne] .pm-down h2 .n{font-family:Mukta,sans-serif}
 /* the reader's dark choice */
 :root[data-gtn-theme=dark] .pm-n b,:root[data-gtn-theme=dark] .pm-l b,:root[data-gtn-theme=dark] .pm-c b,:root[data-gtn-theme=dark] .pm-me h1,:root[data-gtn-theme=dark] .pm-s h2,:root[data-gtn-theme=dark] .pm-x h2,:root[data-gtn-theme=dark] .pm-d h2,:root[data-gtn-theme=dark] .pm-doc-s h2,:root[data-gtn-theme=dark] .pm-down h2,:root[data-gtn-theme=dark] .pm-r-n{color:#BFD2FF}
