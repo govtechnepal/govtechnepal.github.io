@@ -26,6 +26,19 @@ ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).reso
 SPOTS = {"about": ["method", "photos"], "get-involved": ["next"]}
 STRIP = ("<script>(function(l){try{if(/\\.html$/.test(l.pathname))history.replaceState(history.state,'',"
          "l.pathname.replace(/(index)?\\.html$/,'')+l.search+l.hash)}catch(e){}})(location)</script>\n")
+# an address typed or shared with a slash at its end (/systems/) reaches 404.html on GitHub Pages: when the page without it is there, go to it,
+# with everything after the ? and #. The page is looked for first, so nothing can go round in a circle; the address always stays on this site.
+SLASH = ("<script>(function(l,d){try{if(!/[^\\/]\\/+$/.test(l.pathname))return;var q='/'+l.pathname.replace(/^\\/+|\\/+$/g,'').replace(/(\\/index)?\\.html$/,''),r=d.documentElement,"
+         "show=function(){r.style.visibility=''};r.style.visibility='hidden';setTimeout(show,4000);"
+         "fetch(q+'.html',{method:'HEAD'}).then(function(a){if(a.ok)l.replace(q+l.search+l.hash);else show()}).catch(show)}catch(e){}})(location,document)</script>\n")
+REFRESH = re.compile(r'<meta http-equiv="refresh" content="0; url=([^"]*)">')
+
+
+def carry(text):
+    """a page that only leads on takes what follows the ? along (?lang=en among it)"""
+    return REFRESH.sub(lambda m: "<script>(function(l,u){l.replace(u+(u.indexOf('?')<0?l.search:'')+(u.indexOf('#')<0?l.hash:''))})(location," + json.dumps(html.unescape(m.group(1))).replace("</", "<\\/") + ")</script>" + m.group(0), text, count=1)
+
+
 ICON = "p1"  # the icon set's tag: raise it when the pictures change, so browsers fetch them again
 LOGO = "p1"  # the same for the logo files
 ICONS = "".join(f'<link rel="{r}" href="/{p}?v={ICON}"{t}>\n' for r, p, t in (
@@ -257,6 +270,7 @@ def not_found():
     old = re.search(r"<title>(.*?)</title>", head, re.S).group(1)
     head = re.sub(r'<link rel="(?:canonical|alternate|image_src)"[^>]*>|<meta (?:property="og:|name="(?:twitter:|robots|description))[^>]*>\n?|<script type="application/ld\+json">.*?</script>', "", head, flags=re.S)
     head = head.replace(STRIP, "").replace(f"<title>{old}</title>", '<title>पृष्ठ भेटिएन · Page not found · GovTech Nepal</title>\n<meta name="robots" content="noindex">')
+    head = head.replace("<head>", "<head>\n" + SLASH.strip(), 1)
     links = (("/ne/", "home", "गृहपृष्ठ"), ("/ne/services", "card", "सेवा"), ("/ne/forms", "doc", "निवेदन फाराम"), ("/ne/websites", "federal", "सरकारी कार्यालय"))
     main = ('<main id="main">\n<section class="view" data-view="404"><header class="ph"><div class="wrap ph-in"><div class="ph-t">'
             '<h1><span>पृष्ठ भेटिएन</span></h1><p class="ph-ne" lang="en">Page not found</p>'
@@ -298,6 +312,8 @@ def main():
         title = html.unescape(re.search(r"<title>(.*?)</title>", new, re.S).group(1)) if "<title>" in new else ""
         new = config(new, own, here, base, title, SPOTS.get(own[len(base):]), ver)
         new = icons(new)
+        if "l.replace(u+" not in new:
+            new = carry(new)
         if STRIP.strip() not in new and "<head>" in new and rel != "404.html":
             new = new.replace("<head>\n", "<head>\n" + STRIP, 1) if "<head>\n" in new else new.replace("<head>", "<head>" + STRIP.strip(), 1)
         if new != text:

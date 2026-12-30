@@ -734,7 +734,7 @@ def common():
     for lang in LANGS:
         b = B[lang]
         icons = "\n".join(re.findall(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>', split(read(folder(lang) / "about.html"))[0]))
-        write(folder(lang) / "about/index.html", f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8">{icons}<meta http-equiv="refresh" content="0; url={b}about"><link rel="canonical" href="{LIVE}{b}about"><title>{X.SITE[L[lang]]}</title></head><body><p><a href="{b}about">{X.TOP["about"][L[lang]]}</a></p></body></html>\n')
+        write(folder(lang) / "about/index.html", f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8">{icons}<script>(function(l){{l.replace("{b}about"+l.search+l.hash)}})(location)</script><meta http-equiv="refresh" content="0; url={b}about"><link rel="canonical" href="{LIVE}{b}about"><title>{X.SITE[L[lang]]}</title></head><body><p><a href="{b}about">{X.TOP["about"][L[lang]]}</a></p></body></html>\n')
     return n
 
 
