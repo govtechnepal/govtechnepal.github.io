@@ -334,6 +334,7 @@ def forms(lang):
                 + f'<p class="op-more"><a class="btn primary" href="/assets/forms/blank/{f["id"]}.pdf">{T(lang, "Empty form (PDF)", "खाली फाराम (PDF)")}</a></p>'
                 + '<dl class="oc-dl">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows) + "</dl>"
                 + (f'<p class="fs-note">{esc(f["note"][lang])}</p>' if f.get("note") else "")
+                + (f'<p class="op-more"><a class="btn line" href="{f["go"]["u"][lang]}">{esc(f["go"]["t"][lang])}</a></p>' if f.get("go") else "")
                 + f'<h2>{T(lang, "What the form says", "फाराममा लेखिएको कुरा")}</h2><div class="fs-sheet" lang="ne">{form_body(f["body"], lang, False)}</div></div>{relh}')
         a, b = t.index('<main id="main">') + len('<main id="main">'), t.index("</main>")
         run = "".join(re.findall(r'<script src="/(?:assets/forms/|forms\.js)[^>]*></script>', t[a:b]))

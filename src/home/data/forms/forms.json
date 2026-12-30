@@ -24667,9 +24667,10 @@
    "read": "2026-12-29",
    "online": null,
    "note": {
-    "ne": "नियमावलीको ढाँचामा “अञ्चल” नै छापिएको छ। यातायात कार्यालयले अनलाइन फाराम वा आफ्नै ढाँचा माग्न सक्छ, जानुअघि सोध्नुहोस्।",
-    "en": "The rules still print the old word for zone (अञ्चल). A transport office may ask for an online form or its own format, so ask before you go."
+    "en": "A copy can be asked for online now, on the licence portal of your province (seen on all seven portals on 30 December 2026). Use this paper form if the office asks for it. The rules still print the old word for zone (अञ्चल).",
+    "ne": "अब प्रतिलिपि आफ्नो प्रदेशको अनुमतिपत्र पोर्टलमा अनलाइन माग्न मिल्छ (२०२६ डिसेम्बर ३० मा सातै पोर्टलमा देखिएको)। कार्यालयले मागेमा यो कागजको फाराम भर्नुहोस्। नियमावलीको ढाँचामा “अञ्चल” नै छापिएको छ।"
    },
+   "go": {"u": {"en": "/services/driving-licence/lost", "ne": "/ne/services/driving-licence/lost"}, "t": {"en": "Ask for the copy online", "ne": "प्रतिलिपि अनलाइन माग्नुहोस्"}},
    "office_name": null,
    "keywords": "yatayat sawari gadi transport यातायात सवारी lost licence license copy harayo हरायो लाइसेन्स प्रतिलिपि",
    "pictures": [

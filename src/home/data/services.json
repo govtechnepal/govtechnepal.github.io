@@ -266,8 +266,8 @@
     "ne": "प्रदेश सवारी चालक अनुमतिपत्र पोर्टल"
    },
    "sum": {
-    "en": "Each province runs a driving licence portal. There you can look up your licence, apply, renew and follow an application.",
-    "ne": "प्रत्येक प्रदेशको आफ्नै सवारी चालक अनुमतिपत्र पोर्टल छ। त्यहाँ अनुमतिपत्र खोज्न, आवेदन दिन, नवीकरण गर्न र आवेदनको स्थिति हेर्न मिल्छ।"
+    "en": "Each province runs a driving licence portal. There you can look up your licence, apply, renew, ask for a copy of a lost one and follow an application.",
+    "ne": "प्रत्येक प्रदेशको आफ्नै सवारी चालक अनुमतिपत्र पोर्टल छ। त्यहाँ अनुमतिपत्र खोज्न, आवेदन दिन, नवीकरण गर्न, हराएकोको प्रतिलिपि माग्न र आवेदनको स्थिति हेर्न मिल्छ।"
    },
    "start": "",
    "src": "https://edlvrs.bagamati.gov.np/edl",
@@ -324,8 +324,8 @@
    ],
    "steps": [
     {
-     "en": "Open your province's portal and choose the service: new driving licence or licence renewal.",
-     "ne": "आफ्नो प्रदेशको पोर्टल खोलेर सेवा छान्नुहोस्: नयाँ सवारी चालक अनुमतिपत्र वा अनुमतिपत्र नवीकरण।"
+     "en": "Open your province's portal and choose the service: new driving licence, licence renewal or licence copy request.",
+     "ne": "आफ्नो प्रदेशको पोर्टल खोलेर सेवा छान्नुहोस्: नयाँ सवारी चालक अनुमतिपत्र, अनुमतिपत्र नवीकरण वा अनुमतिपत्र प्रतिलिपि अनुरोध।"
     },
     {
      "en": "For a new licence, start the registration with your national ID number, or by scanning a QR code from the Nagarik App.",

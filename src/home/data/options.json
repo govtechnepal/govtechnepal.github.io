@@ -747,16 +747,32 @@
      },
      "li": [
       {
-       "en": "Go to the office that issued the licence. It alone gives the copy.",
-       "ne": "अनुमतिपत्र जारी गर्ने कार्यालयमै जानुहोस्। प्रतिलिपि त्यहीँबाट मात्र पाइन्छ।"
+       "en": "Ask for the copy online: on your province's portal choose the licence copy request, \"अनुमतिपत्र प्रतिलिपि अनुरोध\".",
+       "ne": "प्रतिलिपि अनलाइन माग्नुहोस्: आफ्नो प्रदेशको पोर्टलमा “अनुमतिपत्र प्रतिलिपि अनुरोध” छान्नुहोस्।"
       },
       {
-       "en": "Take your original citizenship with a copy, and a traffic police letter that the licence is not held for an offence.",
-       "ne": "नागरिकताको सक्कल र प्रतिलिपि, र कारबाहीमा नपरेको ट्राफिक प्रहरीको सिफारिस लैजानुहोस्।"
+       "en": "It asks for your licence number, national ID number, a photo of the national ID or of its enrolment form, your date of birth in AD and an email. A code goes to the mobile number tied to the licence.",
+       "ne": "अनुमतिपत्र नम्बर, राष्ट्रिय परिचयपत्र नम्बर, परिचयपत्रको फोटो वा दर्ता फारम, इस्वी संवत्‌मा जन्ममिति र इमेल सोधिन्छ। अनुमतिपत्रसँग जोडिएको मोबाइल नम्बरमा कोड आउँछ।"
+      },
+      {
+       "en": "The portal shows four stages: application, office approval, copy fee and licence copy.",
+       "ne": "पोर्टलले चार चरण देखाउँछ: आवेदन, कार्यालयको स्वीकृति, प्रतिलिपि दस्तुर र अनुमतिपत्रको प्रतिलिपि।"
+      },
+      {
+       "en": "If the licence has also expired, choose renewal with a copy, \"प्रतिलिपि सहित नवीकरण\".",
+       "ne": "अनुमतिपत्रको म्याद पनि सकिएको भए “प्रतिलिपि सहित नवीकरण” छान्नुहोस्।"
+      },
+      {
+       "en": "The Kalanki office's charter also asks for your original citizenship with a copy, and a traffic police letter that the licence is not held for an offence. The portal pages we read say nothing of the letter, or of where the card is collected: ask the office that issued your licence.",
+       "ne": "कलंकी कार्यालयको वडापत्रले नागरिकताको सक्कल र प्रतिलिपि, र कारबाहीमा नपरेको ट्राफिक प्रहरीको सिफारिस पनि माग्छ। हामीले पढेका पोर्टलका पृष्ठमा सिफारिस र कार्ड लिने ठाउँबारे लेखिएको छैन: अनुमतिपत्र जारी गर्ने कार्यालयमा सोध्नुहोस्।"
       },
       {
        "en": "The Kalanki office's own list still shows NPR 500.",
        "ne": "कलंकी कार्यालयको आफ्नै सूचीमा अझै रु. ५०० लेखिएको छ।"
+      },
+      {
+       "en": "Seen on the portals of all seven provinces on 30 December 2026. What the form asks for was read on Bagmati's.",
+       "ne": "२०२६ डिसेम्बर ३० मा सातै प्रदेशका पोर्टलमा देखिएको। फारामले के सोध्छ भन्ने बागमतीको पोर्टलमा पढिएको।"
       }
      ],
      "k": "lost, lose, stolen, stole, damaged, damage, torn, haray, harae, harau, harako, haraeko, haraya, हरा, chori, चोरी, bigri, बिग्र, chyat, च्यात, replace, replacement, duplicate, pratilipi, प्रतिलिपि, nakkal, नक्कल, reprint, copy",
@@ -777,7 +793,7 @@
        "https://tmokalanki.bagamati.gov.np/pages/citizen-charter/"
       ]
      ],
-     "pv": "",
+     "pv": "/license-copy",
      "form": "license-pratilipi"
     },
     {

@@ -286,6 +286,7 @@ function info(f){
   row(dl,S.law,f.law&&f.law[L]);row(dl,S.clause,f.clause&&f.clause[L]);row(dl,S.ver,f.version&&f.version[L]);
   row(dl,S.read,D.read&&D.read[f.read]?D.read[f.read][L]:f.read);c.appendChild(dl);
   if(f.note)c.appendChild(el("p","ff-note",f.note[L]));
+  if(f.go){var g=el("p","ff-links"),ga=el("a","mini",f.go.t[L]);ga.href=f.go.u[L];g.appendChild(ga);c.appendChild(g)}
   var a=el("div","ff-links");if(f.official.url.indexOf("/content/")<0)a.appendChild(link(BASE+"forms/official/"+f.id+".pdf","doc",S.page));a.appendChild(link(f.official.url+(f.official.page?"#page="+f.official.page:""),"ext",S.file+(f.official.pages?", "+S.pg+" "+num(f.official.pages):"")));c.appendChild(a);
   c.appendChild(el("p","ff-disc",S.disc));return c}
 function save(blob,name){var a=el("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},60000)}
