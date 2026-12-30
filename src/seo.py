@@ -734,7 +734,9 @@ def common():
     for lang in LANGS:
         b = B[lang]
         icons = "\n".join(re.findall(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>', split(read(folder(lang) / "about.html"))[0]))
-        write(folder(lang) / "about/index.html", f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8">{icons}<script>(function(l){{l.replace("{b}about"+l.search+l.hash)}})(location)</script><meta http-equiv="refresh" content="0; url={b}about"><link rel="canonical" href="{LIVE}{b}about"><title>{X.SITE[L[lang]]}</title></head><body><p><a href="{b}about">{X.TOP["about"][L[lang]]}</a></p></body></html>\n')
+        # a folder with an index.json (policies/) has to have a page too: GitHub Pages shows the raw file at the folder's own address
+        for key in ("about", "policies"):
+            write(folder(lang) / f"{key}/index.html", f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8">{icons}<script>(function(l){{l.replace("{b}{key}"+l.search+l.hash)}})(location)</script><meta http-equiv="refresh" content="0; url={b}{key}"><link rel="canonical" href="{LIVE}{b}{key}"><title>{X.SITE[L[lang]]}</title></head><body><p><a href="{b}{key}">{html.escape(re.search(r"<title>(.*?)</title>", read(folder(lang) / f"{key}.html"), re.S)[1] if key != "about" else X.TOP["about"][L[lang]], quote=False)}</a></p></body></html>\n')
     return n
 
 
