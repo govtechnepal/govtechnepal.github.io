@@ -98,6 +98,30 @@
   "kw": "open on holiday, offices open on public holiday, bida ma khulne karyalaya, bidama khulcha, बिदामा खुल्ने कार्यालय, बिदाको दिन खुला"
  },
  {
+  "id": "see-2083-when",
+  "group": "office",
+  "status": "confirmed",
+  "q": {
+   "en": "When is the SEE 2083 exam?",
+   "ne": "एसईई २०८३ को परीक्षा कहिले हो?"
+  },
+  "a": {
+   "en": "From 27 Falgun to 6 Chaitra 2083 (11 to 20 March 2027), 8 am to 11 am. 27 Falgun: English. 28 Falgun: Nepali. 30 Falgun: Mathematics. 1 Chaitra: Science and Technology. 2 Chaitra: Social Studies. 3 and 4 Chaitra: the two optional papers. Technical stream subjects run until 6 Chaitra. Regular and grade improvement students have the same timetable. You need your admit card to enter. The Public notices page has the Board's own timetable.",
+   "ne": "२०८३ फागुन २७ देखि चैत ६ सम्म, बिहान ८ बजेदेखि ११ बजेसम्म। फागुन २७: अङ्ग्रेजी। फागुन २८: नेपाली। फागुन ३०: गणित। चैत १: विज्ञान तथा प्रविधि। चैत २: सामाजिक अध्ययन। चैत ३ र ४: दुई ऐच्छिक विषय। प्राविधिक धारका विषय चैत ६ सम्म चल्छन्। नियमित र ग्रेडवृद्धि दुवैको एउटै तालिका हो। हलमा पस्न प्रवेशपत्र चाहिन्छ। बोर्डकै समयतालिका सार्वजनिक सूचना पृष्ठमा छ।"
+  },
+  "sources": [
+   {
+    "label": {
+     "en": "National Examinations Board, Grade 10: timetable, 16 Poush 2083",
+     "ne": "राष्ट्रिय परीक्षा बोर्ड, कक्षा १०: समयतालिका, २०८३ पुस १६"
+    },
+    "url": "https://see.gov.np/content/93/time-table-see-exam-2083/"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "kw": "see, see exam, see routine, see kahile, see 2083, class 10 exam, slc, see timetable, एसईई, एसइइ, एसईई कहिले, कक्षा १० परीक्षा, परीक्षा तालिका, समयतालिका, रुटिन"
+ },
+ {
   "id": "dollar-card-how",
   "group": "money",
   "home": true,

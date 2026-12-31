@@ -39,3 +39,10 @@
 :root[data-gtn-theme=dark] .nt-due.soon{color:#FF9DB0}
 /* a last card with nothing beside it takes the whole row */
 @media (min-width:760px){.nt-i:nth-last-child(1 of :not([hidden])):nth-child(odd of :not([hidden])){grid-column:1/-1}}
+
+/* the days of a timetable */
+.nt-rows{list-style:none;width:100%;margin:.8rem 0 0;padding:0;border-top:1px solid var(--line)}
+.nt-rows li{display:grid;grid-template-columns:6.2rem 6.4rem minmax(0,1fr);gap:.2rem .6rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.98rem;line-height:1.45}
+.nt-rows b{font-weight:700;color:var(--primary)}
+.nt-rows i{font-style:normal;color:var(--muted)}
+@media (max-width:420px){.nt-rows li{grid-template-columns:5.6rem minmax(0,1fr)}.nt-rows span{grid-column:1/-1}}
