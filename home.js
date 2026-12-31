@@ -129,6 +129,9 @@
     var a = el('a', cls); a.href = href; if (ext) { a.target = '_blank'; a.rel = 'noopener'; }
     if (ic) a.appendChild(icon(ic)); if (label != null) a.appendChild(el('span', '', label)); return a;
   }
+  /* an address with a line of its own beside it (data/website-notes.json): a * on the link, and the line where there is room */
+  function star(x) { return x.wn ? ' *' : ''; }
+  function webNote(x, l) { return x.wn ? el('small', 'oc-wn', '* ' + x.wn[l == null ? (T.ne ? 1 : 0) : l]) : null; }
   function host(u) { return String(u || '').replace(/^[a-z]+:\/\//i, '').replace(/^www\./i, '').replace(/[/?#].*$/, ''); }
   function date(iso) {
     var p = String(iso || '').split('-'); if (p.length !== 3 || !T.mon) return iso || '';
@@ -335,7 +338,7 @@
     var ph = phoneLines(x).map(function (p) { return (p.label && !PLAIN_LABEL.test(p.label) ? p.label + ': ' : '') + p.text; });
     if (ph.length) lines.push(C.c_phone + ': ' + ph.join('; '));
     if (x.em) lines.push(C.c_email + ': ' + x.em.map(function (m) { return m[1]; }).join(', '));
-    if (x.w) lines.push(C.c_web + ': ' + x.w);
+    if (x.w) lines.push(C.c_web + ': ' + x.w + star(x)); if (x.wn) lines.push('* ' + x.wn[T.ne ? 1 : 0]);
     [['c_spokes', ['spokesperson', 'assistant_spokesperson']], ['c_info', ['information_officer']], ['c_griev', ['grievance_officer']], ['c_head', ['office_head']]].forEach(function (f) {
       var got = (x.pe || []).filter(function (p) { return hasRole(p, f[1]); }).map(personText);
       if (f[0] === 'c_griev') got = got.concat((x.co || []).map(complaintText));
@@ -424,10 +427,11 @@
     var acts = el('div', 'oc-acts'), phones = phoneLines(x), firstTel = null;
     phones.forEach(function (p) { if (!firstTel && p.href) firstTel = p; });
     if (firstTel) acts.appendChild(link('btn primary', 'phone', C.c_call, firstTel.href));
-    if (x.w) acts.appendChild(link('btn line', 'globe', C.c_site, x.w, true));
+    if (x.w) acts.appendChild(link('btn line', 'globe', C.c_site + star(x), x.w, true));
     if (x.em) acts.appendChild(link('btn line', 'mail', C.c_mail, 'mailto:' + x.em[0][1]));
     var fp = (T.pages || {}).forms; if (fp && /^District Administration Office/.test(x.n[0] || '')) acts.appendChild(link('btn line', 'doc', C.c_forms, fp.u + (CL ? '?office=dao' : '#o=dao')));
     if (acts.firstChild) box.appendChild(acts);
+    if (x.wn) box.appendChild(webNote(x));
     /* the fixed fields */
     var dl = el('dl', 'oc-dl');
     function row(label, nodes, ic) {
@@ -449,7 +453,7 @@
       if (m[0] && !PLAIN_LABEL.test(m[0])) s.appendChild(el('i', '', m[0] + ': '));
       var a = el('a', '', m[1]); a.href = 'mailto:' + m[1]; s.appendChild(a); return s;
     }), 'mail');
-    row(C.c_web, x.w ? [link('oc-w', null, host(x.w), x.w, true)] : [], 'globe');
+    row(C.c_web, x.w ? [link('oc-w', null, host(x.w) + star(x), x.w, true)] : [], 'globe');
     var pe = x.pe || [];
     row(C.c_spokes, pe.filter(function (p) { return hasRole(p, ['spokesperson', 'assistant_spokesperson']); }).map(personNode), 'user');
     row(C.c_info, pe.filter(function (p) { return hasRole(p, ['information_officer']); }).map(personNode), 'info');
@@ -467,7 +471,7 @@
     });
     if (soc.length) row(C.c_social, soc, 'share');
     var src = el('span', 'oc-l');
-    if (x.src) { src.appendChild(link('', null, host(x.src), x.src, true)); src.appendChild(document.createTextNode(', ')); }
+    if (x.src) { src.appendChild(link('', null, host(x.src) + star(x), x.src, true)); src.appendChild(document.createTextNode(', ')); }
     src.appendChild(document.createTextNode(((T.std || {})[x.pl] || (T.std || {})[x.s] || '') + ', ' + (T.read || '') + ' ' + date(x.ro)));
     row(C.c_source, [src], 'check');
     var nt = x.nt && x.pl ? x.nt.replace(/The [a-z, ]+ on this card comes? from the (parent office's|official) list\./, '').trim() : x.nt; // the source line says it, in the page's language
@@ -538,7 +542,7 @@
     phoneLines(x).forEach(function (p) { if (!tel && p.href) tel = p; });
     if (tel) c.appendChild(link('pr-l', 'phone', tel.text, tel.href));
     if (x.em) c.appendChild(link('pr-l', 'mail', x.em[0][1], 'mailto:' + x.em[0][1]));
-    if (x.w) c.appendChild(link('pr-l', 'globe', host(x.w), x.w, true));
+    if (x.w) { c.appendChild(link('pr-l', 'globe', host(x.w) + star(x), x.w, true)); if (x.wn) c.appendChild(webNote(x)); }
     if (c.firstChild) r.appendChild(c); else r.classList.add('bare');
     var box = null;
     h.addEventListener('click', function () {
@@ -1240,7 +1244,7 @@
   }
   function needGo(r) {
     var to = r.n.to;
-    if (r.o) return { sub: names(r.o)[0] + (r.o.w ? ' \u00B7 ' + host(r.o.w) : ''), href: (T.o || '') + r.o.i + EXT, ic: r.o.c, card: r.o.i };
+    if (r.o) return { sub: names(r.o)[0] + (r.o.w ? ' \u00B7 ' + host(r.o.w) + star(r.o) : ''), href: (T.o || '') + r.o.i + EXT, ic: r.o.c, card: r.o.i };
     if (to.direct) { var dp = PAGES.services; return { sub: r.n.sub ? r.n.sub[T.ne ? 1 : 0] : C.s_need_svc, href: dp ? (MULTI ? cardUrl(dp.u, 'dx-' + to.direct) : dp.u) : '#', ic: 'globe' }; }
     if (to.data !== undefined) { var xp = PAGES.data; return { sub: r.n.sub ? r.n.sub[T.ne ? 1 : 0] : C.s_need_data, href: xp ? (MULTI && to.data ? cardUrl(xp.u, 'pd-' + to.data) : xp.u) : '#', ic: 'chart' }; }
     if (to.postal) { var zp = PAGES.postal; return { sub: C.s_need_postal, href: zp ? zp.u : '#', ic: 'mail', pc: 1 }; }
@@ -1823,8 +1827,9 @@
         var r = el('div', 'ask-or');
         phones(x).slice(0, 2).forEach(function (p) { var h = p[2], a = h ? link('', 'phone', short(p[1]), h) : el('span'); if (!h) { a.appendChild(icon('phone')); a.appendChild(el('span', '', short(p[1]))); } r.appendChild(a); });
         if (!phones(x).length && x.em) r.appendChild(link('', 'mail', x.em[0][1], 'mailto:' + x.em[0][1]));
-        if (x.w) r.appendChild(link('', 'globe', host(x.w), x.w, true));
+        if (x.w) r.appendChild(link('', 'globe', host(x.w) + star(x), x.w, true));
         if (r.firstChild) c.appendChild(r);
+        if (x.wn) c.appendChild(webNote(x, lang ? 1 : 0));
       }
       b.appendChild(c);
     }
@@ -1846,14 +1851,14 @@
         if (pp) { lead(b, P(U[role[1]]) + ': ' + pp.n); if (pp.p) b.appendChild(el('p', '', P(U.phone) + ': ' + (lang ? pp.p : ascii(pp.p)).replace(/,(?=\S)/g, ', '))); if (pp.e) b.appendChild(el('p', '', P(U.mail) + ': ' + pp.e)); }
         else lead(b, P(U.noperson));
       } else if (a === 'where') { lead(b, x.a || where(x) || P(U.no_a)); }
-      else if (a === 'website') { lead(b, x.w ? host(x.w) : P(U.no_a)); }
+      else if (a === 'website') { lead(b, x.w ? host(x.w) + star(x) : P(U.no_a)); }
       else if (a === 'hours') { lead(b, P(U.nohours) + ' ' + say('no_ask', { o: nam })); }
       else if (ph.length && (a === 'contact' || !a)) lead(b, P(U[ph[0][0]]) + ': ' + short(ph[0][1]));
       else if (a === 'contact') lead(b, P(U.nophone));
-      else if (!a) lead(b, x.w ? P(U.web) + ': ' + host(x.w) : P(DATA.groups[x.g]));
+      else if (!a) lead(b, x.w ? P(U.web) + ': ' + host(x.w) + star(x) : P(DATA.groups[x.g]));
       else lead(b, noAns(a, x));
       officeCard(b, x);
-      source(b, [[host(x.src || x.w), host(x.src || x.w), x.src || x.w]], x.ro);
+      source(b, [[host(x.src || x.w) + star(x), host(x.src || x.w) + star(x), x.src || x.w]], x.ro);
       var ex = [];
       if (a !== 'who' && ps.some(function (p) { return (p.r || []).indexOf('spokesperson') >= 0 && p.n; })) ex.push({ t: P(U.sp), f: function () { ask(P(U.sp), null, null, { o: x, a: 'who', q: 'spokesperson' }); } });
       if (a !== 'where' && x.a) ex.push({ t: P(U.addr), f: function () { ask(P(U.addr), null, null, { o: x, a: 'where' }); } });

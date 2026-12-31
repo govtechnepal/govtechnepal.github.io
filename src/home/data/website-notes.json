@@ -1,0 +1,7 @@
+{
+ "note": "A line shown beside an office's website link, with a small * on the link. Key: the office's id. Set one or take it off here; a website_note of the same form in directory.json wins over it. Say only what was seen, with the day.",
+ "notes": {
+  "madhesh-mopid": {"date": "2026-12-31", "en": "On 31 December 2026 gambling content was showing at this address.", "ne": "२०८३ पुस १६ गते यो ठेगानामा जुवाको सामग्री देखिएको थियो।"},
+  "madhesh-mowsed": {"date": "2026-12-31", "en": "On 31 December 2026 gambling content was showing at this address.", "ne": "२०८३ पुस १६ गते यो ठेगानामा जुवाको सामग्री देखिएको थियो।"}
+ }
+}

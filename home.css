@@ -803,6 +803,7 @@ body.dlg-on{overflow:hidden}
 .oc-role{color:var(--muted)}
 .oc-so{margin-right:.7rem;font-weight:600}
 .oc-w{font-weight:700}
+.oc-wn{display:block;margin:.35rem 0 0;font-size:.92rem;line-height:1.45;font-weight:400;color:var(--muted)}
 .oc-share{margin-top:1.1rem}
 .oc-share h3{font-size:.99rem;font-weight:800;color:var(--blue)}
 .oc-sb{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}

@@ -586,7 +586,9 @@ def row(o, D, lang, place=False):
         ph = [ph[0], str(ph[1]).translate(str.maketrans("0123456789", "०१२३४५६७८९") if lang == "ne" else str.maketrans("०१२३४५६७८९", "0123456789")), ph[2]]
         s += f' <a class="pl-t" href="{esc(ph[2])}">{esc(ph[1])}</a>' if ph[2] else f' <span class="pl-t">{esc(ph[1])}</span>'
     if o.get("w"):
-        s += f' <a class="pl-w" href="{esc(o["w"])}" rel="noopener">{esc(host(o["w"]))}</a>'
+        s += f' <a class="pl-w" href="{esc(o["w"])}" rel="noopener{" nofollow" if o.get("wn") else ""}">{esc(host(o["w"]))}{" *" if o.get("wn") else ""}</a>'
+        if o.get("wn"):
+            s += f' <small class="oc-wn">* {esc(o["wn"][lang == "ne"])}</small>'
     return s + "</li>"
 
 
@@ -598,7 +600,7 @@ SHORT = (("hello-sarkar", "1111", "Complaints about government services", "स�
          ("o-doc", "1137", "", ""), ("ssf", "1116", "", ""), ("o-narc", "1135", "", ""), ("madhesi", "1148", "", ""), ("kathmandu", "1180", "Call centre, Kathmandu Metropolitan City", "कल सेन्टर, काठमाडौँ महानगरपालिका"))
 
 
-PHONES = False  # the phone list and the poll wait for their own commit
+PHONES = True  # the phone list and the poll of the year
 
 
 def poll():
@@ -768,7 +770,7 @@ def tops(lang, D):
     # links to the new pages from the map and the websites page
     phones = f'<a class="btn line" href="{base}phones">{T(lang, "Phone list", "टेलिफोन सूची")}</a>' if PHONES else ""
     btns = (f'<p class="op-more"><a class="btn line" href="{base}districts">{T(lang, "Offices by district", "जिल्लाअनुसार कार्यालय")}</a>'
-            f'<a class="btn line" href="{base}offices">{T(lang, "Offices by kind", "किसिमअनुसार कार्यालय")}</a>{phones}</p>')
+            f'<a class="btn line" href="{base}offices">{T(lang, "Offices by kind", "किसिमअनुसार कार्यालय")}</a><a class="btn line" href="{base}structure">{T(lang, "By ministry and province", "मन्त्रालय र प्रदेशअनुसार")}</a>{phones}</p>')
     names = (f'<h2>{T(lang, "Go straight to a district", "सिधै जिल्लामा जानुहोस्")}</h2><ul class="lk lk-s">'
              + "".join(f'<li><a href="{base}districts/{x[0]}">{esc(x[1 + k])}</a></li>' for x in sorted(D.d.values(), key=lambda x: x[1 + k])) + "</ul>")
     for name in ("map", "websites"):

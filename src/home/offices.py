@@ -61,6 +61,15 @@ def host(url):
     return urlparse(url).netloc.replace("www.", "") if url else ""
 
 
+_wn = Path(__file__).resolve().parent / "data/website-notes.json"
+_wn = _wn if _wn.exists() else Path(__file__).resolve().parents[1] / "data/website-notes.json"
+WEB_NOTE = json.loads(_wn.read_text(encoding="utf-8"))["notes"] if _wn.exists() else {}  # a line beside an office's website link
+
+
+def web_note(o):
+    return o.get("website_note") or WEB_NOTE.get(o["id"])
+
+
 NOT_OWN = {"koshi-ocmcm"}  # read on another page than the office's own site (the province's portal), so no tick
 
 
@@ -119,6 +128,8 @@ def compact(o, dist_slug, group_ix):
         x["d"] = dist_slug
     if o.get("website"):
         x["w"] = o["website"]
+        if web_note(o):  # shown with a * on the link: [English, Nepali, the day it was seen]
+            x["wn"] = [web_note(o)["en"], web_note(o)["ne"], web_note(o)["date"]]
     if o.get("address"):
         x["a"] = clean(o["address"])
     ph = [[clean(p.get("label")), clean(p.get("number")), tel_href(p.get("number"), p.get("tel"))] for p in (o.get("phones") or []) if p.get("number")]
@@ -232,7 +243,7 @@ def static_fields(x, s, place, date, how, lang="ne"):
         ph.append(s("c_fax") + ": " + e(digits(x["fx"], lang)))
     rows.append((s("c_phone"), "<br>".join(ph)))
     rows.append((s("c_email"), "<br>".join((e(lab) + ": " if lab and lab.lower() not in ("email", "e-mail", "इमेल") else "") + f'<a href="mailto:{e(m)}">{e(m)}</a>' for lab, m in x.get("em", []))))
-    rows.append((s("c_web"), f'<a href="{e(x["w"])}" rel="noopener">{e(host(x["w"]))}</a>' if x.get("w") else ""))
+    rows.append((s("c_web"), f'<a href="{e(x["w"])}" rel="noopener{" nofollow" if x.get("wn") else ""}">{e(host(x["w"]))}{" *" if x.get("wn") else ""}</a>' + (f'<small class="oc-wn">* {e(x["wn"][lang == "ne"])}</small>' if x.get("wn") else "") if x.get("w") else ""))
     people = x.get("pe", [])
     for key, roles in ROLE_FIELDS:
         got = [person_html(p, lang) for p in people if any(r in roles for r in p["r"])]
@@ -255,7 +266,7 @@ def static_fields(x, s, place, date, how, lang="ne"):
     rest = [person_html(p, lang) for p in people if not any(r == "office_head" or any(r in roles for _, roles in ROLE_FIELDS) for r in p["r"])]
     if rest:
         rows.append((s("c_other"), "".join(rest)))
-    src = (f'<a href="{e(x["src"])}" rel="noopener">{e(host(x["src"]))}</a>, ' if x.get("src") else "") + e(how) + ", " + e(s("read")) + " " + e(date)
+    src = (f'<a href="{e(x["src"])}" rel="noopener{" nofollow" if x.get("wn") else ""}">{e(host(x["src"]))}{" *" if x.get("wn") else ""}</a>, ' if x.get("src") else "") + e(how) + ", " + e(s("read")) + " " + e(date)
     rows.append((s("c_source"), src))
     return rows
 
@@ -264,7 +275,7 @@ def ld_office(x, name, alt, place_d, place_p, url):
     ld = {"@context": "https://schema.org", "@type": "GovernmentOffice", "name": name, "mainEntityOfPage": url}
     if alt and alt != name:
         ld["alternateName"] = alt
-    if x.get("w"):
+    if x.get("w") and not x.get("wn"):
         ld["url"] = x["w"]
     if x.get("ph"):
         ld["telephone"] = x["ph"][0][1]

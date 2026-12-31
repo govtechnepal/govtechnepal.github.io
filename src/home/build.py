@@ -572,7 +572,8 @@ class Site:
             facts.append(f'<li>{icon("phone")}' + (f'<a href="{e(th)}">{num}</a>' if th else f"<span>{num}</span>") + "</li>")
         if emails:
             facts.append(f'<li>{icon("mail")}<a href="mailto:{e(emails[0])}">{e(emails[0])}</a></li>')
-        facts.append(f'<li>{icon("globe")}<a class="o-site" href="{e(w)}" rel="noopener" target="_blank">{e(host)}</a></li>' if w
+        facts.append(f'<li>{icon("globe")}<a class="o-site" href="{e(w)}" rel="noopener" target="_blank">{e(host)}</a></li>' if w and not OF.web_note(o)
+                     else f'<li>{icon("globe")}<span><a class="o-site" href="{e(w)}" rel="noopener nofollow" target="_blank">{e(host)} *</a><small class="oc-wn">* {e(OF.web_note(o)[self.lang])}</small></span></li>' if w
                      else f'<li class="none-yet">{icon("globe")}<span>{s("w_nosite")}</span></li>')
         at = f' data-pv="{dslug(prov)}"' if prov in PROVINCE_NE else ""
         if o["cat"] in ("district", "local") and x:
@@ -2093,7 +2094,7 @@ class Site:
                 bits.append(f'{s("c_phone").lower() if self.lang == "en" else s("c_phone")} {x["ph"][0][1]}')
             if x.get("em"):
                 bits.append(f'{s("c_email").lower() if self.lang == "en" else s("c_email")} {x["em"][0][1]}')
-            if x.get("w"):
+            if x.get("w") and not x.get("wn"):
                 bits.append(f'{s("c_web").lower() if self.lang == "en" else s("c_web")} {OF.host(x["w"])}')
             dx = self.dist_of(o)
             where = self.pname(o["province"]) if (dx and self.dname(dx) in first and o.get("province") in PROVINCE_NE) else place  # the name of a local level already ends with its district

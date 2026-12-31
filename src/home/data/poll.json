@@ -1,0 +1,17 @@
+{
+ "id": "digital-service-2026",
+ "question": "Which government digital service helped you the most in 2026?",
+ "question_ne": "२०२६ मा तपाईंलाई सबैभन्दा बढी सहयोग गरेको सरकारी डिजिटल सेवा कुन हो?",
+ "how": "Votes go into a Google Form. The page links to it and shows no count. No poll is shown while form_url is empty. sign_in is set once it was checked on the form: true if it asks for a Google account, false if not.",
+ "form_url": "https://docs.google.com/forms/d/e/1FAIpQLSeZ-1AwPSl7XKRXzJUIvYqxNR7wSEGeN_DEH0sT4dBQwA7DbA/viewform",
+ "sign_in": false,
+ "options": [
+  {"key": "nagarik-app", "label": "Nagarik App", "label_ne": "नागरिक एप", "icon": "p-app"},
+  {"key": "passport", "label": "Passport", "label_ne": "राहदानी", "icon": "p-passport"},
+  {"key": "driving-licence", "label": "Driving licence", "label_ne": "सवारी चालक अनुमतिपत्र", "icon": "p-licence"},
+  {"key": "tax-filing", "label": "Tax filing", "label_ne": "कर दाखिला", "icon": "p-tax"},
+  {"key": "land-records", "label": "Land records", "label_ne": "जग्गा अभिलेख", "icon": "p-land"},
+  {"key": "digital-payment", "label": "Digital payment", "label_ne": "डिजिटल भुक्तानी", "icon": "p-pay"},
+  {"key": "another-service", "label": "Another service", "label_ne": "अन्य सेवा", "icon": "p-other"}
+ ]
+}
