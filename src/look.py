@@ -10,7 +10,7 @@ import hashlib
 import re
 from pathlib import Path
 
-LOOK = ""
+LOOK = "calm"
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr", "use", "path", "circle", "rect"}
 
 
