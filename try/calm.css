@@ -851,4 +851,5 @@ html.q .lk.lk-s{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.6rem}
 @media(min-width:1040px){html.q .lk.lk-s{grid-template-columns:repeat(6,minmax(0,1fr))}.q .credits:has(>:nth-child(30)){columns:3}}
 /* room for a finger */
 @media(max-width:699px){.q .o-facts :is(a,.o-site){display:inline-block;padding:.22rem 0}.q :is(.o-meta a,.pl-w,.oc-w,.pd-oc,.crumbs a){display:inline-block;padding:.22rem 0}.q .o-facts li{line-height:1.35}}
+.q .legend{display:block}.q .legend li{display:block;margin:0 0 .3rem}.q .legend .tk{display:inline-block;vertical-align:-.2em;margin-right:.35rem}.q .legend .st{display:inline;margin-right:.35rem}.q .legend .st::after{content:":"}
 }

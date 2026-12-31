@@ -3,7 +3,7 @@
 <pre id="o">waiting</pre><div id="r"></div>
 <script>
 var q=new URLSearchParams(location.search),w=+q.get('w')||390,l=q.get('l')||'',P=(q.get('p')||'index').split(','),old=q.get('old'),act=q.get('act'),out={},left=P.length,Z=+q.get('z')||.5,C=+q.get('c')||3000,R=document.getElementById('r'),from=+q.get('f')||0;
-R.style.zoom=Z;try{localStorage.setItem('gtn-intro',Date.now());sessionStorage.setItem('gtn-intro',1);if(q.get('dark'))localStorage.setItem('gtn-theme','dark');else localStorage.removeItem('gtn-theme')}catch(e){}
+R.style.zoom=Z;try{localStorage.setItem('gtn-intro',Date.now());sessionStorage.setItem('gtn-intro',1);if(q.get('dark'))localStorage.setItem('gtn-mode','dark');else localStorage.removeItem('gtn-mode')}catch(e){}
 function look(f){var d=f.contentDocument,W=d.documentElement,b=[],G=f.contentWindow;
  if(W.scrollWidth>w+1)b.push('WIDE '+W.scrollWidth);
  d.querySelectorAll('body *').forEach(function(e){var c=G.getComputedStyle(e),r=e.getBoundingClientRect(),n=e.tagName+'.'+(e.getAttribute('class')||'');if(r.width<2||r.height<2||c.visibility=='hidden'||c.position=='fixed'||c.clipPath!='none')return;
