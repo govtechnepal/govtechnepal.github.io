@@ -27,6 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import seo_text as X  # noqa: E402
+import look  # noqa: E402  (the calmer look; its first lines say how to go back)
 
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
 LIVE = "https://govtechnepal.com"
@@ -791,11 +792,11 @@ def offline():
     p = ROOT / "sw.js"
     s = read(p)
     m = re.search(r"const CORE = (\[.*?\]);\n", s)
-    core = [x for x in json.loads(m[1]) if not re.match(r"(pages\.css|(ne/)?home-index\.js)\?", x)]
-    core += [f"{x}?v={asset_v(x)}" for x in ("pages.css", "home-index.js", "ne/home-index.js")]
+    core = [x for x in json.loads(m[1]) if not re.match(r"(pages\.css|calm\.css|(ne/)?home-index\.js)\?", x)]
+    core += [f"{x}?v={asset_v(x)}" for x in ("pages.css", "home-index.js", "ne/home-index.js", *(["calm.css"] if look.LOOK else []))]
     s = s.replace(m[0], f"const CORE = {json.dumps(core)};\n")
     h = hashlib.sha1(re.sub(r"'gtn-[0-9a-f]{10}'", "", s).encode())
-    for x in ("src/seo.py", "src/seo_text.py", "src/clean_urls.py", "index.html", "ne/index.html"):
+    for x in ("src/seo.py", "src/seo_text.py", "src/clean_urls.py", "src/look.py", "index.html", "ne/index.html"):
         h.update(re.sub(rb"gtn-[0-9a-f]{10}", b"", (ROOT / x).read_bytes()))
     was = re.search(r"const CACHE = '(gtn-[0-9a-f]{10})';", s)[1]
     tag = f"gtn-{h.hexdigest()[:10]}"
@@ -820,6 +821,7 @@ def main():
         tops(lang, D)
     out["common"] = common()
     out["sitemaps"] = sitemaps(today)
+    out["calm look"] = look.apply(ROOT)
     offline()
     print("seo:", json.dumps(out))
 

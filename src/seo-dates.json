@@ -4843,7 +4843,7 @@
 "/ne/systems/voter-preregistration":["753c1136", "2026-12-30"],
 "/ne/systems/voter-search":["cdbeb342", "2026-12-30"],
 "/ne/systems/wecs-dss":["b85d0a63", "2026-12-30"],
-"/ne/websites":["1785458b", "2026-12-31"],
+"/ne/websites":["78d61eb0", "2026-12-31"],
 "/notices":["5d279a91", "2026-12-30"],
 "/o/agr-akc-achham":["e8c1dbbc", "2026-12-29"],
 "/o/agr-akc-baitadi":["36670610", "2026-12-29"],
@@ -8983,5 +8983,5 @@
 "/systems/voter-preregistration":["ab83c6a6", "2026-12-30"],
 "/systems/voter-search":["63c6f27b", "2026-12-30"],
 "/systems/wecs-dss":["85074806", "2026-12-30"],
-"/websites":["fa259e5c", "2026-12-31"]
+"/websites":["c52b51d5", "2026-12-31"]
 }

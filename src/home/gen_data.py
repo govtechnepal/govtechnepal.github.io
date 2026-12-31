@@ -296,7 +296,7 @@ impact = {
         {"n": 219, "label": {"en": "government offices in the directory", "ne": "निर्देशिकामा सरकारी कार्यालय"}, "src": SRC_DIR, "src_url": "https://govtechnepal.com/websites.html"},
         {"n": 57, "label": {"en": "offices read live on their own site", "ne": "आफ्नै साइटमा पढिएका कार्यालय"}, "src": SRC_DIR, "src_url": "https://govtechnepal.com/websites.html"},
         {"n": 138, "label": {"en": "named focal persons", "ne": "नाम खुलेका सम्पर्क व्यक्ति"}, "src": SRC_DIR, "src_url": "https://govtechnepal.com/websites.html"},
-        {"n": 325, "label": {"en": "phone lines in the open phone list", "ne": "सार्वजनिक टेलिफोन सूचीमा नम्बर"}, "src": SRC_DIR, "src_url": DIRU + "?view=phones"},
+        {"n": 325, "label": {"en": "phone lines in the open phone list", "ne": "सार्वजनिक टेलिफोन सूचीमा नम्बर"}, "src": SRC_DIR, "src_url": "https://govtechnepal.com/websites.html"},
     ],
     "notes": [
         {"text": {"en": "GitHub's Octoverse 2026 report describes the Rasuwa flood bulletin and Gati in its opening section.",

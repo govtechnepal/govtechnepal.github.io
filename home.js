@@ -754,6 +754,7 @@
   }
   $$('[data-map],[data-hmap]').forEach(function (map) {
     var pk = $('[data-picker]', map); if (pk) buildPicker(pk, map);
+    if (pk && root.classList.contains('q') && map.hasAttribute('data-hmap')) map.parentNode.insertBefore(pk, map.nextSibling);   /* calm.css: the provinces have a row of their own under the search and the map */
     var live = $('[data-hmap-live] span', map) || $('[data-map-hint] span', map), base = live ? live.textContent : '';
     var ds = $$('.dt', map), pin = $('.np-pin', map);
     ds.forEach(function (d) {

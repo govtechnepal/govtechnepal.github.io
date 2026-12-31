@@ -755,7 +755,6 @@ class Site:
             f'<li><span class="st st-{k}">{icon(ST_ICON[k])}{s("st_" + k)}</span><span>{s("st_" + k + "_d")} ({num(sum(v[k] for v in c.values()))})</span></li>'
             for k in ("listed", "unconfirmed"))
         cta = (f'<p class="cta" data-rest><a class="btn primary" data-nav="directory" href="{self.link("directory", cur="websites")}">{icon("grid")}{s("w_open")}</a>'
-               f'<a class="btn line" href="{DIRECTORY_URL}?view=phones" rel="noopener" target="_blank">{icon("list")}{s("w_phone_list")}</a>'
                f'<a class="btn line" href="{DIRECTORY_URL}data/directory.json" rel="noopener" target="_blank">{icon("code")}{s("w_data")}</a></p>')
         return (stats + f'<h2 class="w-h" data-rest>{s("w_cat_h")}</h2><div class="levels" data-rest>{self.level_tiles("websites")}'
                 f'<a class="lv lv-map" data-nav="map" href="{self.link("map", cur="websites")}"><span class="ico">{icon("province")}</span><span><b>{MEN["map"][3][L]}</b><i>{e(s("mp_tile"))}</i></span><span class="n">{icon("arrow")}</span></a></div>'
@@ -1918,7 +1917,7 @@ class Site:
               "levels": {k: LEVELS[k][self.L] for k in LEVELS}, "noneH": s("none_h"), "noneP": s("none_p"), "suggest": s("suggest"),
               "data": up + self.base + "offices.js" + v, "ask": up + self.base + "ask.js" + va, "postal": up + self.base + "postal.js" + vp, "askIcon": up + self.base + "assets/favicon.svg", "askTry": [[g, q[self.L]] for g, q in ask_kb.START],
               "share": CANON + ("" if self.lang == "en" else "ne/"),
-              "o": (up + "o/") if MULTI else CANON + ("" if self.lang == "en" else "ne/") + "o/", "dir": DIRECTORY_URL, "issues": ISSUES,
+              "o": (up + "o/") if MULTI else CANON + ("" if self.lang == "en" else "ne/") + "o/", "dir": "https://govtechnepal.com/websites.html", "issues": ISSUES,
               "read": s("read"), "mon": MON_EN if self.lang == "en" else MON_NE, "nosite": s("w_nosite"), "all": s("d_all")}
         return js
 
