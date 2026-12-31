@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>test</title>
 <style>body{margin:0;background:#777;font:14px sans-serif}#r{display:flex;gap:12px;align-items:flex-start}iframe{border:0;background:#fff;flex:none}pre{color:#fff;margin:4px;white-space:pre-wrap}</style>
-<div id="r" aria-hidden="true"></div><pre id="o">waiting</pre>
+<pre id="o">waiting</pre><div id="r"></div>
 <script>
-var q=new URLSearchParams(location.search),w=+q.get('w')||390,l=q.get('l')||'',P=(q.get('p')||'index').split(','),old=q.get('old'),dark=q.get('dark'),act=q.get('act'),out=[],left=P.length,H=+q.get('h')||0;
+setTimeout(go,1500);function go(){var q=new URLSearchParams(location.search),w=+q.get('w')||390,l=q.get('l')||'',P=(q.get('p')||'index').split(','),old=q.get('old'),dark=q.get('dark'),act=q.get('act'),out=[],left=P.length,H=+q.get('h')||0,Z=+q.get('z')||.6;document.getElementById('r').style.zoom=Z;
 try{localStorage.setItem('gtn-intro',Date.now());sessionStorage.setItem('gtn-intro',1);if(dark)localStorage.setItem('gtn-theme','dark')}catch(e){}
 function look(f,p){var d=f.contentDocument,W=d.documentElement,b=[];
  if(W.scrollWidth>w+1)b.push('WIDE '+W.scrollWidth);
@@ -17,7 +17,7 @@ P.forEach(function(p){var f=document.createElement('iframe');f.width=w;f.height=
  f.onload=function(){setTimeout(function(){var d=f.contentDocument;if(q.get('css')){}
   d.querySelectorAll('[loading=lazy]').forEach(function(i){i.loading='eager'});
   if(act){var a=d.querySelector(act);if(a)a.click()}
-  setTimeout(function(){var h=H||Math.min(d.documentElement.scrollHeight,9000);f.style.height=h+'px';setTimeout(function(){try{look(f,p)}catch(e){out.push(p+' ERR '+e)}if(!--left)walk()},900)},600)},500)};
+  setTimeout(function(){var h=H||Math.min(d.documentElement.scrollHeight,+q.get('m')||8000);f.style.height=h+'px';setTimeout(function(){try{look(f,p)}catch(e){out.push(p+' ERR '+e)}if(!--left)walk()},900)},600)},500)};
  document.getElementById('r').appendChild(f)});
-function walk(){var y=0,t=setInterval(function(){y+=500;scrollTo(0,y);if(y>document.documentElement.scrollHeight){clearInterval(t);scrollTo(0,0);setTimeout(function(){document.getElementById('o').textContent=out.join('\n')+'\nREADY'},800)}},120)}
+function walk(){var y=0,t=setInterval(function(){y+=500;scrollTo(0,y);if(y>document.documentElement.scrollHeight){clearInterval(t);scrollTo(0,0);setTimeout(function(){document.getElementById('o').textContent=out.join('\n')+'\nREADY'},800)}},100)}}
 </script></html>
