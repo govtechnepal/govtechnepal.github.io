@@ -179,8 +179,8 @@
     "ne": "राष्ट्रिय परिचयपत्र तथा पञ्जीकरण विभाग"
    },
    "sum": {
-    "en": "Enrol for the card, download the electronic copy (eNID), or ask for a new card if yours is lost.",
-    "ne": "परिचयपत्रका लागि विवरण दर्ता गर्नुहोस्, विद्युतीय प्रति (eNID) डाउनलोड गर्नुहोस्, वा हराए नयाँ कार्ड माग्नुहोस्।"
+    "en": "See if your card is printed, enrol, download the electronic copy (eNID), or ask for a new card if yours is lost.",
+    "ne": "कार्ड छापियो कि छैन हेर्नुहोस्, विवरण दर्ता गर्नुहोस्, विद्युतीय प्रति (eNID) डाउनलोड गर्नुहोस्, वा हराए नयाँ कार्ड माग्नुहोस्।"
    },
    "start": "https://citizenportal.donidcr.gov.np/en/check-national-id-number",
    "src": "https://giwmscdnone.gov.np/media/pdf_upload/Manual-withOTP_q4p4emt.pdf",

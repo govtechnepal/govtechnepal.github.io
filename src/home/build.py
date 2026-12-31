@@ -1254,6 +1254,10 @@ class Site:
                                        + (f'<small>{e(pk(small))}</small>' if small else "") + "</dd></div>")
         return f'<dl class="op-f">{box("op_price", "budget", o.get("price"), o.get("price_s"))}{box("op_time", "clock", o.get("time"), o.get("time_s"))}</dl>'
 
+    def go_url(self, o):
+        u = o["go"][0]
+        return self.pick(u) if isinstance(u, dict) else u
+
     def opt_line(self, o):
         """Price and time in one short line, for a search result and the picker."""
         s, pk = self.s, self.pick
@@ -1270,7 +1274,7 @@ class Site:
             out += f'<a class="btn line sm op-a" href="#{cid}/{o["id"]}" data-sp="{cid}/{o["id"]}"><b>{e(pk(o["t"]))}</b>' + (f"<small>{e(line)}</small>" if line else "") + "</a>"
         pan = ""
         for o in O["opts"]:
-            go = f'<p class="svc-go"><a class="btn primary" href="{e(o["go"][0])}" rel="noopener" target="_blank">{icon("ext")}{e(pk(o["go"][1]))}</a><span class="svc-host">{e(host(o["go"][0]))}</span></p>' if o.get("go") else ""
+            go = f'<p class="svc-go"><a class="btn primary" href="{e(self.go_url(o))}" rel="noopener" target="_blank">{icon("ext")}{e(pk(o["go"][1]))}</a><span class="svc-host">{e(host(self.go_url(o)))}</span></p>' if o.get("go") else ""
             if o.get("form"):  # the office's own form, filled in on this site
                 go += f'<p class="svc-links"><a class="btn line sm" href="{self.link("forms", "f=" + o["form"], "services")}">{icon("doc")}{s("op_form")}: {e(pk(self.opt_forms[o["form"]]))}</a></p>'
             if "pv" in o:

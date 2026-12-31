@@ -41,6 +41,7 @@ SERVICES = {
     "driving-licence/search": ("Driving licence check in Nepal, by province", "लाइसेन्स खोज्ने: प्रदेशअनुसार पोर्टल"),
     "driving-licence/track": ("Driving licence application status in Nepal", "लाइसेन्सको आवेदन कहाँ पुग्यो: स्थिति हेर्ने"),
     "enid": ("Nepal national ID: enrol, download eNID, lost card", "राष्ट्रिय परिचयपत्र: विवरण दर्ता, eNID डाउनलोड र प्रतिलिपि"),
+    "enid/status": ("Is my national ID card printed? Check the status in Nepal", "राष्ट्रिय परिचयपत्र छापियो कि छैन: अवस्था हेर्ने तरिका"),
     "enid/new": ("National ID enrolment in Nepal: steps and time", "राष्ट्रिय परिचयपत्र बनाउने: प्रक्रिया र समय"),
     "enid/download": ("Download eNID, Nepal's electronic national ID", "eNID डाउनलोड: विद्युतीय राष्ट्रिय परिचयपत्र"),
     "enid/lost": ("Lost national ID card in Nepal: fee and steps", "राष्ट्रिय परिचयपत्र हरायो वा बिग्रियो: शुल्क र प्रक्रिया"),

@@ -2056,6 +2056,8 @@
       text = clean(text).replace(/ (ai|a i|\u090F\u0906\u0908|\u090F\u0906\u0907|\u0915\u0943\u0924\u094D\u0930\u093F\u092E \u092C\u0941\u0926\u094D\u0927\u093F\u092E\u0924\u094D\u0924\u093E) /, ' artificial intelligence ').trim(); ctx.q = text;
       var r = read(text); if (FM.test(text)) { r.toks.forEach(function (t) { if (/^(format|paper|chaiyo|template)$/.test(t.w)) t.k = false; }); r.key = r.toks.filter(function (t) { return t.k; }); }
       var cand = subjects(r), as = r.asp.map(function (x) { return x.a; }), conj = /^(and|ani|\u0905\u0928\u093F|what about|how about|or)( |$)/.test(text);
+      var kw = cand[0] && cand[0].key && cand[0].t.op && optOf(cand[0].t.op, text);
+      if (kw) { r.toks.forEach(function (t) { if (cand[0].used.indexOf(t) < 0 && (Object.keys(kw.words).some(function (w) { return nStem(w.slice(1)) === t.w; }) || /^(ki|ke|card|\u0915\u093E\u0930\u094D\u0921|chaina|chhaina|xaina|bhayena|bhaena|aayena|aaena|banena|thaha|\u0915\u093F|\u091B\u0948\u0928|\u092D\u090F\u0928|\u0906\u090F\u0928|\u092C\u0928\u0947\u0928|\u0925\u093E\u0939\u093E|\u092A\u093E\u0909\u0928\u0947)$/.test(t.w))) t.k = false; }); r.key = r.toks.filter(function (t) { return t.k; }); }
       if (cand[0] && cand[0].t.id === 'levels') { var p0 = places(r.key.filter(function (k) { return cand[0].used.indexOf(k) < 0; })); if (p0.used.length) { cand[0].used.forEach(function (u) { u.k = false; }); r.key = r.toks.filter(function (t) { return t.k; }); cand = cand.slice(1); } }
       var top = cand[0], pl = places(r.key.filter(function (k) { return !top || top.used.indexOf(k) < 0 || /[\u0900-\u097F]/.test(k.w) === false && !top.key; }));
       var rest = r.key.filter(function (k) { return pl.used.indexOf(k) < 0; });

@@ -724,7 +724,7 @@ SVC_GROUPS = ["docs", "border", "money", "phone", "voice", "work"]
 SVC_TILE = {
     "passport": ("docs", ("Passport application", "राहदानी आवेदन"), ("Form and appointment", "फाराम र अपोइन्टमेन्ट")),
     "passport-status": ("docs", ("Passport status", "राहदानीको स्थिति"), ("Track your application", "आवेदनको स्थिति हेर्नुहोस्")),
-    "enid": ("docs", ("National ID (eNID)", "राष्ट्रिय परिचयपत्र (eNID)"), ("Download the electronic ID", "विद्युतीय परिचयपत्र डाउनलोड")),
+    "enid": ("docs", ("National ID (eNID)", "राष्ट्रिय परिचयपत्र (eNID)"), ("Card printed? Download eNID", "कार्ड छापियो? eNID डाउनलोड")),
     "driving-licence": ("docs", ("Driving licence", "सवारी चालक अनुमतिपत्र"), ("Search, apply or renew", "खोजी, आवेदन वा नवीकरण")),
     "police-report": ("docs", ("Police clearance", "प्रहरी चारित्रिक प्रमाणपत्र"), ("Apply and download online", "अनलाइन आवेदन र डाउनलोड")),
     "voter": ("docs", ("Voter card", "मतदाता परिचयपत्र"), ("Register as a voter", "मतदातामा नाम दर्ता")),

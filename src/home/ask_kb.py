@@ -484,7 +484,9 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms, options
     t["no"] = {}
     t["A"]["lost"] = {"p": ["Pay NPR 500 on the copy page of the Citizen Portal. The Cabinet has approved a free copy for a card lost or destroyed in a government body's hands, so ask the office first in that case. How long the new card takes is not stated.", "Citizen Portal को प्रतिलिपि पृष्ठमा रु. ५०० तिर्नुहोस्। सरकारी निकायको जिम्मामा हुँदा हराएको वा नष्ट भएको कार्डको प्रतिलिपि निःशुल्क गर्ने व्यवस्था मन्त्रिपरिषद्ले स्वीकृत गरेको छ, त्यस्तो भए पहिले कार्यालयमा सोध्नुहोस्। नयाँ कार्ड कति दिनमा आउँछ भनी लेखिएको छैन।"], "go": ["u", "https://citizenportal.donidcr.gov.np/ne/nid-card-reprint", ["Open the copy page", "प्रतिलिपिको पृष्ठ खोल्नुहोस्"]]}
     t["sp"] = [{"k": "mobile number, no mobile, sms, otp, code, कोड, मोबाइल नम्बर", "p": ["The code goes to the mobile number given at enrolment. If none is on record, update it at the nearest national ID registration unit.", "कोड दर्ता गर्दा दिएको मोबाइल नम्बरमा आउँछ। नम्बर दर्ता नभए नजिकको राष्ट्रिय परिचयपत्र दर्ता इकाइमा अद्यावधिक गर्नुहोस्।"]}]
-    t["nx"] = ["download", "how", "password", "count"]
+    t["A"]["status"] = t["A"]["check"] = {"p": ["Open the Department's check and type your request number or your national ID number. One of the two is enough.", "विभागको पृष्ठ खोलेर आवेदन नम्बर वा राष्ट्रिय परिचयपत्र नम्बर राख्नुहोस्। दुईमध्ये एउटा भए पुग्छ।"], "li": [["An SMS also comes when the card is printed. Then collect it yourself, at the place where you were enrolled.", "कार्ड छापिएपछि SMS पनि आउँछ। त्यसपछि विवरण दर्ता गराएकै ठाउँमा आफैँ गएर बुझ्नुहोस्।"], ["No result or no SMS? Call the Department: 1147 (toll free) or 01-5970449.", "नतिजा वा SMS आएन? विभागमा फोन गर्नुहोस्: टोल फ्री ११४७ वा ०१-५९७०४४९।"]], "go": ["pair", ["https://citizenportal.donidcr.gov.np/en/check-nid-card-status", "https://citizenportal.donidcr.gov.np/ne/check-nid-card-status"], ["Check my card's status", "कार्डको स्थिति हेर्नुहोस्"]], "src": [["Department: questions on the national ID", "विभाग: परिचयपत्रका प्रश्न", "https://donidcr.gov.np/pages/abboyed-asked-questions--rational-identity-10/"]], "on": "2026-12-31"}
+    t["lb"] = {"status": ["Is my card printed?", "कार्ड छापियो कि छैन?"]}
+    t["nx"] = ["status", "download", "how", "password", "count"]
 
     # ------------------------------------------------------------ voter
     t = from_service("voter", "voter", "voter, voter id, voter card, voter list, matdata, मतदाता, मतदाता परिचयपत्र, मतदाता नामावली, voting, vote, bhot, भोट, election commission", ["Voter list and card", "मतदाता नामावली र परिचयपत्र"])
@@ -619,9 +621,9 @@ def build(services, direct, stats, budget, needs, faq, offices_n, forms, options
         val = lambda o, k: T(o[k]) if o.get(k) else NP
         sh = O.get("shared_steps", O.get("shared", "all"))
         t["op"] = [[o["id"], T(o["t"]), o["k"], o["p"], 0,
-                    {"li": [T(y) for y in o["li"][:3]], "src": [T(y[0]) + [y[1]] for y in o["src"]], "on": "2026-12-29",
+                    {"li": [T(y) for y in o["li"][:3]], "src": [T(y[0]) + [y[1]] for y in o["src"]], "on": o.get("on") or "2026-12-29",
                      **({} if o.get("online") else {"f": [val(o, "price"), T(o["price_s"]) if o["price_s"] else 0, val(o, "time"), T(o["time_s"]) if o["time_s"] else 0]}),
-                     **({"st": 1} if sh == "all" or o["id"] in sh else {}), **({"go": ["u", o["go"][0], T(o["go"][1])]} if o.get("go") else {}), **({"pv": o["pv"]} if "pv" in o else {}), **({"fm": FM[o["form"]]} if o.get("form") else {})}] for o in O["opts"]]
+                     **({"st": 1} if sh == "all" or o["id"] in sh else {}), **({"go": ["pair", T(o["go"][0]), T(o["go"][1])] if isinstance(o["go"][0], dict) else ["u", o["go"][0], T(o["go"][1])]} if o.get("go") else {}), **({"pv": o["pv"]} if "pv" in o else {}), **({"fm": FM[o["form"]]} if o.get("form") else {})}] for o in O["opts"]]
         if any(o.get("price") or o.get("time") for o in O["opts"]) and t["svc"] not in ("e-visa", "arrival-visa"):
             t["A"].setdefault("fee", {})["tb"] = [[PR, TM], [[T(o["t"]), [val(o, "price"), val(o, "time")]] for o in O["opts"] if not o.get("online")]]
             t["A"]["fee"].setdefault("p", ["Price and time of each kind, as the office states them.", "हरेक किसिमको शुल्क र समय, कार्यालयले भनेअनुसार।"])
@@ -888,7 +890,7 @@ AMBIG = [
     {"k": "complaint complain gunaso ujuri गुनासो उजुरी", "q": ["What is it about?", "केको बारेमा?"], "o": ["gunaso", "corruption", "telecom", "consumer", "police"]},
     {"k": "apply application आवेदन darta दर्ता register registration", "q": ["What would you like to apply for?", "केका लागि आवेदन दिने?"], "o": ["passport:how", "driving-licence:how", "voter:how", "pan:how", "loksewa:how"]},
     {"k": "fee fees cost shulka शुल्क price kati कति paisa पैसा", "q": ["The fee for what?", "केको शुल्क?"], "o": ["passport:fee", "esim:fee", "traffic-fine"]},
-    {"k": "status स्थिति sthiti", "q": ["The status of what?", "केको स्थिति?"], "o": ["passport:status", "gunaso:status", "driving-licence:status", "voter:check", "traffic-fine:status"]},
+    {"k": "status स्थिति sthiti", "q": ["The status of what?", "केको स्थिति?"], "o": ["passport:status", "national-id:status", "gunaso:status", "driving-licence:status", "voter:check", "traffic-fine:status"]},
     {"k": "lost harayo हरायो हराएको stolen chori", "q": ["What did you lose?", "के हरायो?"], "o": ["passport:lost", "imei:lost", "driving-licence:lost", "national-id:lost"]},
 ]
 # what the helper opens with

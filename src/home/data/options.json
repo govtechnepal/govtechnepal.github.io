@@ -400,6 +400,135 @@
    ],
    "opts": [
     {
+     "id": "status",
+     "t": {
+      "en": "Is my card printed?",
+      "ne": "कार्ड छापियो कि छैन?"
+     },
+     "price": null,
+     "price_s": null,
+     "time": null,
+     "time_s": null,
+     "li": [
+      {
+       "en": "Open the Department's check and type your request number or your national ID number. One of the two is enough.",
+       "ne": "विभागको पृष्ठ खोलेर आवेदन नम्बर वा राष्ट्रिय परिचयपत्र नम्बर राख्नुहोस्। दुईमध्ये एउटा भए पुग्छ।"
+      },
+      {
+       "en": "An SMS also comes when the card is printed. Then collect it yourself, at the place where you were enrolled.",
+       "ne": "कार्ड छापिएपछि SMS पनि आउँछ। त्यसपछि विवरण दर्ता गराएकै ठाउँमा आफैँ गएर बुझ्नुहोस्।"
+      },
+      {
+       "en": "No result or no SMS? Call the Department: 1147 (toll free) or 01-5970449.",
+       "ne": "नतिजा वा SMS आएन? विभागमा फोन गर्नुहोस्: टोल फ्री ११४७ वा ०१-५९७०४४९।"
+      },
+      {
+       "en": "You can have a number before the card is printed. If you don't know it, Download eNID on this page shows it.",
+       "ne": "कार्ड छापिनुअघि नै नम्बर पाइन्छ। नम्बर थाहा नभए यही पृष्ठको eNID डाउनलोडबाट देखिन्छ।"
+      }
+     ],
+     "k": "status, sthiti, स्थिति, awastha, abastha, avastha, अवस्था, print, printed, printing, chhap, chhapiyo, chapiyo, chapiy, chapie, chapai, chapey, छाप, छपाइ, छपाई, ready, tayar, तयार, check, track, tracking, jaanch, janch, जाँच, kaha pugyo, kahan pugyo, kaha pugeko, कहाँ पुग्यो, where is my, banyo, baneko, banisak, bani sak, बन्यो, बनेको, बनिसक, aayo, ayo, aaena, aayena, आयो, आएन, आइपुग्यो, arrived, not received, not come, pending, waiting, request number, rsn, application number, aavedan number, abedan number, आवेदन नम्बर",
+     "p": 6,
+     "src": [
+      [
+       {
+        "en": "Citizen Portal: card status",
+        "ne": "Citizen Portal: कार्डको अवस्था"
+       },
+       "https://citizenportal.donidcr.gov.np/ne/check-nid-card-status"
+      ],
+      [
+       {
+        "en": "Department: questions on the national ID",
+        "ne": "विभाग: परिचयपत्रका प्रश्न"
+       },
+       "https://donidcr.gov.np/pages/abboyed-asked-questions--rational-identity-10/"
+      ],
+      [
+       {
+        "en": "District Administration Office Sindhupalchok",
+        "ne": "जिल्ला प्रशासन कार्यालय सिन्धुपाल्चोक"
+       },
+       "https://daosindhulpalchok.moha.gov.np/post/ra-shha-ta-ra-ya-para-cayapata-ra-chha-pa-ii-aae-naaaeka-kasara-ja-naka-ra-pa-2"
+      ]
+     ],
+     "go": [
+      {
+       "en": "https://citizenportal.donidcr.gov.np/en/check-nid-card-status",
+       "ne": "https://citizenportal.donidcr.gov.np/ne/check-nid-card-status"
+      },
+      {
+       "en": "Check my card's status",
+       "ne": "कार्डको स्थिति हेर्नुहोस्"
+      }
+     ],
+     "online": 1,
+     "on": "2026-12-31"
+    },
+    {
+     "id": "collect",
+     "t": {
+      "en": "Collect the card",
+      "ne": "कार्ड बुझ्ने"
+     },
+     "price": {
+      "en": "Free",
+      "ne": "निःशुल्क"
+     },
+     "price_s": {
+      "en": "As the Department's charter states.",
+      "ne": "विभागको नागरिक वडापत्रअनुसार।"
+     },
+     "time": {
+      "en": "Same day",
+      "ne": "सोही दिन"
+     },
+     "time_s": {
+      "en": "For the hand-over, once the card is printed.",
+      "ne": "कार्ड छापिइसकेपछि बुझ्दा।"
+     },
+     "li": [
+      {
+       "en": "An SMS comes when the card is printed. Collect it where you were enrolled.",
+       "ne": "कार्ड छापिएपछि SMS आउँछ। विवरण दर्ता गराएकै ठाउँबाट लिनुहोस्।"
+      },
+      {
+       "en": "Go yourself. Your biometric details are checked at the hand-over.",
+       "ne": "आफैँ जानुहोस्। कार्ड दिँदा जैविक विवरण जाँचिन्छ।"
+      },
+      {
+       "en": "Approved by the Cabinet on 29 December 2026: a family member of the same household could collect it if you cannot go. Ask the office whether it has started.",
+       "ne": "मन्त्रिपरिषद्बाट २०८३ पुस १४ मा स्वीकृत: आफू जान नसके एकाघरको परिवारको सदस्यले बुझ्न पाउने। लागू भयो कि भएन, कार्यालयमा सोध्नुहोस्।"
+      }
+     ],
+     "k": "collect, pick up, pickup, receive, line, linu, bujhne, bujhnu, बुझ्ने, लिने, वितरण",
+     "p": 5,
+     "src": [
+      [
+       {
+        "en": "Department: questions on the national ID",
+        "ne": "विभाग: परिचयपत्रका प्रश्न"
+       },
+       "https://donidcr.gov.np/pages/abboyed-asked-questions--rational-identity-10/"
+      ],
+      [
+       {
+        "en": "Department: citizen charter",
+        "ne": "विभाग: नागरिक वडापत्र"
+       },
+       "https://donidcr.gov.np/content/27/about-citizen-charter2/"
+      ],
+      [
+       {
+        "en": "News report: Ratopati",
+        "ne": "समाचार: रातोपाटी"
+       },
+       "https://www.ratopati.com/story/614969/birth-death-and-marriage-registration-opened-in-the-ward-where-one-has-temporary-residence"
+      ]
+     ],
+     "on": "2026-12-31"
+    },
+    {
      "id": "download",
      "t": {
       "en": "Download eNID",
@@ -424,7 +553,7 @@
        "ne": "विवरण दर्ता भइसकेकाका लागि।"
       }
      ],
-     "k": "download, downlod, enid, e nid, electronic, pdf, डाउनलोड, विद्युतीय, online copy, status, sthiti, स्थिति",
+     "k": "download, downlod, enid, e nid, electronic, pdf, डाउनलोड, विद्युतीय, online copy",
      "p": 2,
      "src": [
       [
@@ -585,69 +714,6 @@
       ]
      ],
      "form": "nid-sachyaune"
-    },
-    {
-     "id": "collect",
-     "t": {
-      "en": "Collect the card",
-      "ne": "कार्ड बुझ्ने"
-     },
-     "price": {
-      "en": "Free",
-      "ne": "निःशुल्क"
-     },
-     "price_s": {
-      "en": "As the Department's charter states.",
-      "ne": "विभागको नागरिक वडापत्रअनुसार।"
-     },
-     "time": {
-      "en": "Same day",
-      "ne": "सोही दिन"
-     },
-     "time_s": {
-      "en": "For the hand-over, once the card is printed.",
-      "ne": "कार्ड छापिइसकेपछि बुझ्दा।"
-     },
-     "li": [
-      {
-       "en": "An SMS comes when the card is printed. Collect it where you were enrolled.",
-       "ne": "कार्ड छापिएपछि SMS आउँछ। विवरण दर्ता गराएकै ठाउँबाट लिनुहोस्।"
-      },
-      {
-       "en": "Go yourself. Your biometric details are checked at the hand-over.",
-       "ne": "आफैँ जानुहोस्। कार्ड दिँदा जैविक विवरण जाँचिन्छ।"
-      },
-      {
-       "en": "Approved by the Cabinet on 29 December 2026: a family member of the same household could collect it if you cannot go. Ask the office whether it has started.",
-       "ne": "मन्त्रिपरिषद्बाट २०८३ पुस १४ मा स्वीकृत: आफू जान नसके एकाघरको परिवारको सदस्यले बुझ्न पाउने। लागू भयो कि भएन, कार्यालयमा सोध्नुहोस्।"
-      }
-     ],
-     "k": "collect, pick up, pickup, receive, card ready, printed, line, linu, bujhne, bujhnu, बुझ्ने, लिने, छापिएको, वितरण",
-     "p": 5,
-     "src": [
-      [
-       {
-        "en": "Department: questions on the national ID",
-        "ne": "विभाग: परिचयपत्रका प्रश्न"
-       },
-       "https://donidcr.gov.np/pages/abboyed-asked-questions--rational-identity-10/"
-      ],
-      [
-       {
-        "en": "Department: citizen charter",
-        "ne": "विभाग: नागरिक वडापत्र"
-       },
-       "https://donidcr.gov.np/content/27/about-citizen-charter2/"
-      ],
-      [
-       {
-        "en": "News report: Ratopati",
-        "ne": "समाचार: रातोपाटी"
-       },
-       "https://www.ratopati.com/story/614969/birth-death-and-marriage-registration-opened-in-the-ward-where-one-has-temporary-residence"
-      ]
-     ],
-     "on": "2026-12-31"
     }
    ]
   },
