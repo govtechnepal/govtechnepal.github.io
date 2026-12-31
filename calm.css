@@ -845,4 +845,33 @@ html.q .pr-c .pr-l{background:none;border-radius:0;padding:.15rem 0;min-height:3
 @media(min-width:760px) and (max-width:1039px){.q .o-list>:nth-child(odd):last-child{grid-column:span 2}}
 /* phones: the last service of an odd group keeps its row, picture beside words, so that no gap is left */
 @media(max-width:699px){html.q .sg.sg>.sgt:last-child:nth-child(odd){flex-direction:row;align-items:center;gap:1.2rem}html.q .sg.sg>.sgt:last-child:nth-child(odd) .svp{width:calc(50% - .6rem);flex:none}}
+/* the 77 districts under the map and the long lists of picture sources stand in columns */
+html.q .lk.lk-s{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.6rem}
+@media(min-width:760px){html.q .lk.lk-s{grid-template-columns:repeat(4,minmax(0,1fr))}.q .credits{display:block;columns:2;column-gap:3rem}.q .credits li{break-inside:avoid;margin-bottom:.45rem}}
+@media(min-width:1040px){html.q .lk.lk-s{grid-template-columns:repeat(6,minmax(0,1fr))}.q .credits:has(>:nth-child(30)){columns:3}}
+/* room for a finger */
+@media(max-width:699px){.q .o-facts :is(a,.o-site){display:inline-block;padding:.22rem 0}.q :is(.o-meta a,.pl-w,.oc-w,.pd-oc,.crumbs a){display:inline-block;padding:.22rem 0}.q .o-facts li{line-height:1.35}}
+.q .legend{display:block}.q .legend li{display:block;margin:0 0 .3rem}.q .legend .tk{display:inline-block;vertical-align:-.2em;margin-right:.35rem}.q .legend .st{display:inline;margin-right:.35rem}.q .legend .st::after{content:":"}
+/* seen on the live pages, Dec 31 */
+.q :is(.svc-l,.svc-r)>[hidden]+*{margin-top:0}
+html.q[data-gtn-theme=dark] .hcta:not(:hover){background:none;color:#BFD2FF;border-color:#BFD2FF}
+html.q[data-gtn-theme=dark] .mi .ico{background:none}
+.q .menu-install{border-radius:var(--rad);border-width:1px;font-weight:600}
+/* the offices under an office (tree.css): lines, no boxes */
+.q .tr-up{font-size:var(--s1);margin-top:1.4rem}.q .tr-up a{font-weight:500}
+.q .tr h2{font-size:var(--s4)}html.q:lang(ne) .tr h2{font-size:1.75rem;font-weight:600}
+.q .tr h3{font-size:var(--s2);margin:2rem 0 .5rem}
+.q .tr .tr-k,.q .tr .tr-dep{gap:0 2rem;padding:0;clip-path:none;grid-auto-rows:auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
+.q .tr-dep li::before,.q .tr-dep li::after{content:none}
+.q .tr .tr-c,.q .tr .tr-c.off{border:0;border-top:1px solid var(--rule);border-radius:0;background:none;padding:.75rem 0 .85rem;min-height:0;justify-content:flex-start;gap:.1rem}
+.q .tr-c small,.q .tr-dep li small{font-size:var(--s1);font-weight:400;color:var(--soft)}
+.q a.tr-c b{color:var(--blue);font-weight:600}
+.q .tr-pv{gap:0 1.6rem}
+.q .tr-pv button{border:0;border-top:1px solid var(--rule);border-radius:0;background:none;padding:.65rem 0;color:var(--blue)}
+.q .tr-pv b{font-weight:600}.q .tr-pv button:disabled{color:var(--soft)}
+.q .tr-pv button[aria-pressed=true]{background:none;color:var(--ink);border-top:2px solid var(--red,#DC143C);padding-top:calc(.65rem - 1px)}
+.q .tr-pv button[aria-pressed=true] small{color:var(--soft)}
+.q .tr-lab span,.q .tr-or{font-weight:400;font-size:var(--s1);color:var(--soft)}
+.q .tr-lab select{border:1px solid var(--soft);border-radius:var(--rad)}
+.q :is(.tr-src,.tr-map p){font-size:var(--s1)}
 }

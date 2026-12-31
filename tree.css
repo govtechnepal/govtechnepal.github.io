@@ -1,0 +1,75 @@
+/* Which office works under which: the line above an office's card and the offices under it. Works in both looks of the site. */
+.tr-up{margin:1rem 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .55rem}
+.tr-up span{color:var(--muted)}
+.tr-up a{color:var(--blue);font-weight:600;padding:.3rem 0}
+.tr-up i{font-style:normal;color:var(--muted)}
+.tr-go{margin:.5rem 0 0}
+.tr-go button{font:inherit;font-weight:600;color:var(--blue);background:none;border:1px solid var(--blue);border-radius:6px;padding:.5rem .9rem;min-height:44px;cursor:pointer;text-align:left}
+.tr-go button:hover{background:var(--blue);color:#fff}
+.tr{margin-top:2.5rem;border-top:2px solid var(--text);padding-top:.9rem;scroll-margin-top:5rem}
+.tr h2{font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.25;color:var(--text);margin:0;overflow-wrap:anywhere}
+html:lang(ne) .tr h2{font-size:1.6rem;font-weight:600}
+.tr h3{font-family:var(--body);font-weight:600;font-size:1.05rem;color:var(--text);margin:1.5rem 0 .6rem}
+.tr h3 small{font-weight:400;color:var(--muted)}
+.tr-k{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:.6rem}
+.tr-k li{min-width:0;display:flex}
+.tr-c{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.15rem;min-height:3.6rem;padding:.7rem .9rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text);text-decoration:none}
+.tr-c b{font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.tr-c small{color:var(--muted);font-size:.92rem}
+a.tr-c:hover,a.tr-c:focus-visible{border-color:var(--blue)}
+a.tr-c:hover b{color:var(--blue);text-decoration:underline;text-underline-offset:.2em}
+.tr-c.off{border-style:dashed;background:none}
+.tr-c.off b{font-weight:500}
+a.tr-c.off:hover b{color:var(--blue)}
+.tr-dep li .off{border-color:var(--blue)}
+.tr-n{margin:1rem 0 .3rem;font-weight:600}
+.tr-g{list-style:none;margin:.6rem 0 0;padding:0;columns:18rem;column-gap:2rem}
+.tr-g li{break-inside:avoid;padding:.3rem 0;line-height:1.4;overflow-wrap:anywhere}
+.tr-g a{color:var(--blue)}
+.tr-up b{font-weight:600}
+.tr-map svg.one{max-height:22rem}
+/* the departments hang on one line, as on a chart of the ministry */
+.tr-dep{position:relative;padding-left:1.5rem;gap:.7rem 2.3rem;grid-auto-rows:1fr;clip-path:inset(0 -6px -6px -6px)}
+.tr-dep li{position:relative}
+.tr-dep li::before{content:"";position:absolute;right:100%;top:50%;width:1.5rem;border-top:1px solid var(--blue)}
+.tr-dep li::after{content:"";position:absolute;right:calc(100% + 1.5rem);top:calc(-.7rem - 50%);bottom:50%;border-left:1px solid var(--blue)}
+.tr-dep li a{border-color:var(--blue)}
+.tr-dep li small{color:var(--blue);font-weight:600}
+/* pick a district or a province */
+.tr-pick[hidden],.tr-out[hidden]{display:none}
+.tr-pick{display:grid;gap:1.2rem;margin-top:1rem}
+.tr-lab span,.tr-or{display:block;font-weight:600;margin:0 0 .4rem}
+.tr-or{margin-top:1.1rem}
+.tr-lab select{width:100%;font:inherit;color:var(--text);background-color:var(--surface);border:1px solid var(--blue);border-radius:6px;padding:.65rem .8rem;min-height:48px}
+.tr-pv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.6rem),1fr));gap:.5rem}
+.tr-pv button{font:inherit;text-align:left;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.5rem .7rem;min-height:44px;cursor:pointer;display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.tr-pv b{font-weight:500}.tr-pv small{color:var(--muted)}
+.tr-pv button:hover:not(:disabled){border-color:var(--blue)}
+.tr-pv button:disabled{opacity:.5;cursor:default}
+.tr-pv button[aria-pressed=true]{background:#003893;border-color:#003893;color:#fff}
+.tr-pv button[aria-pressed=true] small{color:#fff}
+.tr-map svg{display:block;width:100%;height:auto}
+.tr-map path{fill:var(--bg-alt,#EEF2FA);stroke:var(--line);stroke-width:1.2;cursor:pointer}
+.tr-map path.has{fill:#7FA0DC;stroke:#fff}
+.tr-map path.in{fill:#003893}
+.tr-map path:hover{fill:#DC143C}
+.tr-map path.on{fill:#DC143C}
+.tr-map p{margin:.4rem 0 0;color:var(--muted);font-size:.92rem;min-height:1.5em}
+.tr-map p i{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;background:#7FA0DC;margin-right:.4rem;vertical-align:-.05rem}
+.tr-out{margin-top:1.4rem;scroll-margin-top:5rem}
+.tr-out h3{margin-top:0}
+.tr-out p{margin:0 0 .7rem}
+.tr-src{margin:1.2rem 0 0;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+.tr-src+.tr-src{margin-top:.3rem}
+.tr-src a{color:var(--muted)}
+.tr-on .tr-all{display:none}
+.tr-ar p{margin:.6rem 0 0}.tr-ar p:not(.tr-src) a{color:var(--blue)}
+html[data-gtn-theme=dark] .tr-map path{fill:#1A2E63;stroke:#0D1B40}
+html[data-gtn-theme=dark] .tr-map path.has{fill:#5A83CC;stroke:#0D1B40}
+html[data-gtn-theme=dark] .tr-map path.in{fill:#BFD2FF}
+html[data-gtn-theme=dark] .tr-map :is(path.on,path:hover){fill:#F0506E}
+html[data-gtn-theme=dark] .tr-go button:hover{color:#0D1B40}
+@media (min-width:820px){.tr-pick{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:2.4rem;align-items:start}.tr-pv{grid-template-columns:1fr 1fr}}
+@media print{.tr-pick,.tr-out,.tr-go{display:none!important}.tr-on .tr-all{display:block}}
+.tr h2+.tr-k{margin-top:1rem}
+.tr-all-l{margin:.6rem 0 0}.tr-all-l a{color:var(--blue);font-weight:600}

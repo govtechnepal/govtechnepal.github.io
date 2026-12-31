@@ -27,6 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import seo_text as X  # noqa: E402
+import tree  # noqa: E402  (which office works under which)
 import look  # noqa: E402  (the calmer look; its first lines say how to go back)
 
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
@@ -589,6 +590,36 @@ def row(o, D, lang, place=False):
     return s + "</li>"
 
 
+# short numbers for the phone list: office, number, and what answers there in the office's own words (empty: the office itself). A number the data no longer has is left out
+SHORT = (("hello-sarkar", "1111", "Complaints about government services", "सरकारी सेवाबारे गुनासो"), ("police", "100", "Police control room", "प्रहरी कन्ट्रोल"), ("kathmandu", "101", "Fire brigade, Kathmandu", "दमकल, काठमाडौँ"),
+         ("kathmandu", "102", "Ambulance, Kathmandu", "एम्बुलेन्स, काठमाडौँ"), ("pol-traffic-kathmandu-valley", "103", "Traffic police control, Kathmandu Valley", "ट्राफिक प्रहरी कन्ट्रोल, काठमाडौँ उपत्यका"),
+         ("o-ncrc", "104", "Missing children", "बालबालिका खोजतलास"), ("ciaa", "107", "", ""), ("o-ncrc", "1098", "Child helpline", "बाल हेल्पलाइन"), ("nwc", "1145", "", ""), ("moha", "1112", "", ""), ("ndrrma", "1234", "", ""),
+         ("o-apf", "1114", "", ""), ("ecn", "1102", "", ""), ("donidcr", "1147", "", ""), ("o-dohs", "1115", "", ""), ("o-dofe", "1140", "", ""), ("o-nepalconsular", "1152", "", ""), ("moewri", "1151", "", ""), ("erc", "1162", "", ""),
+         ("o-doc", "1137", "", ""), ("ssf", "1116", "", ""), ("o-narc", "1135", "", ""), ("madhesi", "1148", "", ""), ("kathmandu", "1180", "Call centre, Kathmandu Metropolitan City", "कल सेन्टर, काठमाडौँ महानगरपालिका"))
+
+
+PHONES = False  # the phone list and the poll wait for their own commit
+
+
+def poll():
+    """The yearly question. The voters' link is form_url in data/poll.json (a Google Form of NB's); while it is empty there is no poll on the site."""
+    if not PHONES:
+        return None
+    p = ROOT / "src/home/data/poll.json"
+    d = json.loads(read(p)) if p.exists() else {}
+    return d if str(d.get("form_url") or "").startswith("https://docs.google.com/forms/d/e/") and "/edit" not in d["form_url"] else None
+
+
+def poll_card(d, lang, full=False):
+    qn = d["question" if lang == "en" else "question_ne"]
+    how = T(lang, "The button opens Google Forms.", "बटनले गुगल फाराम खोल्छ।") + ("" if d.get("sign_in") else " " + T(lang, "No sign-in needed.", "साइन इन चाहिँदैन।"))
+    btn = f'<a class="btn line" href="{esc(d["form_url"])}" rel="noopener" target="_blank">{T(lang, "Answer the question", "मत दिनुहोस्")}</a>'
+    if not full:
+        return (f'<!--poll--><section class="sec s-poll"><div class="wrap"><div class="poll"><div><h2>{T(lang, "Your turn", "तपाईंको मत")}</h2><p class="poll-q"><a href="{B[lang]}poll">{esc(qn)}</a></p><p class="poll-h">{how}</p></div>{btn}</div></div></section><!--/poll-->')
+    return (f'<p class="pl-lead">{T(lang, "One question with these choices:", "एउटा प्रश्न, यी विकल्पसहित:")}</p><ul class="poll-l">' + "".join(f'<li>{esc(o["label" if lang == "en" else "label_ne"])}</li>' for o in d["options"])
+            + f'</ul><p class="op-more">{btn}</p><p class="poll-h">{how} {T(lang, "No count is shown on this site.", "यस साइटमा मत सङ्ख्या देखाइँदैन।")}</p>')
+
+
 def places(lang, D):
     base, k, made = B[lang], L[lang], []
     q = lambda n: num(n, lang)
@@ -660,6 +691,43 @@ def places(lang, D):
     page("offices", T(lang, "Kinds of government offices in Nepal", "नेपालका सरकारी कार्यालय, किसिमअनुसार"), T(lang, "Government offices of Nepal by kind: phone numbers", "किसिमअनुसार सरकारी कार्यालय: फोन नम्बरको सूची"),
          T(lang, "Lists of government offices of one kind in all of Nepal, with phone numbers: district administration, land (Malpot), survey, transport, tax, police, courts, hospitals and more.", "नेपालभरका एउटै किसिमका सरकारी कार्यालयको फोन नम्बरसहितको सूची: जिल्ला प्रशासन, मालपोत, नापी, यातायात, कर, प्रहरी, अदालत, अस्पताल र अन्य।"),
          [H, OI], '<ul class="lk lk-k">' + "".join(f'<li><a href="{base}offices/{s}">{esc(D.kname(g, lang))}</a> <small>{q(len(D.byk[g]))}</small></li>' for s, g in D.kinds.items()) + "</ul>", [(D.kname(g, lang), f"{base}offices/{s}") for s, g in D.kinds.items()])
+    if PHONES:
+        # the phone list: short numbers, the way to a district's list, and the offices of the whole country and the provinces
+        by = {o["i"]: o for o in D.off}
+        west = str.maketrans("०१२३४५६७८९", "0123456789")
+        sh = ""
+        for i, n, en, ne in SHORT:
+            o = by.get(i)
+            if o and any(str(x[1]).translate(west).strip() == n for x in o.get("tf", []) + o.get("ph", [])):
+                sh += f'<li><a class="ph-n" href="tel:{n}">{q(n)}</a><a class="ph-o" href="{base}o/{i}">{esc(T(lang, en, ne) or D.names(o, lang)[0])}</a></li>'
+        secs, shown = "", []
+        CAT = {"federal": ("President, Prime Minister, ministries and courts", "राष्ट्रपति, प्रधानमन्त्री, मन्त्रालय र अदालत"), "commission": ("Commissions", "आयोग"), "authority": ("Authorities, regulators and public companies", "प्राधिकरण, नियामक र सार्वजनिक संस्थान"),
+               "office": ("Departments and offices", "विभाग र कार्यालय"), "province": ("Provinces", "प्रदेश")}
+        for c, tt in CAT.items():
+            xs = [o for o in D.off if o["c"] == c and (o.get("ph") or o.get("tf"))]
+            if c == "province":
+                xs.sort(key=lambda o: D.pvi.get(o.get("p"), 9))
+            shown += xs
+            secs += f'<section><h2>{tt[k]} <span class="count">{q(len(xs))}</span></h2><ul class="pl-l">' + "".join(row(o, D, lang) for o in xs) + "</ul></section>"
+        ph = sum(bool(o.get("ph") or o.get("tf")) for o in D.off)
+        PI = (T(lang, "Phone list", "टेलिफोन सूची"), base + "phones")
+        page("phones", PI[0], T(lang, "Phone numbers of government offices in Nepal", "नेपालका सरकारी कार्यालयको फोन नम्बर"),
+             T(lang, f"Phone numbers of {q(ph)} government offices in Nepal: short numbers, ministries, departments, commissions, provinces, and district offices and local levels by district.", f"नेपालका {q(ph)} सरकारी कार्यालयको फोन नम्बर: छोटा नम्बर, मन्त्रालय, विभाग, आयोग, प्रदेश, र जिल्लाअनुसार जिल्ला कार्यालय र स्थानीय तह।"),
+             [H, PI], f'<p class="pl-lead">{T(lang, f"Phone numbers of {q(ph)} offices. Open an office for its other numbers, email and officers.", f"{q(ph)} कार्यालयको फोन नम्बर। अरू नम्बर, इमेल र अधिकारीका लागि कार्यालय खोल्नुहोस्।")}</p>'
+             f'<p class="op-more"><a class="btn line" href="{base}websites">{T(lang, "Search an office by name", "नामबाट कार्यालय खोज्नुहोस्")}</a><a class="btn line" href="{base}offices">{T(lang, "Offices by kind", "किसिमअनुसार कार्यालय")}</a></p>'
+             f'<section class="one"><h2>{T(lang, "Short numbers", "छोटा नम्बर")}</h2><ul class="ph-l">{sh}</ul></section>'
+             f'<section class="one"><h2>{T(lang, "District offices and local levels: pick a district", "जिल्लाका कार्यालय र स्थानीय तह: जिल्ला छान्नुहोस्")}</h2><ul class="lk lk-s">' + "".join(f'<li><a href="{base}districts/{x[0]}">{esc(x[1 + k])}</a></li>' for x in sorted(D.d.values(), key=lambda x: x[1 + k])) + f"</ul></section>{secs}",
+             [(D.names(o, lang)[0], f"{base}o/{o['i']}") for o in shown])
+    # the question of the year, on a page of its own so that it can be shared
+    pd = poll()
+    f = folder(lang) / "poll.html"
+    if pd:
+        qn = pd["question" if lang == "en" else "question_ne"]
+        keep, note = note, ""
+        page("poll", qn, T(lang, "Poll: the most helpful digital service of 2026", "मत: २०२६ को सबैभन्दा उपयोगी डिजिटल सेवा"), qn, [H, (T(lang, "Poll", "मत"), base + "poll")], poll_card(pd, lang, True), [])
+        note = keep
+    elif f.exists():
+        f.unlink()
     # pages of a district or kind that the data no longer has
     for sub in ("districts", "offices"):
         for f in (folder(lang) / sub).glob("*.html"):
@@ -692,10 +760,15 @@ def tops(lang, D):
         write(d / "home-index.js", js)
         t = t[:m.start()] + t[m.end():]
         t = t.replace("window.GTN={", f'window.GTN={{"ix": "{base}home-index.js?v={sha(js)[:8]}", ', 1)
+    t = re.sub(r"<!--poll-->.*?<!--/poll-->", "", t, flags=re.S)
+    if poll():
+        assert t.count('<section class="sec s-faq">') == 1
+        t = t.replace('<section class="sec s-faq">', poll_card(poll(), lang) + '<section class="sec s-faq">', 1)
     write(p, t)
     # links to the new pages from the map and the websites page
+    phones = f'<a class="btn line" href="{base}phones">{T(lang, "Phone list", "टेलिफोन सूची")}</a>' if PHONES else ""
     btns = (f'<p class="op-more"><a class="btn line" href="{base}districts">{T(lang, "Offices by district", "जिल्लाअनुसार कार्यालय")}</a>'
-            f'<a class="btn line" href="{base}offices">{T(lang, "Offices by kind", "किसिमअनुसार कार्यालय")}</a></p>')
+            f'<a class="btn line" href="{base}offices">{T(lang, "Offices by kind", "किसिमअनुसार कार्यालय")}</a>{phones}</p>')
     names = (f'<h2>{T(lang, "Go straight to a district", "सिधै जिल्लामा जानुहोस्")}</h2><ul class="lk lk-s">'
              + "".join(f'<li><a href="{base}districts/{x[0]}">{esc(x[1 + k])}</a></li>' for x in sorted(D.d.values(), key=lambda x: x[1 + k])) + "</ul>")
     for name in ("map", "websites"):
@@ -796,7 +869,7 @@ def offline():
     core += [f"{x}?v={asset_v(x)}" for x in ("pages.css", "home-index.js", "ne/home-index.js", *(["calm.css"] if look.LOOK else []))]
     s = s.replace(m[0], f"const CORE = {json.dumps(core)};\n")
     h = hashlib.sha1(re.sub(r"'gtn-[0-9a-f]{10}'", "", s).encode())
-    for x in ("src/seo.py", "src/seo_text.py", "src/clean_urls.py", "src/look.py", "index.html", "ne/index.html"):
+    for x in ("src/seo.py", "src/seo_text.py", "src/clean_urls.py", "src/look.py", "src/tree.py", "src/home/data/office-links.json", "tree.css", "tree.js", "index.html", "ne/index.html"):
         h.update(re.sub(rb"gtn-[0-9a-f]{10}", b"", (ROOT / x).read_bytes()))
     was = re.search(r"const CACHE = '(gtn-[0-9a-f]{10})';", s)[1]
     tag = f"gtn-{h.hexdigest()[:10]}"
@@ -820,6 +893,7 @@ def main():
         out[lang] = dict(cards=own_cards(lang), forms=forms(lang), offices=offices(lang, D), systems=systems(lang), places=len(places(lang, D)))
         tops(lang, D)
     out["common"] = common()
+    out["office links"] = tree.apply(ROOT, D, globals())
     out["sitemaps"] = sitemaps(today)
     out["calm look"] = look.apply(ROOT)
     offline()
