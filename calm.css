@@ -852,4 +852,9 @@ html.q .lk.lk-s{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.6rem}
 /* room for a finger */
 @media(max-width:699px){.q .o-facts :is(a,.o-site){display:inline-block;padding:.22rem 0}.q :is(.o-meta a,.pl-w,.oc-w,.pd-oc,.crumbs a){display:inline-block;padding:.22rem 0}.q .o-facts li{line-height:1.35}}
 .q .legend{display:block}.q .legend li{display:block;margin:0 0 .3rem}.q .legend .tk{display:inline-block;vertical-align:-.2em;margin-right:.35rem}.q .legend .st{display:inline;margin-right:.35rem}.q .legend .st::after{content:":"}
+/* seen on the live pages, Dec 31 */
+.q :is(.svc-l,.svc-r)>[hidden]+*{margin-top:0}
+html.q[data-gtn-theme=dark] .hcta:not(:hover){background:none;color:#BFD2FF;border-color:#BFD2FF}
+html.q[data-gtn-theme=dark] .mi .ico{background:none}
+.q .menu-install{border-radius:var(--rad);border-width:1px;font-weight:600}
 }
