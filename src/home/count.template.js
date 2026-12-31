@@ -25,6 +25,10 @@
   function look() {
     var p = location.pathname.replace(/^\/ne(?=\/|$)/, '').replace(/\.html$/, ''), m = /^\/(services|forms|systems|o)\/([a-z0-9][a-z0-9-]{1,59})(?:\/|$)/.exec(p);
     if (m) send(KIND[m[1]], m[2]); else if (/^\/postal\/?$/.test(p) || d.querySelector('dialog[open] #dx-postal')) send('s', 'postal');
+    if ((m && m[1] === 'o') || /^\/structure\/?$/.test(p)) {   /* a ministry or department chosen on the chart (tree.js): the office opened, as before */
+      var q = new URLSearchParams(location.search), u = (q.get('under') || q.get('of') || '').split('.').pop();
+      if (/^(?!x-)[a-z0-9][a-z0-9-]{1,59}$/.test(u)) send('o', u);
+    }
   }
   function later() { setTimeout(look, 400); }
   look();
