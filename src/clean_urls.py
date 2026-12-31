@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from sitekit import LIVE, clean  # noqa: E402
 
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
-SPOTS = {"about": ["method", "photos"], "get-involved": ["next"]}
+SPOTS = {"about": ["method", "photos"] + ["counts"] * ('id="counts"' in (ROOT / "about.html").read_text(encoding="utf-8")), "get-involved": ["next"]}
 STRIP = ("<script>(function(l){try{if(/\\.html$/.test(l.pathname))history.replaceState(history.state,'',"
          "l.pathname.replace(/(index)?\\.html$/,'')+l.search+l.hash)}catch(e){}})(location)</script>\n")
 # an address typed or shared with a slash at its end (/systems/) reaches 404.html on GitHub Pages: when the page without it is there, go to it,

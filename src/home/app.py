@@ -42,9 +42,12 @@ def css(ab, v):
     return f'<link rel="stylesheet" href="{ab}app.css{v("app.css")}">'
 
 
+COUNT = ""  # the tag of count.js, set by build.py when the anonymous counts are on
+
+
 def js(ab, v):
     """Before home.js, which wires up the menu that app.js may add to a page without one."""
-    return f'<script src="{ab}app.js{v("app.js")}" defer></script>'
+    return f'<script src="{ab}app.js{v("app.js")}" defer></script>' + (f'<script src="{ab}count.js{COUNT}" defer></script>' if COUNT else "")
 
 
 # ---------------------------------------------------------------- the opening

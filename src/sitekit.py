@@ -43,7 +43,7 @@ def clean(url):
         return out + ("forms/" + f.group(2) + q if f.group(1) == "f" else "forms?office=" + f.group(2))
     if path == "websites" and h == "map":
         return out + "map"
-    if (path, h) in (("about", "method"), ("about", "photos"), ("get-involved", "next")):
+    if (path, h) in (("about", "method"), ("about", "photos"), ("about", "counts"), ("get-involved", "next")):
         return out + path + "/" + h + q
     if path == "contribute/":
         return out + path + q

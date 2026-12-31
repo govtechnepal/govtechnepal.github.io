@@ -59,6 +59,16 @@ def asset_v(name):
     return hashlib.sha1(f.read_bytes()).hexdigest()[:8]
 
 
+COUNT = json.loads((DATA / "count.json").read_text(encoding="utf-8")) if (DATA / "count.json").exists() else {}  # the anonymous counts; an empty "worker" switches them off, with their text
+
+
+def count_js():
+    """count.js, the anonymous counts: a file of its own, which the browser extension does not take."""
+    t = (HERE / "count.template.js").read_text(encoding="utf-8").replace("{{WORKER}}", COUNT["worker"]).replace("{{BEACON}}", COUNT.get("beacon", ""))
+    (OUT / "count.js").write_text(t, encoding="utf-8")
+    APP.COUNT = "?v=" + asset_v("count.js")
+
+
 SITE_ARG = arg("--site", "https://govtechnepal.com/")
 ST_ICON = {"live": "check", "listed": "list", "unconfirmed": "alert"}
 _dj = DATA / "directory.json"
@@ -327,7 +337,8 @@ class Site:
         s, ab = self.s, self.base if ab is None else ab
         assert set(PAGE_IDS) - {"home"} <= {p for _, g in self.FOOT for p in g}, set(PAGE_IDS) - {"home"} - {p for _, g in self.FOOT for p in g}
         cols = "".join(f'<div><h2 class="f-h">{e(s(k))}</h2><ul>' + "".join(f'<li><a href="{up + self.link(p)}">{e(MEN[p][3][self.L])}</a></li>' for p in g if p in PAGE_IDS or not MULTI)
-                       + ('<li><a href="https://github.com/nirajbhusal/GovTech" rel="noopener" target="_blank">GitHub</a></li>' if k == "f_gtn" else "") + "</ul></div>" for k, g in self.FOOT)
+                       + ('<li><a href="https://github.com/nirajbhusal/GovTech" rel="noopener" target="_blank">GitHub</a></li>' if k == "f_gtn" else "")
+                       + (f'<li><a href="{up + self.link("about", "counts")}">{s("pv_foot")}</a></li>' if k == "f_gtn" and LIVE and MULTI and COUNT.get("worker") else "") + "</ul></div>" for k, g in self.FOOT)
         logo = lambda c, f, t: f'<img class="logo {c}" src="{ab}assets/logo-wide-{f}.svg" width="156" height="36" alt="{t}"' + (' aria-hidden="true">' if not t else ">")
         return (f'<footer class="foot"><div class="wrap"><div class="f-top"><div class="f-who">{logo("l-light", "colour", "GovTech Nepal")}{logo("l-dark", "reversed", "")}<p class="f-disc">{s("foot_note")}</p></div>'
                 f'<nav class="f-cols" aria-label="{s("f_nav")}">{cols}</nav></div>'
@@ -1052,6 +1063,15 @@ class Site:
             out.append(f'<li><b>{e(title[self.L])}</b>: {e((en, ne)[self.L])}. <a href="{page}" target="_blank" rel="noopener">{e(f)}</a>, {self.s("ab_photo_by")} {e(who)}, {lic}</li>')
         return "".join(out)
 
+    def count_html(self):
+        """What the site counts, on the About page: true to count.template.js and to the counter in designs/govtech-nepal-counter/worker. Change them together."""
+        s = self.s
+        if not (LIVE and MULTI and COUNT.get("worker")):
+            return ""
+        cards = "".join(f'<li><b>{s(f"pv{i}_b")}</b><span>{s(f"pv{i}_p")}</span></li>' for i in (1, 2, 3, 4))
+        return f'''<h2 class="sec-h" id="counts" style="scroll-margin-top:6rem">{icon("check")}{s("pv_h")}</h2><p class="sec-lead wide">{s("pv_lead")}</p>
+<ul class="hw four">{cards}</ul><p class="sec-lead wide">{s("pv_not")}</p>'''
+
     def about_view(self):
         s = self.s
         head = self.page_head("about", s("ab_title"), s("ab_other"), s("ab_blurb"), with_filter=False)
@@ -1069,6 +1089,7 @@ class Site:
 <h2 class="sec-h">{icon("alert")}{s("ab_not_h")}</h2><p class="disc"><b>{s("disc_b")}</b> {s("disc_p")}</p>
 {self.faq_html("about", "faq-in", only="site")}
 <div class="people"><h2 class="sec-h">{icon("users")}{s("ab_who_h")}</h2><ul>{self.people_list()}</ul></div>
+{self.count_html()}
 <h2 class="sec-h" id="photos">{icon("info")}{s("ab_photo_h")}</h2><p class="sec-lead wide">{s("ab_photo_p")}</p><ul class="credits">{self.photo_credits()}</ul><p class="sec-lead wide">{s("ab_photo_svc")}</p><ul class="credits">{self.svc_credits()}</ul><p class="sec-lead wide">{s("ab_photo_own")}</p><ul class="credits">{self.svc_own_credits()}</ul><p class="sec-lead wide">{s("ab_photo_sys").format(d=self.date(SY.LG["read_on"]))}</p><ul class="credits">{SY.credits(self)}</ul>
 <p class="cta"><a class="btn primary" data-nav="get-involved" href="{self.link("get-involved", cur="about")}">{icon("plus")}{s("ab_join")}</a>
 <a class="btn line" href="{self.site}about/">{s("ab_more")}{icon("arrow")}</a></p>
@@ -1145,7 +1166,9 @@ class Site:
         cards = [tile(self.link("services", "svc-" + x["id"], "home"), self.svc_photo(x["id"]), self.pick(x["title"]), self.pick(x["short"])) for x in self.services if x.get("home", True)]  # "home": false keeps a service on the Services page only, so the twelve tiles stay even
         own = lambda sid: (SVC_TILE[sid][1][self.L], SVC_TILE[sid][2][self.L])
         cards.insert(5, tile(self.link("postal", cur="home"), self.svc_photo("postal"), *own("postal"), ' data-sp="dx-postal"'))
-        store = f'<div class="sp-store" data-sp-store hidden>{self.postal_box()}</div>' if MULTI else ""  # the one-file preview has the card on its Services page
+        other = "".join(tile(self.link("services", "svc-" + x["id"], "home"), self.svc_photo(x["id"]), self.pick(x["title"]), self.pick(x["short"])) for x in self.services if not x.get("home", True))
+        other = f'<template id="sv-other">{other}</template>' if LIVE and MULTI and COUNT.get("worker") else ""  # count.js takes one from here when it is used more than one of the twelve
+        store = other + (f'<div class="sp-store" data-sp-store hidden>{self.postal_box()}</div>' if MULTI else "")  # the one-file preview has the card on its Services page
         return (f'<section class="sec s-svc" id="services-home"><div class="wrap"><div class="sv-head"><h2 class="sv-h">{s("sv_home_h")}</h2></div>'
                 f'<div class="sv-row">{"".join(cards)}</div>'
                 f'<p class="sv-more"><a class="btn line" data-nav="services" href="{self.link("services", cur="home")}">{icon("card")}{s("sv_all")}{icon("arrow")}</a></p>{store}</div></section>')
@@ -1238,7 +1261,7 @@ class Site:
 
     def opt_html(self, x, O, ext, host):
         s, pk = self.s, self.pick
-        srcs = lambda o: f'<p class="svc-src">{e(s("sv_src").format(date=self.date(self.opt_read)))} ' + ", ".join(ext(u[1], pk(u[0])) for u in o["src"]) + "</p>"
+        srcs = lambda o: f'<p class="svc-src">{e(s("sv_src").format(date=self.date(o.get("on") or self.opt_read)))} ' + ", ".join(ext(u[1], pk(u[0])) for u in o["src"]) + "</p>"
         if not O.get("opts"):
             return f'<div class="op-one">{self.opt_facts(O)}{srcs(O)}</div>'
         cid, out = "svc-" + x["id"], ""
@@ -1837,7 +1860,7 @@ class Site:
 <h2 class="sec-h">{icon("info")}{s("hs_not_h")}</h2><p class="sec-lead wide">{s("hs_not_p")}</p>
 <p class="cta"><a class="btn primary" data-nav="contact" href="{self.link("contact", cur=pid)}">{icon("chat")}{s("suggest")}</a>
 <a class="btn line" href="https://github.com/govtechnepal/govtechnepal.github.io/tree/main/src/home/data" rel="noopener" target="_blank">{icon("code")}{s("hs_code")}</a></p>
-<p class="svc-safe" style="margin-top:1rem">{icon("check")}<span>{s("hs_priv")}</span></p></div>'''
+<p class="svc-safe" style="margin-top:1rem">{icon("check")}<span>{s("hs_priv") if not (LIVE and MULTI and COUNT.get("worker")) else s("hs_priv2") + ' <a href="' + self.link("about", "counts", pid) + '">' + s("pv_h") + "</a>"}</span></p></div>'''
         return self.view(pid, head + body)
 
     def section_cards(self, cur):
@@ -2008,6 +2031,8 @@ class Site:
             for name in ("home.css", "home.js", "app.css", "app.js"):
                 assert tpl.count(self.base + name + '"') == 1, name
                 tpl = tpl.replace(self.base + name + '"', f'{self.base}{name}?v={asset_v(name)}"')
+        if LIVE and MULTI and COUNT.get("worker"):
+            tpl = tpl.replace("</body>", f'<script src="{self.base}count.js{APP.COUNT}" defer></script>\n</body>', 1)
         if cur in ("systems", "home"):
             tpl = tpl.replace("</head>", f'<link rel="stylesheet" href="{self.base}systems.css?v={asset_v("systems.css")}">\n</head>', 1)
         if cur == "policies":
@@ -2333,6 +2358,8 @@ def write_pwa(out):
 
 
 def main():
+    if LIVE and MULTI and COUNT.get("worker"):
+        count_js()
     en, ne = Site("en", arg("--ne-url", "ne/index.html")), Site("ne", arg("--en-url", "../index.html"))
     print("offices.js", build_data(en, ne), "bytes")
     print("ask.js", build_ask(en, ne), "bytes")
