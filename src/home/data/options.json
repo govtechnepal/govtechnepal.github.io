@@ -514,6 +514,10 @@
       {
        "en": "Then pay NPR 500. The fee is set by rule 13(3) of the National ID and Registration Rules 2077.",
        "ne": "अनि रु. ५०० तिर्नुहोस्। यो दस्तुर राष्ट्रिय परिचयपत्र तथा पञ्जीकरण नियमावली २०७७ को नियम १३(३) मा तोकिएको हो।"
+      },
+      {
+       "en": "Approved by the Cabinet on 29 December 2026: no fee if the card was lost or destroyed while a government body was holding it. Ask the office whether it has started.",
+       "ne": "मन्त्रिपरिषद्बाट २०८३ पुस १४ मा स्वीकृत: कार्ड सरकारी निकायको जिम्मामा हुँदा हराए वा नष्ट भए दस्तुर नलाग्ने। लागू भयो कि भएन, कार्यालयमा सोध्नुहोस्।"
       }
      ],
      "k": "lost, lose, stolen, stole, damaged, damage, torn, haray, harae, harau, harako, haraeko, haraya, हरा, chori, चोरी, bigri, बिग्र, chyat, च्यात, replace, replacement, duplicate, pratilipi, प्रतिलिपि, nakkal, नक्कल, reprint, copy",
@@ -525,6 +529,13 @@
         "ne": "Citizen Portal, परिचयपत्रको प्रतिलिपि"
        },
        "https://citizenportal.donidcr.gov.np/ne/nid-card-reprint"
+      ],
+      [
+       {
+        "en": "News report: Ratopati",
+        "ne": "समाचार: रातोपाटी"
+       },
+       "https://www.ratopati.com/story/614969/birth-death-and-marriage-registration-opened-in-the-ward-where-one-has-temporary-residence"
       ]
      ],
      "go": [
@@ -573,6 +584,68 @@
       ]
      ],
      "form": "nid-sachyaune"
+    },
+    {
+     "id": "collect",
+     "t": {
+      "en": "Collect the card",
+      "ne": "कार्ड बुझ्ने"
+     },
+     "price": {
+      "en": "Free",
+      "ne": "निःशुल्क"
+     },
+     "price_s": {
+      "en": "As the Department's charter states.",
+      "ne": "विभागको नागरिक वडापत्रअनुसार।"
+     },
+     "time": {
+      "en": "Same day",
+      "ne": "सोही दिन"
+     },
+     "time_s": {
+      "en": "For the hand-over, once the card is printed.",
+      "ne": "कार्ड छापिइसकेपछि बुझ्दा।"
+     },
+     "li": [
+      {
+       "en": "An SMS comes when the card is printed. Collect it where you were enrolled.",
+       "ne": "कार्ड छापिएपछि SMS आउँछ। विवरण दर्ता गराएकै ठाउँबाट लिनुहोस्।"
+      },
+      {
+       "en": "Go yourself. Your biometric details are checked at the hand-over.",
+       "ne": "आफैँ जानुहोस्। कार्ड दिँदा जैविक विवरण जाँचिन्छ।"
+      },
+      {
+       "en": "Approved by the Cabinet on 29 December 2026: a family member of the same household could collect it if you cannot go. Ask the office whether it has started.",
+       "ne": "मन्त्रिपरिषद्बाट २०८३ पुस १४ मा स्वीकृत: आफू जान नसके एकाघरको परिवारको सदस्यले बुझ्न पाउने। लागू भयो कि भएन, कार्यालयमा सोध्नुहोस्।"
+      }
+     ],
+     "k": "collect, pick up, pickup, receive, card ready, printed, line, linu, bujhne, bujhnu, बुझ्ने, लिने, छापिएको, वितरण",
+     "p": 5,
+     "src": [
+      [
+       {
+        "en": "Department: questions on the national ID",
+        "ne": "विभाग: परिचयपत्रका प्रश्न"
+       },
+       "https://donidcr.gov.np/pages/abboyed-asked-questions--rational-identity-10/"
+      ],
+      [
+       {
+        "en": "Department: citizen charter",
+        "ne": "विभाग: नागरिक वडापत्र"
+       },
+       "https://donidcr.gov.np/content/27/about-citizen-charter2/"
+      ],
+      [
+       {
+        "en": "News report: Ratopati",
+        "ne": "समाचार: रातोपाटी"
+       },
+       "https://www.ratopati.com/story/614969/birth-death-and-marriage-registration-opened-in-the-ward-where-one-has-temporary-residence"
+      ]
+     ]
     }
    ]
   },

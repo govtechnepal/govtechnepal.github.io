@@ -5684,6 +5684,48 @@
    "entry": "WiFi Security Bylaw 2075",
    "read": true,
    "kw": "public wifi free wifi"
+  },
+  "laws-023": {
+   "topic": "citizen-services",
+   "name": "National Identity Card and Registration Rules, 2077",
+   "name_ne": "राष्ट्रिय परिचयपत्र तथा पञ्जीकरण नियमावली, २०७७",
+   "ne_ours": false,
+   "office": {
+    "id": "moha",
+    "en": "Ministry of Home Affairs",
+    "ne": "गृह मन्त्रालय",
+    "role": "made"
+   },
+   "kw": "parichayapatra nid janma darta ghatana darta",
+   "slug": "national-id-rules",
+   "bs": 2077,
+   "ad": 2021,
+   "date": "2077-12-02",
+   "date_kind": "gazette",
+   "listed_as": "National Identity Card and Registration Rules, 2077",
+   "short": "NID Rules",
+   "short_ne": "परिचयपत्र नियमावली"
+  },
+  "laws-024": {
+   "topic": "citizen-services",
+   "name": "National Identity Card and Registration (Second Amendment) Rules, 2082",
+   "name_ne": "राष्ट्रिय परिचयपत्र तथा पञ्जीकरण (दोस्रो संशोधन) नियमावली, २०८२",
+   "ne_ours": false,
+   "office": {
+    "id": "moha",
+    "en": "Ministry of Home Affairs",
+    "ne": "गृह मन्त्रालय",
+    "role": "made"
+   },
+   "kw": "parichayapatra nid janma darta ghatana darta",
+   "slug": "national-id-rules-second-amendment",
+   "bs": 2082,
+   "ad": 2025,
+   "date": "2082-08-01",
+   "date_kind": "gazette",
+   "listed_as": "National Identity Card and Registration (Second Amendment) Rules, 2082",
+   "short": "NID Rules, 2nd",
+   "short_ne": "दोस्रो संशोधन"
   }
  },
  "links": [
@@ -7623,6 +7665,26 @@
    "how": "same consultation on refarming, listed together",
    "url": "https://www.nta.gov.np/page/consultations",
    "read_on": "2026-12-29"
+  },
+  {
+   "from": "laws-023",
+   "to": "laws-010",
+   "kind": "under",
+   "note": "section 50",
+   "note_ne": "दफा ५०",
+   "how": "opening lines: made under section 50 of the Act of 2076",
+   "url": "https://donidcr.gov.np/content/19/national-identity-card-and-registration-regulations--2077/",
+   "read_on": "2026-12-31"
+  },
+  {
+   "from": "laws-024",
+   "to": "laws-023",
+   "kind": "amends",
+   "note": "rule 23 and Schedule 26",
+   "note_ne": "नियम २३ र अनुसूची २६",
+   "how": "rules 2 and 3 of the amendment",
+   "url": "https://donidcr.gov.np/content/18/national-identity-card-and-registration--second-amendment-/",
+   "read_on": "2026-12-31"
   }
  ]
 }

@@ -232,6 +232,10 @@
     {
      "en": "No national ID yet: enrol your details online and book an appointment for biometric capture in the NID Pre-Enrollment System.",
      "ne": "राष्ट्रिय परिचयपत्र नलिएकाले: NID Pre-Enrollment System मा विवरण अनलाइन भरेर बायोमेट्रिकका लागि अपोइन्टमेन्ट लिनुहोस्।"
+    },
+    {
+     "en": "Your card: an SMS comes when it is printed. Collect it where you were enrolled.",
+     "ne": "कार्ड छापिएपछि SMS आउँछ। विवरण दर्ता गराएकै ठाउँबाट लिनुहोस्।"
     }
    ],
    "links": [

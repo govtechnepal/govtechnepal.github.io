@@ -5574,6 +5574,44 @@
    "read_on": "2026-12-28",
    "listed_only": false,
    "keywords": ""
+  },
+  {
+   "id": "laws-023",
+   "group": "laws",
+   "name": "National Identity Card and Registration Rules, 2077",
+   "name_ne": "राष्ट्रिय परिचयपत्र तथा पञ्जीकरण नियमावली, २०७७",
+   "translated": true,
+   "tag": "Rules",
+   "stage": "in_force",
+   "detail": "Published in the Nepal Gazette in Chaitra 2077. The Department's copy includes the first amendment of 2078 and the second of 2082. It covers the national ID card, the registration of birth, death, marriage, divorce and migration, and the fees in Schedule 3.",
+   "by": "Ministry of Home Affairs",
+   "by_ne": "गृह मन्त्रालय",
+   "year": "2077 BS",
+   "url": "https://donidcr.gov.np/content/19/national-identity-card-and-registration-regulations--2077/",
+   "src": "donidcr.gov.np",
+   "src_url": "https://donidcr.gov.np/content/19/national-identity-card-and-registration-regulations--2077/",
+   "read_on": "2026-12-31",
+   "listed_only": false,
+   "keywords": "national id, civil registration, birth, death, marriage, जन्म दर्ता, घटना दर्ता"
+  },
+  {
+   "id": "laws-024",
+   "group": "laws",
+   "name": "National Identity Card and Registration (Second Amendment) Rules, 2082",
+   "name_ne": "राष्ट्रिय परिचयपत्र तथा पञ्जीकरण (दोस्रो संशोधन) नियमावली, २०८२",
+   "translated": true,
+   "tag": "Rules",
+   "stage": "in_force",
+   "detail": "Nepal Gazette, volume 75, number 43, part 3, 1 Mangsir 2082 (17 November 2025), in force at once. It replaces rule 23 and Schedule 26, on correcting the details of a birth, death, marriage, divorce or migration certificate.",
+   "by": "Ministry of Home Affairs",
+   "by_ne": "गृह मन्त्रालय",
+   "year": "2082 BS",
+   "url": "https://donidcr.gov.np/content/18/national-identity-card-and-registration--second-amendment-/",
+   "src": "donidcr.gov.np",
+   "src_url": "https://donidcr.gov.np/content/18/national-identity-card-and-registration--second-amendment-/",
+   "read_on": "2026-12-31",
+   "listed_only": false,
+   "keywords": "national id, civil registration, birth, death, marriage, जन्म दर्ता, घटना दर्ता"
   }
  ]
 }

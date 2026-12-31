@@ -16,7 +16,7 @@
 .lk a{display:inline-block;padding:.6rem 0;overflow-wrap:anywhere;text-decoration:none;color:var(--text)}
 .lk a:hover{text-decoration:underline;color:var(--blue)}
 .lk small{color:var(--muted)}
-.lk-s{grid-template-columns:repeat(auto-fill,minmax(6.6rem,1fr));gap:0 .8rem}
+.lk-s{grid-template-columns:repeat(auto-fill,minmax(7.6rem,1fr));gap:0 .8rem}
 .lk-s a{padding:.5rem 0}
 .pl-x{padding-bottom:1.6rem}
 .pl-l{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
