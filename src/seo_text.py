@@ -5,8 +5,7 @@ SITE = ("GovTech Nepal", "गभटेक नेपाल")
 # titles of the main pages; None keeps the title the page has
 TOP = {
     "index": ("Nepal government offices, services and forms · GovTech Nepal", "नेपालका सरकारी कार्यालय, सेवा र निवेदन फाराम · गभटेक नेपाल"),
-    "websites": ("Nepal government websites and phone numbers: {offices} offices", "सरकारी कार्यालयका वेबसाइट र फोन नम्बर: {offices} कार्यालय"),
-    "map": ("Nepal government offices by district, on a map", "नक्सामा जिल्लाअनुसार सरकारी कार्यालय"),
+    "websites": ("Nepal government offices, websites and map to ward level", "सरकारी कार्यालयका वेबसाइट, फोन र वडासम्मको नक्सा"),
     "services": ("Government services in Nepal: steps, fees and time", "सरकारी सेवा: प्रक्रिया, शुल्क र लाग्ने समय"),
     "forms": ("Nepal government forms: fill in online, print or PDF", "सरकारी निवेदन फाराम: अनलाइन भर्ने, छाप्ने र PDF"),
     "postal": ("Nepal postal codes (zip codes) for all 77 districts", "नेपालका हुलाक कोड (पोस्टल कोड): ७७ जिल्ला"),

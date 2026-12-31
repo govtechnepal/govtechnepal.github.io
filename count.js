@@ -50,7 +50,7 @@
   function settle() { clearTimeout(wait); if (box) { var b = box; box = null; asked(b); } }
   d.addEventListener('input', function (e) {
     var i = e.target; if (!i || i.type !== 'search' || i.id === 'pch-q' || !i.closest('main') || i.closest('dialog,.pc')) return;
-    if (/^(postal|forms)$/.test(d.body.getAttribute('data-page'))) return;   /* those two pages say that nothing typed is sent */
+    if (/^(postal|forms|websites)$/.test(d.body.getAttribute('data-page'))) return;   /* those three pages say that nothing typed is sent */
     box = i; clearTimeout(wait); wait = setTimeout(settle, 4000);
   }, true);
   d.addEventListener('submit', settle, true);

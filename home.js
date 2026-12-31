@@ -16,8 +16,6 @@
   function addrOf(id) { var m = /^(svc|dx|pd)-(.+)$/.exec(id || ''); return CL && m ? CL.b + (m[1] === 'pd' ? 'data/' : 'services/') + m[2] : ''; }
   function cardUrl(u, id) { return addrOf(id) || u + '#' + id; }
   function setUrl(u, st) { try { if (location.pathname + location.search + location.hash !== u || st !== undefined) history.replaceState(st === undefined ? history.state : st, '', u); } catch (e) {} }
-  /* the map had an address on the Websites page before it got a page of its own */
-  if (MULTI && location.hash === '#map' && document.querySelector('[data-view="websites"]') && T.pages && T.pages.map) { location.replace(T.pages.map.u + location.search); return; }
   var L = T.ne ? 1 : 0;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -577,7 +575,7 @@
     } };
   }
   function viewProvince(i) {
-    return { u: CL ? CL.b + 'map?p=' + pvSlug(i) : '', path: [{ t: C.pl_nepal, go: viewNepal }, { t: pvName(i) }], render: function (b) {
+    return { u: CL ? CL.b + 'websites?p=' + pvSlug(i) : '', path: [{ t: C.pl_nepal, go: viewNepal }, { t: pvName(i) }], render: function (b) {
       var offs = DATA.offices.filter(function (x) { return x.c === 'province' && x.pi === i; });
       var ds = DATA.dist.filter(function (d) { return d[3] === i; }).slice().sort(function (a, c) { return a[1 + L] < c[1 + L] ? -1 : 1; });
       landHead(b, i, pvName(i), fill(ds.length === 1 ? C.pl_d1 : C.pl_dN, ds.length) + ' \u00B7 ' + nOffices(offs.length));
@@ -594,7 +592,7 @@
   }
   function viewDistrict(slug) {
     var d = DATA.dBySlug[slug];
-    return { u: CL ? CL.b + 'map?d=' + slug : '', path: [{ t: C.pl_nepal, go: viewNepal }, { t: pvName(d[3]), go: function () { return viewProvince(d[3]); } }, { t: d[1 + L] }], render: function (b) {
+    return { u: CL ? CL.b + 'websites?d=' + slug : '', path: [{ t: C.pl_nepal, go: viewNepal }, { t: pvName(d[3]), go: function () { return viewProvince(d[3]); } }, { t: d[1 + L] }], render: function (b) {
       var all = DATA.offices.filter(function (x) { return x.d === slug; });
       var fed = all.filter(function (x) { return x.c === 'district' && DATA.groups[x.g][2] !== 'District Coordination Committee'; });
       var dcc = all.filter(function (x) { return x.c === 'district' && DATA.groups[x.g][2] === 'District Coordination Committee'; });
@@ -603,7 +601,7 @@
       landHead(b, d[3], d[1 + L], pvName(d[3]) + ' \u00B7 ' + nOffices(all.length));
       var tools = el('div', 'pt');
       var f = el('input', 'pf'); f.type = 'search'; f.placeholder = C.pl_find; f.setAttribute('aria-label', C.pl_find); f.autocomplete = 'off'; tools.appendChild(f);
-      var shareUrl = (T.share || '') + (CL ? 'map?d=' : 'websites.html?d=') + slug;
+      var shareUrl = (T.share || '') + (CL ? 'websites?d=' : 'websites.html?d=') + slug;
       var sb = btn('mini', 'link', C.sh_link); sb.addEventListener('click', function () { copyText(shareUrl, sb); }); tools.appendChild(sb);
       b.appendChild(tools);
       var chips = el('div', 'pchips'), type = '', types = [];
@@ -703,6 +701,8 @@
   }
   function openCard(id, how) { withData(function () { if (DATA.byId[id]) openDlg(viewCard(id), how); }); }
   function openDistrict(slug, how) { withData(function () { if (DATA.dBySlug[slug]) openDlg(viewDistrict(slug), how); }); }
+  window.GTN_ui = { T: T, C: C, L: L, CL: CL, el: el, icon: icon, btn: btn, link: link, num: num, ascii: ascii, norm: norm, tokens: tokens, hit: hit, hitz: hitz, names: names, pvName: pvName, pvSlug: pvSlug, land: land, rowBtn: rowBtn,
+    copyText: copyText, withData: withData, data: function () { return DATA; }, openCard: openCard, openDistrict: function (s) { openDistrict(s); }, openProvince: function (i) { openProvince(i); } };   /* for places.js */
   function openProvince(i) { withData(function () { if (DATA.pv[i]) openDlg(viewProvince(i)); }); }
 
   /* a card opens from any office in a list, and from any link marked data-card */
@@ -976,6 +976,7 @@
       if (cats.length) syncCats(active);
       if (line) { line.hidden = !active; if (active) line.textContent = fill(n === 1 ? T.shown1 : T.shownN, n, input.value.trim()) + (M === hitz && n && C.s_fuzzy ? ' ' + C.s_fuzzy : ''); }
       if (miss) miss.hidden = !((active || tag || stage) && n === 0);
+      v.setAttribute('data-found', !active ? '' : !n ? 'none' : M === hitz ? 'near' : 'yes');
     }
 
     /* filters inside a category: province, then district, then type */
@@ -1370,7 +1371,7 @@
       DATA.dist.forEach(function (d) {
         if (M(norm(d[1] + ' ' + d[2] + ' ' + d[0]), toks)) {
           var n = DATA.offices.filter(function (x) { return x.d === d[0]; }).length;
-          places.push({ t: d[1 + L], s: C.s_dist + ', ' + DATA.pv[d[3]][1 + L] + ' \u00B7 ' + nOffices(n), h: CL ? CL.b + 'map?d=' + d[0] : MULTI && PAGES.websites ? PAGES.websites.u + '?d=' + d[0] : '#', go: function () { openDistrict(d[0]); } });
+          places.push({ t: d[1 + L], s: C.s_dist + ', ' + DATA.pv[d[3]][1 + L] + ' \u00B7 ' + nOffices(n), h: CL ? CL.b + 'websites?d=' + d[0] : MULTI && PAGES.websites ? PAGES.websites.u + '?d=' + d[0] : '#', go: function () { openDistrict(d[0]); } });
         }
       });
       if (places.length) {
@@ -1463,10 +1464,11 @@
       else if (pq && cur && cur._input) { cur._input.value = pq; cur._apply(); }
       else if (pq && q) { q.value = pq; withData(function () { search(true); }); }
     } catch (e) {}
-    if (param('d')) openDistrict(param('d'), CL && CL.p);
+    var MAP = $('[data-pl]');   /* on the offices page the map takes ?d= and ?p= (places.js) */
+    if (param('d') && !MAP) openDistrict(param('d'), CL && CL.p);
     if (param('kind')) openKind(param('kind'), CL && CL.p);
     if (param('o')) openCard(param('o'), CL && CL.p);
-    if (CL && param('p')) withData(function () { DATA.pv.forEach(function (x, i) { if (pvSlug(i) === param('p')) openDlg(viewProvince(i), CL.p); }); });
+    if (CL && param('p') && !MAP) withData(function () { DATA.pv.forEach(function (x, i) { if (pvSlug(i) === param('p')) openDlg(viewProvince(i), CL.p); }); });
     if (CL && CL.p && param('type')) toSpot('cat-' + param('type'));
     if (CL && CL.p && location.pathname.indexOf(CL.p + '/') === 0 && (CL.s || []).indexOf(location.pathname.slice(CL.p.length + 1)) >= 0) toSpot(location.pathname.slice(CL.p.length + 1));
   }

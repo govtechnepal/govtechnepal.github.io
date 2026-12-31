@@ -1,0 +1,96 @@
+/* GovTech Nepal, "Offices and map" (places.js, src/home/places.py) */
+.pl-top{padding-top:.9rem}
+.pl-top .mp-h{margin:.35rem 0 .7rem}
+.pl-top .filter{max-width:none;margin:0}
+.pl-top .count{color:var(--muted);font-size:.72em}
+.pl{display:grid;gap:.9rem;margin-top:.9rem;padding:.7rem;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow);scroll-margin-top:5rem}
+.pl-m,.pl-s{min-width:0}
+.pl-bar{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:0 .2rem}
+.pl-back{display:inline-flex;align-items:center;gap:.35rem;flex:none;min-height:40px;padding:.2rem .8rem .2rem .6rem;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--link);font:inherit;font-weight:600;cursor:pointer}
+.pl-back .i{width:1rem;height:1rem;transform:scaleX(-1)}
+.pl-back:hover{border-color:var(--primary);background:var(--tint)}
+.pl-cr{display:flex;align-items:center;gap:.35rem;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.pl-cr::-webkit-scrollbar{display:none}
+.pl-cr button{border:0;background:none;padding:.5rem 0;font:inherit;color:var(--link);cursor:pointer}
+.pl-cr button:hover{text-decoration:underline}
+.pl-cr .sep{color:var(--muted)}
+.pl-fig{aspect-ratio:1000/640;background:linear-gradient(180deg,var(--bg-alt),transparent);border-radius:16px;overflow:hidden}
+.pl-fig .np{width:100%;height:100%;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.pl .np path{stroke:#6F8FD6;stroke-width:.8;vector-effect:non-scaling-stroke;transition:fill .15s,opacity .2s;cursor:pointer}
+.pl[data-lev="0"] .np .dt{stroke-width:.5}
+.pl[data-lev="0"] .np .dt:hover{fill:#6F93DE}
+.pl .np .dt.off{opacity:.28}
+.pl .np .dt.hot{fill:#7C9FE6}
+.pl[data-lev="2"] .pl-base,.pl[data-lev="3"] .pl-base{display:none}
+.pl .np .pl-out{fill:var(--bg-alt);stroke:#B9C6E2;cursor:default}
+.pl .np .lv0{fill:#C6D8F8}.pl .np .lv1{fill:#E1EBFC}.pl .np .lv2{fill:#A9C2F2}
+.pl .np .lv0.off,.pl .np .lv1.off,.pl .np .lv2.off{fill:var(--bg-alt);stroke:#B9C6E2}
+.pl .np .open{fill:#DDE6F8;stroke:#9DB2E0;cursor:default}
+.pl .np .w0{fill:#C6D8F8}.pl .np .w1{fill:#DCE7FB}.pl .np .w2{fill:#B4CAF5}
+.pl .np .pl-dist path:not(.pl-out):not(.open):hover,.pl .np .pl-dist path.hot{fill:#7C9FE6}
+.pl .np .pl-dist path.on{fill:#003893;stroke:#DC143C;stroke-width:2.4}
+.pl-names{pointer-events:none}
+.pl-names text{text-anchor:middle;font-family:var(--body);font-weight:600;fill:#0B1530;stroke:#fff;stroke-opacity:.85;paint-order:stroke;stroke-linejoin:round}
+.pl-h{font-size:1.3rem;line-height:1.25;margin:0;outline:none}
+.pl-h:focus-visible{outline:none}
+.pl-h3{font-size:1rem;margin:1rem 0 .4rem}
+.pl-sub{color:var(--muted);margin:.15rem 0 0}
+.pl-s .dg{margin-top:.7rem}
+.pl-s .dc.hot{border-color:var(--primary);background:var(--tint)}
+.pl-t{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0 0}
+.pl-card{margin-top:.7rem;grid-template-columns:minmax(0,1fr)}
+.pl-ws{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:.35rem}
+.pl-ws button{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-family:var(--num);font-weight:600;font-size:1.08rem;cursor:pointer}
+.pl-ws button:hover,.pl-ws button.hot{border-color:var(--primary);background:var(--tint);color:var(--primary)}
+.pl-care{margin:.7rem 0 0;padding:.55rem .75rem;border-radius:12px;background:var(--tint);font-size:.95rem;line-height:1.5}
+.pl-list{list-style:none;margin:.2rem 0 0;padding:0;display:grid;gap:.3rem}
+.pl-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .6rem}
+.pl-list button{border:0;background:none;padding:.35rem 0;min-height:36px;font:inherit;font-weight:600;color:var(--link);cursor:pointer;text-align:left}
+.pl-list button:hover{text-decoration:underline}
+.pl-list small{color:var(--muted);font-size:.93rem}
+.pl-old{display:grid;gap:.8rem;margin-top:.9rem;padding:1rem;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow);scroll-margin-top:5rem}
+.pl-old h2{font-size:1.3rem;line-height:1.25;margin:0}
+.pl-old p{margin:.2rem 0 0;color:var(--muted)}
+.pl-fs{display:grid;gap:.6rem}
+.pl-f>span:first-child{display:block;font-weight:600;font-size:.95rem;margin-bottom:.2rem}
+.pl-f .sel{display:block;max-width:none}
+.pl-f select{width:100%;min-height:48px}
+.pl-f select:disabled{opacity:.55}
+.pl-now{outline:none;padding:.9rem 1rem;border-radius:16px;background:var(--tint);border-left:4px solid var(--accent)}
+.pl-now[hidden]{display:none}
+.pl-now .pl-k{margin:0}
+.pl-now .pl-ans{margin:.15rem 0 0;color:var(--text);font-weight:700;font-size:1.25rem;line-height:1.35}
+.pl-now .pl-care{background:var(--surface);color:var(--text)}
+.pl-now .pl-src{font-size:.93rem;margin-top:.8rem}
+.pl-r+.pl-r{margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.pl-hits{margin-top:.6rem}
+.pl-hits[hidden]{display:none}
+.pl-g{font-size:1rem;margin:.9rem 0 .4rem}
+.pl-hl{display:grid;gap:.4rem}
+.pl-hit{display:flex;align-items:center;gap:.7rem;width:100%;min-height:54px;padding:.45rem .7rem;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.pl-hit:hover{border-color:var(--primary);background:var(--tint)}
+.pl-hit b{display:block;line-height:1.3}
+.pl-hit small{color:var(--muted);font-size:.93rem}
+@media (max-width:899px){.pl-s .pk-row.art{margin-top:.4rem}}
+@media (min-width:600px){.pl-hl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:760px){.pl-fs{grid-template-columns:repeat(3,minmax(0,1fr))}.pl-old{padding:1.2rem}}
+@media (min-width:900px){
+  .pl{grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:1.2rem;padding:.9rem;height:clamp(500px,64vh,640px)}
+  .pl-m{display:flex;flex-direction:column;min-height:0}
+  .pl-fig{flex:1 1 auto;aspect-ratio:auto;min-height:0}
+  .pl-s{overflow-y:auto;padding:.4rem .4rem .4rem 0}
+  .pl-s .dg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pl-s .pk-row.art{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pl-s .pk-row.art .pk:last-child{grid-column:span 2}
+  .pl-top .filter{max-width:44rem}
+}
+:root[data-gtn-theme=dark] .pl .np path{stroke:#0B1530}
+:root[data-gtn-theme=dark] .pl .np .pl-out,:root[data-gtn-theme=dark] .pl .np .off{fill:#16264F;stroke:#2B3C6E}
+:root[data-gtn-theme=dark] .pl .np .open{fill:#22315F;stroke:#4A63A8}
+:root[data-gtn-theme=dark] .pl .np .pl-dist path.on{fill:#003893;stroke:#FF8098}
+@media (prefers-reduced-motion:reduce){.pl .np path{transition:none}}
+/* searching: no heading over an empty list, and no near spellings of offices where a place is written just that way */
+[data-found=none] .w-bar,.pl-exact[data-found=near] .w-bar,.pl-exact[data-found=near] .cats,.pl-exact[data-found=near] [data-fline]{display:none}
+/* the suggestion form */
+.pl-tell{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.4rem;margin-top:1.4rem;border:1px solid var(--line);border-radius:18px;padding:1rem 1.1rem;background:var(--surface)}
+.pl-tell>div{flex:1 1 20rem}.pl-tell h2{font-size:1.1rem;font-weight:700;line-height:1.35}.pl-tell p{color:var(--muted);line-height:1.5;margin-top:.2rem;max-width:64ch}

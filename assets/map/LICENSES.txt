@@ -1,0 +1,94 @@
+Map files of "Offices and map" on govtechnepal.com (the files in this folder)
+
+1. The district files (achham.json to udayapur.json): shapes of the local levels and wards
+   Made from "Nepal map base" by Koshi Labs, https://github.com/Koshi-Labs/nepal-map-base,
+   which is made from OpenStreetMap data. (c) OpenStreetMap contributors,
+   https://www.openstreetmap.org/copyright
+   This database is made available under the Open Database License, version 1.0:
+   https://opendatacommons.org/licenses/odbl/1-0/
+   Any rights in individual contents of the database are licensed under the Database Contents
+   License: https://opendatacommons.org/licenses/dbcl/1-0/
+   The files here are a changed copy (put into the site's map projection, made lighter, the area of
+   Limpiyadhura, Lipulekh and Kalapani joined to Byans, the Susta area joined to Susta, each local
+   level given the number of its office in our directory). They are offered under the same licence,
+   the Open Database License 1.0. How they were made: src/home/gen_places.py.
+
+2. The outer line of each district: nepal-geojson, MIT License (below).
+
+3. old.json: wards of the former VDCs and municipalities, and the ward each one is in today
+   From the tables of the "ward mapping application" (World Bank Nepal team's lists of 2011 and 2014),
+   https://github.com/Suraj1127/ward-mapping-application, MIT License (below).
+   Names in Nepali letters: https://github.com/code-geek/nepal_data, MIT License (below).
+   A guide, not a government paper.
+
+--------------------------------------------------------------------------------
+nepal-geojson
+MIT License
+
+Copyright (c) 2018 Aashish Manandhar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+ward-mapping-application
+MIT License
+
+Copyright (c) 2019 Suraj Regmi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+nepal_data
+MIT License
+
+Copyright (c) 2017 Ashish Acharya
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

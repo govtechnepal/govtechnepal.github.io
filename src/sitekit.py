@@ -13,7 +13,7 @@ PAGES = ["index", "services", "directory", "websites", "data", "postal", "organi
 
 # also written to the feed, for extension 1.5.0 and later, which packs these pages too. They stay out of PAGES on purpose: links to them must
 # stay full addresses (address() below), because older versions of the extension do not have these pages
-MORE = ["map", "systems", "how-search-works", "holidays", "notices"]
+MORE = ["systems", "how-search-works", "holidays", "notices"]
 
 
 def clean(url):
@@ -27,8 +27,8 @@ def clean(url):
     path = re.sub(r"(^|/)index\.html$", r"\1", path)
     path = re.sub(r"\.html$", "", path)
     out = LIVE + ne
-    if path == "websites" and q.startswith("?d="):
-        path = "map"
+    if path == "map":   # the map is a part of the offices page since 31 December 2026
+        path = "websites"
     if not h:
         return out + path + q
     c = re.fullmatch(r"(svc|dx|pd|cat)-([a-z0-9-]+(?:/[a-z0-9-]+)?)", h)
@@ -42,7 +42,7 @@ def clean(url):
     if f and path == "forms":
         return out + ("forms/" + f.group(2) + q if f.group(1) == "f" else "forms?office=" + f.group(2))
     if path == "websites" and h == "map":
-        return out + "map"
+        return out + path + q
     if (path, h) in (("about", "method"), ("about", "photos"), ("about", "counts"), ("get-involved", "next")):
         return out + path + "/" + h + q
     if path == "contribute/":

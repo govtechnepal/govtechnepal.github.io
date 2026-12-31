@@ -29,6 +29,7 @@ import app as APP  # noqa: E402
 import ask_kb  # noqa: E402
 import systems as SY  # noqa: E402
 import policy_map as PM  # noqa: E402
+import places as PL  # noqa: E402
 import holidays as HL  # noqa: E402
 import notices as NT  # noqa: E402
 import offices as OF  # noqa: E402
@@ -81,7 +82,6 @@ MON_NE = "जनवरी फेब्रुअरी मार्च अप्�
 GLANCE = ("websites", "services", "forms", "systems", "policies", "initiatives", "budget", "open-source")
 PAGE_IDS = [m[0] for m in MENU if MULTI or m[0] not in ("forms", "systems", "holidays", "notices")]  # the one-file preview leaves the forms to the site itself: they need their own files
 ART.setdefault("directory", ART["websites"])
-ART.setdefault("map", ART["websites"])
 for _p in PLAIN:
     ART.setdefault(_p, ART["get-involved"])
 COL = {c[0]: c for c in COLS}
@@ -327,7 +327,7 @@ class Site:
             return "#" + frag
         return self.file(pid) + ("#" + frag if frag else "")
 
-    FOOT = (("f_svc", ("services", "forms", "notices", "holidays", "systems", "postal")), ("f_dir", ("directory", "websites", "map", "organisations")),
+    FOOT = (("f_svc", ("services", "forms", "notices", "holidays", "systems", "postal")), ("f_dir", ("directory", "websites", "organisations")),
             ("f_pol", ("policies", "budget", "data", "initiatives", "highlighted")),
             ("f_gtn", ("about", "get-involved", "contact", "open-source", "impact", "brand", "how-search-works")))
 
@@ -671,18 +671,6 @@ class Site:
     def map_legend(self):
         return '<ul class="map-legend">' + "".join(f'<li><i class="sw pv{i + 1}" style="background:{self.PV_FILL[i]}"></i>{e(self.pname(p))}</li>' for i, p in enumerate(PROVINCES)) + "</ul>"
 
-    def map_view(self):
-        """The map page: one short line of title, then the map itself, with the provinces beside it."""
-        s = self.s
-        body = (f'<div class="wrap mp"><p class="crumbs"><a href="{self.link("home", cur="map")}">{icon("home")}{s("nav_home")}</a><span aria-hidden="true">/</span><span>{s("nav_map")}</span></p>'
-                f'<h1 class="mp-h">{s("mp_title")}</h1>'
-                f'<div class="mp-g" data-map><div class="mp-m"><div class="map-fig">{self.map_svg()}</div>'
-                f'<p class="map-hint" data-map-hint>{icon("info")}<span>{s("pl_hint")}</span></p></div>'
-                f'<div class="picker" data-picker></div></div>'
-                f'<p class="mp-b"><a class="btn primary" data-nav="websites" href="{self.link("websites", cur="map")}">{icon("federal")}{s("mp_all")}</a></p>'
-                f'<p class="map-note">{s("map_note")}</p>{self.more("map")}</div>')
-        return self.view("map", body)
-
     def level_tiles(self, cur):
         c = self.meta["counts"]
         return "".join(
@@ -768,12 +756,12 @@ class Site:
             for k in ("listed", "unconfirmed"))
         cta = (f'<p class="cta" data-rest><a class="btn primary" data-nav="directory" href="{self.link("directory", cur="websites")}">{icon("grid")}{s("w_open")}</a>'
                f'<a class="btn line" href="{DIRECTORY_URL}data/directory.json" rel="noopener" target="_blank">{icon("code")}{s("w_data")}</a></p>')
-        return (stats + f'<h2 class="w-h" data-rest>{s("w_cat_h")}</h2><div class="levels" data-rest>{self.level_tiles("websites")}'
-                f'<a class="lv lv-map" data-nav="map" href="{self.link("map", cur="websites")}"><span class="ico">{icon("province")}</span><span><b>{MEN["map"][3][L]}</b><i>{e(s("mp_tile"))}</i></span><span class="n">{icon("arrow")}</span></a></div>'
-                f'<div class="w-bar"><h2 class="w-h">{self.sf("w_all_h")}</h2>'
+        tiles = f'<h2 class="w-h" data-rest>{s("w_cat_h")}</h2><div class="levels" data-rest>{self.level_tiles("websites")}</div>'
+        cats = (tiles + f'<div class="w-bar"><h2 class="w-h">{self.sf("w_all_h")}</h2>'
                 f'<button class="mini" type="button" data-cats-toggle data-open-label="{s("w_openall")}" data-close-label="{s("w_closeall")}" hidden>{s("w_openall")}</button></div>'
-                f'<div class="cats" data-pvs="{pvs}" data-dn="{dn}">{"".join(cats)}</div><ul class="legend" data-rest>{legend}</ul><p class="w-names" data-rest>{s("w_names")}</p>' + cta +
-                f'<p class="none" data-miss hidden>{s("miss_office")}</p>')
+                f'<div class="cats" data-pvs="{pvs}" data-dn="{dn}">{"".join(cats)}</div><p class="none" data-miss hidden>{s("miss_office")}</p>')
+        tail = (f'{stats}<p class="state" data-rest>{icon("info")}<span>{e(self.sf("w_note"))}</span></p><ul class="legend" data-rest>{legend}</ul><p class="w-names" data-rest>{s("w_names")}</p>' + cta)
+        return (cats, tail) if MULTI else cats + tail
 
     def budget_figs(self):
         """The amounts of the newest year as a small chart."""
@@ -876,10 +864,10 @@ class Site:
         """The site navigation: links for the top bar (wide screens), the main action, and the bottom bar with its Menu sheet (phones)."""
         s = self.s
         top = [("home", "", s("nav_home"), "home"), ("services", "", s("nav_services"), "card"), *([("forms", "", s("nav_forms"), "doc")] if MULTI else []), ("systems", "", s("nav_systems"), "server"), ("websites", "", s("nav_dir"), "federal"),
-               ("map", "", s("nav_map"), "province"), ("policies", "", s("nav_pol"), "policy")]
-        tab = [x for x in top if x[0] not in (("policies", "map") if MULTI else ("policies",))]  # the phone's bottom bar, with the Menu sheet as its last button
+               ("policies", "", s("nav_pol"), "policy")]
+        tab = [(x[0], x[1], s("nav_dir_s"), x[3]) if x[0] == "websites" else x for x in top if x[0] != "policies"]  # the phone's bottom bar, with the Menu sheet as its last button
         g_dir, g_about = (["notices", "holidays"] if MULTI else []) + ["directory", "data", "postal", "organisations", "initiatives", "highlighted", "budget", "open-source"], ["about", "impact", "contact", "brand"]
-        s_dir = (["map"] if MULTI else []) + ["systems", "policies"] + g_dir
+        s_dir = ["systems", "policies"] + g_dir
 
         s_in = [p for p in s_dir + g_about + ["get-involved"] if p not in [x[0] for x in tab]]  # a page with a button of its own does not light up Menu too
 
@@ -921,6 +909,8 @@ class Site:
 
     def collection_view(self, cid):
         s = self.s
+        if cid == "websites" and MULTI:
+            return PL.view(self, icon, asset_v, *self.websites_body())
         _, titles, ic, tone, blurbs = COL[cid]
         if cid == "budget":
             note = self.pick(self.budget.get("note", ""))
@@ -1829,7 +1819,7 @@ class Site:
         links = [("federal", "ct1", issue(it, lines)),
                  ("plus", "ct2", issue("Suggest an entry", ["What is it (website, organisation, initiative, policy, budget line, open source project):", "Name:", "Official page:"])),
                  ("chat", "ct3", issue("Feedback on the site", ["What were you trying to do:", "What happened:", "Phone or computer, and browser:"]))]
-        ways = "".join(f'<li><a class="way" href="{e(u)}" rel="noopener" target="_blank"><span class="ico">{icon(ic)}</span><span><b>{s(k + "_b")}</b>'
+        ways = PL.way(self, icon) + "".join(f'<li><a class="way" href="{e(u)}" rel="noopener" target="_blank"><span class="ico">{icon(ic)}</span><span><b>{s(k + "_b")}</b>'
                        f'<span class="d">{s(k + "_p")}</span><span class="go">{s("ct_go")} {icon("arrow")}</span></span></a></li>' for ic, k, u in links)
         ways += (f'<li><a class="way" href="https://github.com/nirajbhusal" rel="noopener" target="_blank"><span class="ico">{icon("user")}</span><span><b>{s("ct4_b")}</b>'
                  f'<span class="d">{s("ct4_p")}</span><span class="go">{s("ct4_go")} {icon("arrow")}</span></span></a></li>')
@@ -1840,7 +1830,7 @@ class Site:
 <p class="fy-btns"><a class="btn primary" data-nav="websites" href="{self.link("websites", cur="contact")}">{icon("search")}{s("ct_gov_find")}</a>{hbtn}</p></div>
 <h2 class="sec-h">{icon("chat")}{s("ct_h")}</h2>
 <ul class="ways">{ways}</ul>
-<p class="how-note">{s("ct_note")}</p>
+<p class="how-note">{PL.note(self)}</p>
 {self.more("contact")}</div>'''
         return self.view("contact", head + body)
 
@@ -2045,6 +2035,8 @@ class Site:
             tpl = tpl.replace("</head>", f'<link rel="stylesheet" href="{self.base}holidays.css?v={asset_v("holidays.css")}">\n</head>', 1)
         if cur in ("notices", "home"):
             tpl = tpl.replace("</head>", f'<link rel="stylesheet" href="{self.base}notices.css?v={asset_v("notices.css")}">\n</head>', 1)
+        if cur == "websites":
+            tpl = tpl.replace("</head>", f'<link rel="stylesheet" href="{self.base}places.css?v={asset_v("places.css")}">\n</head>', 1)
         if cur == "forms":  # after home.css, which it builds on
             tpl = tpl.replace("</head>", f'<link rel="stylesheet" href="{self.base}forms.css?v={asset_v("forms.css")}">\n</head>', 1)
         return tpl
@@ -2060,7 +2052,6 @@ class Site:
         views["services"] = self.services_view()
         views["data"] = self.data_view()
         views["postal"] = self.postal_view()
-        views["map"] = self.map_view()
         if MULTI:
             views["forms"] = self.forms_view()
             views["systems"] = SY.view(self, icon, asset_v)
@@ -2309,7 +2300,7 @@ def build_postal(en, ne):
     return len(js.encode("utf-8"))
 
 
-SHOTS = [("home", "गृहपृष्ठ"), ("services", "धेरै सोधिने सेवा"), ("data", "सार्वजनिक तथ्याङ्क"), ("map", "जिल्ला नक्सा")]  # shown by Chrome on Android before it installs the app
+SHOTS = [("home", "गृहपृष्ठ"), ("services", "धेरै सोधिने सेवा"), ("data", "सार्वजनिक तथ्याङ्क")]  # shown by Chrome on Android before it installs the app
 
 
 def write_pwa(out):
@@ -2323,12 +2314,12 @@ def write_pwa(out):
     fonts = sorted(set(re.findall(r"url\((assets/fonts/[^)]+?\.woff2)\)", css)))
     core = ["./", "ne/", "home.css?v=" + asset_v("home.css"), "home.js?v=" + asset_v("home.js"), "app.css?v=" + asset_v("app.css"), "app.js?v=" + asset_v("app.js"), "offices.js?v=" + asset_v("offices.js"), "forms.css?v=" + asset_v("forms.css"), "forms.js?v=" + asset_v("forms.js"), "systems.css?v=" + asset_v("systems.css"), "policies.css?v=" + asset_v("policies.css"), "policies.js?v=" + asset_v("policies.js"), "systems.js?v=" + asset_v("systems.js"), "assets/forms/forms-data.js?v=" + asset_v("assets/forms/forms-data.js"), "site.webmanifest?v=p1", "assets/favicon.svg?v=p1", "assets/logo-wide-colour.svg?v=p1", "assets/logo-wide-reversed.svg?v=p1", "assets/logo-live-colour.svg?v=p1", "assets/logo-live-reversed.svg?v=p1",
             "assets/icon-192.png?v=p1", "assets/icon-512.png?v=p1"] + fonts + sorted("assets/logos/" + f.name for f in (out / "assets/logos").iterdir())
-    core += [f + "?v=" + asset_v(f) for f in ("holidays.css", "holidays.js", "notices.css", "notices.js")]
+    core += [f + "?v=" + asset_v(f) for f in ("holidays.css", "holidays.js", "notices.css", "notices.js", "places.css", "places.js")]
     for f in core + hub + ["ne/" + p for p in hub] + ["assets/icon-maskable-192.png", "assets/icon-maskable-512.png"]:
         assert (out / (f.split("?")[0] + "index.html" if f.endswith("/") else f.split("?")[0])).exists() or f.startswith("site.webmanifest"), "missing for the app: " + f
     manifest = {
         "id": "./", "name": "GovTech Nepal", "short_name": "GovTech Nepal",
-        "description": "नेपालका सरकारी कार्यालयको फोन, इमेल र वेबसाइट, धेरै सोधिने सेवा, निवेदन फाराम, जिल्ला नक्सा र सार्वजनिक तथ्याङ्क। सामुदायिक परियोजना, सरकारी साइट होइन।",
+        "description": "नेपालका सरकारी कार्यालयको फोन, इमेल र वेबसाइट, धेरै सोधिने सेवा, निवेदन फाराम, वडासम्मको नक्सा र सार्वजनिक तथ्याङ्क। सामुदायिक परियोजना, सरकारी साइट होइन।",
         "lang": "ne", "dir": "ltr", "start_url": "ne/?src=app", "scope": "./", "display": "standalone", "background_color": "#FFFFFF", "theme_color": "#FFFFFF",  # the app opens in Nepali; app.py takes a reader who picked English on
         "categories": ["government", "reference", "utilities"],
         "icons": [
@@ -2338,7 +2329,7 @@ def write_pwa(out):
             {"src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
             {"src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml"}],
         "shortcuts": [{"name": n, "url": f"ne/{p}.html", "icons": [{"src": f"assets/start/s-{p}.png?v=p1", "sizes": "192x192", "type": "image/png"}]}
-                      for p, n in (("services", "सरकारी सेवा"), ("forms", "निवेदन फाराम"), ("websites", "कार्यालय र सम्पर्क"), ("map", "जिल्ला नक्सा"))],
+                      for p, n in (("services", "सरकारी सेवा"), ("forms", "निवेदन फाराम"), ("websites", "कार्यालय र नक्सा"))],
         "screenshots": [{"src": f"assets/start/shot-{k}.png?v=p1", "sizes": "1080x2160", "type": "image/png", "form_factor": "narrow", "label": n}
                         for k, n in SHOTS if (out / f"assets/start/shot-{k}.png").exists()],
     }

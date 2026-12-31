@@ -17,7 +17,7 @@ ROOT = HERE.parent.parent
 OUT = ROOT / "assets" / "start"
 # width x height in the phone's own pixels, and the scale
 PHONES = [(1320, 2868, 3), (1206, 2622, 3), (1290, 2796, 3), (1179, 2556, 3), (1170, 2532, 3), (1284, 2778, 3), (1260, 2736, 3), (1125, 2436, 3), (1242, 2688, 3), (828, 1792, 2), (1242, 2208, 3), (750, 1334, 2)]
-SHORTCUTS = {"services": "card", "forms": "doc", "websites": "federal", "map": "province"}  # Android shows the first three or four
+SHORTCUTS = {"services": "card", "forms": "doc", "websites": "federal"}  # Android shows the first three or four
 
 
 def main():

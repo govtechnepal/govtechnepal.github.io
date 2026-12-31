@@ -458,7 +458,7 @@ def offices(lang, D):
         if kd:
             trail.append((D.kname(o["g"], lang), f"{base}offices/{kd}"))
         if len(trail) == 1:
-            trail += [(T(lang, "Websites", "वेबसाइट"), base + "websites")]
+            trail += [(T(lang, "Offices and map", "कार्यालय र नक्सा"), base + "websites")]
         if dn or kd:
             t = re.sub(r'<p class="crumbs">.*?</p>', lambda m: crumbs_html(trail), t, count=1, flags=re.S)
         # title: the name, its place where the name alone could be another office's, and what the page has
@@ -546,20 +546,21 @@ def systems(lang):
 
 # ------------------------------------------------------------------ new pages: districts and kinds of offices
 def shell(lang, path, title, desc, main, graph):
-    """A new page in the frame of the map page: same head, menus and footer."""
+    """A new page in the frame of the offices page: same head, menus and footer."""
     base = B[lang]
-    t = read(folder(lang) / "map.html")
+    t = read(folder(lang) / "websites.html")
     t = t.split("<!--places-->")[0] + t.split("<!--/places-->")[1] if "<!--places-->" in t else t
     a, b = t.index('<main id="main">') + len('<main id="main">'), t.index("</main>")
     t = t[:a] + "\n" + main + "\n" + t[b:]
     head, body = split(t)
     for l in LANGS:
-        head = head.replace(f'"{LIVE}{B[l]}map"', f'"{LIVE}{B[l]}{path}"')
-    head = head.replace('location.replace("/ne/map"+', f'location.replace("/ne/{path}"+')
+        head = head.replace(f'"{LIVE}{B[l]}websites"', f'"{LIVE}{B[l]}{path}"')
+    head = re.sub(r'<link rel="stylesheet" href="/places\.css[^>]*>\n?', "", head.replace("/assets/og/websites-", "/assets/og/map-"))
+    head = head.replace('location.replace("/ne/websites"+', f'location.replace("/ne/{path}"+')
     t = head + body
     other = T(lang, "ne", "en")
     t = re.sub(r'(<a class="lang" href=")[^"]*(")', rf'\g<1>{B[other]}{path}\2', t)
-    t = t.replace('data-page="map"', 'data-page="places"', 1).replace(' aria-current="page"', "")
+    t = t.replace('data-page="websites"', 'data-page="places"', 1).replace(' aria-current="page"', "")
     i = t.index("window.GTN=") + len("window.GTN=")
     G, n = json.JSONDecoder().raw_decode(t[i:])
     G["cl"] = {"b": base, "v": G["cl"]["v"], "p": f"{base}{path}", "t": title}
@@ -650,7 +651,7 @@ def places(lang, D):
             secs += f'<section><h2>{link} <span class="count">{q(len(os_))}</span></h2><ul class="pl-l">' + "".join(row(o, D, lang) for o in os_) + "</ul></section>"
         near = [y for y in D.d.values() if y[3] == x[3] and y[0] != s]
         inner = (f'<p class="pl-lead">{T(lang, f"{dn} is a district of {pn}. This page lists {q(len(xs))} government offices and local levels in it, {q(ph)} of them with a phone number.", f"{dn} {pn}को जिल्ला हो। यहाँ {dn}का {q(len(xs))} सरकारी कार्यालय र स्थानीय तह छन्, तीमध्ये {q(ph)} को फोन नम्बर छ।")}</p>'
-                 f'<p class="op-more"><a class="btn line" href="{base}map?d={s}">{T(lang, "See it on the map", "नक्सामा हेर्नुहोस्")}</a><a class="btn line" href="{base}forms">{T(lang, "Application forms", "निवेदन फाराम")}</a></p>{secs}'
+                 f'<p class="op-more"><a class="btn line" href="{base}websites?d={s}">{T(lang, "See it on the map", "नक्सामा हेर्नुहोस्")}</a><a class="btn line" href="{base}forms">{T(lang, "Application forms", "निवेदन फाराम")}</a></p>{secs}'
                  f'<section><h2>{T(lang, f"Other districts of {pn}", f"{pn}का अरू जिल्ला")}</h2><ul class="lk">' + "".join(f'<li><a href="{base}districts/{y[0]}">{esc(y[1 + k])}</a></li>' for y in near) + "</ul></section>")
         page(f"districts/{s}", T(lang, f"Government offices in {dn}", f"{dn}का सरकारी कार्यालय"), T(lang, f"Government offices in {dn}, Nepal: phone numbers", f"{dn}का सरकारी कार्यालय: फोन नम्बर र वेबसाइट"),
              T(lang, f"{q(len(xs))} government offices and local levels in {dn} district, {pn}, with phone numbers and websites: district administration, land, survey, transport, tax, courts, police, health and more.",
@@ -767,17 +768,17 @@ def tops(lang, D):
         assert t.count('<section class="sec s-faq">') == 1
         t = t.replace('<section class="sec s-faq">', poll_card(poll(), lang) + '<section class="sec s-faq">', 1)
     write(p, t)
-    # links to the new pages from the map and the websites page
+    # links to the new pages from the offices page
     phones = f'<a class="btn line" href="{base}phones">{T(lang, "Phone list", "टेलिफोन सूची")}</a>' if PHONES else ""
     btns = (f'<p class="op-more"><a class="btn line" href="{base}districts">{T(lang, "Offices by district", "जिल्लाअनुसार कार्यालय")}</a>'
             f'<a class="btn line" href="{base}offices">{T(lang, "Offices by kind", "किसिमअनुसार कार्यालय")}</a><a class="btn line" href="{base}structure">{T(lang, "By ministry and province", "मन्त्रालय र प्रदेशअनुसार")}</a>{phones}</p>')
     names = (f'<h2>{T(lang, "Go straight to a district", "सिधै जिल्लामा जानुहोस्")}</h2><ul class="lk lk-s">'
              + "".join(f'<li><a href="{base}districts/{x[0]}">{esc(x[1 + k])}</a></li>' for x in sorted(D.d.values(), key=lambda x: x[1 + k])) + "</ul>")
-    for name in ("map", "websites"):
+    for name in ("websites",):
         p = d / (name + ".html")
         t = re.sub(r"<!--places-->.*?<!--/places-->", "", read(p), flags=re.S)
         t = re.sub(r'(<a class="dc" data-kind="([a-z0-9-]+)" href=")[^"]*"', lambda m: f'{m.group(1)}{base}offices/{m.group(2)}"' if m.group(2) in D.kinds else m.group(0), t)
-        block = f'<!--places--><section class="wrap pl-x">{(names if name == "map" else "") + btns}</section><!--/places-->'
+        block = f'<!--places--><section class="wrap pl-x">{btns + names}</section><!--/places-->'
         write(p, css(t.replace("</main>", block + "</main>", 1)))
 
 
@@ -819,6 +820,20 @@ def common():
 
 # ------------------------------------------------------------------ sitemaps
 OLD = ("projects/", "nepalos/", "lipi/", "contribute/", "demo/")   # pages from before the directory: open, not promoted
+
+
+def old_map():
+    """/map was a page of its own until 31 December 2026: its address leads to the offices page, with everything after the ? (d, p) and in the reader's language."""
+    for lang in LANGS:
+        b = B[lang]
+        top = split(read(folder(lang) / "websites.html"))[0]
+        icons = "\n".join(re.findall(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>', top))
+        pick = re.search(r"<script>\(function\(\)\{try\{var k='gtn-lang'.*?</script>", top, re.S)
+        pick = pick[0].replace("location.replace(", "window.GTN_go=1,location.replace(") if pick else ""   # an English address opened by a reader of Nepali
+        assert lang == "ne" or "GTN_go" in pick
+        write(folder(lang) / "map.html", f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8">{icons}{pick}<script>window.GTN_go||(function(l){{l.replace("{b}websites"+l.search+l.hash)}})(location)</script>'
+              f'<noscript><meta http-equiv="refresh" content="0; url={b}websites"></noscript><link rel="canonical" href="{LIVE}{b}websites"><title>{T(lang, "Offices and map", "कार्यालय र नक्सा")}</title></head>'
+              f'<body><p><a href="{b}websites">{T(lang, "Offices and map", "कार्यालय र नक्सा")}</a></p></body></html>\n')
 
 
 def sitemaps(today):
@@ -896,6 +911,7 @@ def main():
         tops(lang, D)
     out["common"] = common()
     out["office links"] = tree.apply(ROOT, D, globals())
+    old_map()
     out["sitemaps"] = sitemaps(today)
     out["calm look"] = look.apply(ROOT)
     offline()

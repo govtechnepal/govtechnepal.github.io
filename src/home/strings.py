@@ -6,7 +6,7 @@ STR = {
              "गभटेक नेपाल: नेपाल सरकारको प्रविधिको सार्वजनिक निर्देशिका। सरकारी वेबसाइट, प्रविधि निकाय, डिजिटल पहल, नीति, बजेट र ओपन सोर्स परियोजना, हरेक आधिकारिक स्रोतसहित।"),
     "skip": ("Skip to the directory", "निर्देशिकामा जानुहोस्"),
     "preview": ("Design preview, {date}. Not public yet.", "डिजाइन नमुना, {date}। अझै सार्वजनिक छैन।"),
-    "nav_dir": ("Websites", "वेबसाइट"),
+    "nav_dir": ("Offices and map", "कार्यालय र नक्सा"), "nav_dir_s": ("Offices", "कार्यालय"),
     "nav_projects": ("Projects", "परियोजना"),
     "nav_systems": ("Systems", "सरकारी प्रणाली"),
     "nav_budget": ("Budget", "बजेट"),
@@ -460,7 +460,7 @@ STR = {
     "pv3_p": ("Cloudflare Web Analytics gives us totals: pages visited, how fast they load, country, kind of device, browser, and the site a visitor came from. It uses no cookies.", "Cloudflare Web Analytics ले जोड मात्र दिन्छ: कुन पृष्ठ हेरियो, कति छिटो खुल्यो, देश, उपकरणको किसिम, ब्राउजर र कुन साइटबाट आएको। यसले कुकी प्रयोग गर्दैन।"),
     "pv4_b": ("Where it is kept", "कहाँ राखिन्छ"),
     "pv4_p": ("With Cloudflare, an American company. Like any web service, it sees the internet address a device connects from. Our counter does not save that address, and Cloudflare says its Web Analytics does not either.", "अमेरिकी कम्पनी Cloudflare मा। जुनसुकै वेब सेवाले जस्तै यसले उपकरण जोडिएको इन्टरनेट ठेगाना देख्छ। हाम्रो गन्तीले त्यो ठेगाना राख्दैन, र Cloudflare का अनुसार उसको Web Analytics ले पनि राख्दैन।"),
-    "pv_not": ("Nothing is counted when your browser sends Do Not Track or Global Privacy Control. What you type in a form, in the postal code search or to the Ask helper is not sent.", "तपाईंको ब्राउजरले Do Not Track वा Global Privacy Control पठाएमा केही गनिँदैन। फाराम, पोस्टल कोडको खोजी वा सोध्ने सहायकमा लेखेको कुरा पठाइँदैन।"),
+    "pv_not": ("Nothing is counted when your browser sends Do Not Track or Global Privacy Control. What you type in a form, in the postal code search, on the Offices and map page or to the Ask helper is not sent.", "तपाईंको ब्राउजरले Do Not Track वा Global Privacy Control पठाएमा केही गनिँदैन। फाराम, पोस्टल कोडको खोजी, कार्यालय र नक्सा पृष्ठ वा सोध्ने सहायकमा लेखेको कुरा पठाइँदैन।"),
     "hs_code": ("The list of needs, open on GitHub", "कामको सूची, GitHub मा खुला"),
     "mt_h": ("How entries are checked", "प्रविष्टि कसरी जाँचिन्छ"),
     "mt_lead": ("Every office shows where its details came from and the date they were read.", "हरेक कार्यालयको विवरण कहाँबाट आयो र कहिले पढियो भन्ने देखिन्छ।"),
@@ -598,7 +598,7 @@ TAGS = {
 
 # id, title, title in the other language shown small, icon, tone, blurb
 COLS = [
-    ("websites", ("Government websites", "सरकारी वेबसाइट र सम्पर्क"), "federal", "",
+    ("websites", ("Government offices and map", "सरकारी कार्यालय र नक्सा"), "federal", "",
      ("The website of each government office we have read so far, grouped by category. Open a card to see the phone, email, spokesperson, information officer and grievance contact of an office, and to share it.",
       "अहिलेसम्म पढिएका हरेक सरकारी कार्यालयको वेबसाइट, वर्गअनुसार। कार्ड खोलेर कार्यालयको फोन, इमेल, प्रवक्ता, सूचना अधिकारी र गुनासो सम्पर्क हेर्नुहोस् र सेयर गर्नुहोस्।")),
     ("organisations", ("Tech organisations", "प्रविधि हेर्ने सरकारी निकाय"), "org", "",
@@ -680,7 +680,6 @@ BIG = [
     ("home", "", ("Home", "गृहपृष्ठ")),
     ("directory", "", ("Directory", "निर्देशिका")),
     ("websites", "", ("Government websites", "सरकारी वेबसाइट")),
-    ("websites", "map", ("District map", "जिल्ला नक्सा")),
     ("organisations", "", ("Tech organisations", "प्रविधि निकाय")),
     ("initiatives", "", ("Government initiatives", "सरकारी पहल")),
     ("policies", "", ("Policies and laws", "नीति र कानून")),
@@ -698,8 +697,7 @@ MENU = [
     ("holidays", "cal", "red", ("Public holidays", "सार्वजनिक बिदा"), ("The next holiday and office hours", "अर्को बिदा र कार्यालय समय")),
     ("systems", "server", "", ("Government systems", "सरकारी प्रणाली"), ("The government's own systems and mobile apps", "सरकारका आफ्नै प्रणाली र मोबाइल एप")),
     ("directory", "grid", "", ("Directory", "निर्देशिका"), ("All sections in one place", "सबै खण्ड एकै ठाउँमा")),
-    ("websites", "federal", "", ("Websites", "वेबसाइट"), ("Government offices by category", "वर्गअनुसार सरकारी कार्यालय")),
-    ("map", "province", "", ("Map", "नक्सा"), ("Offices by province, district and local level", "प्रदेश, जिल्ला र स्थानीय तहअनुसार कार्यालय")),
+    ("websites", "federal", "", ("Offices and map", "कार्यालय र नक्सा"), ("Phone and website, by place or category", "ठाउँ वा वर्गअनुसार फोन र वेबसाइट")),
     ("organisations", "org", "", ("Tech organisations", "प्रविधि निकाय"), ("Who builds, runs and regulates", "बनाउने, चलाउने र नियमन गर्ने")),
     ("initiatives", "init", "", ("Government initiatives", "सरकारी पहल"), ("Portals and plans not in the registry", "अभिलेखमा नभएका पोर्टल र योजना")),
     ("policies", "policy", "", ("Policies and laws", "नीति र कानून"), ("Acts, policies and bylaws", "ऐन, नीति र विनियमावली")),
@@ -717,7 +715,7 @@ MENU = [
 ]
 
 # pages that are plain text pages, not lists: id -> (title key, other-language title key, blurb key)
-PLAIN = {"how-search-works": ("hs_title", "hs_other", "hs_blurb"), "about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb"), "brand": ("br_title", "br_other", "br_blurb"), "services": ("sv_title", "sv_other", "sv_blurb"), "data": ("dt_title", "dt_other", "dt_blurb"), "postal": ("pc_title", "pc_other", "pc_blurb"), "forms": ("fm_title", "fm_other", "fm_blurb"), "systems": ("sy_title", "sy_other", "sy_blurb"), "holidays": ("hl_title", "hl_other", "hl_blurb"), "notices": ("nt_title", "nt_other", "nt_blurb"), "map": ("mp_title", "mp_other", "mp_blurb")}
+PLAIN = {"how-search-works": ("hs_title", "hs_other", "hs_blurb"), "about": ("ab_title", "ab_other", "ab_blurb"), "impact": ("imp_title", "imp_other", "imp_blurb"), "contact": ("ct_title", "ct_other", "ct_blurb"), "brand": ("br_title", "br_other", "br_blurb"), "services": ("sv_title", "sv_other", "sv_blurb"), "data": ("dt_title", "dt_other", "dt_blurb"), "postal": ("pc_title", "pc_other", "pc_blurb"), "forms": ("fm_title", "fm_other", "fm_blurb"), "systems": ("sy_title", "sy_other", "sy_blurb"), "holidays": ("hl_title", "hl_other", "hl_blurb"), "notices": ("nt_title", "nt_other", "nt_blurb")}
 
 # the Services page: its groups in order, and for every service its group, the short name on its tile and a few words under it
 SVC_GROUPS = ["docs", "border", "money", "phone", "voice", "work"]
@@ -778,8 +776,8 @@ PDESC = {
                 "नेपालका सरकारी कार्यालयका धेरैलाई असर गर्ने अहिलेका सार्वजनिक सूचना: दरखास्त र राय दिने अन्तिम मिति, परीक्षा, कर, बैंक र नयाँ नियम, छोटोमा र कार्यालयकै सूचनाको लिङ्कसहित।"),
     "holidays": ("Public holidays of Nepal for 2083 BS (2026/27) from the Nepal Gazette: the next holiday, every date in both calendars, who each holiday is for, weekly holidays and government office hours. Add them to your calendar.",
                  "नेपाल राजपत्रअनुसार २०८३ सालका सार्वजनिक बिदा: अर्को बिदा कहिले, दुवै क्यालेन्डरको मिति, कुन बिदा कसका लागि, साप्ताहिक बिदा र सरकारी कार्यालय समय। आफ्नो क्यालेन्डरमा राख्नुहोस्।"),
-    "map": ("Map of Nepal with all 77 districts. Tap a district or pick a province to see its government offices and local levels, with phone, email and website.",
-            "७७ जिल्लासहितको नेपालको नक्सा। जिल्ला थिच्नुहोस् वा प्रदेश छान्नुहोस्, र त्यहाँका सरकारी कार्यालय र स्थानीय तहको फोन, इमेल र वेबसाइट हेर्नुहोस्।"),
+    "websites": ("{total} government offices of Nepal with phone, email and website, on a map from province to ward. Search an office or a place, or find today's ward of an old VDC address.",
+                 "नेपालका {total} सरकारी कार्यालयको फोन, इमेल र वेबसाइट, प्रदेशदेखि वडासम्मको नक्सासहित। कार्यालय वा ठाउँ खोज्नुहोस्, वा साविक गाविसको आजको वडा हेर्नुहोस्।"),
     "systems": ("The Government of Nepal's own online systems in one list: company registration, tax, tenders, police clearance, jobs, right to information, customs, weather and more, with the office, the address, the app links and the source of each.",
                 "नेपाल सरकारका आफ्नै अनलाइन प्रणाली एकै सूचीमा: कम्पनी दर्ता, कर, बोलपत्र, प्रहरी चारित्रिक प्रमाणपत्र, रोजगारी, सूचनाको हक, भन्सार, मौसम र अन्य, कार्यालय, ठेगाना, एपको लिङ्क र स्रोतसहित।"),
     "forms": ("Official application forms of Nepal to fill in online, then print or download as PDF or Word: citizenship, national ID, birth and marriage certificates, social security allowance and more. Nothing you type is sent.",
