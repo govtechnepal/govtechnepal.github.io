@@ -2079,4 +2079,13 @@ section[data-hold]>.state{margin-top:.8rem}
 .tc{display:flex;align-items:center;gap:.6rem}
 .tc .ico{flex:none}
 .tc>span:last-child{min-width:0}
+/* on a phone two tiles share a row, so the logo stands above the name: a wide logo beside it left no room for the words */
+@media (max-width:759px){
+  .tc{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.5rem}
+  .tc .ico{max-width:100%}
+  .tc .ico img{max-width:100%;object-fit:contain}
+  .tc>span:last-child{width:100%;overflow-wrap:break-word}
+}
+/* an address with ?type= puts the focus on the block it opens, which is not a button, so it needs no ring */
+details.cat:focus{outline:none}
 .oc-as{display:block;margin-top:.25rem;color:var(--muted);font-size:.9rem}
