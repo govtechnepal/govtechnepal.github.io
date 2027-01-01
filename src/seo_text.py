@@ -14,8 +14,7 @@ TOP = {
     "policies": ("Technology laws, acts and policies of Nepal", "प्रविधिसम्बन्धी ऐन, नीति र कानून"),
     "data": ("Nepal in figures: internet, passports, licences, voters", "तथ्याङ्कमा नेपाल: इन्टरनेट, राहदानी, लाइसेन्स, मतदाता"),
     "budget": ("Technology in Nepal's budget, by fiscal year", "नेपालको बजेटमा प्रविधि, आर्थिक वर्षअनुसार"),
-    "organisations": ("Nepal government bodies for IT and telecom", "सूचना प्रविधि र दूरसञ्चार हेर्ने सरकारी निकाय"),
-    "initiatives": ("Nepal government digital portals and plans", "सरकारका डिजिटल पोर्टल र योजना"),
+    "initiatives": ("Nepal government digital projects, portals and plans", "सरकारका डिजिटल परियोजना, पोर्टल र योजना"),
     "open-source": ("Open source GovTech projects from Nepal", "नेपालका ओपन सोर्स गभटेक परियोजना"),
     "about": ("About GovTech Nepal, an independent community project", "गभटेक नेपालबारे: स्वतन्त्र सामुदायिक परियोजना"),
 }

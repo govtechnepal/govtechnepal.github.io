@@ -35,6 +35,9 @@ import notices as NT  # noqa: E402
 import offices as OF  # noqa: E402
 from art import ART, HERO  # noqa: E402
 
+sys.path.append(str(HERE.parent))
+import tree as TR  # noqa: E402  (which office works under which: src/tree.py)
+
 ROOT = HERE.parent
 DATA = HERE / "data" if (HERE / "data").exists() else ROOT / "data"
 LIVE = "--live" in sys.argv
@@ -197,6 +200,9 @@ def sprite():
 PV_AT = {'Koshi': (882, 455), 'Madhesh': (668, 491), 'Bagmati': (657, 386), 'Gandaki': (490, 294), 'Lumbini': (348, 351), 'Karnali': (284, 172), 'Sudurpashchim': (117, 156)}  # where each province's name stands on the map
 
 
+TAGBOX = '<div class="tags" data-tags></div>'
+
+
 class Site:
     """Everything for one language."""
 
@@ -207,6 +213,7 @@ class Site:
         self.other_url = other_url
         self.base = "" if lang == "en" else "../"
         self.site = SITE_ARG if SITE_ARG.startswith("./") else SITE_ARG + ("" if lang == "en" else "ne/")
+        self.tech = {}
         self.entries, self.budget, self.impact = load("entries.json"), load("budget.json"), load("impact.json")
         self.d = json.loads(DIR_JSON.read_text(encoding="utf-8"))
         self.meta = self.d["meta"]
@@ -216,6 +223,13 @@ class Site:
         self.counts = {"websites": self.meta["total"], "budget": sum(len(y.get("items", [])) for y in self.budget.get("years", []))}
         for cid in COL:
             self.counts.setdefault(cid, len(self.by.get(cid, [])))
+        self.counts["initiatives"] += len(self.by["highlighted"])   # the projects the government highlighted stand in focus on that page
+        rec = {o["id"]: o for o in self.d["offices"]}
+        for x in self.by["organisations"]:   # a category of the offices page: the text goes on the office's card, so nobody is listed twice
+            o = self.tech[x["office"]] = rec[x["office"]]
+            o["about"] = {"en": x["summary"], "ne": x.get("summary_ne") or x["summary"], "src": [x["src"], x.get("src_ne") or x["src"], x["src_url"]], "on": x["read_on"],
+                          "links": [[f["v"], f.get("v_ne") or f["v"], f["href"]] for f in x["facts"] if f["k"] in ("contact", "pages", "system")]}
+            o["keywords"] = " ".join(dict.fromkeys((str(o.get("keywords") or "") + " " + x.get("keywords", "") + " " + re.sub(r"[^()]*\(([^)]*)\)|.*", r"\1", x["name"]) + " tech organisation organisations technology body प्रविधि निकाय").split()))
         reg = DATA / "policies.json"
         self.reg = json.loads(reg.read_text(encoding="utf-8"))["entries"] if reg.exists() else []
         self.counts["policies"] += len(self.reg)
@@ -258,7 +272,7 @@ class Site:
                   "local": self.num(c["local"]["total"]), "all_local": self.num(LOCAL_LEVELS),
                   "dept": self.num(sum(1 for o in offices if o.get("group") == "Department and service")),
                   "date": self.date(self.meta["read_on"]), "names": joined,
-                  "cats": self.num(sum(1 for k in LEVELS if c.get(k, {}).get("total"))), "offices": self.num(c.get("office", {}).get("total", 0)),
+                  "cats": self.num(sum(1 for k in LEVELS if c.get(k, {}).get("total")) + 1), "offices": self.num(c.get("office", {}).get("total", 0)),
                   "off_live": self.num(c.get("office", {}).get("live", 0)), "off_listed": self.num(c.get("office", {}).get("listed", 0)),
                   "local_contact": self.num(sum(1 for o in offices if o["cat"] == "local" and (o.get("phones") or o.get("emails")))),
                   "local_noweb": self.num(sum(1 for o in offices if o["cat"] == "local" and not o.get("website")))}
@@ -327,8 +341,8 @@ class Site:
             return "#" + frag
         return self.file(pid) + ("#" + frag if frag else "")
 
-    FOOT = (("f_svc", ("services", "forms", "notices", "holidays", "systems", "postal")), ("f_dir", ("directory", "websites", "organisations")),
-            ("f_pol", ("policies", "budget", "data", "initiatives", "highlighted")),
+    FOOT = (("f_svc", ("services", "forms", "notices", "holidays", "systems", "postal")), ("f_dir", ("directory", "websites")),
+            ("f_pol", ("policies", "budget", "data", "initiatives")),
             ("f_gtn", ("about", "get-involved", "contact", "open-source", "impact", "brand", "how-search-works")))
 
     def footer(self, up="", ab=None):
@@ -337,6 +351,7 @@ class Site:
         s, ab = self.s, self.base if ab is None else ab
         assert set(PAGE_IDS) - {"home"} <= {p for _, g in self.FOOT for p in g}, set(PAGE_IDS) - {"home"} - {p for _, g in self.FOOT for p in g}
         cols = "".join(f'<div><h2 class="f-h">{e(s(k))}</h2><ul>' + "".join(f'<li><a href="{up + self.link(p)}">{e(MEN[p][3][self.L])}</a></li>' for p in g if p in PAGE_IDS or not MULTI)
+                       + (f'<li><a href="{up + self.link("websites", "cat-tech")}">{s("w_tech")}</a></li>' if k == "f_dir" and MULTI else "")
                        + ('<li><a href="https://github.com/nirajbhusal/GovTech" rel="noopener" target="_blank">GitHub</a></li>' if k == "f_gtn" else "")
                        + (f'<li><a href="{up + self.link("about", "counts")}">{s("pv_foot")}</a></li>' if k == "f_gtn" and LIVE and MULTI and COUNT.get("worker") else "") + "</ul></div>" for k, g in self.FOOT)
         logo = lambda c, f, t: f'<img class="logo {c}" src="{ab}assets/logo-wide-{f}.svg" width="156" height="36" alt="{t}"' + (' aria-hidden="true">' if not t else ">")
@@ -435,7 +450,7 @@ class Site:
             p.append(f'<p class="src">{icon("check")}<span>{s("source")}: {src}, {s("read")} {e(self.date(x["read_on"]))}</span></p></article>')
         return "".join(p)
 
-    def entry_card(self, x, cid):
+    def entry_card(self, x, cid, page=None):
         """The one card format of every section: pills, name, other-language name, summary, a list of facts,
         a button to the website and a line that says where and when it was read. A logo shows only when the entry has one."""
         lang, s = self.lang, self.s
@@ -448,7 +463,7 @@ class Site:
         facts = x.get("facts", [])
         q = " ".join(str(x.get(k, "")) for k in ("name", "name_ne", "tag", "by", "by_ne", "summary", "summary_ne", "meta", "keywords", "contrib")).lower() + " " + tag_show.lower()
         q = " ".join((q + " " + " ".join(f["v"] + " " + f.get("v_ne", "") for f in facts).lower()).split())
-        self.index.append([cid, primary, " · ".join(v for v in (tag_show, by) if v), x.get("url", ""), q])
+        self.index.append([page or cid, primary, " · ".join(v for v in (tag_show, by) if v), x.get("url", ""), q])
         url = x.get("url", "")
         host = urlparse(url).netloc.replace("www.", "") if url else ""
         unc = x.get("status") == "unconfirmed"
@@ -556,6 +571,29 @@ class Site:
         return (f'<div class="card add"><span class="ico sm">{icon("plus")}</span><p><b>{self.s("add_b")}</b> {self.s("add_p")}</p>'
                 f'<a href="{e(issue(t, lines))}" rel="noopener" target="_blank">{e(label)} {icon("arrow")}</a></div>')
 
+    def under_line(self, i, cls="o-uh"):
+        """"7 departments, 175 offices", leading to the chart. Empty for an office with none below it."""
+        g = self.under["u"].get(i)
+        return f'<a class="{cls}" href="{self.chart_at(g["at"])}">{TR.said(g["n"], self.lang, self.num)}</a>' if g else ""
+
+    def chart_at(self, at):
+        return "structure.html?" + e(at) if MULTI else f'{CANON}{"" if self.lang == "en" else "ne/"}structure?{e(at)}'
+
+    def under_list(self, i):
+        """The departments of a ministry, or the ministries of a province, each with the number of its offices."""
+        g = self.under["u"].get(i)
+        if not g or not g.get("k") or "&" in g["at"]:
+            return ""
+        li = ""
+        for k in g["k"]:
+            x = self.under_x[k[0]] if k[0] else None
+            name = (x["n"] if x else k[2:4])[self.L] or (x["n"] if x else k[2:4])[0]
+            name = TR.short(name, self.lang) if i.endswith("-ocmcm") else name
+            li += "<li>" + (f'<a href="{self.office_href({"id": k[0]})}" data-card data-id="{e(k[0])}">{e(name)}</a>' if k[0] else f"<span>{e(name)}</span>") + (f" <b>{self.num(k[1])}</b>" if k[1] else "") + "</li>"
+        if g.get("s"):
+            li += f'<li><span>{self.s("u_own")}</span> <b>{self.num(g["s"])}</b></li>'
+        return f'<ul class="o-un" aria-label="{e(self.s("u_min" if i.endswith("-ocmcm") else "u_dep"))}">{li}</ul>'
+
     def office_row(self, o, extra=""):
         """An office in a list: name, place, first phone, email and website on the face; the whole card opens as a pop-up."""
         s = self.s
@@ -570,7 +608,7 @@ class Site:
         emails = [m["email"].strip() for m in (o.get("emails") or []) if m.get("email")]
         q = " ".join([en, ne, prov, PROVINCE_NE.get(prov, ""), o.get("district", ""), x["ne"] if x else "", g[0], g[1], o.get("group", ""), LEVELS[o["cat"]][0], LEVELS[o["cat"]][1], host,
                       " ".join(OF.clean(p["number"]) for p in phones[:2]), " ".join(emails[:1]), str(o.get("keywords") or "")]).lower()
-        q = " ".join(q.split())
+        q = " ".join(dict.fromkeys(q.split()))   # each word once: the page is read by search engines up to 2 MB
         st = o["status"]
         second_lang = "en" if first_lang == "ne" else "ne"
         sec = f'<span lang="{second_lang}">{e(second)}</span>' if second else ""
@@ -586,6 +624,9 @@ class Site:
         facts.append(f'<li>{icon("globe")}<a class="o-site" href="{e(w)}" rel="noopener" target="_blank">{e(host)}</a></li>' if w and not OF.web_note(o)
                      else f'<li>{icon("globe")}<span><a class="o-site" href="{e(w)}" rel="noopener nofollow" target="_blank">{e(host)} *</a><small class="oc-wn">* {e(OF.web_note(o)[self.lang])}</small></span></li>' if w
                      else f'<li class="none-yet">{icon("globe")}<span>{s("w_nosite")}</span></li>')
+        un = self.under_line(o["id"])
+        if un:
+            facts.append(f'<li class="o-ul">{icon("federal")}{un}</li>')
         at = f' data-pv="{dslug(prov)}"' if prov in PROVINCE_NE else ""
         if o["cat"] in ("district", "local") and x:
             at += f' data-dist="{dslug(x["name"])}"'
@@ -595,7 +636,7 @@ class Site:
             at += f' data-k="{e(o["read_on"])}"' + (f' data-kp="{OF.shared_site(o)}"' if OF.shared_site(o) else "")
         chip = "" if st == "live" else f'<span class="st st-{st}">{icon(ST_ICON[st])}{s("st_" + st)}</span>'
         return (f'<li class="o-row" data-id="{e(o["id"])}" data-q="{e(q)}"{at}><div class="o-head">{self.office_logo(o, "ico sm")}<div class="o-name"><b{fl}>{e(first)}</b>{sec}{ex}</div></div>'
-                f'<ul class="o-facts">{"".join(facts)}</ul>'
+                f'<ul class="o-facts">{"".join(facts)}</ul>{self.under_list(o["id"])}'
                 f'<div class="o-meta">{chip}'
                 f'<a class="o-card" href="{self.office_href(o)}" data-card>{icon("card")}{s("c_open")}</a></div></li>')
 
@@ -607,8 +648,8 @@ class Site:
         v = OF.LOGOS[k]
         return f'<span class="{cls} lgo{" w" if OF.wide(v) else ""}"><img src="{up}{self.base}assets/off/{k}.webp" alt="" width="{v["w"]}" height="{v["h"]}" loading="lazy" decoding="async"></span>'
 
-    def subgroup(self, title, rows, extra=None):
-        return (f'<div class="sub" data-sub><h3>{e(title)} <span class="n">{self.num(len(rows))}</span></h3>'
+    def subgroup(self, title, rows, extra=None, top=""):
+        return (f'<div class="sub" data-sub><h3>{e(title)} <span class="n">{self.num(len(rows))}</span></h3>{self.under_line(top, "sub-u")}'
                 f'<ul class="o-list">{"".join(self.office_row(o, extra(o) if extra else "") for o in rows)}</ul></div>')
 
     # ---------------------------------------------------------------- district map
@@ -676,7 +717,22 @@ class Site:
         return "".join(
             f'<a class="lv" href="{self.link("websites", "cat-" + k, cur)}" data-open="cat-{k}"><span class="ico">{icon(k)}</span>'
             f'<span><b>{LEVELS[k][self.L]}</b><i lang="{self.other}">{LEVELS[k][1 - self.L]}</i></span><span class="n">{self.num(c[k]["total"])}</span></a>'
-            for k in LEVELS)
+            for k in LEVELS) + (f'<a class="lv" href="{self.link("websites", "cat-tech", cur)}" data-open="cat-tech"><span class="ico">{icon("org")}</span>'
+                                f'<span><b>{self.s("w_tech")}</b><i lang="{self.other}">{STR["w_tech"][1 - self.L]}</i></span><span class="n">{self.num(len(self.tech))}</span></a>')
+
+    def tech_cat(self):
+        """The tech organisations: a tile for each, which opens the office's own card. Every one of them also stands in the category it belongs to."""
+        s, L = self.s, self.L
+        t = []
+        for x in self.by["organisations"]:
+            o = self.tech[x["office"]]
+            first, _, fl = self.names(o)
+            tip = e(s("tk_t").format(date=self.date(o["read_on"])))
+            tk = f' <span class="tk" role="img" aria-label="{tip}" title="{tip}">{icon("tick")}</span>' if OF.ticked(o) else ""
+            t.append(f'<a class="dc tc" href="{self.office_href(o)}" data-card data-id="{e(o["id"])}">{self.office_logo(o, "ico sm")}<span><b{(" lang=" + chr(34) + fl + chr(34)) if fl != self.lang else ""}>{e(first)}{tk}</b>'
+                     f'<small>{e(TAGS.get(x["tag"], x["tag"]) if self.lang == "ne" else x["tag"])}</small></span></a>')
+        return (f'<details class="cat" id="cat-tech"><summary><span class="ico">{icon("org")}</span><span class="c-t"><b>{s("w_tech")} <i lang="{self.other}">{STR["w_tech"][1 - L]}</i></b><small>{s("w_tech_p")}</small></span>'
+                f'<span class="n">{self.num(len(t))}</span>{icon("chev", "i chev")}</summary><div class="cat-body"><div class="dg tg">{"".join(t)}</div></div></details>')
 
     def district_kinds(self):
         """The kinds of office in the districts, in the order people need them: administration first, then as the directory's data lists them."""
@@ -741,7 +797,7 @@ class Site:
                         heads.setdefault(self.linked(o.get("group", "")), []).append(o)
                     last = STR["off_missions"][L]
                     for h in sorted(heads, key=lambda h: (h == last, h)):
-                        subs.append(self.subgroup(h, heads[h]))
+                        subs.append(self.subgroup(h, heads[h], top=self.under_top.get(heads[h][0].get("group", ""), "")))
                 for g in ([] if k == "office" else GROUP_ORDER[k] + sorted({o.get("group", "") for o in rows} - set(GROUP_ORDER[k]))):
                     rr = [o for o in rows if o.get("group", "") == g]
                     if rr:
@@ -751,6 +807,7 @@ class Site:
                 f'<details class="cat" id="cat-{k}"{" open" if k == "federal" else ""}{types(k, rows)}><summary><span class="ico">{icon(k)}</span>'
                 f'<span class="c-t"><b>{LEVELS[k][L]} <i lang="{self.other}">{LEVELS[k][1 - L]}</i></b><small>{e(CAT_BLURB[k][L])}</small></span>'
                 f'<span class="n">{num(len(rows))}</span>{icon("chev", "i chev")}</summary><div class="cat-body">{"".join(subs)}</div></details>')
+        cats.append(self.tech_cat())
         legend = f'<li><span class="tk">{icon("tick")}</span><span>{s("tk_l")} ({num(self.ticks)})</span></li>' + "".join(
             f'<li><span class="st st-{k}">{icon(ST_ICON[k])}{s("st_" + k)}</span><span>{s("st_" + k + "_d")} ({num(sum(v[k] for v in c.values()))})</span></li>'
             for k in ("listed", "unconfirmed"))
@@ -866,7 +923,7 @@ class Site:
         top = [("home", "", s("nav_home"), "home"), ("services", "", s("nav_services"), "card"), *([("forms", "", s("nav_forms"), "doc")] if MULTI else []), ("systems", "", s("nav_systems"), "server"), ("websites", "", s("nav_dir"), "federal"),
                ("policies", "", s("nav_pol"), "policy")]
         tab = [(x[0], x[1], s("nav_dir_s"), x[3]) if x[0] == "websites" else x for x in top if x[0] != "policies"]  # the phone's bottom bar, with the Menu sheet as its last button
-        g_dir, g_about = (["notices", "holidays"] if MULTI else []) + ["directory", "data", "postal", "organisations", "initiatives", "highlighted", "budget", "open-source"], ["about", "impact", "contact", "brand"]
+        g_dir, g_about = (["notices", "holidays"] if MULTI else []) + ["directory", "data", "postal", "initiatives", "budget", "open-source"], ["about", "impact", "contact", "brand"]
         s_dir = ["systems", "policies"] + g_dir
 
         s_in = [p for p in s_dir + g_about + ["get-involved"] if p not in [x[0] for x in tab]]  # a page with a button of its own does not light up Menu too
@@ -928,7 +985,14 @@ class Site:
             label = s("submit_project") if cid == "open-source" else s("suggest")
             extra = (self.policy_register() + self.faq_html(cid, "faq-in", only="money")) if cid == "policies" else ""
             sysgo = self.menu_item("systems", cid, "mi mc sg-forms") if cid in ("open-source", "initiatives") else ""  # people look here for the government's own systems too
-            body = (f'{sysgo}<div class="tags" data-tags></div><div class="grid">{"".join(self.entry_card(x, cid) for x in items)}{self.add_card(cid, label)}</div>'
+            if cid == "initiatives":   # first the projects the government itself put forward, in focus; the one with the most facts stands largest
+                hl = sorted(self.by["highlighted"], key=lambda x: (-len(x.get("facts", [])), 0 if x.get("featured") else 1))
+                focus = (f'<section class="hl" data-hold><h2 class="hl-h">{icon("star")}<span>{s("hl_h")}</span></h2><p class="hl-p">{e(self.pick(self.entries["notes"]["highlighted"]))}</p>'
+                         f'<div class="grid">{"".join(self.entry_card({k: v for k, v in x.items() if k != "featured"}, "highlighted", "initiatives") for x in hl)}</div></section>')
+                rest = f'<section data-hold><h2 class="hl-h">{icon("init")}<span>{s("hl_rest")}</span></h2>{state}{sysgo}'
+                state, sysgo = "", f'<div class="tags" data-tags></div>{focus}{rest}'
+            end = "</section>" if cid == "initiatives" else ""
+            body = (f'{sysgo}{"" if end else TAGBOX}<div class="grid">{"".join(self.entry_card(x, cid) for x in items)}{self.add_card(cid, label)}</div>{end}'
                     f'<p class="none" data-miss hidden>{s("miss")}</p>{extra}')
         head = self.page_head(cid, titles[self.L], titles[1 - self.L], blurbs[self.L], self.counts[cid])
         return self.view(cid, head + f'<div class="wrap pb">{state}{body}{self.more(cid)}</div>')
@@ -1890,6 +1954,7 @@ class Site:
         hero_stats = "".join(f'<li><a href="{self.link(c, cur="home")}"><b><i>{num(self.counts[c])}</i></b><span>{s("hs_" + c)}</span>{icon("arrow", "i hs-go")}</a></li>'
                              for c in GLANCE if self.counts[c])
         more = "".join(f'<a data-nav="{p}" href="{self.link(p, cur="home")}">{icon(MEN[p][1])}{e(MEN[p][3][self.L])}</a>' for p in ("systems", "data", "about", "impact", "get-involved", "contact") if p in PAGE_IDS)
+        more = more.replace(f'<a data-nav="data"', f'<a href="{self.link("websites", "cat-tech", "home")}">{icon("org")}{s("w_tech")}</a><a data-nav="data"', 1)
         return self.view("home", f'''<section class="hero"><div class="wrap hero-in">
   <div class="hero-text">
     <h1 data-typed>{s("h1")}</h1>
@@ -2219,6 +2284,17 @@ def opt_need(en, ne, to):
 def build_data(en, ne):
     """offices.js for the pop-up cards, once for both languages. Returns each office as the cards read it."""
     groups, gix, comp = [], {}, []
+    # a department or body stands under the ministry that the official source names (data/office-links.json), also where another ministry's website links to it
+    links = {x["id"]: x for x in json.loads((DATA / "office-links.json").read_text(encoding="utf-8"))["links"]}
+    by = {o["id"]: o for o in en.d["offices"]}
+    for o in en.d["offices"]:
+        top = o["id"]
+        while top in links and links[top]["parent"] in by:
+            top = links[top]["parent"]
+        if o["cat"] == "office" and top != o["id"] and by[top]["cat"] == "federal" and not o.get("group", "").endswith(" " + by[top]["name_en"]) and not o.get("group", "").startswith("Nepal's missions"):
+            new = "Under the " + by[top]["name_en"]
+            for s in (en, ne):
+                next(y for y in s.d["offices"] if y["id"] == o["id"])["group"] = new
     for o in en.d["offices"]:
         key = (o["cat"] == "office", o.get("group", ""))
         if key not in gix:
@@ -2248,8 +2324,12 @@ def build_data(en, ne):
             assert set(to) <= {"o", "svc", "direct", "data", "dao", "find", "local", "postal", "form", "page", "u", "site", "ask"}, ("need has a target the page script does not know", n["id"], to)
             assert "\u2014" not in n["t"][0] + n["t"][1], n["id"]
             (needsx if set(to) & {"form", "page", "u", "ask"} else needs).append({"id": n["id"], "t": n["t"], "k": n["k"], "to": to, "al": [a for a in n.get("also", []) if a in ids], **({"sub": n["sub"]} if n.get("sub") else {}), **opt_need(en, ne, to)})
-    size = OF.write_data(OUT, comp, places, groups, en.meta["read_on"] + "-" + str(len(comp)), needs, needsx)
-    en.comp = ne.comp = {x["i"]: x for x in comp}
+    under = TR.for_cards(DATA, comp, places)
+    en.under = ne.under = under
+    size = OF.write_data(OUT, comp, places, groups, en.meta["read_on"] + "-" + str(len(comp)), needs, needsx, under)
+    en.comp = ne.comp = en.under_x = ne.under_x = {x["i"]: x for x in comp}
+    fed = {x["i"]: x["n"][0] for x in comp if x["c"] == "federal" and x["i"] in under["u"]}
+    en.under_top = ne.under_top = {g[2]: i for i, n in fed.items() for g in groups if g[2] in ("Under the " + n, "Linked by the " + n)}
     return size
 
 
@@ -2276,7 +2356,7 @@ def build_ask(en, ne):
         assert {o.split(":")[0] for o in a["o"]} <= known, a
     assert {x[0].split(":")[0] for x in ask_kb.START} <= known
     # policies, projects, initiatives and bodies: the name, who it is by, what the page says of it and its official page
-    lst = [[x["c"], x["name"], x.get("name_ne") or x["name"], x.get("by") or "", x.get("by_ne") or x.get("by") or "", x["url"], x.get("summary") or "", x.get("summary_ne") or x.get("summary") or ""] for x in raw("entries.json")["entries"] if x["c"] != "policies"]
+    lst = [[{"highlighted": "initiatives"}.get(x["c"], x["c"]), x["name"], x.get("name_ne") or x["name"], x.get("by") or "", x.get("by_ne") or x.get("by") or "", x["url"], x.get("summary") or "", x.get("summary_ne") or x.get("summary") or ""] for x in raw("entries.json")["entries"] if x["c"] != "policies"]
     lst += [["policies", x["name"], x.get("name_ne") or x["name"], " \u00b7 ".join(v for v in (STAGES[x["stage"]][0], x.get("by")) if v), " \u00b7 ".join(v for v in (STAGES[x["stage"]][1], x.get("by_ne") or x.get("by")) if v), x["url"]] for x in raw("policies.json")["entries"]]
     # the government's own systems and apps
     lst += [["systems", x["name"], x["name_ne"] or x["name"], x["office"]["en"], x["office"]["ne"] or x["office"]["en"], x["url"] or x["android"] or x["ios"] or (SY.SRC["url"] + "/" + x["sdoc"] if x["sdoc"] else x["src"]), x["what"]["en"], x["what"]["ne"], "|".join([x["name"], x["name_ne"], *SY.ALIAS.get(x["slug"], [])]), x["kw"]] for x in SY.SYS]

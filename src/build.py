@@ -387,7 +387,7 @@ open(os.path.join(ROOT,'404.html'),'w').write(page('en','404',None,'Page not fou
 import subprocess, sys
 subprocess.run([sys.executable,os.path.join(ROOT,'src','home','build.py'),'--multi','--live','--site','./','--out',ROOT],check=True)
 for lang in ('','ne/'):
-    for p in ('directory','websites','organisations','initiatives','policies','highlighted','budget','open-source','get-involved','about','impact','contact','brand','services','data','postal','forms','systems','holidays','notices'):
+    for p in ('directory','websites','initiatives','policies','budget','open-source','get-involved','about','impact','contact','brand','services','data','postal','forms','systems','holidays','notices'):
         urls.append(SITE+'/'+lang+p+'.html')
     urls += [SITE+'/'+lang+'policies/'+f for f in sorted(os.listdir(os.path.join(ROOT,lang,'policies'))) if f.endswith('.html')]  # one page per subject and per document of the policies page
     urls += [SITE+'/'+lang+'systems/'+f for f in sorted(os.listdir(os.path.join(ROOT,lang,'systems')))]  # one page per government system

@@ -368,6 +368,7 @@ class Dir:
     def __init__(self):
         D = load()
         self.off, self.groups = D["offices"], D["groups"]
+        self.under = D.get("under", {}).get("u", {})  # what stands under an office, counted by tree.py
         self.d = {x[0]: x for x in D["places"]["d"]}
         self.pv = D["places"]["pv"]
         self.pvi = {p[0]: i for i, p in enumerate(self.pv)}
@@ -583,6 +584,9 @@ def row(o, D, lang, place=False):
     s = f'<li><a href="{B[lang]}o/{o["i"]}">{esc(name)}</a>'
     if place and o.get("d") and not told(D.dname(o["d"], lang), name):
         s += f' <small>{esc(D.dname(o["d"], lang))}</small>'
+    if o["i"] in D.under:
+        g = D.under[o["i"]]
+        s += f' <a class="pl-u" href="{B[lang]}structure?{esc(g["at"])}">{esc(tree.said(g["n"], lang, lambda x: num(x, lang)))}</a>'
     if ph:
         ph = [ph[0], str(ph[1]).translate(str.maketrans("0123456789", "०१२३४५६७८९") if lang == "ne" else str.maketrans("०१२३४५६७८९", "0123456789")), ph[2]]
         s += f' <a class="pl-t" href="{esc(ph[2])}">{esc(ph[1])}</a>' if ph[2] else f' <span class="pl-t">{esc(ph[1])}</span>'
@@ -822,8 +826,11 @@ def common():
 OLD = ("projects/", "nepalos/", "lipi/", "contribute/", "demo/")   # pages from before the directory: open, not promoted
 
 
-def old_map():
-    """/map was a page of its own until 31 December 2026: its address leads to the offices page, with everything after the ? (d, p) and in the reader's language."""
+MOVED_PAGES = {"map": ("websites", "Offices and map", "कार्यालय र नक्सा"), "organisations": ("websites?type=tech", "Tech organisations", "प्रविधि निकाय"), "highlighted": ("initiatives", "Government initiatives", "सरकारी पहल")}
+
+
+def old_pages():
+    """Pages that became a part of another one: /map on 31 December 2026, /organisations and /highlighted on 1 January 2027. The old address leads on, with everything after the ? and in the reader's language."""
     for lang in LANGS:
         b = B[lang]
         top = split(read(folder(lang) / "websites.html"))[0]
@@ -831,9 +838,11 @@ def old_map():
         pick = re.search(r"<script>\(function\(\)\{try\{var k='gtn-lang'.*?</script>", top, re.S)
         pick = pick[0].replace("location.replace(", "window.GTN_go=1,location.replace(") if pick else ""   # an English address opened by a reader of Nepali
         assert lang == "ne" or "GTN_go" in pick
-        write(folder(lang) / "map.html", f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8">{icons}{pick}<script>window.GTN_go||(function(l){{l.replace("{b}websites"+l.search+l.hash)}})(location)</script>'
-              f'<noscript><meta http-equiv="refresh" content="0; url={b}websites"></noscript><link rel="canonical" href="{LIVE}{b}websites"><title>{T(lang, "Offices and map", "कार्यालय र नक्सा")}</title></head>'
-              f'<body><p><a href="{b}websites">{T(lang, "Offices and map", "कार्यालय र नक्सा")}</a></p></body></html>\n')
+        for old, (to, en, ne) in MOVED_PAGES.items():
+            go = json.dumps(b + to) + ("+l.search.replace('?','&')" if "?" in to else "+l.search") + "+l.hash"
+            write(folder(lang) / (old + ".html"), f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8">{icons}{pick}<script>window.GTN_go||(function(l){{l.replace({go})}})(location)</script>'
+                  f'<noscript><meta http-equiv="refresh" content="0; url={b}{to}"></noscript><link rel="canonical" href="{LIVE}{b}{to.split("?")[0]}"><title>{T(lang, en, ne)}</title></head>'
+                  f'<body><p><a href="{b}{to}">{T(lang, en, ne)}</a></p></body></html>\n')
 
 
 def sitemaps(today):
@@ -911,7 +920,7 @@ def main():
         tops(lang, D)
     out["common"] = common()
     out["office links"] = tree.apply(ROOT, D, globals())
-    old_map()
+    old_pages()
     out["sitemaps"] = sitemaps(today)
     out["calm look"] = look.apply(ROOT)
     offline()

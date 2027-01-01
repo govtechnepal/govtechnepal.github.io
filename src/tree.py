@@ -17,16 +17,17 @@ import json
 import re
 
 PROVINCE = {"koshi", "madhesh", "bagmati", "gandaki", "lumbini", "karnali", "sudurpashchim"}
-ONE = {"ministries": "ministry", "bodies": "body", "missions abroad": "mission abroad", "directorates and centres": "directorate"}
+KIND = {"ministry": "m", "department": "d", "office": "o", "body": "b", "mission": "a"}
+WORD = {"m": ("ministry", "ministries", "मन्त्रालय"), "d": ("department", "departments", "विभाग"), "o": ("office", "offices", "कार्यालय"), "a": ("mission abroad", "missions abroad", "विदेशस्थित नियोग"), "b": ("body", "bodies", "निकाय")}
 sha = lambda b: hashlib.sha256(b).hexdigest()[:8]
 
 
 class Tree:
     """Offices are nodes. One that official pages name but the directory does not have yet is a node of its own (id x-..., "x": 1)."""
 
-    def __init__(self, root, D):
+    def __init__(self, root, D, data=None):
         self.D = D
-        self.raw = json.loads((root / "src/home/data/office-links.json").read_text(encoding="utf-8"))
+        self.raw = json.loads(((data or root / "src/home/data") / "office-links.json").read_text(encoding="utf-8"))
         self.o = {x["i"]: x for x in D.off}
         self.same = {x["id"]: x["keep"] for x in self.raw["same_office"]}
         sl = self.sl = lambda n: (lambda k: k if k in D.d else "")(re.sub(r"[^a-z0-9]+", "-", str(n or "").lower()).strip("-"))  # a district's name as the data writes it -> its place in the addresses
@@ -83,12 +84,99 @@ class Tree:
     def n_offices(self, i):
         return len(self.under(i))
 
+    def kinds(self, i):
+        """How many of each kind are under a ministry or a province. A body counts as a body when it answers to i itself; one further down is among
+        the offices of the body above it. Under a province only its ministries are told apart."""
+        c = collections.Counter("o" if self.up[x]["kind"] == "body" and self.up[x]["parent"] != i else KIND[self.up[x]["kind"]] for x in self.under(i))
+        return collections.Counter(m=c["m"]) if c["m"] else c
+
+    def numbers(self, i, top):
+        """What stands under i, as [(kind, how many)]: m ministries, d departments, o offices, a missions abroad, b bodies. The one rule for
+        these numbers, here and in parts() of tree.js: under a province its ministries and all the rest as offices; under a department every
+        office below it, all steps down."""
+        n = self.n_offices(i)
+        if not top:
+            return [("o", n)] if n else []
+        c = self.kinds(i)
+        return [(k, v) for k, v in (("m", c["m"]), ("d", c["d"]), ("o", n - c["m"] - c["d"] - c["b"] - c["a"]), ("a", c["a"]), ("b", c["b"])) if v > 0][:2]
+
+    def steps(self, i):
+        """The departments (or ministries) right under i, and a body that has offices of its own
+        (Nepal Telecom, Nepal Electricity Authority), the ones with most offices first."""
+        return sorted((x["id"] for x in self.down[i] if x["kind"] in ("ministry", "department") or self.down[x["id"]]), key=lambda x: (-self.n_offices(x), bool(self.o[x].get("x"))))
+
     def chain(self, i):
         out = []
         while i in self.up:
             i = self.up[i]["parent"]
             out.insert(0, i)
         return out
+
+
+def said(numbers, lang, num=str):
+    """[("d", 7), ("o", 175)] in words: 7 departments, 175 offices."""
+    return ", ".join(f"{num(n)} {WORD[k][2] if lang == 'ne' else WORD[k][n != 1]}" for k, n in numbers)
+
+
+class Plain:
+    """The offices of offices.js as Tree and branches() read them, for src/home/build.py, which makes that file."""
+
+    def __init__(self, offices, places):
+        self.off, self.pv, self.d = offices, places["pv"], {x[0]: x for x in places["d"]}
+
+    def names(self, o, lang):
+        en, ne = o["n"][0] or "", o["n"][1] or ""
+        a, b = ((ne or en), en) if lang == "ne" else ((en or ne), ne)
+        return a, ("" if a == b else b)
+
+
+def short(name, lang):
+    """A province's ministry under its province: the name without the province, as on the chart."""
+    return re.sub(r" \([^()]* प्रदेश\)$|, [A-Z]\w+ Province$", "", name)
+
+
+def for_cards(data, offices, places):
+    """What the office cards, the lists, the search and Ask say about the offices under an office: {"u": {office: {...}}, "x": {...}}, a part of offices.js.
+    u: n the numbers as [[kind, how many]], k the departments as [id, how many] or, without a card here, ["", how many, English, Nepali, website],
+       s its own offices, under no department, b how many bodies answer to it, at its place on the chart, x how many of the offices counted have no card here yet.
+    x: offices that stand between two others and have no card: [English, Nepali, the one above].
+    Every office that has one above it gets "up" (and "uk" for a ministry of a province or a body)."""
+    D = Plain(offices, places)
+    t = Tree(None, D, data)
+    tops, where = branches(t, D)
+    both = lambda i: [D.names(t.o[i], "en")[0], D.names(t.o[i], "ne")[0]]
+    u, mid = {}, {}
+    for i, (top, at) in where.items():
+        pv = tops[i][0] == "p" if i in tops else False
+        g = {"n": [list(x) for x in t.numbers(i, i in tops)], "at": "of=" + top + ("&under=" + at if at else "")}
+        k = []
+        for j in t.steps(i):
+            o, n = t.o[j], t.n_offices(j)
+            k.append([j, n] if not o.get("x") else ["", n, *(short(z, "") if pv else z for z in both(j)), *([o["w"]] if o.get("w") else [])])
+        if k:
+            g["k"] = k
+        own = sum(x["kind"] == "office" and not t.down[x["id"]] for x in t.down[i])
+        if k and own:
+            g["s"] = own
+        b = sum(x["kind"] == "body" for x in t.down[i])
+        if b:
+            g["b"] = b
+        said_of = {n[0] for n in g["n"]} if i in tops and g["n"][0][0] != "m" else set(KIND.values())  # the kinds that the numbers count
+        x = sum(bool(t.o[j].get("x")) and KIND[t.up[j]["kind"]] in said_of for j in t.under(i))
+        if x:
+            g["x"] = x
+        u[i] = g
+    for o in offices:
+        if o["i"] in t.up:
+            r = t.up[o["i"]]
+            o["up"] = r["parent"]
+            if r["kind"] in ("ministry", "body"):
+                o["uk"] = KIND[r["kind"]]
+            p = r["parent"]
+            while p in t.up and t.o[p].get("x"):
+                mid[p] = [*both(p), t.up[p]["parent"]]
+                p = t.up[p]["parent"]
+    return {"u": u, "x": mid}
 
 
 def apply(root, D, H):
@@ -107,14 +195,14 @@ def apply(root, D, H):
     made = {"map.json", "index.json"} | {f"{i}.json" for i in tops}
     index = {"top": [], "pv": [list(p[:3]) for p in D.pv], "d": {s: [x[1], x[2], D.pv[x[3]][0]] for s, x in D.d.items()}}
     dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
-    K = {"ministry": "m", "department": "d", "office": "o", "body": "b", "mission": "a"}
+    K = KIND
     both = lambda i: [D.names(t.o[i], "en")[0], D.names(t.o[i], "ne")[0]]
     for i, (grp, name) in tops.items():
         rows = []
         for j in t.under(i):
             o, p = t.o[j], t.up[j]["parent"]
             rows.append([j if not o.get("x") else "", *both(j), K[t.up[j]["kind"]], o.get("d", ""), p if p != i else "", o.get("w", "") if o.get("x") else "", *([j] if o.get("x") else [])])
-        c = collections.Counter(x[3] for x in rows)
+        c = t.kinds(i)
         b = dump({"i": i, "n": both(i), "o": rows, "s": {p: t.serves[p] for p in [i, *t.under(i)] if t.serves.get(p)}})
         (out / f"{i}.json").write_text(b, encoding="utf-8")
         index["top"].append([i, grp, *name, len(rows), {k: c[k] for k in "mdab" if c[k]}, f"{i}.json?v={sha(b.encode())}"])
@@ -290,11 +378,7 @@ def structure(t, D, H, lang, v, tops, box, scripts):
     base, q, nm = B[lang], (lambda x: num(x, lang)), (lambda i: D.names(t.o[i], lang)[0])
 
     def small(i):
-        xs = t.down[i]
-        c = collections.Counter(x["kind"] for x in xs)
-        rest = t.n_offices(i) - sum(c[k] for k in ("ministry", "department", "body", "mission"))
-        w = [(c["ministry"], "ministry", "ministries", "मन्त्रालय"), (c["department"], "department", "departments", "विभाग"), (rest, "office", "offices", "कार्यालय"), (c["mission"], "mission abroad", "missions abroad", "विदेशस्थित नियोग"), (c["body"], "body", "bodies", "निकाय")]
-        return ", ".join([T(lang, f"{q(a)} {e if a == 1 else es}", f"{q(a)} {n}") for a, e, es, n in w if a > 0][:3])
+        return said(t.numbers(i, True), lang, q)
 
     def cards(xs, cut_name=lambda x: x):
         return '<ul class="tr-k tr-dep">' + "".join(f'<li><a class="tr-c" href="{base}o/{i}"><b>{esc(cut_name(nm(i)))}</b><small>{esc(small(i))}</small></a></li>' for i in xs) + "</ul>"

@@ -25,6 +25,7 @@
 .pl-l li>a:first-child{flex:1 1 18rem;font-weight:600;color:var(--text);text-decoration:none;overflow-wrap:anywhere}
 .pl-l li>a:first-child:hover{text-decoration:underline;color:var(--blue)}
 .pl-l small{color:var(--muted)}
+.pl-u{order:1;color:var(--muted);font-size:.93rem}   /* what stands under a ministry, in the phone list */
 .pl-w{color:var(--muted);font-size:.93rem;overflow-wrap:anywhere}
 .fs-sheet{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:1rem 1.1rem;overflow-wrap:anywhere}
 .fs-sheet p{margin:.35rem 0}.fs-sheet .c{text-align:center}

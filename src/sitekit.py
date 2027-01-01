@@ -7,7 +7,7 @@ import re
 
 LIVE = "https://govtechnepal.com/"
 FORMAT = 1      # raise it only when the extension must stop reading the feed until it is updated itself
-PAGES = ["index", "services", "directory", "websites", "data", "postal", "organisations", "initiatives", "policies", "highlighted",
+PAGES = ["index", "services", "directory", "websites", "data", "postal", "initiatives", "policies",
          "budget", "open-source", "get-involved", "about", "impact", "contact"]   # the Brand page and one page per office stay on the site
 
 
@@ -29,6 +29,10 @@ def clean(url):
     out = LIVE + ne
     if path == "map":   # the map is a part of the offices page since 31 December 2026
         path = "websites"
+    if path == "organisations":   # a category of the offices page since 1 January 2027
+        return out + "websites?type=tech"
+    if path == "highlighted":   # in focus on the initiatives page since 1 January 2027
+        path = "initiatives"
     if not h:
         return out + path + q
     c = re.fullmatch(r"(svc|dx|pd|cat)-([a-z0-9-]+(?:/[a-z0-9-]+)?)", h)

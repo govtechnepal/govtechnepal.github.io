@@ -130,6 +130,8 @@ def compact(o, dist_slug, group_ix):
         x["w"] = o["website"]
         if web_note(o):  # shown with a * on the link: [English, Nepali, the day it was seen]
             x["wn"] = [web_note(o)["en"], web_note(o)["ne"], web_note(o)["date"]]
+    if o.get("about"):   # what the office does, with its source and the day it was read: [English, Nepali, [source, in Nepali, address], day, [[link, in Nepali, address]]]
+        x["ab"] = [o["about"]["en"], o["about"]["ne"], o["about"]["src"], o["about"]["on"], o["about"]["links"]]
     if o.get("address"):
         x["a"] = clean(o["address"])
     ph = [[clean(p.get("label")), clean(p.get("number")), tel_href(p.get("number"), p.get("tel"))] for p in (o.get("phones") or []) if p.get("number")]
@@ -196,9 +198,9 @@ def compact(o, dist_slug, group_ix):
     return x
 
 
-def write_data(out, offices, places, groups, version, needs=None, needsx=None):
+def write_data(out, offices, places, groups, version, needs=None, needsx=None, under=None):
     """offices.js: every office, the place names and the group labels, loaded by home.js when a card is first needed."""
-    body = json.dumps({"v": version, "places": places, "groups": groups, "needs": needs or [], "needsx": needsx or [], "offices": offices}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    body = json.dumps({"v": version, "places": places, "groups": groups, "needs": needs or [], "needsx": needsx or [], "under": under or {}, "offices": offices}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     text = "/* GovTech Nepal: the offices behind the pop-up cards. Written by scripts/build.py from the directory data, do not edit by hand. */\nwindow.GTN_DATA=" + body + ";if(window.GTN_onData)window.GTN_onData();\n"
     (out / "offices.js").write_text(text, encoding="utf-8")
     return len(text.encode())
@@ -229,6 +231,9 @@ def digits(t, lang):
 def static_fields(x, s, place, date, how, lang="ne"):
     """The fixed card format as plain HTML rows: (label, html or '' when the field is not in yet)."""
     rows = []
+    if x.get("ab"):
+        ab, n = x["ab"], lang == "ne"
+        rows.append((s("c_about"), e(ab[n]) + "".join(f'<br><a href="{e(l[2])}" rel="noopener">{e(l[n])}</a>' for l in ab[4]) + f'<small class="oc-as">{e(s("c_source"))}: <a href="{e(ab[2][2])}" rel="noopener">{e(ab[2][n])}</a></small>'))
     rows.append((s("c_location"), " ".join(v for v in ((e(x["a"]) + "<br>") if x.get("a") else "", e(place)) if v)))
     ph = []
     for lab, num, th in x.get("ph", []):

@@ -803,6 +803,32 @@ body.dlg-on{overflow:hidden}
 .oc-role{color:var(--muted)}
 .oc-so{margin-right:.7rem;font-weight:600}
 .oc-w{font-weight:700}
+/* the offices under an office and the line up to its ministry, on its card, in Ask and in the lists */
+.un{margin-top:1.1rem}
+.un h3{font-size:1.04rem;font-weight:700;margin:0}
+.un-n{color:var(--muted);margin:.1rem 0 0}
+.un .dg{margin-top:.55rem}
+.ask-log .un .dg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.un .dc{border-color:var(--primary)}
+.un .dc:is(button,a):hover{background:var(--tint)}
+.un .dc small{color:var(--primary);font-weight:600;font-size:.92rem}
+.un .dc.off{border-style:dashed;text-decoration:none;cursor:default}
+.un a.dc.off{cursor:pointer}
+.un-go{margin:.65rem 0 0}
+.un-x{color:var(--muted);font-size:.92rem;margin:.45rem 0 0}
+.oc-up{margin-top:.3rem;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.oc-up button{font:inherit;font-weight:600;color:var(--link);background:none;border:0;padding:.15rem 0;cursor:pointer;text-align:left}
+.oc-up button:hover{text-decoration:underline}
+.oc-up i{font-style:normal}.oc-up b{font-weight:600}
+.o-un{list-style:none;margin:0;padding:0;font-size:.95rem;border-top:1px solid var(--line)}
+.o-un li{display:flex;justify-content:space-between;gap:.75rem;padding:.3rem 0;border-bottom:1px solid var(--line);line-height:1.4}
+.o-un a{color:var(--text);text-decoration:none;min-width:0;overflow-wrap:anywhere}
+.o-un a:hover{color:var(--link);text-decoration:underline}
+.o-un span{color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.o-un b{font-family:var(--num);color:var(--primary);font-weight:600}
+.sub-u{display:inline-block;color:var(--link);font-weight:600;text-decoration:none;padding:.2rem 0}
+.sub-u:hover{text-decoration:underline}
+.sub:has(.sub-u) h3 .n{display:none}   /* one number: how many offices work under the ministry, not how many of them stand in this list */
 .oc-wn{display:block;margin:.35rem 0 0;font-size:.92rem;line-height:1.45;font-weight:400;color:var(--muted)}
 .oc-share{margin-top:1.1rem}
 .oc-share h3{font-size:.99rem;font-weight:800;color:var(--blue)}
@@ -1953,17 +1979,17 @@ nav.op{margin-top:1rem;padding:0;max-width:none}
 @media print{.fm-cats{display:none}}
 
 /* the blue tick beside an office's name: details matched with its own website */
-/* the GovTech Nepal tick: a bright blue circle with the red dot of the Peak (designs/govtech-nepal-tick/tick-1-badge.svg), one picture for the whole site */
-button.tk,span.tk{display:inline-block;position:relative;width:1.2rem;height:1.2rem;padding:0;margin:0 .1rem;border:0;border-radius:.3rem;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%231668E3%22 d=%22M21.00 8.61A10.4 10.4 0 1 1 15.39 3.00A4.5 4.5 0 0 0 21.00 8.61Z%22/%3E%3Ccircle cx=%2219.7%22 cy=%224.3%22 r=%222.9%22 fill=%22%23DC143C%22/%3E%3Cpath d=%22M6.4 13.3 9.9 16.8 15.5 10.6%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/100% 100% no-repeat;vertical-align:-.18em;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* a small, plain tick since 1 January 2027: no circle, no dot, one picture for the whole site */
+button.tk,span.tk{display:inline-block;position:relative;width:1rem;height:1rem;padding:0;margin:0 .05rem;border:0;border-radius:.2rem;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22%3E%3Cpath d=%22M4 10.8 8.2 15 16.2 5.8%22 fill=%22none%22 stroke=%22%231668E3%22 stroke-width=%222.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/100% 100% no-repeat;vertical-align:-.1em;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .o-name .tk,.o-name b .tk{display:inline-block}
 button.tk{cursor:pointer}
 button.tk::after{content:"";position:absolute;inset:-.7rem}
 button.tk:focus-visible{outline:3px solid var(--focus,#F5A524);outline-offset:2px}
 button.tk .i,span.tk .i{display:none}
-.oc-name .tk,.oc-static h1 .tk{width:1.4rem;height:1.4rem;vertical-align:-.14em}
+.oc-name .tk,.oc-static h1 .tk{width:1.15rem;height:1.15rem;vertical-align:-.08em}
 .tk-b{position:fixed;left:0;top:0;z-index:90;max-width:17rem;padding:.5rem .7rem;border-radius:.7rem;background:#0B2A6B;color:#fff;font-family:var(--body,inherit);font-size:.92rem;font-weight:600;line-height:1.4;letter-spacing:0;text-align:left;box-shadow:0 8px 24px rgba(0,30,90,.22);pointer-events:none}
 .o-meta>.o-card:only-child{margin-left:0}
-:root[data-gtn-theme=dark] button.tk,:root[data-gtn-theme=dark] span.tk{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%233B82F6%22 d=%22M21.00 8.61A10.4 10.4 0 1 1 15.39 3.00A4.5 4.5 0 0 0 21.00 8.61Z%22/%3E%3Ccircle cx=%2219.7%22 cy=%224.3%22 r=%222.9%22 fill=%22%23DC143C%22/%3E%3Cpath d=%22M6.4 13.3 9.9 16.8 15.5 10.6%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E")}
+:root[data-gtn-theme=dark] button.tk,:root[data-gtn-theme=dark] span.tk{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22%3E%3Cpath d=%22M4 10.8 8.2 15 16.2 5.8%22 fill=%22none%22 stroke=%22%237FB0FF%22 stroke-width=%222.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E")}
 /* an office's own logo in place of the sign of its kind: on white in both themes, with its own shape */
 .ico.lgo{background:#fff;border:1px solid var(--line);padding:.2rem;overflow:hidden}
 .ico.lgo img{display:block;width:100%;height:100%;object-fit:contain}
@@ -2034,3 +2060,23 @@ input[type=search]{text-overflow:ellipsis}
 @media (min-width:1024px){.mega-side .seg{margin-left:.5rem}.mega-col:first-child .mi{margin-right:.2rem}}
 .org-facts a[href^="tel:"]{white-space:nowrap}
 @media (min-width:1024px){.mega-side .menu-small{margin-left:.6rem}}
+
+/* Government initiatives: the projects the government put forward stand first, in focus */
+.hl{margin:1rem 0 1.8rem;padding:1.1rem 1rem 1.1rem;border:1px solid var(--line);border-radius:20px;background:var(--tint)}
+.hl-h{display:flex;align-items:center;gap:.5rem;margin:0;font-size:1.35rem;line-height:1.25}
+.hl-h .i{width:1.35rem;height:1.35rem;flex:none;color:var(--primary)}
+.hl .hl-h .i{color:var(--accent)}
+.hl-p{margin:.35rem 0 0;color:var(--muted);max-width:75ch}
+.hl .card .org-head{align-items:flex-start}
+section[data-hold]>.state{margin-top:.8rem}
+.hl[hidden],[data-hold][hidden]{display:none}
+@media (min-width:900px){
+  .hl{padding:1.4rem 1.4rem 1.5rem}
+  .hl .grid{grid-template-columns:1.1fr 1fr;grid-template-rows:auto 1fr}
+  .hl .card:first-child{grid-row:span 2}
+}
+/* the tech organisations of the offices page, a tile each */
+.tc{display:flex;align-items:center;gap:.6rem}
+.tc .ico{flex:none}
+.tc>span:last-child{min-width:0}
+.oc-as{display:block;margin-top:.25rem;color:var(--muted);font-size:.9rem}

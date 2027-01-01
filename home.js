@@ -189,7 +189,7 @@
       if (x.c === 'local') parts.push(/^rural/i.test(g[0]) ? 'gaupalika gaunpalika gaupaalika' : 'nagarpalika nagar palika');   // how people type the kind in Roman letters
       x.q = norm(parts.join(' '));
     });
-    DATA = { offices: d.offices, byId: byId, pv: d.places.pv, dist: d.places.d, dBySlug: dBySlug, groups: d.groups, needs: [] };
+    DATA = { offices: d.offices, byId: byId, pv: d.places.pv, dist: d.places.d, dBySlug: dBySlug, groups: d.groups, needs: [], under: (d.under || {}).u || {}, mid: (d.under || {}).x || {} };
     try { DATA.needs = prepNeeds((d.needs || []).concat(d.needsx || [])); } catch (e) {}
     var w = waiting; waiting = []; w.forEach(function (cb) { try { cb(DATA); } catch (e) {} });
   }
@@ -411,6 +411,49 @@
     m.src = OBASE + x.lg + '.webp'; s.appendChild(m); return s;
   }
 
+  /* what stands under an office and above it. The numbers are made once, by src/tree.py, for the chart, the lists and the cards alike. l: 0 English, 1 Nepali */
+  var UW = { m: ['ministry', 'ministries', '\u092E\u0928\u094D\u0924\u094D\u0930\u093E\u0932\u092F'], d: ['department', 'departments', '\u0935\u093F\u092D\u093E\u0917'], o: ['office', 'offices', '\u0915\u093E\u0930\u094D\u092F\u093E\u0932\u092F'], a: ['mission abroad', 'missions abroad', '\u0935\u093F\u0926\u0947\u0936\u0938\u094D\u0925\u093F\u0924 \u0928\u093F\u092F\u094B\u0917'], b: ['body', 'bodies', '\u0928\u093F\u0915\u093E\u092F'] };
+  var UT = { dep: ['Departments and offices', 'विभाग र कार्यालय'], min: ['Ministries and offices', 'मन्त्रालय र कार्यालय'], off: ['Offices under it', 'मातहतका कार्यालय'], own: ['Its own offices', 'आफ्नै कार्यालय'], bod: ['Funds, boards and companies', 'कोष, बोर्ड र कम्पनी'],
+    go: ['See them by district', 'जिल्लाअनुसार हेर्नुहोस्'], all: ['See the chart', 'संरचना हेर्नुहोस्'], x: ['{n} of these have no card here yet.', 'यीमध्ये {n} को कार्ड यहाँ आउन बाँकी छ।'], x1: ['1 of these has no card here yet.', 'यीमध्ये १ को कार्ड यहाँ आउन बाँकी छ।'],
+    up: ['Works under', 'कसको मातहत'], upb: ['Answers to', 'सम्बद्ध निकाय'], upm: ['Province government', 'प्रदेश सरकार'] };
+  function numIn(n, l) { return l ? String(n).replace(/[0-9]/g, function (d) { return NE_D.charAt(+d); }) : String(n); }
+  function underOf(x) { return DATA && DATA.under[x.i]; }
+  function underText(x, l) { var g = underOf(x); if (l == null) l = L; return g ? g.n.map(function (n) { return numIn(n[1], l) + ' ' + UW[n[0]][l ? 2 : n[1] === 1 ? 0 : 1]; }).join(', ') : ''; }
+  function chartUrl(g) { return (T.o || '').replace(/o\/$/, '') + 'structure' + (CL || /^https:/.test(T.o || '') ? '' : '.html') + '?' + g.at; }
+  function inPv(x, t) { return /-ocmcm$/.test(x.i) ? t.replace(/ \([^()]* \u092A\u094D\u0930\u0926\u0947\u0936\)$|, [A-Z]\w+ Province$/, '') : t; }   /* under its province a ministry's name needs no province */
+  function underNode(x, l, told) {   /* the departments of a ministry with the number of their offices; each opens its own card, the button leads to the chart */
+    var g = underOf(x); if (!g) return null; if (l == null) l = L;
+    var s = el('section', 'un'), pv = g.n[0][0] === 'm', h = el('h3', '', UT[g.k ? pv ? 'min' : 'dep' : 'off'][l]);
+    s.appendChild(h); if (!told) s.appendChild(el('p', 'un-n', underText(x, l)));
+    if (g.k) {
+      var d = el('div', 'dg');
+      g.k.forEach(function (k) {
+        var o = k[0] ? DATA.byId[k[0]] : null, nm = o ? (l ? o.n[1] || o.n[0] : o.n[0] || o.n[1]) : l ? k[3] || k[2] : k[2] || k[3], b;
+        if (o) { b = el('button', 'dc'); b.type = 'button'; b.addEventListener('click', function () { openDlg(viewCard(o.i)); }); }
+        else { b = el(k[4] ? 'a' : 'span', 'dc off'); if (k[4]) { b.href = k[4]; b.rel = 'noopener'; b.target = '_blank'; } }
+        b.appendChild(el('b', '', inPv(x, nm))); if (k[1]) b.appendChild(el('small', '', numIn(k[1], l) + ' ' + UW.o[l ? 2 : k[1] === 1 ? 0 : 1])); d.appendChild(b);
+      });
+      var more = function (t, n, w) { var b = el(w ? 'a' : 'span', 'dc off'); if (w) b.href = chartUrl(g); b.appendChild(el('b', '', t)); b.appendChild(el('small', '', n)); d.appendChild(b); };
+      if (g.s) more(UT.own[l], numIn(g.s, l) + ' ' + UW.o[l ? 2 : g.s === 1 ? 0 : 1]);
+      if (g.b) more(UT.bod[l], numIn(g.b, l) + ' ' + UW.b[l ? 2 : g.b === 1 ? 0 : 1], true);
+      s.appendChild(d);
+    }
+    var far = g.n.some(function (n) { return n[0] === 'o'; }), p = el('p', 'un-go'); p.appendChild(link('btn line sm', 'federal', UT[far ? 'go' : 'all'][l], chartUrl(g))); s.appendChild(p);
+    if (g.x) s.appendChild(el('p', 'un-x', UT[g.x === 1 ? 'x1' : 'x'][l].replace('{n}', numIn(g.x, l))));
+    return s;
+  }
+  function upNode(x) {   /* the line up: Ministry of Finance > Department of Customs */
+    if (!DATA || !x.up) return null;
+    var way = [], i = x.up, n = 0; while (i && n++ < 9) { var o = DATA.byId[i], m = DATA.mid[i]; if (!o && !m) break; way.unshift([i, o, m]); i = o ? o.up : m[2]; }
+    if (!way.length) return null;
+    var p = el('p', 'oc-up'); p.appendChild(el('span', '', UT[x.uk === 'b' ? 'upb' : x.uk === 'm' ? 'upm' : 'up'][L] + ': '));
+    way.forEach(function (w, k) {
+      if (k) p.appendChild(el('i', '', ' \u203A '));
+      if (!w[1]) { p.appendChild(el('b', '', w[2][L] || w[2][1 - L])); return; }
+      var b = el('button', '', names(w[1])[0]); b.type = 'button'; b.addEventListener('click', function () { openDlg(viewCard(w[0])); }); p.appendChild(b);
+    });
+    return p;
+  }
   function cardNode(x, ctx, page) {
     var nm = names(x), box = el('div', 'oc-in');
     /* head */
@@ -420,6 +463,7 @@
     var hn = el(page ? 'h1' : 'h2', 'oc-name', nm[0]); addTick(hn, x); ht.appendChild(hn);
     if (nm[1]) ht.appendChild(el('p', 'oc-alt', nm[1]));
     if (x.s !== 'live') { var st = el('span', 'st st-' + x.s); st.appendChild(icon(x.s === 'listed' ? 'list' : 'alert')); st.appendChild(document.createTextNode((T.st || {})[x.s] || x.s)); ht.appendChild(st); }
+    var upn = page ? null : upNode(x); if (upn) ht.appendChild(upn);
     head.appendChild(ht); box.appendChild(head);
     /* quick actions */
     var acts = el('div', 'oc-acts'), phones = phoneLines(x), firstTel = null;
@@ -430,6 +474,7 @@
     var fp = (T.pages || {}).forms; if (fp && /^District Administration Office/.test(x.n[0] || '')) acts.appendChild(link('btn line', 'doc', C.c_forms, fp.u + (CL ? '?office=dao' : '#o=dao')));
     if (acts.firstChild) box.appendChild(acts);
     if (x.wn) box.appendChild(webNote(x));
+    if (!page) { var un = underNode(x); if (un) box.appendChild(un); }   /* an office's own page has the chart */
     /* the fixed fields */
     var dl = el('dl', 'oc-dl');
     function row(label, nodes, ic) {
@@ -439,6 +484,10 @@
       d.appendChild(dd); dl.appendChild(d);
     }
     var loc = []; if (x.a) loc.push(el('span', 'oc-l', x.a)); if (ctx.pl) loc.push(el('span', 'oc-l', ctx.pl));
+    if (x.ab) {   /* the tech organisations: what the office does, and where that was read */
+      var n1 = T.ne ? 1 : 0, as = el('small', 'oc-as', C.c_source + ': '); as.appendChild(link('', null, x.ab[2][n1], x.ab[2][2], true));
+      row(C.c_about, [el('span', 'oc-l', x.ab[n1])].concat(x.ab[4].map(function (l) { return link('oc-l', null, l[n1], l[2], true); }), [as]), 'info');
+    }
     row(C.c_location, loc, 'district');
     row(C.c_phone, phones.map(function (p) {
       var s = el('span', 'oc-l');
@@ -534,7 +583,7 @@
     h.appendChild(offIco(x, 'ico sm'));
     var t = el('span', 'pr-t'), tb = el('b', '', nm[0]); addTick(tb, x, true); t.appendChild(tb);
     if (nm[1]) t.appendChild(el('span', 'pr-alt', nm[1]));
-    var line = [place ? placeOf(x) : kindOf(x, ctx.gl), x.a].filter(Boolean).join(' \u00B7 '); if (line) t.appendChild(el('small', '', line));
+    var line = [underText(x), place ? placeOf(x) : kindOf(x, ctx.gl), x.a].filter(Boolean).join(' \u00B7 '); if (line) t.appendChild(el('small', '', line));
     h.appendChild(t); h.appendChild(icon('chev', 'i go')); r.appendChild(h);
     var c = el('div', 'pr-c'), tel = null;
     phoneLines(x).forEach(function (p) { if (!tel && p.href) tel = p; });
@@ -973,6 +1022,7 @@
         if (cn) { if (!cn.hasAttribute('data-all')) cn.setAttribute('data-all', cn.textContent); cn.textContent = narrowed ? num(left) : cn.getAttribute('data-all'); }
       });
       $$('[data-rest]', v).forEach(function (r) { r.hidden = active; });
+      $$('[data-hold]', v).forEach(function (r) { r.hidden = (active || !!tag) && !$$('.card:not(.add)', r).some(function (c) { return !c.hidden; }); });   /* a part with nothing left of it goes */
       if (cats.length) syncCats(active);
       if (line) { line.hidden = !active; if (active) line.textContent = fill(n === 1 ? T.shown1 : T.shownN, n, input.value.trim()) + (M === hitz && n && C.s_fuzzy ? ' ' + C.s_fuzzy : ''); }
       if (miss) miss.hidden = !((active || tag || stage) && n === 0);
@@ -1388,7 +1438,7 @@
         var p = PAGES.websites || { t: '', u: '#' };
         pop.appendChild(group(p.t, offs.length));
         offs.slice(0, 6).forEach(function (x) {
-          var sub = [kindOf(x, gLabel(x)), placeOf(x)].filter(Boolean).join(' \u00B7 ');
+          var sub = [underText(x) || kindOf(x, gLabel(x)), placeOf(x)].filter(Boolean).join(' \u00B7 ');
           var b = item(x.c, names(x)[0], sub, '', (T.o || '') + x.i + EXT); addTick($('b', b), x, true); if (x.lg) b.replaceChild(offIco(x, 'ico sm'), b.firstChild); b.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); remember(text); openDlg(viewCard(x.i)); }); pop.appendChild(b);
         });
         if (offs.length > 6) { var more = link('s-more', null, fill(T.seeAll || 'See all {n}', offs.length), p.u); more.appendChild(icon('arrow')); more.addEventListener('click', function (ev) { goFiltered('websites', text, ev); }); pop.appendChild(more); }
@@ -1397,7 +1447,7 @@
       var ld = el('p', 's-load', C.s_loading); pop.appendChild(ld);
       withData(function () { if (q.value.trim() === text) search(true); });
     }
-    /* everything else: organisations, initiatives, policies, budget, open source */
+    /* everything else: initiatives, policies, budget, open source */
     var groups = {};
     var shown = {}; nd.forEach(function (r) { shown[needGo(r).href] = 1; });   /* what stands under the need is not listed a second time */
     idx.forEach(function (r) { if (r !== lead && M(r[4], toks) && !((r[5] || r[0] === 'forms' || r[0] === 'postal') && PAGES[r[0]] && shown[resultHref(r[0], PAGES[r[0]], r)])) { (groups[r[0]] = groups[r[0]] || []).push(r); total++; } });
@@ -1823,7 +1873,7 @@
     /* an office: its name opens the full card; under it the phone and the website */
     function officeCard(b, x, brief) {
       var c = el('div', 'ask-oc'), n = el('button', 'ask-ob'), bn = el('b', '', nm(x)); n.type = 'button'; addTick(bn, x, true); n.appendChild(bn);
-      var sub = [P(DATA.groups[x.g]), where(x)].filter(Boolean).join(' \u00B7 '); if (sub) n.appendChild(el('small', '', sub)); n.appendChild(icon('arrow'));
+      var sub = [underText(x, lang) || P(DATA.groups[x.g]), where(x)].filter(Boolean).join(' \u00B7 '); if (sub) n.appendChild(el('small', '', sub)); n.appendChild(icon('arrow'));
       n.addEventListener('click', function () { openDlg(viewCard(x.i)); }); c.appendChild(n);
       if (!brief) {
         var r = el('div', 'ask-or');
@@ -1859,7 +1909,7 @@
       else if (a === 'contact') lead(b, P(U.nophone));
       else if (!a) lead(b, x.w ? P(U.web) + ': ' + host(x.w) + star(x) : P(DATA.groups[x.g]));
       else lead(b, noAns(a, x));
-      officeCard(b, x);
+      officeCard(b, x); var un = underNode(x, lang); if (un) b.appendChild(un);
       source(b, [[host(x.src || x.w) + star(x), host(x.src || x.w) + star(x), x.src || x.w]], x.ro);
       var ex = [];
       if (a !== 'who' && ps.some(function (p) { return (p.r || []).indexOf('spokesperson') >= 0 && p.n; })) ex.push({ t: P(U.sp), f: function () { ask(P(U.sp), null, null, { o: x, a: 'who', q: 'spokesperson' }); } });
@@ -2022,7 +2072,7 @@
       var top = got[0].e; got = got.filter(function (g) { return g.sc >= got[0].sc - 0.35; });
       eyebrow(b, top[1 + lang]); lead(b, got.length === 1 && top[6 + lang] ? top[6 + lang] : got.length === 1 ? P(U.docs_1) : say('docs_f', { n: dg(got.length) }));
       got.slice(0, 3).forEach(function (g) { var a = el('a', 'ask-oc ask-ob'); a.href = g.e[5]; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(el('b', '', g.e[1 + lang])); if (g.e[3 + lang]) a.appendChild(el('small', '', g.e[3 + lang])); a.appendChild(icon('ext')); b.appendChild(a); });
-      var pg = { policies: 1, initiatives: 1, 'open-source': 1, organisations: 1, highlighted: 1, systems: 1 }[top[0]] && PAGES[top[0]] ? top[0] : null;
+      var pg = { policies: 1, initiatives: 1, 'open-source': 1, systems: 1 }[top[0]] && PAGES[top[0]] ? top[0] : null;
       if (pg && got.length > 3) acts(b).appendChild(pageLink('btn sm line', 'policy', P(U.distgo), pg, ''));
     }
     /* nothing else has it: the words a system is also looked for by */
@@ -2053,8 +2103,22 @@
       if (/^(help|help me|madat|\u092E\u0926\u094D\u0926\u0924|\u092E\u0926\u0924|what can you do|what can i ask|k garna sakchau)$/.test(c)) return one('help', 1);
       return false;
     }
+    /* "departments of the Ministry of Finance", "अर्थ मन्त्रालयका विभाग": an office named in full (or a ministry by its short name) and a word for what stands under it */
+    function askedUnder(b, text) {
+      var t = clean(text), best = null, at = 0, rest;
+      DATA.offices.forEach(function (x) {
+        if (!underOf(x)) return;
+        [x.n[0], x.n[1]].forEach(function (n) { n = clean(n).trim(); if (n.length > at && t.indexOf(' ' + n) >= 0) { best = x; at = n.length; rest = t.replace(' ' + n, ' '); } });
+      });
+      if (!best) { var m = / ([a-z]+) mantrala?ya? ?(ka|ko|antargat)? /.exec(t); if (m) DATA.offices.forEach(function (x) { if (!best && x.c === 'federal' && underOf(x) && (' ' + (x.kw || '') + ' ').indexOf(' ' + m[1] + ' ') >= 0) { best = x; rest = t.replace(m[0], ' '); } }); }
+      if (!best || !/ (departments?|divisions?|offices?|ministries|under|bibhaa?g|bivag|karyalaya?|matahat|antargat)(haru)? |विभाग|कार्यालय|मातहत|अन्तर्गत|महाशाखा| मन्त्रालय/.test(rest)) return false;
+      if (Object.keys(DATA.dBySlug).some(function (d) { var z = DATA.dBySlug[d]; return rest.indexOf(' ' + norm(z[1]) + ' ') >= 0 || rest.indexOf(' ' + z[2]) >= 0; })) return false;   /* a district is named too: the office there is the answer */
+      ctx.t = null; ctx.o = best; ctx.a = ''; eyebrow(b, nm(best)); lead(b, underText(best, lang)); b.appendChild(underNode(best, lang, true)); officeCard(b, best);
+      source(b, [[host(best.src || best.w) + star(best), host(best.src || best.w) + star(best), best.src || best.w]], best.ro); return true;
+    }
     function answer(text, b, done) {
       if (talk(b, text)) { done(); return; }
+      if (askedUnder(b, text)) { done(); return; }
       text = clean(text).replace(/ (ai|a i|\u090F\u0906\u0908|\u090F\u0906\u0907|\u0915\u0943\u0924\u094D\u0930\u093F\u092E \u092C\u0941\u0926\u094D\u0927\u093F\u092E\u0924\u094D\u0924\u093E) /, ' artificial intelligence ').trim(); ctx.q = text;
       var r = read(text); if (FM.test(text)) { r.toks.forEach(function (t) { if (/^(format|paper|chaiyo|template)$/.test(t.w)) t.k = false; }); r.key = r.toks.filter(function (t) { return t.k; }); }
       var cand = subjects(r), as = r.asp.map(function (x) { return x.a; }), conj = /^(and|ani|\u0905\u0928\u093F|what about|how about|or)( |$)/.test(text);

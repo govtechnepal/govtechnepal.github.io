@@ -203,13 +203,13 @@
     "unconfirmed": 0
    },
    "office": {
-    "total": 172,
-    "live": 142,
+    "total": 173,
+    "live": 143,
     "listed": 30,
     "unconfirmed": 0
    }
   },
-  "total": 3317,
+  "total": 3318,
   "people": 4329,
   "second_read": {
    "district_offices": {
@@ -95103,6 +95103,41 @@
    "note": "",
    "keywords": "",
    "matched": true,
+   "formerly": [],
+   "second_read": false
+  },
+  {
+   "id": "o-sdoc",
+   "cat": "office",
+   "group": "Linked by the Office of Prime Minister and Council of Ministers",
+   "name_ne": "सफ्टवेयर विकास तथा सञ्चालन केन्द्र",
+   "name_en": "Software Development and Operation Centre",
+   "name_en_source": "site",
+   "province": "",
+   "district": "",
+   "website": "https://sdoc.gov.np/",
+   "status": "live",
+   "found_via": "search result",
+   "address": "",
+   "phones": [],
+   "fax": "",
+   "toll_free": [],
+   "emails": [],
+   "people": [],
+   "complaints": [],
+   "whatsapp": "",
+   "viber": "",
+   "social": {},
+   "latest_date_seen": "30 Dec 2026",
+   "sources": [
+    "https://sdoc.gov.np/contact",
+    "https://sdoc.gov.np/about",
+    "https://sdoc.gov.np/team"
+   ],
+   "read_on": "2027-01-01",
+   "note": "The site gives an inquiry form and no phone, email or address.",
+   "keywords": "sdoc",
+   "matched": false,
    "formerly": [],
    "second_read": false
   },

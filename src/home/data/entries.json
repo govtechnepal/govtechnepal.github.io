@@ -1,8 +1,8 @@
 {
  "notes": {
   "organisations": {
-   "en": "6 organisations, each read on its own official site on 28 Dec 2026. A logo is shown only where it was seen on the body's own site. Other IT bodies are in the list of offices.",
-   "ne": "६ निकाय, हरेक सन् २०२६ डिसेम्बर २८ मा आफ्नै आधिकारिक साइटमा पढिएको। निकायको आफ्नै साइटमा देखिएको लोगो मात्र देखाइएको छ। अरू सूचना प्रविधि निकाय कार्यालयको सूचीमा छन्।"
+   "en": "6 organisations, a category of Offices and map since 1 Jan 2027. Each has its office card.",
+   "ne": "६ निकाय, सन् २०२७ जनवरी १ देखि कार्यालय र नक्सा पृष्ठको एउटा वर्ग। हरेकको कार्यालय कार्ड छ।"
   },
   "initiatives": {
    "en": "8 read on their own official sites on 28 Dec 2026. Systems in the government's own registry have their own page, Government systems.",
@@ -110,7 +110,8 @@
      "v_ne": "गुनासो व्यवस्थापन प्रणाली",
      "href": "https://complain.nta.gov.np/"
     }
-   ]
+   ],
+   "office": "nta"
   },
   {
    "c": "organisations",
@@ -124,30 +125,25 @@
    "url": "https://sdoc.gov.np/",
    "src": "sdoc.gov.np",
    "src_url": "https://sdoc.gov.np/",
-   "read_on": "2026-12-28",
+   "read_on": "2027-01-01",
    "logo": "sdoc.png",
    "featured": true,
    "keywords": "SDOC software centre OPMCM",
    "facts": [
     {
      "k": "contact",
-     "v": "Inquiry form on its site, answered by email",
-     "v_ne": "यसको साइटमा सोधपुछ फारम, जवाफ इमेलबाट",
+     "v": "Inquiry form, answered by email",
+     "v_ne": "सोधपुछ फारम, जवाफ इमेलबाट",
      "href": "https://sdoc.gov.np/contact"
     },
     {
      "k": "pages",
-     "v": "Notices and vacancies are on its site",
-     "v_ne": "सूचना र रिक्त पद यसको साइटमा छन्",
+     "v": "Notices",
+     "v_ne": "सूचना",
      "href": "https://sdoc.gov.np/notices"
-    },
-    {
-     "k": "latest",
-     "v": "Latest notice seen: 22 December 2026",
-     "v_ne": "पछिल्लो देखिएको सूचना: २२ डिसेम्बर २०२६",
-     "href": ""
     }
-   ]
+   ],
+   "office": "o-sdoc"
   },
   {
    "c": "organisations",
@@ -159,12 +155,12 @@
    "summary": "The Budget Speech 2083/84 sets aside NPR 4 billion for science, technology and innovation.",
    "summary_ne": "बजेट वक्तव्य २०८३/८४ ले विज्ञान, प्रविधि र नवप्रवर्तनका लागि रु. ४ अर्ब छुट्याएको छ।",
    "url": "https://mosti.gov.np/",
-   "src": "Nepal Government Directory",
-   "src_url": "https://govtechnepal.com/websites.html",
+   "src": "Budget Speech 2083/84, paragraph 57, pages 35 to 36",
+   "src_url": "https://giwmscdnone.gov.np/media/pdf_upload/budget%20speech%202083_nz9wmgt.pdf",
    "read_on": "2026-12-28",
    "featured": true,
    "keywords": "MOSTI MoSTI science technology",
-   "src_ne": "नेपाल सरकारका कार्यालयको निर्देशिका",
+   "src_ne": "बजेट वक्तव्य २०८३/८४, बुँदा ५७, पृष्ठ ३५ र ३६",
    "facts": [
     {
      "k": "phone",
@@ -178,7 +174,8 @@
      "v_ne": "",
      "href": "mailto:info@mosti.gov.np"
     }
-   ]
+   ],
+   "office": "mosti"
   },
   {
    "c": "organisations",
@@ -190,11 +187,11 @@
    "summary": "The ministry of the information and communication sector.",
    "summary_ne": "सूचना तथा सञ्चार क्षेत्र हेर्ने मन्त्रालय।",
    "url": "https://moic.gov.np/",
-   "src": "Nepal Government Directory",
-   "src_url": "https://govtechnepal.com/websites.html",
+   "src": "moic.gov.np",
+   "src_url": "https://moic.gov.np/",
    "read_on": "2026-12-28",
    "keywords": "MoIC MoCIT communication",
-   "src_ne": "नेपाल सरकारका कार्यालयको निर्देशिका",
+   "src_ne": "moic.gov.np",
    "facts": [
     {
      "k": "phone",
@@ -208,7 +205,8 @@
      "v_ne": "",
      "href": "mailto:info@moic.gov.np"
     }
-   ]
+   ],
+   "office": "moic"
   },
   {
    "c": "organisations",
@@ -243,7 +241,8 @@
      "v_ne": "",
      "href": "https://bolpatra.gov.np/"
     }
-   ]
+   ],
+   "office": "o-ppmo"
   },
   {
    "c": "organisations",
@@ -297,7 +296,8 @@
      "v_ne": "",
      "href": "tel:+97714210204"
     }
-   ]
+   ],
+   "office": "ntc"
   },
   {
    "c": "initiatives",
