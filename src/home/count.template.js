@@ -1,5 +1,5 @@
 /* GovTech Nepal: anonymous counts. Written into count.js by src/home/build.py from data/count.json, only when an address is set there.
-   Sends one word at a time: which service, form, system or office was opened, or which words were searched. No cookies, no
+   Sends one word at a time: which service, form, system or office was opened, which button of a service was pressed, or which words were searched. No cookies, no
    ids, no visitor's address sent on purpose, and nothing at all when the browser asks not to be tracked.
    It only watches: the site does not wait for it, and works the same without it. The browser extension does not take this file. */
 (function () {
@@ -15,10 +15,10 @@
   function stopped() { if (off) return true; try { var x = localStorage.getItem(OFF); if (x && x !== day()) localStorage.removeItem(OFF); return x === day(); } catch (e) { return false; } }
   function stop(today) { off = 1; if (today) try { localStorage.setItem(OFF, day()); } catch (e) {} }
 
-  function send(k, v, z) {
+  function send(k, v, z, p) {   /* z: the search found nothing. p: the first press on this service since it was opened */
     if (stopped() || left < 1) return;
     var id = k + ' ' + v; if (seen[id]) return; seen[id] = 1; left--;   /* once for each page that is opened */
-    try { fetch(TO + '/c', { method: 'POST', body: JSON.stringify(z ? { k: k, v: v, z: 1 } : { k: k, v: v }), keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) { if (!r.ok) stop(r.status === 429); }, function () { stop(); }); } catch (e) {}
+    try { fetch(TO + '/c', { method: 'POST', body: JSON.stringify(z ? { k: k, v: v, z: 1 } : p ? { k: k, v: v, p: 1 } : { k: k, v: v }), keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) { if (!r.ok) stop(r.status === 429); }, function () { stop(); }); } catch (e) {}
   }
 
   /* what is open now: the page's own address, or a card's, which the site puts in the address bar */
@@ -34,6 +34,28 @@
   look();
   d.addEventListener('click', later, true);
   d.addEventListener('keydown', function (e) { if (e.key === 'Enter') later(); }, true);
+
+  /* what is pressed on a service: which of its buttons, by a fixed name, and whether anything was pressed since it was opened here.
+     Openings less openings with a press are those left without one, so nobody has to be watched leaving. Known only to this open page. */
+  function name(a) {
+    var t = a.getAttribute('data-sp'), h = a.getAttribute('href') || '', o = a.closest('.op-p'), m;
+    if (t) return 'kind-' + t.split('/')[1];
+    if (/^tel:/.test(h)) return 'phone';
+    if ((m = /\/forms\/([a-z0-9-]+)/.exec(h)) && !/^http/.test(h)) return 'form-' + m[1];
+    if (a.closest('.svc-src')) return 'source';
+    if (a.closest('.svc-go')) return 'open' + (o ? '-' + o.getAttribute('data-o') : '');
+    if (/^https?:\/\/edlvrs\./.test(h)) return 'province';   /* never which one */
+    return /^http/.test(h) ? 'link-' + a.pathname.replace(/\/$/, '').split('/').pop().replace(/\.\w+$/, '').replace(/%../g, '') : 'other';
+  }
+  function press(e) {
+    var a = e.button < 2 && e.target && e.target.closest ? e.target.closest('a,button') : null, n = a && a.closest('.sp[id^="svc-"]');
+    if (!n) return;
+    var id = n.id.slice(4), w = name(a).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40).replace(/-$/, '');
+    send('s', id);   /* the opening first, if it has not gone yet */
+    if (seen['s ' + id]) { send('b', id + '.' + w, 0, !seen['p ' + id]); seen['p ' + id] = 1; }
+  }
+  d.addEventListener('click', press, true);
+  d.addEventListener('auxclick', press, true);
 
   /* the words of a search, when it has settled. Numbers, emails and addresses are not sent; postal codes are not either */
   function words(t) {
