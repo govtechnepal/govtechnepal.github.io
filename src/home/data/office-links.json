@@ -3,7 +3,7 @@
   "title": "Which office works under which",
   "format": 1,
   "built_from": "research/",
-  "relations": 2293,
+  "relations": 2294,
   "parents": 77,
   "top": [
    "opmcm",
@@ -85,6 +85,14 @@
    "source": "https://ppmo.gov.np/",
    "read_on": "2026-12-31",
    "as_written": "पृष्ठको शीर्षमा: प्रधानमन्त्री तथा मन्त्रिपरिषद्को कार्यालय / सार्वजनिक खरिद अनुगमन कार्यालय"
+  },
+  {
+   "id": "o-sdoc",
+   "parent": "opmcm",
+   "kind": "body",
+   "source": "https://sdoc.gov.np/",
+   "read_on": "2027-01-01",
+   "as_written": "पृष्ठको शीर्षमा: प्रधानमन्त्री तथा मन्त्रिपरिषद्को कार्यालय / सफ्टवेयर विकास तथा सञ्चालन केन्द्र"
   },
   {
    "id": "sta-jumla",

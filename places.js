@@ -60,13 +60,14 @@
       gT.textContent = ''; var u = box[2] / (fig.clientWidth || 600), done = [];   /* u: map units in one pixel */
       list.slice().sort(function (a, b) { return b.r - a.r; }).forEach(function (n) {
         var len = n.t.replace(/[\u093A-\u094F\u0900-\u0903\u200B-\u200D]/g, '').length, w = len * px * (L ? .66 : .56) + 6, h = px * 1.35;
-        var b = [n.x / u - w / 2, n.y / u - h / 2, n.x / u + w / 2, n.y / u + h / 2];
+        var x = must ? Math.max(box[0] / u + w / 2, Math.min((box[0] + box[2]) / u - w / 2, n.x / u)) : n.x / u;   /* a province's name stays inside the frame */
+        var b = [x - w / 2, n.y / u - h / 2, x + w / 2, n.y / u + h / 2];
         if (!must && w > n.r / u * 3.1 + 10) return;
         if (done.some(function (o) { return b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]; })) return;
-        done.push(b); mk('text', { x: n.x.toFixed(3), y: (n.y + px * .34 * u).toFixed(3), 'font-size': (px * u).toFixed(4), 'stroke-width': (3 * u).toFixed(4) }, gT).textContent = n.t;
+        done.push(b); mk('text', { x: (x * u).toFixed(3), y: (n.y + px * .34 * u).toFixed(3), 'font-size': (px * u).toFixed(4), 'stroke-width': (3 * u).toFixed(4) }, gT).textContent = n.t;
       });
     }
-    var PV = [[882, 455], [668, 491], [657, 386], [490, 294], [348, 351], [284, 172], [117, 156]];
+    var PV = [[882, 455], [668, 491], [657, 386], [490, 294], [348, 351], [303, 135], [108, 190]];
     function boxOf(paths) {
       var b = [1e9, 1e9, -1e9, -1e9];
       paths.forEach(function (p) { (p.getAttribute('d').match(/-?[\d.]+,-?[\d.]+/g) || []).forEach(function (s) { var q = s.split(','), x = +q[0], y = +q[1]; if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; }); });
@@ -82,7 +83,10 @@
         var mine = dts.filter(function (p) { return lev === 0 || pvOf(p) === at.p; });
         look(fit(lev ? boxOf(mine) : [0, 0, full[2], full[3]], lev ? .05 : .01), function () {
           if (lev) write(mine.map(function (p) { return { t: p.getAttribute('data-name'), x: +p.getAttribute('data-cx'), y: +p.getAttribute('data-cy'), r: Math.sqrt(Math.max(1, area(p)) / 3.14) }; }), 12.5);
-          else write(PV.map(function (q, i) { return { t: fig.clientWidth < 480 ? U.pvName(i).replace(/ (प्रदेश|Province)$/, '') : U.pvName(i), x: q[0], y: q[1], r: 60 - i }; }), fig.clientWidth < 480 ? 12 : 14, true);
+          else {
+            var small = fig.clientWidth < 480, pv = function (short) { write(PV.map(function (q, i) { return { t: short ? U.pvName(i).replace(/ (प्रदेश|Province)$/, '') : U.pvName(i), x: q[0], y: q[1], r: 60 - i }; }), small ? Math.min(12, fig.clientWidth / 27) : 14, true); };
+            pv(small); if (!small && gT.childNodes.length < PV.length) pv(true);   /* all seven names, or the short ones */
+          }
         });
         return Promise.resolve();
       }
