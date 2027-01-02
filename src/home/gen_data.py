@@ -7,7 +7,7 @@ Nothing here comes from memory. To add an entry, open its official page first.
 import json
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+DATA = Path(__file__).resolve().parent / "data"
 D = "2026-12-28"
 NTA_POL = "https://www.nta.gov.np/page/policy"
 NTA_ACT = "https://www.nta.gov.np/page/acts"
